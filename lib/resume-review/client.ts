@@ -21,8 +21,15 @@ function jsonInit(body: unknown): RequestInit {
 }
 
 async function readJson<T>(response: Response): Promise<T> {
-  const data = await response.json();
-  if (!response.ok) throw new ClientApiError(clientErrorFrom(data));
+  // Platform errors can be plain text or HTML rather than our JSON error envelope.
+  const fallbackCode = response.status === 504 ? 'UPSTREAM_TIMEOUT' : 'UNKNOWN';
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch {
+    throw new ClientApiError(clientErrorFrom(null, fallbackCode));
+  }
+  if (!response.ok) throw new ClientApiError(clientErrorFrom(data, fallbackCode));
   return data as T;
 }
 

@@ -14,7 +14,8 @@ import { prepareReview } from '@/lib/resume-review';
 import { storePreparedReview } from '@/lib/resume-review/prepared-cache';
 import { MIN_RESUME_CHARS } from '@/lib/resume-review/route-helpers';
 
-export const maxDuration = 60;
+// Allow the bounded model retry/repair attempts to finish before Vercel terminates the request.
+export const maxDuration = 300;
 
 const BodySchema = z.object({
   resumeText: z.string().min(MIN_RESUME_CHARS).max(LIMITS.maxResumeChars),

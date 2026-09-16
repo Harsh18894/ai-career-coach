@@ -2,7 +2,8 @@ import { NextRequest } from 'next/server';
 import { handleReviewRequest } from '@/lib/resume-review/handle-review-request';
 import { BoundedJobDescriptionSchema } from '@/lib/resume-review/route-helpers';
 
-export const maxDuration = 60;
+// Allow the bounded model retry/repair attempts to finish before Vercel terminates the request.
+export const maxDuration = 300;
 
 /**
  * The against-job path. Job ingestion (URL fetching, its SSRF defences, and the paste
