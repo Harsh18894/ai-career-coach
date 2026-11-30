@@ -28,14 +28,14 @@ const isProduction = process.env.NODE_ENV === 'production';
 const csp = [
   "default-src 'none'",
 
-  // 'unsafe-inline': see above. challenges.cloudflare.com is Turnstile (lib/turnstile.ts).
+  // 'unsafe-inline': see above.
   // 'unsafe-eval' in development only — React Fast Refresh needs it, production does not.
   //
   // Vercel BotId needs NO entry here. `withBotId` (bottom of this file) rewrites its challenge
   // script and its telemetry to same-origin paths under /149e9513-…/, so 'self' already covers
   // both the <script> and the fetches. Adding api.vercel.com would be adding an exfiltration
   // destination for no reason — the browser never talks to it directly.
-  `script-src 'self' 'unsafe-inline' ${isProduction ? '' : "'unsafe-eval' "}https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isProduction ? '' : " 'unsafe-eval'"}`,
 
   // Tailwind ships as a stylesheet, but Next injects inline <style> for critical CSS and
   // next/font. There is no nonce-free way around this one either.
@@ -48,12 +48,10 @@ const csp = [
   // ever fails to load, resist adding fonts.gstatic.com here — check the build instead.
   "font-src 'self' data:",
 
-  // The one that matters. 'self' is this app's own API routes; Cloudflare is Turnstile's
-  // verification traffic. Adding a third entry to this line should require an argument.
-  "connect-src 'self' https://challenges.cloudflare.com",
-
-  // Turnstile renders its (invisible) challenge in an iframe.
-  "frame-src https://challenges.cloudflare.com",
+  // The one that matters. 'self' is this app's own API routes, and nothing else: the browser
+  // talks to no third party at all. Adding a second entry to this line should require an
+  // argument. (No frame-src either — it falls back to default-src 'none'.)
+  "connect-src 'self'",
 
   "worker-src 'self' blob:",
   "manifest-src 'self'",

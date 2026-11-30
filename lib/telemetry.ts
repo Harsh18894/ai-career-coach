@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type OpenAI from 'openai';
-import { Redis } from '@upstash/redis';
+import { getRedis, reportRedisFailure } from './redis';
 import {
   RATE_LIMIT_CONFIG,
   dailySpendKey,
@@ -212,25 +212,8 @@ function classifyError(error: unknown): string {
 }
 
 /* =====================================================================================
- * Redis aggregation
+ * Redis aggregation (client and its failure handling: lib/redis.ts)
  * ===================================================================================== */
-
-let redisClient: Redis | null = null;
-let redisInitialized = false;
-
-function getRedis(): Redis | null {
-  if (redisInitialized) return redisClient;
-  redisInitialized = true;
-
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  // Deliberately silent: lib/rate-limit.ts already warns once about the same missing vars,
-  // and two warnings for one cause is noise.
-  if (!url || !token) return redisClient;
-
-  redisClient = new Redis({ url, token });
-  return redisClient;
-}
 
 const SESSION_COST_TTL_SECONDS = 60 * 60 * 24; // 24h
 const DAILY_SPEND_TTL_SECONDS = 60 * 60 * 48; // 48h — outlives the UTC day it keys, then reaps itself
@@ -279,7 +262,7 @@ async function recordSpend(sessionId: string, costUsd: number, tokens: number): 
 
     await pipeline.exec();
   } catch (error) {
-    console.error('[telemetry] failed to record spend:', error);
+    reportRedisFailure('telemetry', error);
   }
 }
 

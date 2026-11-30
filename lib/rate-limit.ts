@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Ratelimit } from '@upstash/ratelimit';
-import { Redis } from '@upstash/redis';
+import type { Redis } from '@upstash/redis';
 import { type ApiErrorBody, type ErrorCode, ERROR_MESSAGES, httpStatusFor } from './errors';
 import { BRAND } from './brand';
 import { LIMITS } from './limits';
 import { sessionIdFromRequest, UNATTRIBUTED_SESSION_ID } from './session-id';
-import { TURNSTILE_HEADER, verifyHumanToken, checkBotSignal } from './bot-protection';
+import { checkBotSignal } from './bot-protection';
+import { getRedis, reportRedisFailure } from './redis';
 
 /* =====================================================================================
  * Abuse + spend protection for a public, unauthenticated demo.
@@ -63,40 +64,10 @@ export const RATE_LIMIT_CONFIG = {
 } as const;
 
 /* =====================================================================================
- * Redis / limiter singletons
+ * The Redis client itself lives in lib/redis.ts, shared with telemetry and the review cache —
+ * including the timeout and circuit breaker that keep an unreachable database from adding
+ * seconds to every request.
  * ===================================================================================== */
-
-type RedisState = { redis: Redis | null };
-
-/** Module-level so the "not configured" warning is logged once per server process, not per
- * request, and so the Redis client + limiters are reused across warm invocations. */
-const state: RedisState = { redis: null };
-let initialized = false;
-
-function getRedis(): Redis | null {
-  if (initialized) return state.redis;
-  initialized = true;
-
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-
-  if (!url || !token) {
-    console.warn(
-      '[rate-limit] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set. ' +
-        'Rate limiting and the daily spend cap are DISABLED — every request will be allowed. ' +
-        'This is expected for local development; it is not safe for a public deployment.'
-    );
-    return state.redis;
-  }
-
-  state.redis = new Redis({ url, token });
-  return state.redis;
-}
-
-/** True when Upstash is configured. Used by lib/telemetry.ts to skip its counters silently. */
-export function isRateLimitEnabled(): boolean {
-  return getRedis() !== null;
-}
 
 /** Exposed so telemetry writes its spend counter to the same key this module reads. */
 export function dailySpendKey(date: Date = new Date()): string {
@@ -213,11 +184,6 @@ export type GuardOptions = {
   /** Charge this request against the per-IP new-session quota. Only the entry points that
    * genuinely begin a session should set this. */
   sessionStart?: boolean;
-  /** Require a verified Turnstile token. Defaults to whatever `sessionStart` is, so the two
-   * travel together by default and a new session-start route cannot quietly skip the bot check
-   * by forgetting a flag. Set explicitly for entry points that are not sessionStart — the
-   * resume review's prepare step is one. */
-  requireHumanToken?: boolean;
   /** Charge this request against the per-IP LLM-call quota and check the global budget.
    * Defaults to true — set false only for routes that reach no model. */
   llm?: boolean;
@@ -253,26 +219,16 @@ export async function enforceLimits(
     sessionStart = false,
     llm = true,
     jobFetch = false,
-    requireHumanToken = sessionStart,
     botCheck = llm || jobFetch || sessionStart,
   } = options;
 
   const ip = getClientIp(request);
 
-  // Both bot checks run before the Redis section, and deliberately outside the `if (!redis)`
-  // early return below: bot protection and rate limiting are configured independently, and an
-  // instance with bot protection but no Upstash key should still turn scripts away.
-  //
-  // BotId first: it is the cheaper of the two for a caller that is going to be refused anyway
-  // (no token round-trip), and it is the one that runs on every costly request rather than only
-  // on session creation.
+  // The bot check runs before the Redis section, and deliberately outside the `if (!redis)`
+  // early return below: bot protection and rate limiting are independent, and an instance whose
+  // Redis is unconfigured or down should still turn scripts away.
   if (botCheck) {
     const denied = await enforceBotSignal(request);
-    if (denied) return denied;
-  }
-
-  if (requireHumanToken) {
-    const denied = await enforceHumanToken(request, ip);
     if (denied) return denied;
   }
 
@@ -324,7 +280,9 @@ export async function enforceLimits(
 
     return null;
   } catch (error) {
-    console.error('[rate-limit] check failed, allowing request:', error);
+    // Opens the breaker in lib/redis.ts, so the requests behind this one skip Redis outright
+    // instead of each waiting out the same timeout.
+    reportRedisFailure('rate-limit', error);
     return null;
   }
 }
@@ -356,37 +314,6 @@ async function enforceBotSignal(
     })
   );
 
-  return NextResponse.json<ApiErrorBody>(
-    { error: { code: 'BOT_CHECK_FAILED', message: ERROR_MESSAGES.BOT_CHECK_FAILED } },
-    { status: httpStatusFor('BOT_CHECK_FAILED') }
-  );
-}
-
-/**
- * Turnstile gate for session-creation entry points.
- *
- * Returns a response when the caller should be turned away, or null to continue. The fail-open
- * / fail-closed split lives in lib/bot-protection.ts — this only translates the verdict into
- * the app's error envelope.
- */
-async function enforceHumanToken(
-  request: NextRequest,
-  ip: string
-): Promise<NextResponse<ApiErrorBody> | null> {
-  const result = await verifyHumanToken(request.headers.get(TURNSTILE_HEADER), ip);
-  if (result.ok) return null;
-
-  console.warn(
-    JSON.stringify({
-      event: 'bot_check_failed',
-      timestamp: new Date().toISOString(),
-      reason: result.reason,
-      ...(result.codes?.length ? { codes: result.codes } : {}),
-    })
-  );
-
-  // BOT_CHECK_FAILED rather than RATE_LIMITED: a person who has genuinely been misjudged needs
-  // to be told to reload, not to wait an hour for a limit that will never clear.
   return NextResponse.json<ApiErrorBody>(
     { error: { code: 'BOT_CHECK_FAILED', message: ERROR_MESSAGES.BOT_CHECK_FAILED } },
     { status: httpStatusFor('BOT_CHECK_FAILED') }

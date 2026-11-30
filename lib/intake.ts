@@ -5,7 +5,6 @@ import { LIMITS, formatBytes } from '@/lib/limits';
 import { sessionHeaders, startNewSession } from '@/lib/session';
 import type { SampleProfile } from '@/lib/samples';
 import { stashResumeText } from '@/lib/resume-stash';
-import { humanTokenHeaders } from '@/lib/turnstile';
 import { startSpan } from '@/lib/journey';
 import { track } from '@/lib/analytics';
 
@@ -139,7 +138,7 @@ export async function runIntake(
     response = await fetch('/api/parse-resume', {
       method: 'POST',
       // No Content-Type — the browser sets the multipart boundary itself.
-      headers: { ...sessionHeaders(), ...(await humanTokenHeaders()) },
+      headers: sessionHeaders(),
       body: formData,
     });
   } else {
@@ -148,7 +147,6 @@ export async function runIntake(
       headers: {
         'Content-Type': 'application/json',
         ...sessionHeaders(),
-        ...(await humanTokenHeaders()),
       },
       body: JSON.stringify({ text: source.text }),
     });

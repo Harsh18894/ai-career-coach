@@ -119,18 +119,19 @@ controls the size of has a number written next to it.
 - **Rate limiting and a daily USD budget** (`lib/rate-limit.ts`, backed by Upstash Redis):
   5 new sessions/hour/IP, 60 model calls/hour/IP, and a global per-UTC-day spend ceiling. Past it,
   LLM-backed routes return a friendly "demo limit reached for today" rather than an error.
-- **Two invisible bot checks**, both in `lib/bot-protection.ts`, both wired through the single
-  `enforceLimits` guard so no route can opt out by forgetting a flag:
-  - **Vercel BotId** on *every request that costs money* — resume parsing, the opener, each chat
-    turn, both review paths, and the job-URL fetch (`lib/protected-routes.ts` is the list, and a
-    test derives the same list from the route files so the two cannot drift). It needs no token
-    and no interaction, which is what makes it affordable on the whole cost surface rather than
-    just the entrances. Needs Vercel + OIDC Federation enabled; anywhere else it fails open.
-  - **Cloudflare Turnstile** on session creation only, kept because it is the layer that still
-    works off-Vercel. A Turnstile token is single-use and slow to mint, so gating every chat turn
-    with it would sit between a person and their next sentence.
-
-  Both fail *closed* on a bot classification and *open* when the provider is unreachable,
+- **Redis failing open, but fast** (`lib/redis.ts`, the one client every module shares): if
+  Upstash is unreachable, each command gives up after 1.5s and a circuit breaker skips Redis for
+  the next 60s, so an outage costs one timeout a minute instead of several per chat turn. While
+  it is down the limits and the budget are off — which is why a **daily Vercel Cron**
+  (`vercel.json` → `/api/keepalive`, needs `CRON_SECRET`) writes one key to stop a free-tier
+  database being archived for inactivity in the first place.
+- **An invisible bot check**, Vercel BotId (`lib/bot-protection.ts`), wired through the single
+  `enforceLimits` guard so no route can opt out by forgetting a flag. It runs on *every request
+  that costs money* — resume parsing, the opener, each chat turn, both review paths, and the
+  job-URL fetch (`lib/protected-routes.ts` is the list, and a test derives the same list from the
+  route files so the two cannot drift). It needs no token and no interaction, which is what makes
+  it affordable on the whole cost surface rather than just the entrances. Needs Vercel + OIDC
+  Federation enabled. It fails *closed* on a bot classification and *open* when unavailable,
   degrading to the rate limiter and the daily budget — an outage on someone else's service must
   not take this app down.
 - Per-session ceilings key off a client-supplied session id and are therefore trivially rotated.
@@ -138,9 +139,9 @@ controls the size of has a number written next to it.
   evader. The per-IP limiters and the daily budget are what bound that case, and the code says so
   rather than implying otherwise.
 
-Every one of these is optional in local development: absent the Upstash and Turnstile variables,
-the corresponding layer is skipped after one startup warning, so `npm run dev` needs no external
-accounts.
+Every one of these is optional in local development: absent the Upstash variables, rate limiting
+and the budget are skipped after one startup warning, and BotId bypasses itself in development,
+so `npm run dev` needs no external accounts.
 
 ---
 
@@ -192,7 +193,7 @@ lib/
   protected-routes.ts      the cost surface BotId guards; shared by client and test
   ai/                      coach.ts, schemas, output-limits, resilience
   resume-review/           the second surface's pipeline, schemas, persona, registry
-  limits.ts rate-limit.ts bot-protection.ts turnstile.ts   the ceilings
+  limits.ts rate-limit.ts bot-protection.ts redis.ts       the ceilings
   analytics.ts journey.ts telemetry.ts                     the measurement
 docs/
   resume-review-rubric.md  quality bar, written before the code; source of truth
@@ -238,11 +239,9 @@ UPSTASH_REDIS_REST_URL=
 UPSTASH_REDIS_REST_TOKEN=
 DAILY_BUDGET_USD=5.00
 
-# Optional. Invisible Cloudflare Turnstile on session-creation entry points. Absent, the
-# check is skipped entirely, so local development needs no Cloudflare account.
-# The site key is PUBLIC by design; the secret key must never be. Do not swap them.
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=
-TURNSTILE_SECRET_KEY=
+# Deploy only. Authenticates the daily Vercel Cron that keeps a free-tier Upstash database
+# from being archived. Without it the keep-alive route refuses every call.
+CRON_SECRET=
 ```
 
 Upstash also backs the short-lived store that lets a resume review span two requests; without

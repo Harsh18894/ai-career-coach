@@ -9,7 +9,6 @@ import { Profile, AdaptiveQuestion } from '@/lib/ai/schemas';
 import { asClientError, type ClientError } from '@/lib/errors';
 import { isSampleSession, startNewSession } from '@/lib/session';
 import { findSampleProfile, type SampleProfile } from '@/lib/samples';
-import { primeBotProtection } from '@/lib/turnstile';
 import { runIntake, beginSampleSession, type IntakeSource } from '@/lib/intake';
 import { takePendingIntake } from '@/lib/pending-intake';
 import type { FunnelPath } from '@/lib/analytics-events';
@@ -65,10 +64,6 @@ export function HomeExperience({ landing }: { landing: React.ReactNode }) {
   const intakeRunIdRef = useRef(0);
 
   useEffect(() => {
-    // Warm the invisible bot check so a token exists before the user uploads anything. Costs
-    // nothing visible and keeps the challenge off the critical path of a session start.
-    primeBotProtection();
-
     // Deep link from the "Try Hachi" chooser: /?start=<sampleId> begins that sample straight
     // away, /?start=own carries a resume the chooser already collected, /?start=questions opens
     // the guided intake. Read once and stripped from the URL, so a refresh does not silently

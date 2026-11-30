@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { Redis } from '@upstash/redis';
 import { RATE_LIMIT_CONFIG } from '../rate-limit';
+import { getRedis, reportRedisFailure } from '../redis';
 import { ResumeSegmentSchema, type ResumeSegment } from './schemas';
 import type { PersonaClassification } from './persona';
 
@@ -36,24 +36,6 @@ export type PreparedReview = {
  * that a parsed resume is not sitting in shared storage any longer than the task needs. */
 const PREPARED_TTL_SECONDS = 30 * 60;
 
-let redisClient: Redis | null = null;
-let initialized = false;
-
-function getRedis(): Redis | null {
-  if (initialized) return redisClient;
-  initialized = true;
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  // Silent: lib/rate-limit.ts already warns once about the same missing vars.
-  if (!url || !token) return redisClient;
-  redisClient = new Redis({ url, token });
-  return redisClient;
-}
-
-export function isPreparedCacheAvailable(): boolean {
-  return getRedis() !== null;
-}
-
 function keyFor(preparedId: string): string {
   return `${RATE_LIMIT_CONFIG.keyPrefix}:review:prepared:${preparedId}`;
 }
@@ -69,7 +51,7 @@ export async function storePreparedReview(prepared: PreparedReview): Promise<str
     return preparedId;
   } catch (error) {
     // A cache failure must not fail the request — the caller falls back to re-segmenting.
-    console.error('[review-cache] failed to store prepared review:', error);
+    reportRedisFailure('review-cache:store', error);
     return null;
   }
 }
@@ -83,10 +65,17 @@ export async function loadPreparedReview(preparedId: string, sessionId: string):
   const redis = getRedis();
   if (!redis) return null;
 
+  let raw: string | Record<string, unknown> | null;
   try {
-    const raw = await redis.get<string | Record<string, unknown>>(keyFor(preparedId));
-    if (!raw) return null;
+    raw = await redis.get<string | Record<string, unknown>>(keyFor(preparedId));
+  } catch (error) {
+    // Only a failed command counts against Redis — a corrupt entry below is not an outage.
+    reportRedisFailure('review-cache:load', error);
+    return null;
+  }
+  if (!raw) return null;
 
+  try {
     const parsed = (typeof raw === 'string' ? JSON.parse(raw) : raw) as PreparedReview;
 
     if (parsed.sessionId !== sessionId) {
@@ -106,7 +95,7 @@ export async function loadPreparedReview(preparedId: string, sessionId: string):
 
     return { ...parsed, segment: segment.data };
   } catch (error) {
-    console.error('[review-cache] failed to load prepared review:', error);
+    console.error('[review-cache] stored prepared review was unreadable:', error);
     return null;
   }
 }

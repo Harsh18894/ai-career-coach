@@ -31,10 +31,9 @@ const BodySchema = z.object({
  */
 export async function POST(request: NextRequest) {
   try {
-    // requireHumanToken, but NOT sessionStart: this is the review surface's entry point, so
-    // it gets the bot check, while the session-start quota stays a coaching-session counter
-    // whose limit and copy are written about conversations.
-    const limited = await enforceLimits(request, { requireHumanToken: true });
+    // NOT sessionStart: the session-start quota stays a coaching-session counter whose limit
+    // and copy are written about conversations. BotId still runs, as on every model route.
+    const limited = await enforceLimits(request);
     if (limited) return limited;
 
     const body = await readJsonBody(request);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
 import { asClientError, isRetryable, type ClientError } from '@/lib/errors';
 import {
@@ -14,7 +14,6 @@ import type { JobDescription, ReviewPath, ReviewPersona } from '@/lib/resume-rev
 import { ReviewIntake, type IntakeResult } from '@/components/review/ReviewIntake';
 import { PersonaBanner } from '@/components/review/PersonaBanner';
 import { ReviewResults } from '@/components/review/ReviewResults';
-import { primeBotProtection } from '@/lib/turnstile';
 import { BackLink } from '@/components/shell/BackLink';
 
 /* =====================================================================================
@@ -49,12 +48,6 @@ export default function ReviewPage() {
   const [error, setError] = useState<ClientError | null>(null);
   const [retry, setRetry] = useState<(() => Promise<void>) | null>(null);
   const [notAResume, setNotAResume] = useState(false);
-
-  // Same warm-up as the landing page: mint the invisible token in the background so the
-  // review's first request does not wait on it.
-  useEffect(() => {
-    primeBotProtection();
-  }, []);
 
   const fail = (err: unknown, retryFn?: () => Promise<void>) => {
     const clientError = asClientError(err);

@@ -34,11 +34,21 @@ function findApiRoutes(dir = API_DIR, prefix = '/api'): { path: string; source: 
 }
 
 /**
+ * Routes with no enforceLimits call that are nonetheless NOT cost-bearing. Named one by one,
+ * with the reason, so the safe default below (no guard => assume it spends money) stays intact
+ * for everything else.
+ */
+const NON_COST_ROUTES_WITHOUT_GUARD: Record<string, string> = {
+  '/api/keepalive': 'Vercel Cron only, behind CRON_SECRET; one Redis write, no model, no outbound fetch.',
+};
+
+/**
  * A route costs money if it reaches a model or makes an outbound fetch. Read off the guard call
  * it already makes: `enforceLimits` defaults `llm` to true, so anything that does not explicitly
  * opt out is a model route.
  */
-function isCostBearing(source: string): boolean {
+function isCostBearing(path: string, source: string): boolean {
+  if (path in NON_COST_ROUTES_WITHOUT_GUARD) return false;
   const call = source.match(/enforceLimits\(request(?:,\s*\{([^}]*)\})?\)/);
   // No enforceLimits at all means it delegates to a shared handler that has one — the review
   // routes do this. Those are model routes.
@@ -57,14 +67,14 @@ describe('BotId protected-route list', () => {
     expect(routes.length).toBeGreaterThanOrEqual(9);
   });
 
-  it.each(routes.filter((r) => isCostBearing(r.source)).map((r) => r.path))(
+  it.each(routes.filter((r) => isCostBearing(r.path, r.source)).map((r) => r.path))(
     'covers %s, which spends money',
     (path) => {
       expect(protectedPaths).toContain(path);
     }
   );
 
-  it.each(routes.filter((r) => !isCostBearing(r.source)).map((r) => r.path))(
+  it.each(routes.filter((r) => !isCostBearing(r.path, r.source)).map((r) => r.path))(
     'leaves %s unprotected, because it reaches no model and makes no outbound call',
     (path) => {
       // Not merely "allowed to be absent" — asserted absent. A bot check on a fire-and-forget
@@ -73,6 +83,13 @@ describe('BotId protected-route list', () => {
       expect(protectedPaths).not.toContain(path);
     }
   );
+
+  it('names only real routes in the no-guard exception list', () => {
+    const real = new Set(routes.map((r) => r.path));
+    for (const path of Object.keys(NON_COST_ROUTES_WITHOUT_GUARD)) {
+      expect(real).toContain(path);
+    }
+  });
 
   it('names only routes that exist', () => {
     const real = new Set(routes.map((r) => r.path));
