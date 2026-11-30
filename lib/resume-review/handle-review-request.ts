@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { enforceLimits } from '../rate-limit';
 import { withTelemetryContext, telemetryContextFromRequest, currentContextCostUsd } from '../telemetry';
 import { errorResponse, failWith } from '../api-response';
-import { prepareReview, reviewPrepared } from './index';
+import { prepareReview, reviewPrepared, reviewPreparedStream } from './index';
+import { ndjsonResponse } from '../ndjson';
 import { loadPreparedReview } from './prepared-cache';
 import { readJsonBody, summarizeZodError } from '../request-guard';
-import { ReviewRequestBodySchema, serializeOutcome } from './route-helpers';
+import { ReviewRequestBodySchema, buildGroupIndex, serializeOutcome } from './route-helpers';
 import type { JobDescription, ReviewPath } from './schemas';
 
 /* =====================================================================================
@@ -82,36 +83,60 @@ export async function handleReviewRequest(request: NextRequest, options: ReviewR
         // Re-derived in this request, so its cost is already in this scope's accumulator.
       }
 
-      const outcome = await reviewPrepared({
+      const reviewInput = {
         rawResumeText,
         segment,
         classification,
         path: options.path,
         personaOverride: parsed.data.personaOverride ?? undefined,
         jobDescription,
-      });
+      };
 
       // One line per completed review, so cost per review can be reported separately from
       // cost per coaching session and split by the two things that actually move it.
-      console.log(
-        JSON.stringify({
-          event: 'review_completed',
-          timestamp: new Date().toISOString(),
-          sessionId: context.sessionId,
-          isSample: context.isSample,
-          path: outcome.result.path,
-          persona: outcome.result.persona,
-          careerSwitcher: outcome.result.careerSwitcher,
-          personaOverridden: Boolean(parsed.data.personaOverride),
-          findings: outcome.result.findings.length,
-          dropped: outcome.dropped.length,
-          // prepare + review, whichever request each half was paid for in.
-          estimatedCostUsd: priorCostUsd + currentContextCostUsd(),
-          prepareCostUsd: priorCostUsd,
-          durationMs: Date.now() - startedAt,
-        })
-      );
+      const logCompleted = (outcome: Awaited<ReturnType<typeof reviewPrepared>>) =>
+        console.log(
+          JSON.stringify({
+            event: 'review_completed',
+            timestamp: new Date().toISOString(),
+            sessionId: context.sessionId,
+            isSample: context.isSample,
+            path: outcome.result.path,
+            persona: outcome.result.persona,
+            careerSwitcher: outcome.result.careerSwitcher,
+            personaOverridden: Boolean(parsed.data.personaOverride),
+            findings: outcome.result.findings.length,
+            dropped: outcome.dropped.length,
+            // prepare + review, whichever request each half was paid for in.
+            estimatedCostUsd: priorCostUsd + currentContextCostUsd(),
+            prepareCostUsd: priorCostUsd,
+            durationMs: Date.now() - startedAt,
+            streamed: Boolean(parsed.data.stream),
+          })
+        );
 
+      if (parsed.data.stream) {
+        // In parts: the role labels first (known before the model writes a word), then the
+        // honest read, then each finding once it has passed its checks, then the authoritative
+        // result. The stream is pumped inside this telemetry scope, so its llm_call record and
+        // cost still land on this request.
+        return ndjsonResponse(async (send) => {
+          send({ type: 'start', groups: buildGroupIndex({ segment }) });
+          const stream = reviewPreparedStream(reviewInput);
+          while (true) {
+            const next = await stream.next();
+            if (next.done) {
+              logCompleted(next.value);
+              send({ type: 'final', review: serializeOutcome(next.value) });
+              return;
+            }
+            send(next.value);
+          }
+        });
+      }
+
+      const outcome = await reviewPrepared(reviewInput);
+      logCompleted(outcome);
       return NextResponse.json(serializeOutcome(outcome));
     });
   } catch (error) {

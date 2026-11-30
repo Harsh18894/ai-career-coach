@@ -4,6 +4,7 @@ import { Profile, ProfileSchema, ProfileExtractionSchema, CareerPath, PathDeckSc
 import { ChatMessage, UserSignals } from '../state/conversation';
 import { TIER_TIMELINE } from './tiers';
 import { structuredCompletion, resilientStream, TIMEOUTS } from './resilience';
+import { drainStructured, streamStructured } from './structured-stream';
 import { getOpenAIClient } from './client';
 
 export const MENTOR_SYSTEM_PROMPT = `Your name is Hachi. You are a sharp, experienced career mentor and career advisor — direct, warm, and economical with words.
@@ -342,7 +343,13 @@ export async function generatePaths(
   signals: UserSignals,
   shownPaths: string[],
   rejectedDirections: string[],
-  options?: { country?: string; changeRequests?: string }
+  options?: {
+    country?: string;
+    changeRequests?: string;
+    /** Stream the deck: called with a partial parse after each chunk (see structured-stream.ts).
+     * The prompt, the schema and the final validation are the same either way. */
+    onPartial?: (partial: unknown) => void;
+  }
 ): Promise<CareerPath[]> {
   const openai = getOpenAIClient();
 
@@ -385,7 +392,7 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
    - "ambitious": a high-reach path with real upside — bigger leap, could take 6-8 months at ~4-6 hours/week.
    If the candidate is a student/recent graduate with no professional track record (journey stage "fresh"), use these EXACT SAME three timeline bands — do NOT compress them just because a student might study more hours per week than a working professional. Breaking into the industry with no track record is inherently harder, which offsets any extra weekly hours available; the extra time should buy deeper preparation, not a shorter timeline.`;
 
-  const validated = await structuredCompletion(openai, {
+  const pathsParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
     model: 'gpt-5-mini',
     // B3 step 3 — MEDIUM, deliberately not low.
     //
@@ -404,7 +411,10 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
       { role: 'system', content: `${MENTOR_SYSTEM_PROMPT} Output exactly 3 career paths in a JSON array inside a "paths" key matching the requested schema.` },
       { role: 'user', content: prompt }
     ],
-  }, { call: 'generatePaths', schema: PathDeckSchema });
+  };
+  const validated = options?.onPartial
+    ? await drainStructured(streamStructured(openai, pathsParams, { call: 'generatePaths', schema: PathDeckSchema }), options.onPartial)
+    : await structuredCompletion(openai, pathsParams, { call: 'generatePaths', schema: PathDeckSchema });
   return validated.paths;
 }
 
@@ -831,7 +841,10 @@ export async function generateRoadmap(
   profile: Profile,
   chosenPath: CareerPath,
   signals: UserSignals,
-  feedback?: string
+  feedback?: string,
+  /** Stream the plan: called with a partial parse after each chunk. Same prompt, schema and
+   * final validation as the buffered call. */
+  onPartial?: (partial: unknown) => void
 ): Promise<Roadmap> {
   const openai = getOpenAIClient();
   const country = resolveMarket(profile, signals).country;
@@ -884,7 +897,7 @@ Output a single JSON object with EXACTLY these fields:
 - "totalDuration": string derived from totalWeeks (e.g. "14 weeks (~3.5 months)").
 - "phases": array of objects, each with "type", "title", "description", and "weeks" (array of { "week", "focus", "items" }).`;
 
-  const roadmap = await structuredCompletion(openai, {
+  const roadmapParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
     model: 'gpt-5-mini',
     // B3 step 3 — MEDIUM, deliberately not low. Same reasoning as generatePaths.
     //
@@ -897,7 +910,10 @@ Output a single JSON object with EXACTLY these fields:
       { role: 'system', content: 'You are a career roadmap planner. Output JSON matching the requested schema exactly.' },
       { role: 'user', content: prompt }
     ],
-  }, { call: 'generateRoadmap', schema: RoadmapSchema, timeoutMs: TIMEOUTS.roadmap });
+  };
+  const roadmap = onPartial
+    ? await drainStructured(streamStructured(openai, roadmapParams, { call: 'generateRoadmap', schema: RoadmapSchema }), onPartial)
+    : await structuredCompletion(openai, roadmapParams, { call: 'generateRoadmap', schema: RoadmapSchema, timeoutMs: TIMEOUTS.roadmap });
 
   // Observability, not a hard gate — the prompt allows honest overflow up to 1.5x maxWeeks for
   // a genuinely wide gap, so this only flags totalWeeks that fell outside even that allowance.

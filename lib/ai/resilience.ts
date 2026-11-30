@@ -1,6 +1,6 @@
 import type OpenAI from 'openai';
 import type { z } from 'zod';
-import { AppError, isRetryableUpstream, toAppError } from '../errors';
+import { AppError, classifyUpstreamError, isRetryableUpstream, toAppError } from '../errors';
 import { trackedCompletion, trackedStream } from '../telemetry';
 import { maxCompletionTokensFor } from './output-limits';
 import { zodResponseFormat } from 'openai/helpers/zod';
@@ -39,7 +39,22 @@ export const TIMEOUTS = {
    * plus per-role/education judgement flags — and measurably needs more time than the 45s
    * default; observed timing it out even after the one retry at that ceiling. */
   segmentation: 60_000,
+  /**
+   * The two resume-review calls. Sized from what the call is ALLOWED to produce, not from a
+   * typical run: the output ceilings are 5,504 (independent) and 5,376 (against a job) tokens
+   * (output-limits.ts), and the slowest measured throughput on these calls is ~75 tokens/s,
+   * so a legitimate maximum-length review needs ~74s. These calls used to borrow the 60s
+   * roadmap timeout, which cut off exactly the longer reviews: a senior resume against a job
+   * timed out at 60.0s twice in a row, and an independent review was measured finishing at
+   * 58.3s. 110s leaves ~50% headroom for slow periods and, with one repair attempt, still fits
+   * inside the review routes' maxDuration of 300.
+   */
+  review: 110_000,
 } as const;
+
+/** Slowest output rate measured on the long gpt-5-mini calls, in tokens per second. Used to
+ * check that a timeout can cover the output ceiling it is paired with (resilience.test.ts). */
+export const SLOWEST_MEASURED_TOKENS_PER_SECOND = 75;
 
 const RETRY_BASE_DELAY_MS = 500;
 const RETRY_JITTER_MS = 400;
@@ -57,11 +72,22 @@ function sleep(ms: number): Promise<void> {
  * Runs `attempt`, retrying at most once on a transient upstream failure.
  * Non-transient failures propagate immediately.
  */
-export async function withSingleRetry<T>(attempt: () => Promise<T>, label: string): Promise<T> {
+export async function withSingleRetry<T>(
+  attempt: () => Promise<T>,
+  label: string,
+  { retryOnTimeout = true }: { retryOnTimeout?: boolean } = {}
+): Promise<T> {
   try {
     return await attempt();
   } catch (error) {
     if (!isRetryableUpstream(error)) throw toAppError(error);
+    // On a call that is long by nature, a timeout says the work is long, not that the network
+    // blipped: the retry repeats the same minute-plus generation from the start and times out
+    // the same way, doubling the wait before the person sees an error.
+    if (!retryOnTimeout && classifyUpstreamError(error) === 'UPSTREAM_TIMEOUT') {
+      console.error(`[resilience] ${label} timed out; not retrying a timeout on this call.`);
+      throw toAppError(error);
+    }
 
     const delay = backoffDelayMs();
     console.warn(
@@ -97,6 +123,12 @@ type StructuredOptions<TSchema extends z.ZodType> = {
    * is a legitimate outcome rather than a failure.
    */
   bailIf?: (raw: unknown) => boolean;
+  /**
+   * Whether a timeout gets the one retry. Default true. Set false on calls whose timeout is
+   * sized to their own maximum output, where hitting it means the work is long, not flaky —
+   * 429s, 5xx and dropped connections are still retried.
+   */
+  retryOnTimeout?: boolean;
 };
 
 /**
@@ -125,7 +157,7 @@ type StructuredOptions<TSchema extends z.ZodType> = {
  * unsupported types). That degrades to exactly the previous behaviour rather than throwing —
  * a schema this cannot express is a reason to keep working, not to fail the request.
  */
-function strictResponseFormat(
+export function strictResponseFormat(
   schema: z.ZodType,
   call: string
 ): OpenAI.Chat.Completions.ChatCompletionCreateParams['response_format'] {
@@ -145,7 +177,7 @@ function strictResponseFormat(
 
 const warnedSchemas = new Set<string>();
 
-function withOutputLimit<T extends { max_completion_tokens?: number | null }>(params: T, call: string): T {
+export function withOutputLimit<T extends { max_completion_tokens?: number | null }>(params: T, call: string): T {
   if (params.max_completion_tokens != null) return params;
   const limit = maxCompletionTokensFor(call);
   return limit === undefined ? params : { ...params, max_completion_tokens: limit };
@@ -174,7 +206,7 @@ export async function structuredCompletion<TSchema extends z.ZodType>(
   params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
   options: StructuredOptions<TSchema>
 ): Promise<z.infer<TSchema> | null> {
-  const { call, schema, timeoutMs = TIMEOUTS.default, bailIf } = options;
+  const { call, schema, timeoutMs = TIMEOUTS.default, bailIf, retryOnTimeout = true } = options;
 
   const requestOptions = {
     timeout: timeoutMs,
@@ -191,7 +223,7 @@ export async function structuredCompletion<TSchema extends z.ZodType>(
       requestOptions
     );
     return response.choices[0]?.message?.content || '{}';
-  }, call);
+  }, call, { retryOnTimeout });
 
   // bailIf is checked against the raw JSON BEFORE schema validation, not just on a validation
   // failure: a legitimate "I have nothing to extract" response (e.g. extractProfile's
@@ -215,29 +247,7 @@ export async function structuredCompletion<TSchema extends z.ZodType>(
     `[resilience] ${call} returned output that failed validation; attempting one repair. Issues: ${firstParse.issues}`
   );
 
-  const repairedText = await withSingleRetry(async () => {
-    const response = await trackedCompletion(
-      openai,
-      withOutputLimit({
-        ...params,
-        messages: [
-          ...params.messages,
-          { role: 'assistant', content: rawText },
-          {
-            role: 'user',
-            content:
-              'That response did not match the required schema and was rejected by validation.\n\n' +
-              `Validation errors:\n${firstParse.issues}\n\n` +
-              'Return the SAME content corrected to satisfy every requirement above. ' +
-              'Output a single valid JSON object and nothing else — no commentary, no code fences.',
-          },
-        ],
-      }, `${call}:repair`),
-      `${call}:repair`,
-      requestOptions
-    );
-    return response.choices[0]?.message?.content || '{}';
-  }, `${call}:repair`);
+  const repairedText = await requestRepair(openai, params, call, rawText, firstParse.issues, requestOptions, retryOnTimeout);
 
   const secondParse = parseAndValidate(repairedText, schema);
   if (secondParse.ok) {
@@ -255,12 +265,52 @@ export async function structuredCompletion<TSchema extends z.ZodType>(
   });
 }
 
+/**
+ * One repair round trip: the original request, the model's rejected output, and the exact
+ * validation errors, asking for the same content corrected. Shared by structuredCompletion and
+ * the streaming variant (structured-stream.ts), which both end in the same place when the
+ * output does not validate.
+ */
+export async function requestRepair(
+  openai: OpenAI,
+  params: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming,
+  call: string,
+  rawText: string,
+  issues: string,
+  requestOptions: { timeout?: number; maxRetries?: number },
+  retryOnTimeout = true
+): Promise<string> {
+  return withSingleRetry(async () => {
+    const response = await trackedCompletion(
+      openai,
+      withOutputLimit({
+        ...params,
+        messages: [
+          ...params.messages,
+          { role: 'assistant', content: rawText },
+          {
+            role: 'user',
+            content:
+              'That response did not match the required schema and was rejected by validation.\n\n' +
+              `Validation errors:\n${issues}\n\n` +
+              'Return the SAME content corrected to satisfy every requirement above. ' +
+              'Output a single valid JSON object and nothing else — no commentary, no code fences.',
+          },
+        ],
+      }, `${call}:repair`),
+      `${call}:repair`,
+      requestOptions
+    );
+    return response.choices[0]?.message?.content || '{}';
+  }, `${call}:repair`, { retryOnTimeout });
+}
+
 type ParseResult<T> =
   | { ok: true; value: T; rawJson: unknown }
   | { ok: false; issues: string; rawJson: unknown | undefined };
 
 /** JSON.parse and schema validation share a failure path: both mean "unusable output". */
-function parseAndValidate<TSchema extends z.ZodType>(
+export function parseAndValidate<TSchema extends z.ZodType>(
   text: string,
   schema: TSchema
 ): ParseResult<z.infer<TSchema>> {

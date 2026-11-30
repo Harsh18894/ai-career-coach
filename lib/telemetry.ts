@@ -484,7 +484,7 @@ export async function trackedStream(
   openai: OpenAI,
   params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming,
   call: string,
-  requestOptions?: { timeout?: number; maxRetries?: number }
+  requestOptions?: { timeout?: number; maxRetries?: number; signal?: AbortSignal }
 ): Promise<AsyncIterable<OpenAI.Chat.Completions.ChatCompletionChunk>> {
   const startedAt = Date.now();
   const capturedContext = currentContext();

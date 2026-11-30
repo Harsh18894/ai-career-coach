@@ -808,3 +808,177 @@ describe('ChatWindow conversation with a plan', () => {
     );
   });
 });
+
+/* =====================================================================================
+ * Partial delivery: the deck and the plan arrive in parts as they are written, and the
+ * "Aim here" plan is built while the person reads the deck.
+ * ===================================================================================== */
+
+const GATE = Symbol('gate');
+
+/** A streamed (NDJSON) response that emits `events` one per read, pausing at GATE until
+ * `release()` is called. */
+function ndjsonStream(events: (Record<string, unknown> | typeof GATE)[]) {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  const encoder = new TextEncoder();
+  let i = 0;
+  const response = {
+    ok: true,
+    status: 200,
+    headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? 'application/x-ndjson' : null) },
+    body: {
+      getReader: () => ({
+        read: async () => {
+          if (events[i] === GATE) {
+            i += 1;
+            await gate;
+          }
+          if (i >= events.length) return { done: true, value: undefined };
+          return { done: false, value: encoder.encode(`${JSON.stringify(events[i++])}\n`) };
+        },
+      }),
+    },
+  } as unknown as Response;
+  return { response, release };
+}
+
+const DECK = [
+  { ...PATH, title: 'Senior Backend Engineer', tier: 'conservative' as const },
+  PATH, // the realistic one: "Aim here"
+  { ...PATH, title: 'Staff Engineer', tier: 'ambitious' as const },
+];
+
+function chosenTitleOf(init?: RequestInit): string | undefined {
+  try {
+    return (JSON.parse(String(init?.body)) as { chosenPath?: { title?: string } }).chosenPath?.title;
+  } catch {
+    return undefined;
+  }
+}
+
+async function reachDeck() {
+  renderChat();
+  await sendFirstReply();
+  await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+  await sendMessage('I want more ownership of systems end to end.');
+}
+
+describe('ChatWindow partial delivery', () => {
+  it('fills the deck in path by path, and lets the person choose only once all three are in', async () => {
+    const deck = ndjsonStream([
+      { type: 'path', path: DECK[0] },
+      { type: 'path', path: DECK[1] },
+      GATE,
+      { type: 'path', path: DECK[2] },
+      { type: 'final', paths: DECK, country: 'India' },
+    ]);
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') return jsonResponse({ signals: { ...SIGNALS, readyForRecommendation: true } });
+      if (action === 'recommend') return deck.response;
+      if (action === 'roadmap') return jsonResponse({ roadmap: ROADMAP });
+      return streamResponse(['Noted.']);
+    });
+
+    await reachDeck();
+
+    // Two paths are on screen while the third is still being written; nothing can be chosen yet.
+    expect(await screen.findByRole('heading', { name: 'Senior Backend Engineer' })).toBeInTheDocument();
+    expect(screen.getByText(/Writing the last one/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Build my plan for Senior Backend Engineer' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Show me different paths/ })).not.toBeInTheDocument();
+
+    deck.release();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Build my plan for Staff Engineer' })).toBeEnabled());
+    expect(screen.queryByText(/Writing the last one/)).not.toBeInTheDocument();
+  });
+
+  it('builds the "Aim here" plan while the deck is read, and opens it without asking again', async () => {
+    const roadmapCalls: (string | undefined)[] = [];
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') return jsonResponse({ signals: { ...SIGNALS, readyForRecommendation: true } });
+      if (action === 'recommend') return jsonResponse({ paths: DECK, country: 'India' });
+      if (action === 'roadmap') {
+        roadmapCalls.push(chosenTitleOf(init));
+        return jsonResponse({ roadmap: ROADMAP });
+      }
+      return streamResponse(['Good choice.']);
+    });
+
+    await reachDeck();
+    const choose = await screen.findByRole('button', { name: `Build my plan for ${PATH.title}` });
+    // Requested as soon as the deck arrived — before anything was chosen — for the realistic path only.
+    await waitFor(() => expect(roadmapCalls).toEqual([PATH.title]));
+
+    await userEvent.setup().click(choose);
+    await waitFor(() => expect(screen.getAllByText(/12 weeks/).length).toBeGreaterThan(0));
+    expect(roadmapCalls).toEqual([PATH.title]);
+  });
+
+  it('shows the plan for another path as it is written, then opens the full plan', async () => {
+    const { phases, ...header } = ROADMAP;
+    const plan = ndjsonStream([
+      { type: 'header', header },
+      { type: 'phase', index: 0, phase: phases[0] },
+      GATE,
+      { type: 'final', roadmap: ROADMAP },
+    ]);
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') return jsonResponse({ signals: { ...SIGNALS, readyForRecommendation: true } });
+      if (action === 'recommend') return jsonResponse({ paths: DECK, country: 'India' });
+      if (action === 'roadmap') {
+        // The prefetch (realistic path) answers normally; the chosen conservative path streams.
+        return chosenTitleOf(init) === PATH.title ? jsonResponse({ roadmap: ROADMAP }) : plan.response;
+      }
+      return streamResponse(['Good choice.']);
+    });
+
+    await reachDeck();
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Build my plan for Senior Backend Engineer' }));
+
+    // The preview, mid-plan: its summary and the first phase, before the plan is complete.
+    expect(await screen.findByRole('heading', { name: /Writing your plan for Senior Backend Engineer/ })).toBeInTheDocument();
+    expect(screen.getByText('Foundations')).toBeInTheDocument();
+    expect(screen.getByText(ROADMAP.summary)).toBeInTheDocument();
+
+    plan.release();
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /Writing your plan/ })).not.toBeInTheDocument());
+    expect(await screen.findByRole('button', { name: 'Ask Hachi' })).toBeInTheDocument();
+  });
+
+  it('choosing "Aim here" while its plan is still being written shows what is written and carries on live', async () => {
+    const { phases, ...header } = ROADMAP;
+    const prefetch = ndjsonStream([
+      { type: 'header', header },
+      { type: 'phase', index: 0, phase: phases[0] },
+      GATE,
+      { type: 'final', roadmap: ROADMAP },
+    ]);
+    const roadmapCalls: (string | undefined)[] = [];
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') return jsonResponse({ signals: { ...SIGNALS, readyForRecommendation: true } });
+      if (action === 'recommend') return jsonResponse({ paths: DECK, country: 'India' });
+      if (action === 'roadmap') {
+        roadmapCalls.push(chosenTitleOf(init));
+        return prefetch.response;
+      }
+      return streamResponse(['Good choice.']);
+    });
+
+    await reachDeck();
+    await userEvent.setup().click(await screen.findByRole('button', { name: `Build my plan for ${PATH.title}` }));
+
+    // Already-written parts appear without a new request.
+    expect(await screen.findByRole('heading', { name: new RegExp(`Writing your plan for ${PATH.title}`) })).toBeInTheDocument();
+    expect(screen.getByText('Foundations')).toBeInTheDocument();
+    expect(roadmapCalls).toEqual([PATH.title]);
+
+    prefetch.release();
+    expect(await screen.findByRole('button', { name: 'Ask Hachi' })).toBeInTheDocument();
+    expect(roadmapCalls).toEqual([PATH.title]);
+  });
+});

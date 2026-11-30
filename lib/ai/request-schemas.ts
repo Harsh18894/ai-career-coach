@@ -106,6 +106,8 @@ export const CoachRecommendBodySchema = z.object({
   shownPaths: boundedStringArray.optional(),
   rejectedDirections: boundedStringArray.optional(),
   changeRequests: z.string().max(LIMITS.maxShortAnswerChars).nullish(),
+  /** Deliver the deck path by path as it is written (application/x-ndjson). */
+  stream: z.boolean().nullish(),
 });
 
 export const CoachRoadmapBodySchema = z.object({
@@ -114,6 +116,8 @@ export const CoachRoadmapBodySchema = z.object({
   chosenPath: CareerPathSchema,
   signals: UserSignalsRequestSchema,
   feedback: z.string().max(LIMITS.maxShortAnswerChars).nullish(),
+  /** Deliver the plan in parts — its header, then each phase — as it is written. */
+  stream: z.boolean().nullish(),
 });
 
 export const CoachBuildProfileBodySchema = z.object({

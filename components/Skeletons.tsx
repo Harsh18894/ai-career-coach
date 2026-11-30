@@ -29,9 +29,9 @@ function Bar({ className = '' }: { className?: string }) {
 }
 
 /** Mirrors one column of PathComparison: tier line, title, sentence, then labelled rows. */
-function PathColumnSkeleton() {
+export function PathColumnSkeleton({ className = '' }: { className?: string }) {
   return (
-    <div className="border-t-2 border-border-soft pt-3">
+    <div className={`border-t-2 border-border-soft pt-3 ${className}`}>
       <Bar className="h-3 w-28" />
       <Bar className="mt-2.5 h-6 w-4/5" />
       <Bar className="mt-2 h-4 w-3/5" />

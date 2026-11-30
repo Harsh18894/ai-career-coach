@@ -39,3 +39,19 @@ if (typeof globalThis.localStorage === 'undefined') {
 if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {};
 }
+
+// jsdom has no matchMedia. Report reduced motion by default, so text that would type itself out
+// (components/ui/Typewriter.tsx) appears whole and existing assertions see it at once. Tests of
+// the typing itself replace this with one that reports full motion.
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  window.matchMedia = ((query: string) => ({
+    matches: query.includes('prefers-reduced-motion'),
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}

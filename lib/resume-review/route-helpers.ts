@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { LIMITS } from '../limits';
-import { REVIEW_PERSONAS, JobDescriptionSchema } from './schemas';
+import { REVIEW_PERSONAS, JobDescriptionSchema, type ResumeSegment } from './schemas';
 import type { ReviewOutcome } from './index';
 
 /* =====================================================================================
@@ -24,6 +24,9 @@ export const ReviewRequestBodySchema = z.object({
   preparedId: z.string().max(64).nullish(),
   resumeText: z.string().min(MIN_RESUME_CHARS).max(LIMITS.maxResumeChars).nullish(),
   personaOverride: z.enum(REVIEW_PERSONAS).nullish(),
+  /** Deliver the review in parts as it is written (application/x-ndjson) instead of one JSON
+   * body at the end. Evals and scripts leave it off. */
+  stream: z.boolean().nullish(),
 });
 
 /** The job description is the other half of the untrusted input this surface takes, so it is
@@ -51,8 +54,7 @@ export type FindingGroupIndex = {
   bulletIds: string[];
 }[];
 
-function buildGroupIndex(outcome: Extract<ReviewOutcome, { ok: true }>): FindingGroupIndex {
-  const { segment } = outcome;
+export function buildGroupIndex({ segment }: { segment: ResumeSegment }): FindingGroupIndex {
   return [
     ...segment.roles.map((role) => ({
       id: role.id,

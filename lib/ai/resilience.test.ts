@@ -2,7 +2,10 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type OpenAI from 'openai';
 import { APIConnectionTimeoutError, APIConnectionError, APIError } from 'openai';
 import { z } from 'zod';
-import { structuredCompletion, resilientStream, withSingleRetry, TIMEOUTS } from './resilience';
+import { structuredCompletion, resilientStream, withSingleRetry, TIMEOUTS, SLOWEST_MEASURED_TOKENS_PER_SECOND } from './resilience';
+import { maxCompletionTokensFor } from './output-limits';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { AppError } from '../errors';
 
 /* =====================================================================================
@@ -105,6 +108,49 @@ describe('withSingleRetry', () => {
     await expect(withSingleRetry(attempt, 'test')).rejects.toMatchObject({ code: 'UNKNOWN' });
     expect(attempt).toHaveBeenCalledTimes(1);
   });
+});
+
+describe('withSingleRetry on a call whose timeout is sized to its own output', () => {
+  // A senior resume reviewed against a job timed out at 60.0s, was retried, timed out at 60.0s
+  // again, and the person waited two minutes for an error. On such a call the timeout means the
+  // work is long; repeating it is the same minute again.
+  const opts = { retryOnTimeout: false };
+
+  it('does not retry a timeout', async () => {
+    const attempt = vi.fn().mockRejectedValue(new APIConnectionTimeoutError({}));
+    await expect(withSingleRetry(attempt, 'test', opts)).rejects.toMatchObject({ code: 'UPSTREAM_TIMEOUT' });
+    expect(attempt).toHaveBeenCalledTimes(1);
+  });
+
+  it('still retries a 5xx, a 429 and a dropped connection once', async () => {
+    for (const error of [apiError(503), apiError(429), new APIConnectionError({ message: 'Connection error.' })]) {
+      const attempt = vi.fn().mockRejectedValueOnce(error).mockResolvedValue('recovered');
+      await expect(withSingleRetry(attempt, 'test', opts)).resolves.toBe('recovered');
+      expect(attempt).toHaveBeenCalledTimes(2);
+    }
+  });
+});
+
+describe('review call sizing', () => {
+  const ROOT = process.cwd();
+  const routeMaxDurationMs = (route: string) =>
+    Number(readFileSync(join(ROOT, 'app', 'api', ...route.split('/'), 'route.ts'), 'utf8').match(/maxDuration = (\d+)/)![1]) * 1000;
+
+  it.each(['resumeReview:independent', 'resumeReview:against_job'])(
+    'gives %s time to produce its maximum allowed output at the slowest measured rate',
+    (call) => {
+      const ceiling = maxCompletionTokensFor(call)!;
+      const neededMs = (ceiling / SLOWEST_MEASURED_TOKENS_PER_SECOND) * 1000;
+      expect(TIMEOUTS.review).toBeGreaterThan(neededMs * 1.25);
+    }
+  );
+
+  it.each(['resume-review', 'resume-review/against-job'])(
+    'fits the call and one repair attempt inside the %s route’s time limit',
+    (route) => {
+      expect(2 * TIMEOUTS.review + 5_000).toBeLessThanOrEqual(routeMaxDurationMs(route));
+    }
+  );
 });
 
 /* =====================================================================================

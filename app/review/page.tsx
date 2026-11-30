@@ -1,20 +1,21 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { HachiMark } from '@/components/brand/HachiMark';
 import { asClientError, isRetryable, type ClientError } from '@/lib/errors';
 import {
   prepareReview,
-  runReview,
+  runReviewStream,
   sendFindingFeedback,
   type ReviewResponse,
 } from '@/lib/resume-review/client';
 import { needsPersonaConfirmation, type PersonaClassification } from '@/lib/resume-review/persona-types';
-import type { JobDescription, ReviewPath, ReviewPersona } from '@/lib/resume-review/schemas';
+import type { Finding, JobDescription, ReviewPath, ReviewPersona } from '@/lib/resume-review/schemas';
 import { ReviewIntake, type IntakeResult } from '@/components/review/ReviewIntake';
 import { PersonaBanner } from '@/components/review/PersonaBanner';
-import { ReviewResults } from '@/components/review/ReviewResults';
+import { ReviewResults, type FindingGroup } from '@/components/review/ReviewResults';
+import { ReviewInProgress } from '@/components/review/ReviewInProgress';
 import { BackLink } from '@/components/shell/BackLink';
 import { getReview, listReviews, reviewCounts, saveReview, type SavedReview } from '@/lib/review-history';
 import { relativeDay } from '@/lib/display';
@@ -34,7 +35,7 @@ import { relativeDay } from '@/lib/display';
  * ===================================================================================== */
 
 /** `confirming` is the pause between the two requests for a close-call level: the review has not
- * run, so the person can correct the bar before paying the 30–45 seconds for it. */
+ * run, so the person can correct the bar before paying the 20–60 seconds for it. */
 type Phase = 'intake' | 'preparing' | 'confirming' | 'reviewing' | 'done';
 
 type Session = {
@@ -57,6 +58,25 @@ export default function ReviewPage() {
   const [levelConfirmed, setLevelConfirmed] = useState(false);
   /** A review opened from history (/review?saved=<id>), shown as it was. */
   const [saved, setSaved] = useState<SavedReview | null>(null);
+  /** The review while it is being written: the honest read and each checked fix so far. */
+  const [inProgress, setInProgress] = useState<{ overall: string | null; findings: Finding[]; groups: FindingGroup[] } | null>(null);
+  /** Whether everything shown in progress has finished typing, and who is waiting for it. The
+   * full review replaces the in-progress view only once typing ends, so it never cuts a sentence
+   * off; a safety cap stops a stalled animation from ever holding the result back. */
+  const allTypedRef = useRef(true);
+  const typingWaiterRef = useRef<(() => void) | null>(null);
+  const handleAllTyped = () => {
+    allTypedRef.current = true;
+    typingWaiterRef.current?.();
+    typingWaiterRef.current = null;
+  };
+  const waitForTyping = () =>
+    allTypedRef.current
+      ? Promise.resolve()
+      : new Promise<void>((resolve) => {
+          typingWaiterRef.current = resolve;
+          setTimeout(resolve, 4000);
+        });
   /** This browser's recent reviews, offered above the intake. */
   const [recent, setRecent] = useState<SavedReview[]>([]);
   useEffect(() => {
@@ -90,13 +110,37 @@ export default function ReviewPage() {
   const executeReview = async (current: Session, persona?: ReviewPersona) => {
     setPhase('reviewing');
     setError(null);
+    setInProgress(null);
+    allTypedRef.current = true;
     try {
-      const response = await runReview({
-        preparedId: current.preparedId,
-        resumeText: current.resumeText,
-        personaOverride: persona,
-        jobDescription: current.jobDescription,
-      });
+      // Delivered in parts: the honest read and each fix appear as they are written and
+      // checked, instead of one wait for the whole review.
+      const response = await runReviewStream(
+        {
+          preparedId: current.preparedId,
+          resumeText: current.resumeText,
+          personaOverride: persona,
+          jobDescription: current.jobDescription,
+        },
+        {
+          onGroups: (groups) => setInProgress({ overall: null, findings: [], groups }),
+          onOverall: (text) => {
+            allTypedRef.current = false;
+            setInProgress((prev) => ({ overall: text, findings: prev?.findings ?? [], groups: prev?.groups ?? [] }));
+          },
+          onFinding: (finding) => {
+            allTypedRef.current = false;
+            setInProgress((prev) => ({
+              overall: prev?.overall ?? null,
+              findings: [...(prev?.findings ?? []), finding],
+              groups: prev?.groups ?? [],
+            }));
+          },
+        }
+      );
+      // Let the last sentences finish typing before the full review takes their place.
+      await waitForTyping();
+      setInProgress(null);
 
       if (response.notAResume) {
         setNotAResume(true);
@@ -115,6 +159,7 @@ export default function ReviewPage() {
         response,
       });
     } catch (err) {
+      setInProgress(null);
       // Keep whatever review is already on screen — an override that fails should not wipe the
       // one the user was reading.
       setPhase(review ? 'done' : 'intake');
@@ -271,7 +316,17 @@ export default function ReviewPage() {
 
       {phase === 'intake' && <ReviewIntake onStart={handleStart} busy={busy} />}
 
-      {busy && (
+      {/* Once the first part has arrived, the review itself takes the place of the wait. */}
+      {phase === 'reviewing' && inProgress && (inProgress.overall || inProgress.findings.length > 0) && (
+        <ReviewInProgress
+          overall={inProgress.overall}
+          findings={inProgress.findings}
+          groups={inProgress.groups}
+          onAllTyped={handleAllTyped}
+        />
+      )}
+
+      {busy && !(phase === 'reviewing' && inProgress && (inProgress.overall || inProgress.findings.length > 0)) && (
         <div className="rounded-sheet border border-border-soft bg-surface p-6 text-center">
           <HachiMark size={36} state="thinking" className="mx-auto text-ink" />
           <p className="mt-3 font-semibold text-ink">
@@ -280,7 +335,9 @@ export default function ReviewPage() {
           <p className="mt-1 text-sm text-ink-muted">
             {phase === 'preparing'
               ? 'Step 1 of 2 — working out the structure and your experience level.'
-              : 'Step 2 of 2 — this is the slow part, usually around 30–45 seconds.'}
+              : session?.path === 'against_job'
+                ? 'Step 2 of 2 — Hachi’s first read usually appears within 10–20 seconds, and fixes follow as they are checked. The full review against the job takes 30–60.'
+                : 'Step 2 of 2 — Hachi’s first read usually appears within 10–20 seconds, and fixes follow as they are checked. The full review takes 20–60.'}
           </p>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { ClientApiError, clientErrorFrom } from '../errors';
 import { sessionHeaders } from '../session';
+import { isNdjson, readNdjson } from '../ndjson';
 import type { JobDescription, ReviewPersona, ReviewResult } from './schemas';
 import type { PersonaClassification } from './persona-types';
 
@@ -81,18 +82,52 @@ export type RunReviewArgs = {
   jobDescription?: JobDescription | null;
 };
 
-export async function runReview(args: RunReviewArgs): Promise<ReviewResponse> {
+function reviewRequest(args: RunReviewArgs, stream: boolean): [string, RequestInit] {
   const endpoint = args.jobDescription ? '/api/resume-review/against-job' : '/api/resume-review';
-  const response = await fetch(
+  return [
     endpoint,
     jsonInit({
       preparedId: args.preparedId,
       resumeText: args.resumeText,
       personaOverride: args.personaOverride ?? null,
       ...(args.jobDescription ? { jobDescription: args.jobDescription } : {}),
-    })
-  );
+      ...(stream ? { stream: true } : {}),
+    }),
+  ];
+}
+
+export async function runReview(args: RunReviewArgs): Promise<ReviewResponse> {
+  const response = await fetch(...reviewRequest(args, false));
   return readJson<ReviewResponse>(response);
+}
+
+export type ReviewStreamHandlers = {
+  /** Role and project labels, so findings can be placed under the role they belong to. */
+  onGroups?: (groups: ReviewResponse['groups']) => void;
+  /** The honest read, as soon as it is written. */
+  onOverall?: (text: string) => void;
+  /** A finding that is complete and has passed its checks. The final result is authoritative:
+   * the caps that need the whole set can still leave a shown finding out of it. */
+  onFinding?: (finding: ReviewResult['findings'][number]) => void;
+};
+
+/**
+ * The review, delivered as it is written. Resolves with the same ReviewResponse runReview
+ * returns. Anything the server answers with plain JSON instead (an error, "not a resume") is
+ * handled exactly as runReview handles it.
+ */
+export async function runReviewStream(args: RunReviewArgs, handlers: ReviewStreamHandlers): Promise<ReviewResponse> {
+  const response = await fetch(...reviewRequest(args, true));
+  if (!isNdjson(response)) return readJson<ReviewResponse>(response);
+
+  let final: ReviewResponse | null = null;
+  await readNdjson(response, (event) => {
+    if (event.type === 'start') handlers.onGroups?.(event.groups as ReviewResponse['groups']);
+    else if (event.type === 'overall') handlers.onOverall?.(event.text as string);
+    else if (event.type === 'finding') handlers.onFinding?.(event.finding as ReviewResult['findings'][number]);
+    else if (event.type === 'final') final = event.review as ReviewResponse;
+  });
+  return final!;
 }
 
 /** Fetches a job posting from a URL. Failure here is expected and non-fatal — the caller falls

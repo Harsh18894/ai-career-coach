@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CareerPath, Profile, Roadmap, RoadmapPhase } from '@/lib/ai/schemas';
 import { TIER_TIMELINE } from '@/lib/ai/tiers';
 import { TIER_COPY, withoutIndicativePrefix } from '@/lib/display';
@@ -9,6 +9,7 @@ import { itemKey, loadPlanProgress, savePlanProgress, summarizeProgress } from '
 import { track } from '@/lib/analytics';
 import { PlanProgress } from './PlanProgress';
 import { withoutLeadingLevelLabel } from '@/lib/display';
+import { readingScrollTarget } from '@/lib/reading-scroll';
 
 /* =====================================================================================
  * The plan. Everything after the user has chosen a direction.
@@ -92,6 +93,25 @@ export function CareerPlan({
   // The first phase is open by default, because §31's rule is that the reader must never have
   // to click to find out where to start.
   const [openPhase, setOpenPhase] = useState(0);
+  /** The phase the reader just opened by click or tap, so it can be brought to its beginning
+   * once the one above has closed (see lib/reading-scroll.ts). */
+  const openedByReader = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const index = openedByReader.current;
+    openedByReader.current = null;
+    if (index === null || index !== openPhase) return;
+    const card = document.getElementById(`phase-card-${index}`);
+    if (!card) return;
+    const top = readingScrollTarget({
+      sectionTop: card.getBoundingClientRect().top,
+      headerBottom: document.querySelector('header')?.getBoundingClientRect().bottom ?? 0,
+      viewportHeight: window.innerHeight,
+      scrollY: window.scrollY,
+    });
+    if (top === null) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+  }, [openPhase]);
   const [adjusting, setAdjusting] = useState(false);
   const [adjustText, setAdjustText] = useState('');
   const [done, setDone] = useState<Set<string>>(() => new Set());
@@ -378,7 +398,7 @@ export function CareerPlan({
             const panelId = `phase-panel-${i}`;
 
             return (
-              <li key={`${phase.title}-${i}`} className="relative pl-9 pb-3">
+              <li key={`${phase.title}-${i}`} id={`phase-card-${i}`} className="relative pl-9 pb-3">
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 top-[18px] block rounded-full transition-all ${
@@ -397,7 +417,12 @@ export function CareerPlan({
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenPhase(isOpen ? -1 : i)}
+                    onClick={() => {
+                      // Opening: start the reader at this phase's beginning, not wherever the
+                      // page happens to land once the phase above has closed.
+                      if (!isOpen) openedByReader.current = i;
+                      setOpenPhase(isOpen ? -1 : i);
+                    }}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     className="w-full px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded-sheet"

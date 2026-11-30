@@ -30,6 +30,9 @@ import ResetConfirm from './ResetConfirm';
 import AnalyzingProgress, { PATH_GENERATION, ROADMAP_GENERATION } from './AnalyzingProgress';
 import { HachiMark } from '@/components/brand/HachiMark';
 import { PathDeckSkeleton, RoadmapSkeleton } from './Skeletons';
+import { PlanPreview, type StreamingPlan } from './plan/PlanPreview';
+import { isNdjson, readNdjson } from '@/lib/ndjson';
+import { createTypingGate } from '@/lib/typewriter';
 import { clearStashedResumeText } from '@/lib/resume-stash';
 import { startSpan, endSpan } from '@/lib/journey';
 import { track } from '@/lib/analytics';
@@ -145,6 +148,32 @@ async function postCoach<T>(body: Record<string, unknown>): Promise<T> {
   return parseCoachResponse<T>(response);
 }
 
+/**
+ * The same request, delivered in parts: `onEvent` gets each part as it is written (a path, the
+ * plan's header, a phase) and the promise resolves with the final payload — the same shape the
+ * JSON response has. A JSON answer (an error, a "not ready yet" gate) is handled exactly as
+ * postCoach handles it.
+ */
+async function postCoachStream<T>(
+  body: Record<string, unknown>,
+  onEvent: (event: { type: string } & Record<string, unknown>) => void,
+  signal?: AbortSignal
+): Promise<T> {
+  const response = await fetch('/api/coach', { ...coachRequestInit({ ...body, stream: true }), signal });
+  if (!isNdjson(response)) return parseCoachResponse<T>(response);
+  let final: T | null = null;
+  await readNdjson(response, (event) => {
+    if (event.type === 'final') {
+      const { type: _type, ...payload } = event;
+      void _type;
+      final = payload as T;
+    } else {
+      onEvent(event);
+    }
+  });
+  return final as T;
+}
+
 interface ChatWindowProps {
   initialProfile: Profile | null;
   initialOpener: AdaptiveQuestion | null;
@@ -237,11 +266,39 @@ export default function ChatWindow({
   const [isThinking, setIsThinking] = useState(false);
   /** The reply being streamed right now, if any — held back from the announcement until whole. */
   const [streamingId, setStreamingId] = useState<string | null>(null);
+  /** Replies written during this visit, which type themselves out (restored ones appear whole). */
+  const [liveIds, setLiveIds] = useState<ReadonlySet<string>>(() => new Set());
   const [isRoadmapLoading, setIsRoadmapLoading] = useState(false);
   // Distinct from isThinking: the deck wait is ~34s and gets a sized skeleton plus named steps,
   // where an ordinary turn (~8s) gets the typing bubble. Using one flag for both would mean
   // either a skeleton flashing for eight seconds or a bare dot animation for thirty-four.
   const [isRecommending, setIsRecommending] = useState(false);
+  /** The deck while it is being written: the paths that have arrived so far. Display only; the
+   * deck is committed to the session when the whole set is in and validated. */
+  const [streamingPaths, setStreamingPaths] = useState<CareerPath[] | null>(null);
+  /** Text typing out on screen: the complete deck / plan waits for these so it never replaces a
+   * sentence mid-way (see lib/typewriter.ts). */
+  const [deckTyping] = useState(createTypingGate);
+  const [planTyping] = useState(createTypingGate);
+  /** Whether the current deck arrived in parts (so the complete deck replaces it without a fade). */
+  const [deckArrivedInParts, setDeckArrivedInParts] = useState(false);
+  /** The plan while it is being written (header, then phases). Display only, like the deck. */
+  const [streamingPlan, setStreamingPlan] = useState<StreamingPlan | null>(null);
+  /** The plan for the deck's "Aim here" path, requested while the person reads the deck, so
+   * choosing it — the path Hachi recommends most — opens its plan at once. */
+  const prefetchRef = useRef<{
+    title: string;
+    controller: AbortController;
+    promise: Promise<{ roadmap: Roadmap }>;
+    /** Replays the plan's parts received so far into `listener` and passes it the rest as they
+     * arrive — so choosing it mid-build shows what is already written and carries on live. */
+    follow: (listener: (event: { type: string } & Record<string, unknown>) => void) => void;
+  } | null>(null);
+  const cancelPrefetch = () => {
+    prefetchRef.current?.controller.abort();
+    prefetchRef.current = null;
+  };
+  useEffect(() => () => cancelPrefetch(), []);
   /* Which face of the post-decision experience is showing. Not persisted: the ADDRESS says which
    * face to open (/plan or /explore), and coming back to a session with a plan lands on the
    * plan, which is the artifact, not on the transcript. */
@@ -614,6 +671,7 @@ export default function ChatWindow({
     let accumulatedContent = '';
 
     setStreamingId(messageId);
+    setLiveIds((prev) => new Set(prev).add(messageId));
     try {
       if (reader) {
         // A failure here is a stream that died after the headers were already sent, so the
@@ -737,8 +795,9 @@ export default function ChatWindow({
       messages: [...messagesForTurn, initialMessage],
     }));
 
-    const CHUNK_SIZE = 5;
-    const CHUNK_DELAY_MS = 20;
+    // The same pace as every other reply (lib/typewriter.ts, ~120 characters a second).
+    const CHUNK_SIZE = 2;
+    const CHUNK_DELAY_MS = 16;
     for (let i = 0; i < fullText.length; i += CHUNK_SIZE) {
       const revealed = fullText.slice(0, i + CHUNK_SIZE);
       setState((prev) => ({
@@ -798,6 +857,9 @@ export default function ChatWindow({
     signalsForRecommend: UserSignals,
     options?: { changeRequests?: string; transitionMessage?: string }
   ) => {
+    cancelPrefetch();
+    setDeckArrivedInParts(false);
+    deckTyping.reset();
     setIsRecommending(true);
     let recommendData: {
       needsCountry?: boolean;
@@ -806,7 +868,7 @@ export default function ChatWindow({
       paths?: CareerPath[];
     };
     try {
-      recommendData = await postCoach<{
+      recommendData = await postCoachStream<{
       needsCountry?: boolean;
       detectedCountries?: string[];
       notReady?: boolean;
@@ -819,11 +881,22 @@ export default function ChatWindow({
         shownPaths: state.shownPaths,
         rejectedDirections: signalsForRecommend.rejectedDirections,
         changeRequests: options?.changeRequests,
+      },
+      // Each path as it is written, so the deck fills in rather than appearing all at once.
+      (event) => {
+        if (event.type === 'path') {
+          deckTyping.pending();
+          setDeckArrivedInParts(true);
+          setStreamingPaths((prev) => [...(prev ?? []), event.path as CareerPath]);
+        }
       });
+      // Let the last path finish typing before the complete deck takes its place.
+      await deckTyping.wait();
     } finally {
       // Cleared however the call ends — the skeleton must never outlive the request that
       // justified it, including on the error paths handled by the caller.
       setIsRecommending(false);
+      setStreamingPaths(null);
     }
 
     if (recommendData.needsCountry) {
@@ -870,6 +943,34 @@ export default function ChatWindow({
       changeRequests: null,
       messages: [...messagesWithAck, coachRecMessage],
     }));
+
+    // While the person reads the deck, build the plan for the path Hachi points at most. One
+    // extra plan per deck; choosing it then opens its plan at once. Any other path is built,
+    // streamed, when chosen. Same inputs the lock-in request will send.
+    const aimHere = newPaths.find((p) => p.tier === 'realistic');
+    if (aimHere && state.profile) {
+      const controller = new AbortController();
+      const received: ({ type: string } & Record<string, unknown>)[] = [];
+      let listener: ((event: { type: string } & Record<string, unknown>) => void) | null = null;
+      const promise = postCoachStream<{ roadmap: Roadmap }>(
+        { action: 'roadmap', profile: state.profile, chosenPath: aimHere, signals: signalsForRecommend },
+        (event) => {
+          received.push(event);
+          listener?.(event);
+        },
+        controller.signal
+      );
+      promise.catch(() => {});
+      prefetchRef.current = {
+        title: aimHere.title,
+        controller,
+        promise,
+        follow: (next) => {
+          received.forEach(next);
+          listener = next;
+        },
+      };
+    }
   };
 
   // The candidate has declined 2 full decks and just answered "what would you change" —
@@ -1107,6 +1208,16 @@ export default function ChatWindow({
     }
   };
 
+  /** The plan's parts as they are written: its header, then each phase. */
+  const onPlanEvent = (event: { type: string } & Record<string, unknown>) => {
+    if (event.type === 'header' || event.type === 'phase') planTyping.pending();
+    if (event.type === 'header') {
+      setStreamingPlan((prev) => ({ header: event.header as StreamingPlan['header'], phases: prev?.phases ?? [] }));
+    } else if (event.type === 'phase') {
+      setStreamingPlan((prev) => ({ header: prev?.header ?? null, phases: [...(prev?.phases ?? []), event.phase as Roadmap['phases'][number]] }));
+    }
+  };
+
   const handleSelectPath = async (path: CareerPath) => {
     setApiError(null);
     setIsThinking(true);
@@ -1135,12 +1246,23 @@ export default function ChatWindow({
     // one try block: if the stream threw, control jumped to catch and `roadmapPromise` was
     // never awaited — an unhandled rejection, and a roadmap that had already been generated and
     // paid for was silently discarded. Each outcome is now settled on its own.
-    const roadmapPromise = fetch('/api/coach', coachRequestInit({
-      action: 'roadmap',
-      profile: state.profile,
-      chosenPath: path,
-      signals: state.signals,
-    })).then((response) => parseCoachResponse<{ roadmap: Roadmap }>(response));
+    const streamPlan = () =>
+      postCoachStream<{ roadmap: Roadmap }>(
+        { action: 'roadmap', profile: state.profile, chosenPath: path, signals: state.signals },
+        onPlanEvent
+      );
+    // The "Aim here" plan may already be built (or on its way) from the prefetch. If it fails,
+    // fall back to building it now; any other path's prefetch is no longer needed.
+    planTyping.reset();
+    const prefetched = prefetchRef.current?.title === path.title ? prefetchRef.current : null;
+    if (!prefetched) cancelPrefetch();
+    prefetchRef.current = null;
+    if (prefetched) {
+      // Whatever of the plan is already written appears at once; the rest follows live.
+      setStreamingPlan(null);
+      prefetched.follow(onPlanEvent);
+    }
+    const roadmapPromise = prefetched ? prefetched.promise.catch(() => streamPlan()) : streamPlan();
 
     // Attached immediately so a rejection that happens while the stream is still running is
     // never unhandled. The real result is still read below; this only marks it as observed.
@@ -1159,6 +1281,9 @@ export default function ChatWindow({
     let roadmapError: unknown = null;
     try {
       const roadmapData = await roadmapPromise;
+      // Let the preview finish typing before the full plan opens.
+      await planTyping.wait();
+      setStreamingPlan(null);
       setState((prev) => ({
         ...prev,
         roadmap: roadmapData.roadmap,
@@ -1169,6 +1294,7 @@ export default function ChatWindow({
       showConversation(false);
     } catch (err) {
       roadmapError = err;
+      setStreamingPlan(null);
     }
 
     setIsThinking(false);
@@ -1255,12 +1381,18 @@ export default function ChatWindow({
     setIsRoadmapLoading(true);
 
     const attempt = async () => {
-      const roadmapData = await postCoach<{ roadmap: Roadmap }>({
-        action: 'roadmap',
-        profile: state.profile,
-        chosenPath: state.chosenPath,
-        signals: state.signals,
-      });
+      setStreamingPlan(null);
+      planTyping.reset();
+      const roadmapData = await postCoachStream<{ roadmap: Roadmap }>(
+        { action: 'roadmap', profile: state.profile, chosenPath: state.chosenPath, signals: state.signals },
+        onPlanEvent
+      )
+        // Let the preview finish typing before the full plan opens.
+        .then(async (data) => {
+          await planTyping.wait();
+          return data;
+        })
+        .finally(() => setStreamingPlan(null));
       setState((prev) => ({
         ...prev,
         roadmap: roadmapData.roadmap,
@@ -1322,6 +1454,7 @@ export default function ChatWindow({
   };
 
   const handleRejectAll = async () => {
+    cancelPrefetch();
     setApiError(null);
     setIsThinking(true);
 
@@ -1365,6 +1498,7 @@ export default function ChatWindow({
   };
 
   const handleResetSession = () => {
+    cancelPrefetch();
     localStorage.removeItem(STORAGE_KEYS.session);
     // Plan marks live under their own keys. Left behind, a new session's first plan (version 1
     // again) would open showing the previous session's ticks.
@@ -1548,7 +1682,7 @@ export default function ChatWindow({
           {latestReplyAnnouncement}
         </div>
         {state.messages.map((msg) => (
-          <MessageBubble key={msg.id} message={msg} isStreaming={msg.id === streamingId} />
+          <MessageBubble key={msg.id} message={msg} isStreaming={msg.id === streamingId} live={liveIds.has(msg.id)} />
         ))}
 
         {/* Render paths inline if available */}
@@ -1566,6 +1700,7 @@ export default function ChatWindow({
               }
             }}
             onRejectAll={handleRejectAll}
+            animateIn={!deckArrivedInParts}
             isLoading={isThinking}
           />
         )}
@@ -1573,11 +1708,16 @@ export default function ChatWindow({
         {/* First-time roadmap generation (lives in chat — there's no panel yet). Was a single
             static line for a ~32s wait; now the same named-step treatment as the deck, over a
             skeleton shaped like the RoadmapTitleCard that replaces it. */}
-        {isRoadmapLoading && !state.roadmap && (
-          <div className="my-8">
-            <AnalyzingProgress stage={ROADMAP_GENERATION} />
-            <RoadmapSkeleton />
-          </div>
+        {!state.roadmap && streamingPlan?.header ? (
+          // The plan as it is written: its level and length first, then each phase.
+          <PlanPreview plan={streamingPlan} pathTitle={state.chosenPath?.title} onAllTyped={planTyping.finished} />
+        ) : (
+          isRoadmapLoading && !state.roadmap && (
+            <div className="my-8">
+              <AnalyzingProgress stage={ROADMAP_GENERATION} />
+              <RoadmapSkeleton />
+            </div>
+          )
         )}
 
         {/* Asked once the session has actually delivered something — a roadmap, or a closed
@@ -1676,11 +1816,26 @@ export default function ChatWindow({
 
         {/* The ~34s deck wait: a skeleton sized to the three cards that will replace it, plus
             named steps so the wait reads as work rather than as a hang. */}
-        {isRecommending && (
-          <div className="my-6">
-            <AnalyzingProgress stage={PATH_GENERATION} />
-            <PathDeckSkeleton />
-          </div>
+        {isRecommending && streamingPaths && streamingPaths.length > 0 ? (
+          // The deck as it is written: each path in its column as soon as it is complete.
+          <PathComparison
+            paths={streamingPaths}
+            profile={state.profile}
+            deckCount={state.deckCount}
+            onSelectPath={() => {}}
+            onRegenerate={() => {}}
+            onRejectAll={() => {}}
+            isLoading
+            pending
+            onAllTyped={deckTyping.finished}
+          />
+        ) : (
+          isRecommending && (
+            <div className="my-6">
+              <AnalyzingProgress stage={PATH_GENERATION} />
+              <PathDeckSkeleton />
+            </div>
+          )
         )}
 
         {/* Suppressed while a skeleton is showing — two indicators for one wait reads as two

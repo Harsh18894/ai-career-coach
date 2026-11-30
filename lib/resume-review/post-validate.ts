@@ -294,20 +294,23 @@ export type PostValidateInput = {
   jobDescription?: JobDescription | null;
 };
 
-export function postValidateReview(input: PostValidateInput): PostValidationReport {
-  const { output, segment, rawResumeText, persona, careerSwitcher, path, region, jobDescription } = input;
+export type FindingVerdict = { ok: true; finding: Finding } | { ok: false; dropped: DroppedItem };
 
-  const dropped: DroppedItem[] = [];
-  const rubric = personaRubric(persona);
+/**
+ * The per-finding checks, on their own: dimension allowed, a target, a verbatim quote, no
+ * invented number, no unsupported claim stated as fact. Everything they need exists before the
+ * model writes a word (the segment, the resume text, the persona), so a finding can be checked
+ * the moment it is complete — which is what lets the review be shown as it is written without
+ * ever showing an unchecked finding. postValidateReview runs every finding through this same
+ * function; the caps that need the whole set stay there.
+ */
+export function createFindingValidator(input: Omit<PostValidateInput, 'output'>) {
+  const { segment, rawResumeText, persona, path } = input;
   const allowedDimensions = new Set(activeDimensionsFor(persona, path));
   const bullets = bulletIndex(segment);
   const haystack = sectionHaystack(segment, rawResumeText);
 
-  /* -- findings ------------------------------------------------------------------------ */
-
-  const surviving: Finding[] = [];
-
-  for (const modelFinding of output.findings) {
+  return (modelFinding: ReviewModelOutput['findings'][number]): FindingVerdict => {
     // A section name sent as a bullet id ("SKILLS"). Observed live: the quoted skills line was
     // genuine, but the finding was dropped as an unknown bullet. Re-filed as the section-level
     // finding it is — the verbatim check below still applies in full.
@@ -320,17 +323,15 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
     const label = `${raw.dimension}/${raw.targetBulletId ?? raw.targetSection ?? 'untargeted'}`;
 
     if (!allowedDimensions.has(raw.dimension)) {
-      dropped.push({
+      return { ok: false, dropped: {
         kind: 'finding',
         reason: 'dimension-not-active-for-persona',
         detail: `${label}: dimension is not active for persona "${persona}" on path "${path}".`,
-      });
-      continue;
+      } };
     }
 
     if (!raw.targetBulletId && !raw.targetSection) {
-      dropped.push({ kind: 'finding', reason: 'no-target', detail: `${label}: finding targets neither a bullet nor a section.` });
-      continue;
+      return { ok: false, dropped: { kind: 'finding', reason: 'no-target', detail: `${label}: finding targets neither a bullet nor a section.` } };
     }
 
     // Canonicalise originalText to the segment's stored text so the OUTPUT is exact even when
@@ -341,19 +342,17 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
     if (raw.targetBulletId) {
       const canonical = bullets.get(raw.targetBulletId);
       if (canonical === undefined) {
-        dropped.push({ kind: 'finding', reason: 'unknown-bullet-id', detail: `${label}: bullet id not present in the segmented resume.` });
-        continue;
+        return { ok: false, dropped: { kind: 'finding', reason: 'unknown-bullet-id', detail: `${label}: bullet id not present in the segmented resume.` } };
       }
       const span = findVerbatimSpan(canonical, raw.originalText);
       if (span === null) {
-        dropped.push({
+        return { ok: false, dropped: {
           kind: 'finding',
           reason: 'original-text-not-verbatim',
           detail:
             `${label}: originalText is not present in the referenced bullet. ` +
             `quoted=${redactInline(raw.originalText)} bullet=${redactInline(canonical)}`,
-        });
-        continue;
+        } };
       }
       originalText = span;
     } else if (raw.originalText.trim() !== '') {
@@ -364,12 +363,11 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
       if (span !== null) {
         originalText = span;
       } else if (!haystack.includes(collapse(raw.originalText))) {
-        dropped.push({
+        return { ok: false, dropped: {
           kind: 'finding',
           reason: 'original-text-not-verbatim',
           detail: `${label}: originalText was not found in the resume. quoted=${redactInline(raw.originalText)}`,
-        });
-        continue;
+        } };
       }
     }
 
@@ -380,12 +378,11 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
         (n) => !isNumberGrounded(n, originalText)
       );
       if (fabricated.length > 0) {
-        dropped.push({
+        return { ok: false, dropped: {
           kind: 'finding',
           reason: 'fabricated-number',
           detail: `${label}: suggestedText introduces number(s) absent from the original and not in a placeholder: ${fabricated.join(', ')}`,
-        });
-        continue;
+        } };
       }
 
       // Invented activity or impact, stated as fact (rubric §8, rule 5). Three or more terms the
@@ -395,12 +392,11 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
       // does not apply. Those terms are passed to the UI as claimsToCheck instead.
       const unsupported = unsupportedClaimWords(raw.suggestedText, rawResumeText);
       if (unsupported.length >= UNSUPPORTED_CLAIM_THRESHOLD && extractPlaceholders(raw.suggestedText).length === 0) {
-        dropped.push({
+        return { ok: false, dropped: {
           kind: 'finding',
           reason: 'unsupported-claim',
           detail: `${label}: suggestedText asserts ${unsupported.length} terms absent from the resume, with no placeholder.`,
-        });
-        continue;
+        } };
       }
     }
 
@@ -414,7 +410,52 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
     const claimsToCheck = claims.length >= UNSUPPORTED_CLAIM_THRESHOLD ? claims : null;
 
     const finding = { ...raw, originalText, addedPlaceholders, claimsToCheck };
-    surviving.push({ ...finding, id: makeFindingId(finding) });
+    return { ok: true, finding: { ...finding, id: makeFindingId(finding) } };
+  };
+}
+
+/**
+ * The persona and per-role caps, applied to findings one at a time as they are shown while a
+ * review is still being written. Returns false for a finding that would exceed a cap given
+ * what is already on screen, so the streamed view does not show fixes the final review will
+ * certainly cut. It cannot see the future: a later, more severe finding can still displace an
+ * earlier one in postValidateReview, which applies the caps by severity over the whole set.
+ */
+export function createCapTracker(input: Pick<PostValidateInput, 'segment' | 'persona'>) {
+  const rubric = personaRubric(input.persona);
+  const recency = roleRecencyIndex(input.segment, rubric.perRoleCap.recentRoleCount);
+  const perRole = new Map<string, number>();
+  let total = 0;
+  return (finding: Finding): boolean => {
+    if (total >= rubric.findingsCap) return false;
+    const role = finding.targetBulletId ? recency.get(finding.targetBulletId) : undefined;
+    if (role) {
+      const limit = role.isRecent ? rubric.perRoleCap.recent : rubric.perRoleCap.older;
+      const used = perRole.get(role.roleId) ?? 0;
+      if (used >= limit) return false;
+      perRole.set(role.roleId, used + 1);
+    }
+    total += 1;
+    return true;
+  };
+}
+
+export function postValidateReview(input: PostValidateInput): PostValidationReport {
+  const { output, segment, persona, careerSwitcher, path, region, jobDescription } = input;
+
+  const dropped: DroppedItem[] = [];
+  const rubric = personaRubric(persona);
+  const allowedDimensions = new Set(activeDimensionsFor(persona, path));
+
+  /* -- findings ------------------------------------------------------------------------ */
+
+  const surviving: Finding[] = [];
+
+  const validateFinding = createFindingValidator(input);
+  for (const modelFinding of output.findings) {
+    const verdict = validateFinding(modelFinding);
+    if (verdict.ok) surviving.push(verdict.finding);
+    else dropped.push(verdict.dropped);
   }
 
   /* -- caps: highest severity first, so a critical is never dropped for a polish -------- */

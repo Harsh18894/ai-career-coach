@@ -81,7 +81,7 @@ function countBySeverity(findings: ReviewResult['findings']): Record<Severity, n
 }
 
 /** Role or section label for a finding, since groups are by kind. */
-function contextFor(finding: ReviewResult['findings'][number], groupIndex: FindingGroup[]): string | undefined {
+export function contextFor(finding: ReviewResult['findings'][number], groupIndex: FindingGroup[]): string | undefined {
   if (finding.targetBulletId) {
     return groupIndex.find((group) => group.bulletIds.includes(finding.targetBulletId!))?.label;
   }

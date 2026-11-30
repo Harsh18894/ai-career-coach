@@ -1,6 +1,7 @@
 'use client';
 
 import React, { memo } from 'react';
+import { useTypewriter } from '@/components/ui/Typewriter';
 import { HachiAvatar } from '@/components/brand/HachiMark';
 import { ShieldAlert } from 'lucide-react';
 import { ChatMessage } from '@/lib/state/conversation';
@@ -9,6 +10,9 @@ interface MessageBubbleProps {
   message: ChatMessage;
   /** This reply is still arriving: the avatar's dot breathes until it is whole. */
   isStreaming?: boolean;
+  /** Written in this visit (not restored): type it out letter by letter, smoothing the network's
+   * uneven chunks, and keep typing after the stream ends until it has caught up. */
+  live?: boolean;
 }
 
 // Simple custom parser to render basic markdown-style text (**bold**, paragraphs, list items)
@@ -64,9 +68,11 @@ function renderInlineElements(text: string) {
 // every *unchanged* message object keeps its same reference — only the actively-streaming one
 // gets a new object. React.memo lets every other bubble (and its markdown-lite parsing below)
 // skip re-rendering on every token instead of re-running on each one.
-function MessageBubble({ message, isStreaming = false }: MessageBubbleProps) {
+function MessageBubble({ message, isStreaming = false, live = false }: MessageBubbleProps) {
   const isAssistant = message.role === 'assistant';
   const isSystem = message.role === 'system';
+  const typed = useTypewriter(message.content, { animate: live && isAssistant });
+  const typing = live && isAssistant && !typed.done;
 
   if (isSystem) {
     return (
@@ -90,11 +96,19 @@ function MessageBubble({ message, isStreaming = false }: MessageBubbleProps) {
   if (isAssistant) {
     return (
       <div className="my-6 flex w-full items-start gap-3 animate-fade-in" title={time}>
-        <HachiAvatar state={isStreaming ? 'typing' : 'idle'} />
+        <HachiAvatar state={isStreaming || typing ? 'typing' : 'idle'} />
         <div className="min-w-0 max-w-[68ch] pt-1 font-voice text-[17px] leading-[1.6] text-ink">
           {/* The avatar is decorative, so the speaker is said in words for screen readers. */}
           <span className="sr-only">Hachi said: </span>
-          {formatMessageContent(message.content)}
+          {typing ? (
+            // Typed letters for the eye; the whole reply for screen readers, which read sentences.
+            <>
+              <div aria-hidden="true">{formatMessageContent(typed.visible)}</div>
+              <div className="sr-only">{message.content}</div>
+            </>
+          ) : (
+            formatMessageContent(message.content)
+          )}
         </div>
       </div>
     );

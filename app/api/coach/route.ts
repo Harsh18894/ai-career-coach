@@ -22,6 +22,12 @@ import {
   isCoachAction,
 } from '@/lib/ai/request-schemas';
 import { enforceLimits } from '@/lib/rate-limit';
+import { CareerPathSchema, RoadmapPhaseSchema, RoadmapSchema } from '@/lib/ai/schemas';
+import { completeItems, isFieldComplete } from '@/lib/ai/structured-stream';
+import { ndjsonResponse } from '@/lib/ndjson';
+
+/** The part of a plan written before its phases. */
+const RoadmapHeaderSchema = RoadmapSchema.omit({ phases: true });
 import { readJsonBody, summarizeZodError } from '@/lib/request-guard';
 import { withTelemetryContext, telemetryContextFromRequest } from '@/lib/telemetry';
 import { errorResponse, failWith } from '@/lib/api-response';
@@ -97,7 +103,7 @@ export async function POST(request: NextRequest) {
       if (action === 'recommend') {
         const parsed = parseBody(CoachRecommendBodySchema, body, action);
         if (!parsed.ok) return parsed.response;
-        const { profile, signals, shownPaths, rejectedDirections, changeRequests } = parsed.data;
+        const { profile, signals, shownPaths, rejectedDirections, changeRequests, stream } = parsed.data;
 
         // Hard gate: never recommend without a concrete skill/domain + readiness.
         // The client should keep the conversation in UNDERSTANDING when this returns.
@@ -113,6 +119,29 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({ needsCountry: true, detectedCountries });
         }
 
+        if (stream) {
+          // Path by path: each one the moment it is complete and well-formed. The deck is only
+          // committed on `final`, after the whole set has passed validation (exactly three).
+          return ndjsonResponse(async (send) => {
+            let sent = 0;
+            const paths = await generatePaths(profile, signals, shownPaths || [], rejectedDirections || [], {
+              country: market.country,
+              changeRequests: changeRequests || undefined,
+              onPartial: (partial) => {
+                const complete = completeItems((partial as { paths?: unknown })?.paths, false);
+                for (; sent < complete.length; sent++) {
+                  const path = CareerPathSchema.safeParse(complete[sent]);
+                  if (path.success) send({ type: 'path', path: path.data });
+                }
+              },
+            });
+            // The last path is only known complete once the stream has ended; send it (and any
+            // the partial parse never confirmed) before `final`, so every path arrives as a part.
+            for (; sent < paths.length; sent++) send({ type: 'path', path: paths[sent] });
+            send({ type: 'final', paths, country: market.country });
+          });
+        }
+
         const paths = await generatePaths(
           profile,
           signals,
@@ -126,7 +155,39 @@ export async function POST(request: NextRequest) {
       if (action === 'roadmap') {
         const parsed = parseBody(CoachRoadmapBodySchema, body, action);
         if (!parsed.ok) return parsed.response;
-        const { profile, chosenPath, signals, feedback } = parsed.data;
+        const { profile, chosenPath, signals, feedback, stream } = parsed.data;
+        if (stream) {
+          // The plan's header (level, summary, hours, length) as soon as it is written, then each
+          // phase as it completes; `final` carries the validated plan, which is what is kept.
+          return ndjsonResponse(async (send) => {
+            let headerSent = false;
+            let phasesSent = 0;
+            const roadmap = await generateRoadmap(profile, chosenPath, signals, feedback ?? undefined, (partial) => {
+              if (!headerSent && isFieldComplete(partial, 'phases', false)) {
+                const header = RoadmapHeaderSchema.safeParse(partial);
+                if (header.success) {
+                  headerSent = true;
+                  send({ type: 'header', header: header.data });
+                }
+              }
+              const complete = completeItems((partial as { phases?: unknown })?.phases, false);
+              for (; phasesSent < complete.length; phasesSent++) {
+                const phase = RoadmapPhaseSchema.safeParse(complete[phasesSent]);
+                if (phase.success) send({ type: 'phase', index: phasesSent, phase: phase.data });
+              }
+            });
+            // Likewise the header (if it never showed as complete) and the last phase.
+            if (!headerSent) {
+              const { phases: _phases, ...header } = roadmap;
+              void _phases;
+              send({ type: 'header', header });
+            }
+            for (; phasesSent < roadmap.phases.length; phasesSent++) {
+              send({ type: 'phase', index: phasesSent, phase: roadmap.phases[phasesSent] });
+            }
+            send({ type: 'final', roadmap });
+          });
+        }
         const roadmap = await generateRoadmap(profile, chosenPath, signals, feedback ?? undefined);
         return NextResponse.json({ roadmap });
       }
