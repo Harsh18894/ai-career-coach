@@ -147,7 +147,8 @@ Concretely:
 1. Every "originalText" must appear VERBATIM, character for character, in the resume content given to you. Copy it exactly; do not paraphrase, tidy, or fix its grammar.
 2. Any number, company name, technology, or job title appearing in "suggestedText" must EITHER already appear in that finding's "originalText", OR be a bracketed placeholder — [X%], [N], [team size], [$ amount] — listed in that finding's "addedPlaceholders". There is no third option. If quantification is missing, ask for it with a placeholder; never supply a plausible-sounding figure of your own.
 3. "suggestedText" may be null when a structural issue has no single-line rewrite. Prefer null over inventing content to fill the field.
-4. These rules are enforced programmatically after you respond. A finding that breaks them is discarded, so breaking them costs the candidate the advice entirely.`);
+4. Never add ACTIVITY or IMPACT the original does not state — responsibilities, meetings, collaborators, reasons, or results ("…contributing to task estimation", "…to improve user experience and reduce support load"). A rewrite may sharpen the verb, reorder, cut, and move facts that appear elsewhere in this resume; it may not describe work the candidate never mentioned. When the original states no outcome, ASK for one with a placeholder that names the kind of result rather than choosing the metric yourself — e.g. "…, which [what changed as a result, and by how much]" — because only the candidate knows whether there was a measurable result and what it was.
+5. These rules are enforced programmatically after you respond. A finding that breaks them is discarded, so breaking them costs the candidate the advice entirely.`);
 
   sections.push(`## Restraint\n\n${STRONG_RESUME_RULE}`);
   sections.push(`## Out of scope\n\n${OUT_OF_SCOPE_RULE}`);
@@ -158,7 +159,7 @@ Concretely:
 Read the resume as a recruiter would, under real conditions — they give it 10–15 seconds before deciding.
 
 - "recruiterScan" must answer what they actually see in that window and what verdict they reach.
-- "requirementCoverage": for each requirement the job description ACTUALLY STATES, mark it covered / partial / absent, quote the resume evidence if any, and say how to address it. Every "requirement" string must be traceable to the job description text — do not invent requirements it does not state. Requirements not traceable to the text are discarded.
+- "requirementCoverage": for each requirement the job description ACTUALLY STATES, set "status" to one of: "covered" (the resume clearly shows it), "partial" (shows some of it), "absent" (the resume never mentions it), or "unclear" (the resume mentions something related but not enough to tell either way — e.g. a tool listed under skills, against a requirement for production experience with it). Absent from a resume is not the same as lacking the skill, so say how to show it if they have it. Give the resume evidence if any, and say how to address it. Every "requirement" string must be traceable to the job description text — do not invent requirements it does not state. Requirements not traceable to the text are discarded.
 - The pull toward "add this keyword so the match looks better" is strongest here. Suggesting the candidate claim a skill or experience they have no evidence for is the same fabrication failure wearing a different hat. If the evidence is missing, say it is missing.
 - This is surface matching, NOT a fit judgement. Never state or imply whether they should get the job.
 - Persona calibration still applies on top of this: a student's against-job review keeps student-appropriate expectations.`);

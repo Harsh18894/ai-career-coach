@@ -120,12 +120,15 @@ function renderChat() {
 }
 
 /**
- * The first UNDERSTANDING reply is answered through the direction quick-options, not the
- * composer — ChatWindow disables the textarea while any options panel is showing. Clicking the
- * option is therefore the only realistic way to send that turn.
+ * The first UNDERSTANDING reply, sent by clicking one of the direction quick-options. (Typing
+ * works too — the composer stays live beside the options; see "quick options are shortcuts".)
  */
 const FIRST_REPLY_OPTION = 'Grow in the same role/organisation';
 const FIRST_REPLY_TEXT = "I'd like to grow in my current role and organization rather than switch jobs.";
+
+/** Text queries that look at the transcript only — Hachi's newest reply is also in the
+ * screen-reader announcement, which would otherwise make every reply match twice. */
+const IN_TRANSCRIPT = { ignore: 'script, style, [aria-live="polite"]' };
 
 async function sendFirstReply() {
   const user = userEvent.setup();
@@ -263,7 +266,7 @@ describe('ChatWindow failure handling', () => {
 
     // The error clears and the retried turn's reply is rendered.
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
-    expect(await screen.findByText(/Say more about the platform side/)).toBeInTheDocument();
+    expect(await screen.findByText(/Say more about the platform side/, IN_TRANSCRIPT)).toBeInTheDocument();
 
     // The user's original message is still in the transcript — the turn was resent, not lost.
     expect(screen.getByText(FIRST_REPLY_TEXT)).toBeInTheDocument();
@@ -343,7 +346,7 @@ describe('ChatWindow failure handling', () => {
     // The partial text stays on screen, with an inline notice and a way forward.
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(/cut off partway/i);
-    expect(screen.getByText(/Start with the Kubernetes/)).toBeInTheDocument();
+    expect(screen.getByText(/Start with the Kubernetes/, IN_TRANSCRIPT)).toBeInTheDocument();
 
     const retry = screen.getByRole('button', { name: /retry/i });
     await user.click(retry);
@@ -351,7 +354,7 @@ describe('ChatWindow failure handling', () => {
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
 
     // The completed reply replaces the truncated one rather than sitting below it.
-    expect(await screen.findByText(/ship one internal tool/)).toBeInTheDocument();
+    expect(await screen.findByText(/ship one internal tool/, IN_TRANSCRIPT)).toBeInTheDocument();
     expect(screen.queryByText('Start with the Kubernetes')).not.toBeInTheDocument();
     expect(chatCalls).toBe(2);
   });
@@ -402,10 +405,9 @@ async function lockInAPath(onCoach: (action: string) => Response | Promise<Respo
   await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
   await sendMessage('I want more ownership of systems end to end.');
 
-  // The deck renders once `recommend` returns paths.
+  // The deck renders once `recommend` returns paths; each path has its own "build my plan".
   const user = userEvent.setup();
-  await user.click(await screen.findByRole('button', { name: /Platform Engineer/ }));
-  await user.click(await screen.findByRole('button', { name: /Build your roadmap/ }));
+  await user.click(await screen.findByRole('button', { name: /Build my plan for Platform Engineer/ }));
   return user;
 }
 
@@ -459,6 +461,139 @@ describe('ChatWindow concurrent roadmap + closing stream', () => {
 /* =====================================================================================
  * Perceived latency (B7)
  * ===================================================================================== */
+
+describe('ChatWindow start over', () => {
+  it('asks before wiping the session, keeps it on "Keep it", and resets only on confirm', async () => {
+    const onReset = vi.fn();
+    render(<ChatWindow initialProfile={PROFILE} initialOpener={OPENER} onReset={onReset} />);
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole('button', { name: 'Start over' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Start over?' });
+    expect(dialog).toHaveTextContent(/can’t be undone/);
+    // Focus lands on the safe choice, so a stray Enter keeps the session.
+    expect(screen.getByRole('button', { name: 'Keep it' })).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: 'Keep it' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(onReset).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Start over' }));
+    const confirm = screen.getAllByRole('button', { name: 'Start over' }).find((b) => b.closest('[role="alertdialog"]'));
+    await user.click(confirm!);
+    expect(onReset).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ChatWindow quick options are shortcuts, not a gate', () => {
+  it('keeps the composer usable while options show, and a typed answer goes through', async () => {
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      if (actionOf(init) === 'analyze') return jsonResponse({ signals: SIGNALS });
+      return jsonResponse({ message: 'What would you want to own?', options: null, allowMultiple: false });
+    });
+
+    renderChat();
+    // The direction options are on screen…
+    expect(screen.getByRole('button', { name: FIRST_REPLY_OPTION })).toBeInTheDocument();
+    // …and the composer beside them is live, not a field that invites typing and refuses it.
+    expect(screen.getByRole('textbox')).not.toBeDisabled();
+
+    await sendMessage('Honestly, I want to switch into platform work.');
+
+    await waitFor(() => {
+      const analyze = fetchMock.mock.calls.find(([, init]) => actionOf(init) === 'analyze');
+      expect(analyze).toBeDefined();
+      const body = JSON.parse((analyze![1] as RequestInit).body as string);
+      expect(body.messages.at(-1).content).toBe('Honestly, I want to switch into platform work.');
+    });
+  });
+});
+
+/** A saved session, as ChatWindow persists it, for the recovery tests below. */
+function seedSession(overrides: Record<string, unknown>) {
+  localStorage.setItem(
+    STORAGE_KEYS.session,
+    JSON.stringify({
+      stage: 'UNDERSTANDING',
+      profile: PROFILE,
+      signals: SIGNALS,
+      messages: [{ id: 'opener', role: 'assistant', content: OPENER.message, createdAt: new Date().toISOString() }],
+      deckCount: 0,
+      shownPaths: [],
+      rejectedDirections: [],
+      changeRequests: null,
+      chosenPath: null,
+      currentPaths: null,
+      roadmap: null,
+      roadmapVersion: 0,
+      selectedPathIndex: null,
+      roadmapPanelOpen: false,
+      understandingMessageCount: 1,
+      noUsefulInfoStreak: 0,
+      profileBuildStep: 0,
+      profileBuildAnswers: [],
+      profileBuildQuestions: [],
+      pendingTurnOptions: null,
+      ...overrides,
+    })
+  );
+}
+
+describe('ChatWindow recovering work lost to a reload', () => {
+  it('offers to build the plan when the page went away mid-build, and builds it', async () => {
+    // Exactly what is persisted if the tab dies during the ~30 s plan build: a chosen path, no plan.
+    seedSession({
+      stage: 'ROADMAP',
+      deckCount: 1,
+      shownPaths: [PATH.title],
+      chosenPath: PATH,
+      messages: [
+        { id: 'opener', role: 'assistant', content: OPENER.message, createdAt: new Date().toISOString() },
+        { id: 'u1', role: 'user', content: `I've chosen: ${PATH.title}`, createdAt: new Date().toISOString() },
+      ],
+    });
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) =>
+      actionOf(init) === 'roadmap' ? jsonResponse({ roadmap: ROADMAP }) : jsonResponse({})
+    );
+
+    renderChat();
+    expect(await screen.findByText('Your plan didn’t finish building.')).toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Build my plan' }));
+
+    // The plan replaces the conversation once it exists.
+    expect(await screen.findByText(ROADMAP.phases[0].title)).toBeInTheDocument();
+    expect(fetchMock.mock.calls.filter(([, init]) => actionOf(init) === 'roadmap')).toHaveLength(1);
+  });
+
+  it('offers to fetch a reply that never arrived, and answers the saved message', async () => {
+    seedSession({
+      messages: [
+        { id: 'opener', role: 'assistant', content: OPENER.message, createdAt: new Date().toISOString() },
+        { id: 'u1', role: 'user', content: 'I want to own a platform end to end.', createdAt: new Date().toISOString() },
+      ],
+    });
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      if (actionOf(init) === 'analyze') return jsonResponse({ signals: SIGNALS });
+      return jsonResponse({ message: 'Which part of the platform?', options: null, allowMultiple: false });
+    });
+
+    renderChat();
+    await userEvent.setup().click(await screen.findByRole('button', { name: 'Get Hachi’s reply' }));
+
+    expect(await screen.findByText('Which part of the platform?')).toBeInTheDocument();
+    // The saved message is answered as-is, not sent a second time.
+    expect(screen.getAllByText('I want to own a platform end to end.')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Get Hachi’s reply' })).not.toBeInTheDocument();
+  });
+
+  it('offers nothing when the session is simply waiting on the person', async () => {
+    seedSession({});
+    renderChat();
+    await screen.findByText(OPENER.message);
+    expect(screen.queryByRole('button', { name: /Build my plan|Get Hachi’s reply|Show my paths/ })).not.toBeInTheDocument();
+  });
+});
 
 describe('ChatWindow perceived latency', () => {
   it('dismisses the typing indicator on the FIRST token, not at the end of the stream', async () => {
@@ -573,15 +708,103 @@ describe('ChatWindow perceived latency', () => {
     await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
     await sendMessage('I want more ownership of systems end to end.');
 
-    // Named progress, not a bare spinner — the first step of PATH_GENERATION_STEPS.
+    // Names the one real step and its typical duration (PATH_GENERATION), not a bare spinner.
     await waitFor(() =>
-      expect(screen.getByText(/Reading back everything you said/i)).toBeInTheDocument()
+      expect(screen.getByText(/Writing your three paths/i)).toBeInTheDocument()
     );
 
     releaseRecommend();
     await waitFor(() => expect(screen.getByRole('button', { name: /Platform Engineer/ })).toBeInTheDocument());
 
     // And the skeleton is gone once the real deck lands.
-    expect(screen.queryByText(/Reading back everything you said/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Writing your three paths/i)).not.toBeInTheDocument();
+  });
+});
+
+/* =====================================================================================
+ * One plan, one place
+ *
+ * The conversation used to dock a second, older copy of the plan beside the transcript (a
+ * drawer on phones, where even closed it pushed the page sideways). The plan is its own view
+ * now; from the conversation there are two ways back to it and no copy of it.
+ * ===================================================================================== */
+
+describe('ChatWindow conversation with a plan', () => {
+  function seedPlanSession() {
+    localStorage.setItem(
+      STORAGE_KEYS.session,
+      JSON.stringify({
+        stage: 'ROADMAP',
+        profile: PROFILE,
+        signals: SIGNALS,
+        messages: [{ id: 'opener', role: 'assistant', content: OPENER.message, createdAt: new Date().toISOString() }],
+        deckCount: 1,
+        shownPaths: [PATH.title],
+        rejectedDirections: [],
+        changeRequests: null,
+        chosenPath: PATH,
+        currentPaths: null,
+        roadmap: ROADMAP,
+        roadmapVersion: 1,
+        selectedPathIndex: 0,
+        roadmapPanelOpen: true, // a session saved with the old drawer open still restores
+        understandingMessageCount: 3,
+        noUsefulInfoStreak: 0,
+        profileBuildStep: 0,
+        profileBuildAnswers: [],
+        profileBuildQuestions: [],
+        pendingTurnOptions: null,
+      })
+    );
+  }
+
+  it('shows no second copy of the plan beside the transcript', async () => {
+    seedPlanSession();
+    renderChat();
+    await openConversationFromPlan();
+    await waitFor(() => expect(screen.getByText(OPENER.message)).toBeInTheDocument());
+    // The plan's week items belong to the plan view, not the conversation.
+    expect(screen.queryByText('Run a cluster locally')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Back to chat' })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['the session bar', 'Back to your plan'],
+    ['the plan card in the transcript', /Open plan/],
+  ])('returns to the plan from %s', async (_where, name) => {
+    seedPlanSession();
+    renderChat();
+    const user = await openConversationFromPlan();
+    await user.click(await screen.findByRole('button', { name }));
+    expect(await screen.findByRole('button', { name: 'Ask Hachi' })).toBeInTheDocument();
+    expect(screen.getByText('Run a cluster locally')).toBeInTheDocument();
+  });
+
+  it('puts focus on the new face’s heading when the face changes, not back at the top of the page', async () => {
+    seedPlanSession();
+    renderChat();
+    const user = await openConversationFromPlan();
+    // "Ask Hachi" unmounted with the plan; focus would otherwise fall to <body>.
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: 'Your conversation with Hachi' })));
+    await user.click(screen.getByRole('button', { name: 'Back to your plan' }));
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 })));
+    expect(document.activeElement).toHaveTextContent(PATH.title);
+  });
+
+  it('reads Hachi’s reply out once it is whole, through a polite live region', async () => {
+    seedPlanSession();
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) =>
+      actionOf(init) === 'chat'
+        ? streamResponse(['Start with the ', 'Kubernetes module, ', 'then ship one internal tool.'])
+        : jsonResponse({})
+    );
+    const { container } = renderChat();
+    await openConversationFromPlan();
+    const live = container.querySelector('[aria-live="polite"][aria-atomic="true"]')!;
+    expect(live).not.toBeNull();
+    await sendMessage('How should I start week one?');
+    await waitFor(() =>
+      expect(live.textContent).toBe('Hachi said: Start with the Kubernetes module, then ship one internal tool.')
+    );
   });
 });

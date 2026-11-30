@@ -21,6 +21,10 @@ export const FUNNEL_EVENTS = [
   'deck_shown',
   'path_locked',
   'roadmap_viewed',
+  // Coming back and doing the work — after the funnel, so not steps in it. Counted as events,
+  // never with what was ticked: the item text is the person's plan, and stays in their browser.
+  'home_view',
+  'plan_item_done',
   // Outcomes worth separating from the funnel itself
   'session_feedback',
   'client_error',

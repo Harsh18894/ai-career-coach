@@ -3,7 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import type { CareerPath, Profile, Roadmap, RoadmapPhase } from '@/lib/ai/schemas';
 import { TIER_TIMELINE } from '@/lib/ai/tiers';
-import { STORAGE_KEYS } from '@/lib/brand';
+import { TIER_COPY, withoutIndicativePrefix } from '@/lib/display';
+import { itemKey, loadPlanProgress, savePlanProgress, summarizeProgress } from '@/lib/plan-progress';
+import { track } from '@/lib/analytics';
+import { PlanProgress } from './PlanProgress';
+import { withoutLeadingLevelLabel } from '@/lib/display';
 
 /* =====================================================================================
  * The plan. Everything after the user has chosen a direction.
@@ -55,14 +59,6 @@ const SKILL_LEVEL_COPY: Record<Roadmap['skillLevel'], string> = {
   experienced: 'You’re close — this is mostly about evidence.',
 };
 
-type PhaseStatus = 'not_started' | 'in_progress' | 'done';
-
-const STATUS_COPY: Record<PhaseStatus, string> = {
-  not_started: 'Not started',
-  in_progress: 'In progress',
-  done: 'Done',
-};
-
 /** Week range for a phase, from the real week numbers. */
 function weekRange(phase: RoadmapPhase): string {
   const weeks = phase.weeks.map((w) => w.week);
@@ -76,6 +72,7 @@ export function CareerPlan({
   chosenPath,
   roadmap,
   roadmapVersion,
+  closingNote = null,
   onAdjust,
   onAskHachi,
   isAdjusting,
@@ -84,6 +81,8 @@ export function CareerPlan({
   chosenPath: CareerPath;
   roadmap: Roadmap;
   roadmapVersion: number;
+  /** Hachi's closing reflection on the choice, from the conversation. */
+  closingNote?: string | null;
   /** Regenerates the roadmap from a plain-language instruction. Same call the chat used. */
   onAdjust: (feedback: string) => void;
   onAskHachi: () => void;
@@ -94,36 +93,47 @@ export function CareerPlan({
   const [openPhase, setOpenPhase] = useState(0);
   const [adjusting, setAdjusting] = useState(false);
   const [adjustText, setAdjustText] = useState('');
-  const [statuses, setStatuses] = useState<Record<number, PhaseStatus>>({});
+  const [done, setDone] = useState<Set<string>>(() => new Set());
 
   /* Progress is a UI affordance, not a product claim — it lives in this browser and nowhere
-   * else. Keyed by roadmapVersion so regenerating the plan does not leave ticks against phases
-   * that no longer exist. */
-  const storageKey = `${STORAGE_KEYS.session}:plan-progress:v${roadmapVersion}`;
-
+   * else. Ticked per ITEM; a changed plan keeps the ticks of items that are still in it
+   * (lib/plan-progress.ts). */
   useEffect(() => {
     // Deferred so the state update does not happen synchronously inside the effect body.
     queueMicrotask(() => {
       try {
-        const raw = window.localStorage.getItem(storageKey);
-        if (raw) setStatuses(JSON.parse(raw) as Record<number, PhaseStatus>);
+        const loaded = loadPlanProgress(window.localStorage, roadmapVersion, roadmap);
+        setDone(loaded);
+        // Open where the person actually is, not always at the start.
+        setOpenPhase(summarizeProgress(roadmap, loaded).current?.phaseIndex ?? 0);
       } catch {
         /* corrupt or unavailable storage — start clean rather than fail */
       }
     });
-  }, [storageKey]);
+  }, [roadmapVersion, roadmap]);
 
-  function setStatus(index: number, status: PhaseStatus) {
-    setStatuses((prev) => {
-      const next = { ...prev, [index]: status };
+  function toggleItem(item: string) {
+    const key = itemKey(item);
+    setDone((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else {
+        next.add(key);
+        track('plan_item_done');
+      }
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next));
+        savePlanProgress(window.localStorage, roadmapVersion, next);
       } catch {
         /* non-fatal */
       }
       return next;
     });
   }
+
+  const progress = summarizeProgress(roadmap, done);
+  const currentWeek = progress.current
+    ? roadmap.phases[progress.current.phaseIndex].weeks[progress.current.weekIndex]
+    : null;
 
   const tier = TIER_TIMELINE[chosenPath.tier];
   const haves = (profile?.skills ?? []).slice(0, 6);
@@ -133,15 +143,15 @@ export function CareerPlan({
     <div className="mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-12">
       {/* ---------------- LAYER 1 — the destination ---------------- */}
       <section>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+        <p className="text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
           Your chosen direction
         </p>
-        <h1 className="mt-3 text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 tabIndex={-1} className="mt-3 text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink focus:outline-none sm:text-[44px]">
           {chosenPath.title}
         </h1>
 
         <p className="mt-4 text-[17px] leading-relaxed text-ink">
-          A {tier.label.toLowerCase()} next move from where you are — about {roadmap.totalDuration.replace(/\s*\(.*\)/, '')} at {roadmap.weeklyHoursCommitment}.
+          {(TIER_COPY[chosenPath.tier] ?? TIER_COPY.realistic).lead} from where you are — about {roadmap.totalDuration.replace(/\s*\(.*\)/, '')} at {roadmap.weeklyHoursCommitment}.
         </p>
 
         <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-border-soft pt-5 text-sm">
@@ -149,35 +159,55 @@ export function CareerPlan({
             { k: 'Timeline', v: tier.monthsLabel },
             { k: 'Total', v: `${roadmap.totalWeeks} weeks` },
             { k: 'Effort', v: roadmap.weeklyHoursCommitment },
-            { k: 'Indicative pay', v: chosenPath.salaryRange },
+            { k: 'Indicative pay', v: withoutIndicativePrefix(chosenPath.salaryRange) },
           ].map((f) => (
             <div key={f.k}>
-              <dt className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{f.k}</dt>
+              <dt className="text-caption font-semibold uppercase tracking-wider text-ink-muted">{f.k}</dt>
               <dd className="mt-0.5 font-medium text-ink">{f.v}</dd>
             </div>
           ))}
         </dl>
+
+        {/* Where you are on the way there — moves as items are ticked. */}
+        <PlanProgress className="mt-6" done={progress.done} total={progress.total} destination={chosenPath.title} />
       </section>
 
       {/* ---------------- LAYER 2 — why this path ---------------- */}
       <section className="mt-12">
-        <h2 className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+        <h2 className="flex items-center gap-2.5 text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
           Why this path
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
         </h2>
-        <p className="mt-4 text-[17px] leading-relaxed text-ink">{chosenPath.fitRationale}</p>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{roadmap.summary}</p>
+        <p className="mt-4 font-voice text-lead text-ink">{chosenPath.fitRationale}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{withoutLeadingLevelLabel(roadmap.summary)}</p>
       </section>
+
+      {/* ---------------- Hachi's note on the choice ---------------- */}
+      {closingNote && (
+        <section aria-labelledby="plan-note" className="mt-10 border-l-2 border-ink pl-5">
+          <h2 id="plan-note" className="text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            A note from Hachi
+          </h2>
+          <div className="mt-3 grid gap-3 font-voice text-[17px] leading-[1.6] text-ink">
+            {closingNote
+              .replace(/\*\*(.+?)\*\*/g, '$1')
+              .split(/\n{2,}/)
+              .map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------------- LAYER 2b — the gap ----------------
           The bridge, drawn with the trajectory language. Real arrays on both ends: what the
           profile says you have, what the path says you still need. */}
-      <section className="mt-10 rounded-2xl border border-border-soft bg-surface p-5 sm:p-6">
+      <section className="mt-10 rounded-sheet border border-border-soft bg-surface p-5 sm:p-6">
         <p className="text-[15px] font-medium text-ink">{SKILL_LEVEL_COPY[roadmap.skillLevel]}</p>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-[1fr_auto_1fr] sm:items-start sm:gap-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">You already have</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-ink-muted">You already have</p>
             <ul className="mt-2.5 flex flex-wrap gap-1.5">
               {haves.length > 0 ? (
                 haves.map((s) => (
@@ -194,18 +224,18 @@ export function CareerPlan({
           {/* The bridge. Horizontal on desktop, vertical on mobile. */}
           <div className="flex items-center justify-center sm:h-full sm:pt-7" aria-hidden="true">
             <svg viewBox="0 0 64 16" className="h-4 w-16 sm:w-14">
-              <circle cx="5" cy="8" r="4" fill="var(--hachi)" />
-              <path d="M11 8 H50" stroke="var(--hachi)" strokeWidth="1.5" strokeDasharray="3 3" strokeLinecap="round" />
-              <path d="M46 4 L52 8 L46 12" fill="none" stroke="var(--hachi)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="5" cy="8" r="4" fill="var(--signal)" />
+              <path d="M11 8 H50" stroke="var(--signal)" strokeWidth="1.5" strokeDasharray="3 3" strokeLinecap="round" />
+              <path d="M46 4 L52 8 L46 12" fill="none" stroke="var(--signal)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-hachi">You still need to show</p>
+            <p className="text-caption font-semibold uppercase tracking-wider text-hachi">You still need to show</p>
             <ul className="mt-2.5 space-y-1.5">
               {needs.map((s) => (
                 <li key={s} className="flex gap-2 text-[13px] leading-relaxed text-ink">
-                  <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-shrink-0 rounded-full bg-hachi" />
+                  <span aria-hidden="true" className="mt-[7px] h-1 w-1 flex-shrink-0 rounded-full bg-signal" />
                   <span>{s}</span>
                 </li>
               ))}
@@ -216,29 +246,32 @@ export function CareerPlan({
 
       {/* ---------------- LAYER 3 — the one next thing ---------------- */}
       {chosenPath.firstMove && (
-        <section className="mt-10 rounded-2xl border border-hachi/30 bg-hachi/6 p-5 sm:p-6">
-          <h2 className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-hachi">
+        <section className="mt-10 rounded-sheet border border-hachi/30 bg-hachi/6 p-5 sm:p-6">
+          <h2 className="flex items-center gap-2.5 text-caption font-semibold uppercase tracking-[0.16em] text-hachi">
             Your next move
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
           </h2>
           <p className="mt-3 text-[19px] font-medium leading-snug text-ink">{chosenPath.firstMove}</p>
           <button
             type="button"
             onClick={() => {
-              setOpenPhase(0);
-              setStatus(0, 'in_progress');
+              setOpenPhase(progress.current?.phaseIndex ?? 0);
               document.getElementById('plan-roadmap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-hachi px-5 py-3 text-[15px] font-semibold text-white transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
+            className="mt-5 inline-flex items-center gap-2 rounded-control bg-hachi px-5 py-3 text-[15px] font-semibold text-white transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
           >
-            Start {roadmap.phases[0] ? weekRange(roadmap.phases[0]).toLowerCase() : 'week 1'}
+            {progress.done === 0
+              ? `Start ${roadmap.phases[0] ? weekRange(roadmap.phases[0]).toLowerCase() : 'week 1'}`
+              : currentWeek
+                ? `Continue with week ${currentWeek.week}`
+                : 'See the whole plan'}
             <span aria-hidden="true">→</span>
           </button>
         </section>
       )}
 
       {/* ---------------- LAYER 4 — the roadmap ---------------- */}
-      <section id="plan-roadmap" className="mt-14 scroll-mt-6">
+      <section id="plan-roadmap" className="mt-14">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 className="text-[24px] font-semibold tracking-[-0.02em] text-ink sm:text-[28px]">
             Here&rsquo;s how you get there.
@@ -248,7 +281,7 @@ export function CareerPlan({
             onClick={() => setAdjusting((v) => !v)}
             aria-expanded={adjusting}
             aria-controls="plan-adjust"
-            className="rounded-lg border border-border-soft bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+            className="rounded-control border border-border-soft bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
           >
             Change the plan
           </button>
@@ -262,8 +295,13 @@ export function CareerPlan({
          * plain-language instruction the chat sent, so this is the existing regeneration call
          * with a better front door, not a new capability. */}
         {adjusting && (
-          <div id="plan-adjust" className="rise-in mt-5 rounded-2xl border border-hachi/30 bg-surface p-5">
+          <div id="plan-adjust" className="rise-in mt-5 rounded-sheet border border-hachi/30 bg-surface p-5">
             <p className="text-[15px] font-medium text-ink">What should change?</p>
+            {done.size > 0 && (
+              <p className="mt-1 text-[14px] text-ink-muted">
+                Your ticks carry over for items that stay the same in the new plan.
+              </p>
+            )}
 
             <div className="mt-3 flex flex-wrap gap-2">
               {[
@@ -306,12 +344,12 @@ export function CareerPlan({
                 onChange={(e) => setAdjustText(e.target.value)}
                 disabled={isAdjusting}
                 placeholder="Or say it in your own words…"
-                className="flex-1 rounded-xl border border-border-soft bg-paper px-4 py-2.5 text-[15px] text-ink outline-none transition focus:border-hachi disabled:opacity-50"
+                className="flex-1 rounded-control border border-border-control bg-paper px-4 py-2.5 text-[15px] text-ink outline-none transition focus:border-transparent focus:ring-2 focus:ring-hachi disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={!adjustText.trim() || isAdjusting}
-                className="rounded-xl bg-hachi px-5 py-2.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+                className="rounded-control bg-hachi px-5 py-2.5 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
               >
                 {isAdjusting ? 'Rebuilding…' : 'Rebuild the plan'}
               </button>
@@ -321,7 +359,7 @@ export function CareerPlan({
 
         {isAdjusting && (
           <p role="status" className="mt-4 text-[15px] text-ink-muted">
-            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-hachi" />
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-signal" />
             Hachi is rebuilding your plan…
           </p>
         )}
@@ -332,7 +370,8 @@ export function CareerPlan({
 
           {roadmap.phases.map((phase, i) => {
             const isOpen = openPhase === i;
-            const status = statuses[i] ?? 'not_started';
+            const phaseProgress = progress.phases[i];
+            const phaseDone = phaseProgress.total > 0 && phaseProgress.done === phaseProgress.total;
             const kind = PHASE_KIND[phase.type];
             const panelId = `phase-panel-${i}`;
 
@@ -341,8 +380,8 @@ export function CareerPlan({
                 <span
                   aria-hidden="true"
                   className={`absolute left-0 top-[18px] block rounded-full transition-all ${
-                    status === 'done'
-                      ? 'ml-[3px] h-4 w-4 bg-emerald-600'
+                    phaseDone
+                      ? 'ml-[3px] h-4 w-4 bg-state-good'
                       : isOpen
                         ? 'h-[22px] w-[22px] border-[6px] border-hachi bg-surface'
                         : 'ml-[3px] h-4 w-4 bg-border-soft'
@@ -350,7 +389,7 @@ export function CareerPlan({
                 />
 
                 <div
-                  className={`rounded-2xl border bg-surface transition-colors ${
+                  className={`rounded-sheet border bg-surface transition-colors ${
                     isOpen ? 'border-hachi/35' : 'border-border-soft'
                   }`}
                 >
@@ -359,23 +398,21 @@ export function CareerPlan({
                     onClick={() => setOpenPhase(isOpen ? -1 : i)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="w-full px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded-2xl"
+                    className="w-full px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded-sheet"
                   >
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="font-mono text-xs font-semibold tracking-widest text-ink-muted">
+                      <span className="text-xs font-semibold tabular-nums tracking-widest text-ink-muted">
                         {String(i + 1).padStart(2, '0')}
                       </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-hachi">
+                      <span className="text-caption font-semibold uppercase tracking-wider text-hachi">
                         {kind.label}
                       </span>
                       <span className="text-[13px] text-ink-muted">{weekRange(phase)}</span>
-                      {status !== 'not_started' && (
+                      {phaseProgress.done > 0 && (
                         <span
-                          className={`text-[11px] font-semibold uppercase tracking-wider ${
-                            status === 'done' ? 'text-emerald-700' : 'text-ink-muted'
-                          }`}
+                          className={`text-[12px] font-semibold tabular-nums ${phaseDone ? 'text-state-good' : 'text-ink-muted'}`}
                         >
-                          {STATUS_COPY[status]}
+                          {phaseDone ? 'Done' : `${phaseProgress.done} of ${phaseProgress.total} done`}
                         </span>
                       )}
                     </div>
@@ -398,46 +435,36 @@ export function CareerPlan({
                       <ol className="space-y-4">
                         {phase.weeks.map((w) => (
                           <li key={w.week}>
-                            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                            <p className="text-caption font-semibold uppercase tracking-wider text-ink-muted">
                               Week {w.week}
                             </p>
                             <p className="mt-1 text-[15px] font-medium text-ink">{w.focus}</p>
-                            <ul className="mt-2 space-y-1.5">
-                              {w.items.map((item) => (
-                                <li key={item} className="flex gap-2.5 text-[15px] leading-relaxed text-ink-muted">
-                                  <span aria-hidden="true" className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-border-soft" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
+                            {/* Each item is a real checkbox inside its label, so the whole line is
+                                the target (well over 24px) and it is announced as checked. */}
+                            <ul className="mt-2 space-y-0.5">
+                              {w.items.map((item) => {
+                                const checked = done.has(itemKey(item));
+                                return (
+                                  <li key={item}>
+                                    <label className="flex cursor-pointer gap-3 rounded-control py-1.5 pr-2 text-[15px] leading-relaxed transition-colors hover:bg-paper">
+                                      <input
+                                        type="checkbox"
+                                        checked={checked}
+                                        onChange={() => toggleItem(item)}
+                                        className="mt-[5px] h-4 w-4 flex-shrink-0 cursor-pointer accent-[var(--hachi)]"
+                                      />
+                                      <span className={checked ? 'text-ink-muted line-through decoration-border-control' : 'text-ink'}>
+                                        {item}
+                                      </span>
+                                    </label>
+                                  </li>
+                                );
+                              })}
                             </ul>
                           </li>
                         ))}
                       </ol>
 
-                      {/* Lightweight, and deliberately not a task manager: three states, no
-                          streaks, no points, no confetti. It is someone's career. */}
-                      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border-soft pt-4">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                          Mark as
-                        </span>
-                        {(['not_started', 'in_progress', 'done'] as PhaseStatus[]).map((s) => (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => setStatus(i, s)}
-                            aria-pressed={status === s}
-                            className={`rounded-full border px-3 py-1 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi ${
-                              status === s
-                                ? s === 'done'
-                                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                                  : 'border-hachi bg-hachi/8 text-hachi'
-                                : 'border-border-soft text-ink-muted hover:border-ink/30 hover:text-ink'
-                            }`}
-                          >
-                            {STATUS_COPY[s]}
-                          </button>
-                        ))}
-                      </div>
                     </div>
                   )}
                 </div>
@@ -456,9 +483,9 @@ export function CareerPlan({
         <button
           type="button"
           onClick={onAskHachi}
-          className="mt-4 inline-flex items-center gap-2 rounded-xl border border-ink/15 px-5 py-3 text-[15px] font-semibold text-ink transition-colors hover:border-ink/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+          className="mt-4 inline-flex items-center gap-2 rounded-control border border-ink/15 px-5 py-3 text-[15px] font-semibold text-ink transition-colors hover:border-ink/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
         >
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-hachi" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />
           Read the conversation
         </button>
       </section>

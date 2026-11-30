@@ -14,18 +14,19 @@ export function PlanStages({ current = 3 }: { current?: number }) {
       aria-label="Where you are"
       className="border-b border-border-soft bg-paper/80 px-5 py-2.5 backdrop-blur-sm sm:px-8"
     >
-      <ol className="mx-auto flex max-w-3xl items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
+      {/* Tighter on the narrowest phones, and allowed to wrap rather than push the page sideways. */}
+      <ol className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-1.5 gap-y-1 text-caption font-semibold uppercase tracking-[0.06em] sm:gap-x-2 sm:tracking-wider">
         {STAGES.map((stage, i) => {
           const done = i < current;
           const active = i === current;
           return (
-            <li key={stage} className="flex items-center gap-2">
+            <li key={stage} className="flex items-center gap-1.5 sm:gap-2">
               <span
                 className={
-                  active ? 'flex items-center gap-1.5 text-hachi' : done ? 'text-ink-muted' : 'text-ink-muted/50'
+                  active ? 'flex items-center gap-1.5 text-hachi' : 'text-ink-muted'
                 }
               >
-                {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />}
+                {active && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />}
                 {stage}
                 {done && (
                   <>
@@ -36,7 +37,7 @@ export function PlanStages({ current = 3 }: { current?: number }) {
                 {active && <span className="sr-only"> (current)</span>}
               </span>
               {i < STAGES.length - 1 && (
-                <span aria-hidden="true" className="h-px w-4 bg-border-soft sm:w-6" />
+                <span aria-hidden="true" className="h-px w-3 bg-border-soft sm:w-6" />
               )}
             </li>
           );

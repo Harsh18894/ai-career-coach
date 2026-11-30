@@ -37,17 +37,17 @@ export function DemoLimitNotice({
   return (
     <section
       role="status"
-      className="my-8 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/70"
+      className="my-8 overflow-hidden rounded-sheet border border-state-caution/50 bg-state-caution-tint"
     >
       <div className="flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:items-center sm:gap-6 sm:p-7 sm:text-left">
         <HachiResting className="h-20 w-auto flex-shrink-0" />
 
         <div className="min-w-0">
-          <h2 className="text-base font-semibold text-amber-950">
+          <h2 className="text-base font-semibold text-state-caution">
             {budget ? 'That’s today’s budget spent.' : 'Steady on — that’s the hourly limit.'}
           </h2>
 
-          <div className="mt-2 space-y-2 text-sm leading-relaxed text-amber-900">
+          <div className="mt-2 space-y-2 text-sm leading-relaxed text-state-caution">
             {budget ? (
               <>
                 <p>
@@ -80,13 +80,13 @@ export function DemoLimitNotice({
               href="https://github.com/Harsh18894/ai-career-coach"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-sm font-semibold text-amber-900 transition-colors hover:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="rounded-control border border-state-caution/50 bg-surface px-3.5 py-2 text-sm font-semibold text-state-caution transition-colors hover:border-state-caution/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               Read the code instead
             </a>
             <Link
               href="/about"
-              className="rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-sm font-semibold text-amber-900 transition-colors hover:border-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="rounded-control border border-state-caution/50 bg-surface px-3.5 py-2 text-sm font-semibold text-state-caution transition-colors hover:border-state-caution/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               How it works
             </Link>

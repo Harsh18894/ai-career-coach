@@ -237,7 +237,7 @@ describe('fabrication detection', () => {
 });
 
 describe('placeholder declaration', () => {
-  it('drops a finding whose placeholders are not declared', () => {
+  it('derives an undeclared placeholder from the rewrite instead of dropping the finding', () => {
     const { result, dropped } = run(
       makeOutput({
         findings: [
@@ -255,12 +255,13 @@ describe('placeholder declaration', () => {
       })
     );
 
-    expect(result.findings).toHaveLength(0);
-    expect(dropped[0].reason).toBe('placeholder-mismatch');
+    // Bookkeeping, not content: the finding survives, with the list made exact.
+    expect(dropped).toHaveLength(0);
+    expect(result.findings[0].addedPlaceholders).toEqual(['[X%]']);
   });
 
-  it('drops a finding declaring a placeholder it never used', () => {
-    const { dropped } = run(
+  it('drops a declared placeholder the rewrite never used, keeping the finding', () => {
+    const { result, dropped } = run(
       makeOutput({
         findings: [
           {
@@ -277,7 +278,57 @@ describe('placeholder declaration', () => {
       })
     );
 
-    expect(dropped[0].reason).toBe('placeholder-mismatch');
+    expect(dropped).toHaveLength(0);
+    expect(result.findings[0].addedPlaceholders).toEqual([]);
+  });
+});
+
+/* =====================================================================================
+ * Rubric §8, rule 5: invented activity and impact
+ * ===================================================================================== */
+
+describe('unsupported claims', () => {
+  const finding = (suggestedText: string) =>
+    makeOutput({
+      findings: [
+        {
+          dimension: 'quantified_impact',
+          severity: 'improvement',
+          targetBulletId: BULLET_ID,
+          targetSection: null,
+          originalText: BULLET_TEXT,
+          suggestedText,
+          reason: 'States a duty, not an outcome.',
+          addedPlaceholders: [],
+        },
+      ],
+    });
+
+  it('drops a rewrite that states invented work as fact (the shape seen live)', () => {
+    const { result, dropped } = run(
+      finding('Owned the billing service, contributing to sprint estimation, incident triage and vendor negotiations.')
+    );
+    expect(result.findings).toHaveLength(0);
+    expect(dropped[0].reason).toBe('unsupported-claim');
+  });
+
+  it('keeps a rewrite that ASKS for the result with a placeholder, and names the new terms to check', () => {
+    const { result, dropped } = run(
+      finding('Owned the billing service, improving invoice success rate by [X%] and cutting refund disputes by [N].')
+    );
+    expect(dropped).toHaveLength(0);
+    expect(result.findings[0].claimsToCheck).toEqual(expect.arrayContaining(['invoice', 'success', 'rate', 'refund', 'disputes']));
+  });
+
+  it('lets the canonical rewrite through untouched — one new term is not a claim', () => {
+    const { result } = run(finding('Reduced billing latency by [X%].'));
+    expect(result.findings).toHaveLength(1);
+    expect(result.findings[0].claimsToCheck).toBeNull();
+  });
+
+  it('does not count a sharper verb, or words the resume already uses, as new claims', () => {
+    const { result } = run(finding('Led the billing service with two other engineers.'));
+    expect(result.findings[0].claimsToCheck).toBeNull();
   });
 });
 
@@ -306,6 +357,27 @@ describe('verbatim grounding', () => {
 
     expect(result.findings).toHaveLength(0);
     expect(dropped[0].reason).toBe('original-text-not-verbatim');
+  });
+
+  it('re-files a section name sent as a bullet id, and still checks the quote', () => {
+    const { result, dropped } = run(
+      makeOutput({
+        findings: [
+          {
+            dimension: 'ats_parse_safety',
+            severity: 'polish',
+            targetBulletId: 'SKILLS',
+            targetSection: null,
+            originalText: 'TypeScript',
+            reason: 'One skill listed.',
+            suggestedText: null,
+            addedPlaceholders: [],
+          },
+        ],
+      })
+    );
+    expect(dropped).toHaveLength(0);
+    expect(result.findings[0]).toMatchObject({ targetBulletId: null, targetSection: 'SKILLS' });
   });
 
   it('drops a finding pointing at a bullet id that does not exist', () => {

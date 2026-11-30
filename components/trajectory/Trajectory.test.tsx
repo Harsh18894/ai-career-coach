@@ -16,7 +16,10 @@ import { HERO_DESTINATIONS } from '@/components/landing/SampleData';
  * ===================================================================================== */
 
 /**
- * Advance width per character as a fraction of font size, for Geist Sans at weight 600.
+ * Advance width per character as a fraction of font size, for the interface face at weight 600
+ * (Schibsted Grotesk since the Phase 1 type system; Geist before it). Re-measured in Chrome after
+ * the face changed: at 1440px and 390px the longest label kept 56px and 69px spare inside the
+ * viewBox, so the estimate below is still pessimistic for the new face.
  *
  * Mixed-case Latin averages nearer 0.55; 0.62 is chosen to sit above that so the assertion has
  * headroom against a label of unusually wide characters. If a real measurement ever contradicts
@@ -76,6 +79,14 @@ describe('compact (mobile) geometry', () => {
   });
 });
 
+describe('wide (desktop) geometry', () => {
+  // The same clipping, at the other end: at 1440px the page cut "Principal Revenue Operatio…"
+  // because this preset used to paint labels past its viewBox.
+  it.each(labels)('fits "%s" inside the viewBox', (label) => {
+    expect(labelRightEdge(label, WIDE)).toBeLessThanOrEqual(WIDE.width - WIDE.padRight);
+  });
+});
+
 describe('TrajectoryHero rendering', () => {
   it('renders both presets so the swap is CSS, not a measurement', () => {
     const { container } = render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
@@ -104,6 +115,6 @@ describe('TrajectoryHero rendering', () => {
 
   it('starts with no destination selected, and says how to reveal one', () => {
     render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
-    expect(screen.getByText(/tap a destination to see why it is there/i)).toBeInTheDocument();
+    expect(screen.getByText(/select a destination to see why it is there/i)).toBeInTheDocument();
   });
 });

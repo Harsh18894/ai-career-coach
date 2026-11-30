@@ -120,13 +120,18 @@ export function beginSampleSession(sample: SampleProfile): IntakeSource {
  * Throws ClientApiError on any failure; the caller owns the error UI, because where an error
  * belongs on screen depends on which surface asked.
  */
+/** The two real requests an intake makes, in order. Reported so the waiting screen can say
+ * which one is running instead of cycling through invented steps on a timer. */
+export type IntakeStage = 'reading' | 'opener';
+
 export async function runIntake(
   source: IntakeSource,
-  options: { path: FunnelPath }
+  options: { path: FunnelPath; onStage?: (stage: IntakeStage) => void }
 ): Promise<IntakeResult> {
   // The span starts here, not at the fetch: the wait a user perceives begins when they hand
   // over the resume, and PDF parsing happens before any model call.
   startSpan('intake_to_first_paths');
+  options.onStage?.('reading');
 
   let response: Response;
   if (source.kind === 'file') {
@@ -173,6 +178,7 @@ export async function runIntake(
   const resumeText = source.kind === 'text' ? source.text : data.text;
   if (typeof resumeText === 'string') stashResumeText(resumeText);
 
+  options.onStage?.('opener');
   const openerResponse = await fetch('/api/generate-opener', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...sessionHeaders() },

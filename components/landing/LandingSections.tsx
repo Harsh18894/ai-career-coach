@@ -31,7 +31,7 @@ import { StartHachiButton } from '@/components/StartHachi';
 function PrimaryCta({ label = 'See my career paths', className = '' }: { label?: string; className?: string }) {
   return (
     <StartHachiButton
-      className={`group inline-flex items-center justify-center gap-2 rounded-xl bg-hachi px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(17,17,17,0.08)] transition-all duration-150 hover:-translate-y-px hover:shadow-[0_4px_14px_rgba(255,90,54,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-control bg-hachi px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_rgba(17,17,17,0.08)] transition-all duration-150 hover:-translate-y-px hover:shadow-[0_4px_14px_rgba(255,90,54,0.28)] focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${className}`}
     >
       {label}
       <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5">
@@ -43,7 +43,7 @@ function PrimaryCta({ label = 'See my career paths', className = '' }: { label?:
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+    <p className="flex items-center gap-2.5 text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
       <TrajectoryMark className="h-3 w-11" />
       {children}
     </p>
@@ -78,7 +78,7 @@ export function LandingSections() {
               <CtaLink
                 href="/review"
                 event="upload_cta_click"
-                className="inline-flex items-center justify-center rounded-xl border border-ink/15 px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                className="inline-flex items-center justify-center rounded-control border border-ink/15 px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
               >
                 Review my resume
               </CtaLink>
@@ -113,7 +113,7 @@ export function LandingSections() {
             </p>
           </div>
 
-          <div className="mt-10 rounded-2xl border border-border-soft bg-paper p-4 sm:p-6">
+          <div className="mt-10 rounded-sheet border border-border-soft bg-paper p-4 sm:p-6">
             <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-hachi">Sample profile</span>
               <span className="text-sm text-ink-muted">{SAMPLE_PROFILE_SUMMARY.headline}</span>
@@ -165,7 +165,7 @@ export function LandingSections() {
             ].map((step) => (
               <li key={step.n}>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-semibold tracking-widest text-hachi">{step.n}</span>
+                  <span className="text-xs font-semibold tabular-nums tracking-widest text-hachi">{step.n}</span>
                   <span aria-hidden="true" className="h-px flex-1 bg-border-soft" />
                 </div>
                 <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">{step.title}</h3>
@@ -204,9 +204,9 @@ export function LandingSections() {
               body: 'The prompts, the gates and the eval suite that guards them are public. The reason to believe any of this is that you can go and read it.',
             },
           ].map((card) => (
-            <article key={card.title} className="rounded-2xl border border-border-soft bg-surface p-6">
+            <article key={card.title} className="rounded-sheet border border-border-soft bg-surface p-6">
               <h3 className="flex items-center gap-2 text-[17px] font-semibold tracking-tight text-ink">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
                 {card.title}
               </h3>
               <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">{card.body}</p>
@@ -215,14 +215,14 @@ export function LandingSections() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-          <Link href="/about" className="font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi">
+          <Link href="/about" className="inline-flex min-h-6 items-center font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi">
             See how it works →
           </Link>
           <a
             href="https://github.com/Harsh18894/ai-career-coach"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
+            className="inline-flex min-h-6 items-center font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
           >
             Read the source →
           </a>
@@ -259,7 +259,7 @@ export function LandingSections() {
               </h2>
               <Link
                 href="/privacy"
-                className="mt-5 inline-block text-[15px] font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
+                className="mt-5 inline-flex min-h-6 items-center text-[15px] font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
               >
                 Read the full privacy details →
               </Link>
@@ -276,7 +276,7 @@ export function LandingSections() {
               ].map((item) => (
                 <div key={item.t}>
                   <dt className="flex items-center gap-2 text-[15px] font-semibold text-ink">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
                     {item.t}
                   </dt>
                   <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{item.d}</dd>
@@ -305,11 +305,11 @@ export function LandingSections() {
               href="https://github.com/Harsh18894/ai-career-coach"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
+              className="inline-flex min-h-6 items-center font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi"
             >
               GitHub
             </a>
-            <Link href="/about" className="font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi">
+            <Link href="/about" className="inline-flex min-h-6 items-center font-semibold text-ink underline decoration-border-soft underline-offset-4 hover:decoration-hachi">
               About
             </Link>
           </div>

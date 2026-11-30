@@ -10,7 +10,7 @@ import React from 'react';
  *
  * Applying the constraint per-route fixes both: /review gets the bounded box it
  * needs, and the home page and the prose pages scroll the document normally. (The coaching
- * session lives on "/" now and sets its own bounded height in HomeExperience.)
+ * session lives at /explore and /plan and sets its own bounded height in SessionExperience.)
  *
  * The offset matches the header's own height (h-14 mobile, h-16 from sm).
  */

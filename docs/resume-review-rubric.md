@@ -389,6 +389,26 @@ carries the responsibility for that failure.
 4. Rule 1 and rule 2 are **enforced programmatically**, in post-validation, not left to the
    prompt (Task 4). A prompt instruction is a request; a candidate's interview is a
    consequence. This rule gets code, not good intentions.
+5. **No invented activity or impact, either.** Rule 2 catches invented numbers; it does not
+   catch invented *work* — "Sat in on sprint planning" rewritten as "…contributing to task
+   estimation and prioritisation discussions", or "Fixed 14 tickets" given "…to improve user
+   experience and reduce support load". Both were produced by a live review, and neither
+   contains a number. A rewrite may sharpen the verb, restructure, cut, and move facts that
+   appear elsewhere in the resume. When the original states no outcome, it asks for one with a
+   placeholder naming the kind of result, rather than choosing a metric.
+   *Enforcement* (post-validation): the content words a rewrite introduces that appear nowhere
+   in the resume — action verbs, function words and placeholder text excluded — are counted.
+   Three or more **with no placeholder** means invented work stated as fact, and the finding
+   is dropped (`unsupported-claim`). Three or more **with** a placeholder means the rewrite is
+   asking about a result the candidate may not have had; it is kept, and those terms are
+   passed to the UI as `claimsToCheck`, which asks the candidate to keep them only if true.
+   This is a heuristic backstop to the prompt, calibrated on the eval snapshots: at the
+   threshold of three it drops 1 of 32 real rewrites and flags 17 for checking, and it passes
+   this document's own canonical rewrite (one new term).
+
+The placeholder list (`addedPlaceholders`) is derived from the rewrite's text in code rather
+than taken from the model, so it is exact by construction; a mismatch is no longer grounds for
+dropping an otherwise valid finding.
 
 **The placeholder convention, formally.** A placeholder is bracketed text standing in for a
 number or specific detail only the candidate can supply: `[X%]`, `[N]`, `[$ amount]`,

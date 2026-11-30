@@ -38,6 +38,7 @@ export type DropReason =
   | 'no-target'
   | 'fabricated-number'
   | 'placeholder-mismatch'
+  | 'unsupported-claim'
   | 'requirement-not-traceable'
   | 'over-cap'
   | 'over-role-cap';
@@ -124,6 +125,108 @@ function numbersOutsidePlaceholders(text: string): string[] {
   return (masked.match(NUMBER_PATTERN) ?? []).map((n) => n.trim().replace(/[.,]$/, '')).filter(Boolean);
 }
 
+/** Section names a model may use where a bullet id belongs. Matches renderSegmentForPrompt. */
+const SECTION_NAMES = new Set(['CONTACT', 'SUMMARY', 'ROLES', 'EXPERIENCE', 'EDUCATION', 'PROJECTS', 'SKILLS', 'OTHER SECTIONS']);
+
+/* ---- unsupported claims ---------------------------------------------------------------- */
+
+/**
+ * The fabrication rule's second half (rubric §8, rule 5). Numbers are caught above; this
+ * catches invented ACTIVITY and IMPACT — the failure a live review produced, where
+ * "Sat in on sprint planning" became "…contributing to task estimation and prioritisation
+ * discussions", and "Fixed 14 tickets" gained "…to improve user experience and reduce support
+ * load". No number in either, so the number check passed both.
+ *
+ * The test: content words in the rewrite that appear NOWHERE in the candidate's resume. A
+ * rewrite is allowed to sharpen the verb (that is its job), restructure, cut, and ask for
+ * missing facts with a placeholder — so action verbs, function words and placeholder text do
+ * not count. Words the resume uses anywhere do not count either: moving a fact from one line
+ * to another is not inventing it.
+ *
+ * Tolerant by design. Two new words passes — "Reduced billing latency by [X%]", the rubric's
+ * own canonical rewrite, adds one ("latency"). Three or more, and the rewrite is describing
+ * work the resume never mentions.
+ */
+export const UNSUPPORTED_CLAIM_THRESHOLD = 3;
+
+const FUNCTION_WORDS = new Set(
+  ('a an the and or but nor so yet of in on at to for with by from into onto over under across through ' +
+    'about around between during within without via per as than then while whilst including using ' +
+    'i me my we our us you your they their them it its this that these those which who whom whose ' +
+    'is are was were be been being has have had do does did will would can could should may might ' +
+    'not no all any both each every more most less least other such own same very also just only ' +
+    'new key end up out off well e.g eg etc s')
+    .split(/\s+/)
+);
+
+/** Base forms of verbs a rewrite may legitimately swap in. Weak and strong alike: replacing a
+ * weak verb is the point of a rewrite, so neither kind is evidence of an invented claim. */
+const ACTION_VERBS = (
+  'accelerate achieve act add adapt address administer advise align analyse analyze apply architect ' +
+  'arrange assess assist audit author automate balance build calculate champion change clarify coach ' +
+  'collaborate collect communicate compile complete conduct configure consolidate construct consult ' +
+  'contribute control convert coordinate create cut debug decrease define deliver deploy design develop ' +
+  'diagnose direct document draft drive edit eliminate enable engineer enhance establish evaluate ' +
+  'execute expand facilitate fix focus forecast formalise formalize generate grow guide handle help ' +
+  'identify implement improve increase influence initiate innovate inspect install instrument integrate ' +
+  'introduce investigate launch lead led learn leverage maintain manage map measure mentor migrate ' +
+  'model modernise modernize monitor negotiate operate optimise optimize orchestrate organise organize ' +
+  'own oversee participate partner perform pilot plan prepare present prioritise prioritize produce ' +
+  'program propose prototype provide publish rebuild recommend redesign reduce refactor refine release ' +
+  'remove replace report research resolve restructure retain review revise rewrite run scale schedule ' +
+  'secure select serve set ship simplify solve spearhead specify standardise standardize start ' +
+  'streamline strengthen structure supervise support survey sustain teach test train transform ' +
+  'translate troubleshoot unify update upgrade use validate verify win work write'
+).split(/\s+/);
+
+/** Every inflection a resume line is likely to use: lead/leads/led/leading, ship/shipped, apply/applied. */
+const VERB_FORMS: Set<string> = (() => {
+  const forms = new Set<string>();
+  for (const v of ACTION_VERBS) {
+    forms.add(v);
+    forms.add(`${v}s`);
+    forms.add(`${v}es`);
+    if (v.endsWith('e')) {
+      forms.add(`${v}d`);
+      forms.add(`${v.slice(0, -1)}ing`);
+    } else if (v.endsWith('y')) {
+      forms.add(`${v.slice(0, -1)}ied`);
+      forms.add(`${v.slice(0, -1)}ies`);
+      forms.add(`${v}ing`);
+      forms.add(`${v}ed`);
+    } else {
+      forms.add(`${v}ed`);
+      forms.add(`${v}ing`);
+      // Consonant doubling: ship → shipped, plan → planning.
+      const last = v[v.length - 1];
+      if (/[bdgklmnprt]/.test(last)) {
+        forms.add(`${v}${last}ed`);
+        forms.add(`${v}${last}ing`);
+      }
+    }
+  }
+  return forms;
+})();
+
+function words(text: string): string[] {
+  return text.toLowerCase().match(/[a-z][a-z'’-]*/g)?.flatMap((w) => [w, ...w.split(/[-'’]/)]) ?? [];
+}
+
+/** Words in `suggested` that are neither in the resume nor explainable as rewording. */
+export function unsupportedClaimWords(suggested: string, rawResumeText: string): string[] {
+  const vocabulary = new Set(words(rawResumeText));
+  const known = (w: string) =>
+    vocabulary.has(w) || vocabulary.has(w.replace(/s$/, '')) || vocabulary.has(`${w}s`);
+  const masked = suggested.replace(PLACEHOLDER_PATTERN, ' ');
+  const seen = new Set<string>();
+  for (const word of masked.toLowerCase().match(/[a-z][a-z'’-]*/g) ?? []) {
+    const parts = word.split(/[-'’]/).filter(Boolean);
+    const unexplained = parts.every((p) => p.length > 1 && !FUNCTION_WORDS.has(p) && !VERB_FORMS.has(p) && !known(p));
+    if (unexplained && !known(word)) seen.add(word);
+  }
+  return [...seen];
+}
+
 /** A number is grounded if its digits appear in the original. Compared digits-only so "18%"
  * in a suggestion matches "18 %" or "18" in the source — the concern is inventing a
  * MAGNITUDE, not reformatting one that was already there. */
@@ -204,7 +307,16 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
 
   const surviving: Finding[] = [];
 
-  for (const raw of output.findings) {
+  for (const modelFinding of output.findings) {
+    // A section name sent as a bullet id ("SKILLS"). Observed live: the quoted skills line was
+    // genuine, but the finding was dropped as an unknown bullet. Re-filed as the section-level
+    // finding it is — the verbatim check below still applies in full.
+    const raw =
+      modelFinding.targetBulletId &&
+      !bullets.has(modelFinding.targetBulletId) &&
+      SECTION_NAMES.has(modelFinding.targetBulletId.trim().toUpperCase())
+        ? { ...modelFinding, targetSection: modelFinding.targetBulletId.trim().toUpperCase(), targetBulletId: null }
+        : modelFinding;
     const label = `${raw.dimension}/${raw.targetBulletId ?? raw.targetSection ?? 'untargeted'}`;
 
     if (!allowedDimensions.has(raw.dimension)) {
@@ -276,22 +388,33 @@ export function postValidateReview(input: PostValidateInput): PostValidationRepo
         continue;
       }
 
-      // Placeholders must be declared exactly, both directions — the UI's standing explanation
-      // of why the tool refuses to invent figures is keyed off addedPlaceholders.
-      const inText = new Set(extractPlaceholders(raw.suggestedText));
-      const declared = new Set(raw.addedPlaceholders);
-      const same = inText.size === declared.size && [...inText].every((p) => declared.has(p));
-      if (!same) {
+      // Invented activity or impact, stated as fact (rubric §8, rule 5). Three or more terms the
+      // resume never uses, with no placeholder anywhere in the rewrite to say "only you know
+      // this" — the shape of both fabrications seen live. A rewrite that DOES ask for the figure
+      // ("improving win rate by [X%]") is kept: the candidate is asked a question they can see
+      // does not apply. Those terms are passed to the UI as claimsToCheck instead.
+      const unsupported = unsupportedClaimWords(raw.suggestedText, rawResumeText);
+      if (unsupported.length >= UNSUPPORTED_CLAIM_THRESHOLD && extractPlaceholders(raw.suggestedText).length === 0) {
         dropped.push({
           kind: 'finding',
-          reason: 'placeholder-mismatch',
-          detail: `${label}: placeholders in suggestedText [${[...inText].join(', ')}] do not match addedPlaceholders [${[...declared].join(', ')}].`,
+          reason: 'unsupported-claim',
+          detail: `${label}: suggestedText asserts ${unsupported.length} terms absent from the resume, with no placeholder.`,
         });
         continue;
       }
     }
 
-    surviving.push({ ...raw, originalText, id: makeFindingId({ ...raw, originalText }) });
+    // The placeholder list is DERIVED from the rewrite, not taken from the model. It used to be
+    // checked against the model's own declaration and the whole finding dropped on a mismatch —
+    // observed live on "[target role — e.g., data analyst / …]" vs a declared "[target role]":
+    // a real finding lost to bookkeeping. Deriving it makes the list exact by construction, which
+    // is what the UI's placeholder explanation needs.
+    const addedPlaceholders = raw.suggestedText ? [...new Set(extractPlaceholders(raw.suggestedText))] : [];
+    const claims = raw.suggestedText ? unsupportedClaimWords(raw.suggestedText, rawResumeText) : [];
+    const claimsToCheck = claims.length >= UNSUPPORTED_CLAIM_THRESHOLD ? claims : null;
+
+    const finding = { ...raw, originalText, addedPlaceholders, claimsToCheck };
+    surviving.push({ ...finding, id: makeFindingId(finding) });
   }
 
   /* -- caps: highest severity first, so a critical is never dropped for a polish -------- */

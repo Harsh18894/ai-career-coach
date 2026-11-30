@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { track } from '@/lib/analytics';
 import { FEEDBACK_ANSWERS, type FeedbackAnswer } from '@/lib/analytics-events';
+import { Button } from '@/components/ui/Button';
 
 /* =====================================================================================
  * The one-question prompt, shown once a session has produced something.
@@ -29,7 +30,7 @@ export function SessionFeedback({ path }: { path?: 'sample' | 'own_resume' | 'no
   if (answered) {
     return (
       <div
-        className="my-6 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm"
+        className="my-6 border-t border-border-soft pt-4 text-small text-ink-muted"
         role="status"
       >
         Thanks — that&rsquo;s genuinely useful.
@@ -45,23 +46,24 @@ export function SessionFeedback({ path }: { path?: 'sample' | 'own_resume' | 'no
   }
 
   return (
-    <div className="my-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <p id="session-feedback-q" className="text-sm font-semibold text-slate-800">
+    // A quiet line after the work, not a card competing with it.
+    <div className="my-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-soft pt-4">
+      <p id="session-feedback-q" className="text-small font-semibold text-ink">
         Was this useful?
       </p>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="session-feedback-q">
+      <div className="flex flex-wrap gap-2" role="group" aria-labelledby="session-feedback-q">
         {FEEDBACK_ANSWERS.map((answer) => (
-          <button
+          <Button
             key={answer}
-            type="button"
+            variant="secondary"
+            size="sm"
             onClick={() => {
               setAnswered(answer);
               track('session_feedback', { answer, ...(path ? { path } : {}) });
             }}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-indigo-400 hover:text-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             {LABELS[answer]}
-          </button>
+          </Button>
         ))}
       </div>
     </div>

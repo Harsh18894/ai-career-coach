@@ -1,6 +1,6 @@
 // Single source of truth for the Conservative/Realistic/Ambitious path-difficulty tiers —
 // used both by the roadmap-generation prompt (lib/ai/coach.ts) to inject exact week bounds, and
-// by the UI (PathCard/PathDeck/RoadmapView/RoadmapTitleCard) to render consistent badges.
+// by the UI (PathComparison, RoadmapTitleCard, the plan view) to show consistent timelines.
 // Bands are anchored at a standardized ~4-6 hours/week baseline so they're comparable across
 // candidates regardless of persona — see generatePaths'/generateRoadmap's prompt instructions
 // for why students/recent grads use the same bands despite having more weekly hours available.

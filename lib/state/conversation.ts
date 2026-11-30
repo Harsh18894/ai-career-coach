@@ -43,7 +43,7 @@ export type ConversationState = {
   roadmap: Roadmap | null; // execution roadmap for the chosen path
   roadmapVersion: number; // increments every time `roadmap` is (re)generated — keys/remounts the roadmap panel
   selectedPathIndex: number | null; // which path in currentPaths is selected/expanded in the accordion deck
-  roadmapPanelOpen: boolean; // mobile-only drawer open state; desktop split panel is always visible
+  roadmapPanelOpen: boolean; // no longer read: the roadmap drawer is gone. Kept so saved sessions still parse.
   understandingMessageCount: number; // user messages sent since entering UNDERSTANDING
   noUsefulInfoStreak: number; // consecutive UNDERSTANDING turns where analyzeSignals reported hasUsableInfo === false
   profileBuildStep: number; // index into the guided no-resume question sequence

@@ -54,7 +54,7 @@ export function RoadmapTimeline() {
                             : 'mt-[5px] h-4 w-4 bg-border-soft group-hover:bg-ink-muted'
                       }`}
                     />
-                    <span className="font-mono text-xs font-semibold tracking-widest text-ink-muted">
+                    <span className="text-xs font-semibold tabular-nums tracking-widest text-ink-muted">
                       {m.week.toUpperCase()}
                     </span>
                     <span
@@ -71,7 +71,7 @@ export function RoadmapTimeline() {
           </ol>
         </div>
 
-        <div className="mt-7 rounded-2xl border border-border-soft bg-surface p-6">
+        <div className="mt-7 rounded-sheet border border-border-soft bg-surface p-6">
           <MilestoneDetail milestone={open} />
         </div>
       </div>
@@ -95,13 +95,13 @@ export function RoadmapTimeline() {
                 aria-expanded={isOpen}
                 className="w-full py-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
               >
-                <span className="font-mono text-[11px] font-semibold tracking-widest text-ink-muted">
+                <span className="text-caption font-semibold tabular-nums tracking-widest text-ink-muted">
                   {m.week.toUpperCase()}
                 </span>
                 <span className="mt-0.5 block font-semibold text-ink">{m.phase}</span>
               </button>
               {isOpen && (
-                <div className="rise-in mb-3 rounded-xl border border-border-soft bg-surface p-4">
+                <div className="rise-in mb-3 rounded-sheet border border-border-soft bg-surface p-4">
                   <MilestoneDetail milestone={m} />
                 </div>
               )}
@@ -121,7 +121,7 @@ function MilestoneDetail({ milestone }: { milestone: (typeof SAMPLE_ROADMAP_MILE
       <ul className="mt-4 space-y-2">
         {milestone.items.map((item) => (
           <li key={item} className="flex gap-2.5 text-[15px] text-ink">
-            <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-hachi" />
+            <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-signal" />
             <span>{item}</span>
           </li>
         ))}

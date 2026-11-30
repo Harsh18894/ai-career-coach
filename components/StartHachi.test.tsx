@@ -39,8 +39,8 @@ beforeEach(() => {
   push.mockClear();
   localStorage.clear();
   sessionStorage.clear();
-  // The dialog only ever renders on "/" in these tests unless a case says otherwise.
-  window.history.replaceState({}, '', '/');
+  // The dialog renders on /explore (where it dispatches) unless a case says otherwise.
+  window.history.replaceState({}, '', '/explore');
 });
 
 afterEach(() => {
@@ -122,7 +122,35 @@ describe('StartHachi hand-off', () => {
 
     await user.click(screen.getByRole('button', { name: /answer a few questions instead/i }));
 
-    expect(push).toHaveBeenCalledWith('/?start=questions');
+    expect(push).toHaveBeenCalledWith('/explore?start=questions');
+  });
+
+  it('navigates from the landing page, which no longer hosts the session', async () => {
+    window.history.replaceState({}, '', '/');
+    const started = listenForStart();
+    const user = await openDialog();
+
+    await user.click(screen.getByRole('button', { name: new RegExp(SAMPLE_PROFILES[0].label) }));
+
+    expect(push).toHaveBeenCalledWith(`/explore?start=${SAMPLE_PROFILES[0].id}`);
+    expect(started).toEqual([]);
+  });
+
+  it('says a saved plan will be replaced, and offers it instead', async () => {
+    localStorage.setItem(
+      'hachi:session',
+      JSON.stringify({
+        stage: 'ROADMAP',
+        profile: { name: 'Sam' },
+        messages: [{ id: 'm', role: 'assistant', content: 'hi', createdAt: '' }],
+        chosenPath: { title: 'Platform Engineer' },
+        roadmap: { phases: [] },
+      })
+    );
+    await openDialog();
+
+    expect(screen.getByText(/already have a plan for/i)).toHaveTextContent('Platform Engineer');
+    expect(screen.getByRole('link', { name: /open your plan instead/i })).toHaveAttribute('href', '/you');
   });
 
   it('keeps Tab inside the dialog, in both directions', async () => {

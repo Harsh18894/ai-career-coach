@@ -12,20 +12,20 @@ export function SiteFooter() {
           <Wordmark className="text-sm" />
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
-            <Link href="/review" className="rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
+            <Link href="/review" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
               Resume review
             </Link>
-            <Link href="/about" className="rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
+            <Link href="/about" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
               How it works
             </Link>
-            <Link href="/privacy" className="rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
+            <Link href="/privacy" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
               Privacy
             </Link>
             <a
               href="https://github.com/Harsh18894/ai-career-coach"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+              className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               GitHub
             </a>
@@ -34,7 +34,7 @@ export function SiteFooter() {
           <p className="text-sm text-ink-muted">Built by Harsh</p>
         </div>
 
-        <p className="mt-6 text-xs text-ink-muted/80">© {new Date().getFullYear()} Hachi</p>
+        <p className="mt-6 text-xs text-ink-muted">© {new Date().getFullYear()} Hachi</p>
       </div>
     </footer>
   );

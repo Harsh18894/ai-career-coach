@@ -1,7 +1,8 @@
 'use client';
 
 import React, { memo } from 'react';
-import { User, ShieldAlert } from 'lucide-react';
+import HachiAvatar from './HachiAvatar';
+import { ShieldAlert } from 'lucide-react';
 import { ChatMessage } from '@/lib/state/conversation';
 
 interface MessageBubbleProps {
@@ -20,7 +21,7 @@ function formatMessageContent(text: string) {
 
     if (isList) {
       return (
-        <ul key={pIdx} className="list-disc pl-5 my-2 space-y-1 text-sm">
+        <ul key={pIdx} className="list-disc pl-5 my-2 space-y-1">
           {lines.map((line, lIdx) => {
             const cleanLine = line.trim().substring(2);
             return <li key={lIdx}>{renderInlineElements(cleanLine)}</li>;
@@ -30,7 +31,7 @@ function formatMessageContent(text: string) {
     }
 
     return (
-      <p key={pIdx} className="leading-relaxed mb-3 last:mb-0 text-sm md:text-base">
+      <p key={pIdx} className="mb-3 last:mb-0">
         {lines.map((line, lIdx) => (
           <span key={lIdx}>
             {renderInlineElements(line)}
@@ -48,7 +49,7 @@ function renderInlineElements(text: string) {
   return parts.map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={index} className="font-semibold text-ink">
+        <strong key={index} className="font-semibold">
           {part.slice(2, -2)}
         </strong>
       );
@@ -76,42 +77,32 @@ function MessageBubble({ message }: MessageBubbleProps) {
     );
   }
 
-  return (
-    <div
-      className={`flex items-start w-full gap-3 my-4 animate-fade-in ${isAssistant ? 'justify-start' : 'justify-end'
-        }`}
-    >
-      {/* Avatar */}
-      {isAssistant ? (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-hachi flex items-center justify-center text-white text-xs font-bold shadow-sm">
-          A
-        </div>
-      ) : (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-border-soft flex items-center justify-center text-ink-muted text-xs shadow-sm">
-          <User className="w-4 h-4" />
-        </div>
-      )}
+  // The time is kept, but as a hover title rather than a stamp under every message — it was
+  // the most repeated thing on the screen and the least read.
+  const time = new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-      {/* Bubble */}
-      <div
-        /* Assistant speaks on a white card; the person speaks in ink. Orange is deliberately
-           absent from both — it is reserved for Hachi's insights and actions, and a whole
-           conversation of orange bubbles would spend the accent that makes a recommendation
-           feel like a recommendation. */
-        className={`max-w-[80%] md:max-w-[70%] rounded-2xl px-4 py-3 shadow-sm border ${isAssistant
-          ? 'bg-white border-border-soft text-ink'
-          : 'bg-ink border-ink text-white font-medium'
-          }`}
-      >
-        <div className="prose prose-sm">
+  /* Who is speaking is carried by typeface as well as position, the same rule the plan and the
+   * review follow: Hachi in its own voice (serif, unboxed — it is the guide, not a widget), the
+   * person in the "your words" face (the same face their resume lines are quoted in). No
+   * bordered bubbles, no shadows: a conversation, not a support chat. */
+  if (isAssistant) {
+    return (
+      <div className="my-6 flex w-full items-start gap-3 animate-fade-in" title={time}>
+        <HachiAvatar />
+        <div className="min-w-0 max-w-[68ch] pt-1 font-voice text-[17px] leading-[1.6] text-ink">
+          {/* The avatar is decorative, so the speaker is said in words for screen readers. */}
+          <span className="sr-only">Hachi said: </span>
           {formatMessageContent(message.content)}
         </div>
+      </div>
+    );
+  }
 
-        {/* Timestamp */}
-        <span className={`block text-[10px] mt-1 text-right ${isAssistant ? 'text-ink-muted/70' : 'text-white/55'
-          }`}>
-          {new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-        </span>
+  return (
+    <div className="my-6 flex w-full justify-end animate-fade-in" title={time}>
+      <div className="max-w-[85%] rounded-sheet bg-evidence-tint px-4 py-2.5 font-yours text-[14.5px] leading-relaxed text-evidence sm:max-w-[70%]">
+        <span className="sr-only">You said: </span>
+        {formatMessageContent(message.content)}
       </div>
     </div>
   );

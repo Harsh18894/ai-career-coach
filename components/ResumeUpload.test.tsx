@@ -121,7 +121,7 @@ describe('ResumeUpload file selection', () => {
     // Dropped, not picked: the picker filters by `accept`, so a wrong file type can realistically
     // only arrive over the dropzone.
     const file = new File(['hello'], 'resume.txt', { type: 'text/plain' });
-    fireEvent.drop(screen.getByText(/drag & drop your resume pdf here/i), {
+    fireEvent.drop(screen.getByText(/drop your resume pdf here/i), {
       dataTransfer: { files: [file], types: ['Files'] },
     });
 

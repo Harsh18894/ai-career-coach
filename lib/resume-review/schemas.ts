@@ -140,6 +140,10 @@ export const FindingSchema = z.object({
   // Every bracketed placeholder introduced in suggestedText, e.g. "[X%]". The candidate fills
   // these in themselves — the tool never invents the number. Rubric §8.
   addedPlaceholders: z.array(z.string()),
+  // Set by post-validation, never by the model: terms the rewrite introduces that appear nowhere
+  // in the resume (e.g. "win rate", "sales cycle"), so the UI can ask the candidate to keep them
+  // only if they are true. Rubric §8, rule 5.
+  claimsToCheck: z.array(z.string()).nullish(),
 });
 export type Finding = z.infer<typeof FindingSchema>;
 
@@ -177,7 +181,12 @@ export const RequirementCoverageSchema = z.object({
   // Must be traceable to the job description text — enforced in post-validate.ts. The model is
   // not free to invent requirements the JD never stated.
   requirement: z.string(),
-  status: z.enum(['covered', 'partial', 'absent']),
+  // covered — the resume shows it. partial — shows some of it. absent — never mentions it.
+  // unclear — mentions something related but not enough to tell either way (a tool listed in
+  // skills, against a requirement for production experience with it). "Absent" from a resume is
+  // not the same as lacking the skill, and the UI says so; "unclear" is for when even absence
+  // is not the honest reading.
+  status: z.enum(['covered', 'partial', 'absent', 'unclear']),
   evidenceInResume: z.string().nullish(),
   howToAddress: z.string(),
 });
@@ -204,7 +213,7 @@ export type NarrativeAssessment = z.infer<typeof NarrativeAssessmentSchema>;
 export const ReviewModelOutputSchema = z.object({
   overallRead: z.string(),
   dimensionNotes: z.array(DimensionNoteSchema),
-  findings: z.array(FindingSchema.omit({ id: true })),
+  findings: z.array(FindingSchema.omit({ id: true, claimsToCheck: true })),
   projectSuggestions: z.array(ProjectSuggestionSchema).nullish(),
   internshipGuidance: InternshipGuidanceSchema.nullish(),
   narrativeAssessment: NarrativeAssessmentSchema.nullish(),

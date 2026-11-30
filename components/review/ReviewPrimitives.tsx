@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, ThumbsDown, ThumbsUp } from 'lucide-react';
 import type { Severity } from '@/lib/resume-review/schemas';
+import { StatusGlyph, type StatusKind } from '@/components/ui/StatusGlyph';
 
 /* =====================================================================================
  * Small shared pieces of the review UI.
@@ -24,7 +25,7 @@ export function PlaceholderText({ text }: { text: string }) {
         /^\[[^\]]*\]$/.test(part) ? (
           <mark
             key={index}
-            className="mx-0.5 rounded-sm bg-amber-100 px-1 py-0.5 font-semibold text-amber-900 ring-1 ring-amber-300 ring-inset"
+            className="mx-0.5 rounded-chip bg-state-caution-tint px-1 py-0.5 font-semibold text-state-caution ring-1 ring-state-caution/40 ring-inset"
           >
             {part}
           </mark>
@@ -40,9 +41,12 @@ export function PlaceholderText({ text }: { text: string }) {
  * only in the README — a user who never reads the docs still needs to understand it. */
 export function PlaceholderNote() {
   return (
-    <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-900">
-      <p className="font-semibold">Why some rewrites contain blanks like <span className="rounded-sm bg-amber-100 px-1 ring-1 ring-amber-300 ring-inset">[X%]</span></p>
-      <p className="mt-1.5 leading-relaxed">
+    <div className="border-l-2 border-state-caution py-1 pl-4 text-small text-ink">
+      <p className="font-semibold">
+        Why some rewrites contain blanks like{' '}
+        <span className="rounded-chip bg-state-caution-tint px-1 text-state-caution ring-1 ring-state-caution/40 ring-inset">[X%]</span>
+      </p>
+      <p className="mt-1.5 leading-relaxed text-ink-muted">
         Only you know your real numbers. This tool will not invent one for you — a metric you cannot
         defend in an interview is worse than no metric at all. Fill each blank in with the figure you
         can actually stand behind, and delete the bracket if you genuinely do not have one.
@@ -51,52 +55,43 @@ export function PlaceholderNote() {
   );
 }
 
-/* ---- severity ---------------------------------------------------------------------------- */
+/* ---- severity and coverage --------------------------------------------------------------
+ * Both are a shape, a word and a colour (StatusGlyph) — never colour alone.
+ *
+ * Severity says what to DO, not how bad it is. "Critical" on a student's missing metric read as
+ * a verdict on the person; "Fix first" says the same thing as an instruction.
+ * ------------------------------------------------------------------------------------------ */
 
-const SEVERITY_STYLES: Record<Severity, string> = {
-  critical: 'bg-rose-50 text-rose-800 border-rose-300',
-  improvement: 'bg-amber-50 text-amber-900 border-amber-300',
-  polish: 'bg-paper text-ink border-border-soft',
+const SEVERITY: Record<Severity, { kind: StatusKind; label: string }> = {
+  critical: { kind: 'alert', label: 'Fix first' },
+  improvement: { kind: 'partial', label: 'Worth doing' },
+  polish: { kind: 'empty', label: 'Polish' },
 };
 
-const SEVERITY_LABELS: Record<Severity, string> = {
-  critical: 'Critical',
-  improvement: 'Improvement',
-  polish: 'Polish',
-};
-
-/** Text label always present — severity is never communicated by colour alone. */
-export function SeverityChip({ severity }: { severity: Severity }) {
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${SEVERITY_STYLES[severity]}`}
-    >
-      {SEVERITY_LABELS[severity]}
-    </span>
-  );
+export function severityLabel(severity: Severity): string {
+  return SEVERITY[severity].label;
 }
 
-const COVERAGE_STYLES: Record<string, string> = {
-  covered: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-  partial: 'bg-amber-50 text-amber-900 border-amber-300',
-  absent: 'bg-rose-50 text-rose-800 border-rose-300',
+export function SeverityChip({ severity }: { severity: Severity }) {
+  const { kind, label } = SEVERITY[severity];
+  return <StatusGlyph kind={kind} label={label} />;
+}
+
+/**
+ * What the resume shows against one requirement. "Not on your resume" rather than "missing":
+ * the resume not mentioning something is not the candidate lacking it, and the wording must not
+ * turn one into the other. "Can't tell" is for when even absence is not the honest reading.
+ */
+const COVERAGE: Record<string, { kind: StatusKind; label: string }> = {
+  covered: { kind: 'full', label: 'Shown' },
+  partial: { kind: 'partial', label: 'Partly shown' },
+  absent: { kind: 'empty', label: 'Not on your resume' },
+  unclear: { kind: 'unknown', label: 'Can’t tell from your resume' },
 };
 
-const COVERAGE_LABELS: Record<string, string> = {
-  covered: 'Covered',
-  partial: 'Partly covered',
-  absent: 'Not addressed',
-};
-
-/** Same rule as severity: the word carries the meaning, the colour only reinforces it. */
 export function CoverageChip({ status }: { status: string }) {
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase ${COVERAGE_STYLES[status] ?? COVERAGE_STYLES.absent}`}
-    >
-      {COVERAGE_LABELS[status] ?? status}
-    </span>
-  );
+  const { kind, label } = COVERAGE[status] ?? COVERAGE.absent;
+  return <StatusGlyph kind={kind} label={label} className="shrink-0" />;
 }
 
 /* ---- copy ------------------------------------------------------------------------------- */
@@ -118,10 +113,10 @@ export function CopyButton({ text, label = 'Copy rewrite' }: { text: string; lab
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-border-soft bg-white px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:border-hachi/30 hover:text-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-border-control bg-surface px-2.5 text-caption font-semibold text-ink transition-colors hover:bg-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
       aria-label={label}
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check aria-hidden="true" className="h-3.5 w-3.5 text-state-good" /> : <Copy aria-hidden="true" className="h-3.5 w-3.5" />}
       {copied ? 'Copied' : 'Copy'}
     </button>
   );
@@ -144,12 +139,12 @@ export function FeedbackButtons({ onVote }: { onVote: (verdict: 'up' | 'down') =
 
   return (
     <span className="inline-flex items-center gap-1">
-      <span className="mr-1 text-xs text-ink-muted/70">Useful?</span>
+      <span className="mr-1 text-caption text-ink-muted">Useful?</span>
       <button
         type="button"
         onClick={() => vote('up')}
         aria-label="This finding was useful"
-        className="rounded-md p-1 text-ink-muted/70 transition-colors hover:bg-emerald-50 hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-state-good-tint hover:text-state-good focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
       >
         <ThumbsUp className="h-3.5 w-3.5" />
       </button>
@@ -157,7 +152,7 @@ export function FeedbackButtons({ onVote }: { onVote: (verdict: 'up' | 'down') =
         type="button"
         onClick={() => vote('down')}
         aria-label="This finding was not useful"
-        className="rounded-md p-1 text-ink-muted/70 transition-colors hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-control text-ink-muted transition-colors hover:bg-state-critical-tint hover:text-state-critical focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
       >
         <ThumbsDown className="h-3.5 w-3.5" />
       </button>

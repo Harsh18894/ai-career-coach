@@ -8,6 +8,7 @@ import { SAMPLE_PROFILES } from '@/lib/samples';
 import { readStashedResumeText } from '@/lib/resume-stash';
 import { setPendingIntake } from '@/lib/pending-intake';
 import { isSampleSession } from '@/lib/session';
+import { readSession, sessionStatus } from '@/lib/session-store';
 import { track } from '@/lib/analytics';
 
 /**
@@ -22,7 +23,7 @@ function readOwnResumeText(): string | null {
   return readStashedResumeText();
 }
 
-/** Fired when the chooser starts a session on a page that is already "/". */
+/** Fired when the chooser starts a session on a page that is already /explore. */
 export const START_EVENT = 'hachi:start';
 
 /**
@@ -113,6 +114,11 @@ function StartDialog({ onClose }: { onClose: () => void }) {
    * click), so there is no server render for a sessionStorage read to disagree with — and this
    * avoids a state update inside an effect body. */
   const [hasOwnResume] = useState(() => Boolean(readOwnResumeText()));
+  /** A saved plan that starting again would replace. Said before it happens, not after. */
+  const [existingPlan] = useState(() => {
+    const session = readSession();
+    return sessionStatus(session) === 'plan' ? session!.chosenPath!.title : null;
+  });
 
   useEffect(() => {
     panelRef.current?.focus();
@@ -173,15 +179,15 @@ function StartDialog({ onClose }: { onClose: () => void }) {
    */
   const start = useCallback(
     (detail: StartDetail = {}) => {
-      // "/" is the product as well as the landing page. Pushing `/?start=…` while already on
-      // "/" changes the URL without remounting anything, so the mount-only effect that reads
-      // the param never ran and the button appeared dead. On the home page the dialog dispatches
-      // an event the experience is listening for; anywhere else a real navigation happens and
-      // the mount effect picks it up.
-      if (window.location.pathname === '/') {
+      // The session lives at /explore. Pushing `/explore?start=…` while already there changes
+      // the URL without remounting anything, so the mount-only effect that reads the param would
+      // never run and the button would appear dead — so there, the dialog dispatches an event the
+      // session is listening for. From anywhere else a real navigation happens and the mount
+      // effect picks the intent up.
+      if (window.location.pathname === '/explore') {
         window.dispatchEvent(new CustomEvent<StartDetail>(START_EVENT, { detail }));
       } else {
-        router.push(`/?start=${detail.sampleId ?? detail.mode ?? 'own'}`);
+        router.push(`/explore?start=${detail.sampleId ?? detail.mode ?? 'own'}`);
       }
       onClose();
     },
@@ -238,14 +244,14 @@ function StartDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="rise-in relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border-soft bg-paper p-6 shadow-xl focus:outline-none sm:rounded-2xl sm:p-8"
+        className="rise-in relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-sheet border border-border-soft bg-paper p-6 shadow-overlay focus:outline-none sm:rounded-sheet sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="text-[22px] font-semibold tracking-[-0.02em] text-ink sm:text-[26px]">
+            <h2 id={titleId} className="text-title-3 font-semibold tracking-[-0.02em] text-ink sm:text-title-2">
               Which resume should Hachi use?
             </h2>
-            <p className="mt-1.5 text-[15px] text-ink-muted">
+            <p className="mt-1.5 text-body text-ink-muted">
               It&rsquo;ll ask a few questions about where you want to go, then show you three
               directions and a week-by-week plan for the one you pick.
             </p>
@@ -253,12 +259,24 @@ function StartDialog({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 -mt-1 rounded-lg p-2 text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+            className="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-control text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
           >
             <span className="sr-only">Close</span>
             <span aria-hidden="true" className="block text-lg leading-none">×</span>
           </button>
         </div>
+
+        {/* Starting again replaces the saved plan. Said here, where the choice is made, with the
+            way back right beside it — not discovered afterwards. */}
+        {existingPlan && (
+          <p className="mt-5 rounded-control border border-border-control bg-surface px-4 py-3 text-small text-ink">
+            You already have a plan for <strong className="font-semibold">{existingPlan}</strong>. Starting
+            again replaces it.{' '}
+            <Link href="/you" onClick={onClose} className="font-semibold text-hachi underline underline-offset-2">
+              Open your plan instead
+            </Link>
+          </p>
+        )}
 
         <div className="mt-6">
           <div className="space-y-2">
@@ -277,13 +295,13 @@ function StartDialog({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onOwnResume}
-              className="flex w-full items-baseline justify-between gap-4 rounded-xl border border-hachi/35 bg-hachi/6 p-4 text-left transition-colors hover:border-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+              className="flex w-full items-baseline justify-between gap-4 rounded-control border border-hachi/40 bg-surface p-4 text-left transition-colors hover:border-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               <span>
                 <span className="block font-semibold text-ink">
                   {hasOwnResume ? 'Use the resume you already gave me' : 'Upload my resume'}
                 </span>
-                <span className="mt-0.5 block text-[14px] text-ink-muted">
+                <span className="mt-0.5 block text-small text-ink-muted">
                   {hasOwnResume
                     ? 'Already in this browser — nothing to upload again.'
                     : 'Pick a PDF and Hachi starts reading it right away.'}
@@ -296,17 +314,17 @@ function StartDialog({ onClose }: { onClose: () => void }) {
                 resume is a Google Doc, a LinkedIn profile, or nowhere at all still has a career
                 to talk about. It starts the conversation directly: Hachi asks for what it needs
                 rather than sending them to a page of upload options they already declined. */}
-            <p className="pt-1 text-[13px] text-ink-muted">
+            <p className="pt-1 text-small text-ink-muted">
               <button
                 type="button"
                 onClick={onAnswerQuestions}
-                className="rounded font-medium text-ink underline decoration-border-soft underline-offset-2 transition-colors hover:decoration-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+                className="inline-flex min-h-10 items-center rounded-control font-medium text-ink underline decoration-border-control underline-offset-4 transition-colors hover:decoration-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
               >
                 No PDF? Answer a few questions instead
               </button>
             </p>
 
-            <p className="pt-3 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <p className="pt-3 text-caption font-semibold uppercase tracking-wider text-ink-muted">
               Or try it on a sample
             </p>
 
@@ -315,20 +333,20 @@ function StartDialog({ onClose }: { onClose: () => void }) {
                 key={sample.id}
                 type="button"
                 onClick={() => start({ sampleId: sample.id })}
-                className="flex w-full items-baseline justify-between gap-4 rounded-xl border border-border-soft bg-surface p-4 text-left transition-colors hover:border-ink/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+                className="flex w-full items-baseline justify-between gap-4 rounded-control border border-border-soft bg-surface p-4 text-left transition-colors hover:border-border-control focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
               >
                 <span>
                   <span className="block font-semibold text-ink">{sample.label}</span>
-                  <span className="mt-0.5 block text-[14px] text-ink-muted">{sample.blurb}</span>
+                  <span className="mt-0.5 block text-small text-ink-muted">{sample.blurb}</span>
                 </span>
                 <span aria-hidden="true" className="text-ink-muted">→</span>
               </button>
             ))}
           </div>
 
-          <p className="mt-5 text-[13px] text-ink-muted">
+          <p className="mt-5 text-small text-ink-muted">
             Just want feedback on your resume instead?{' '}
-            <Link href="/review" onClick={onClose} className="font-semibold text-ink underline decoration-border-soft underline-offset-2 hover:decoration-hachi">
+            <Link href="/review" onClick={onClose} className="font-semibold text-ink underline decoration-border-control underline-offset-2 hover:decoration-hachi">
               Review my resume
             </Link>
           </p>

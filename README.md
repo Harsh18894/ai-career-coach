@@ -24,14 +24,30 @@ Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Hachi
 
 ---
 
-## 🚪 Getting in: one page, no dead ends
+## 🚪 Getting in, and coming back
 
-The landing page and the product are the **same route**. There is no `/coach`. It never earned
-its own URL — it was the same session the landing page was selling, one navigation away, and the
-split meant anyone who started a session lost the page explaining what was about to happen.
-`app/page.tsx` stays a server component and passes the server-rendered marketing sections into
-`components/HomeExperience.tsx` as a prop, so the fold still arrives in the initial HTML and the
-LCP budget survives; only the swap between "landing" and "session" is client-side.
+| Address    | What it is                                                                     |
+|------------|--------------------------------------------------------------------------------|
+| `/`        | The landing page, and only that. A saved session shows as a bar pinned to the bottom of the screen, so it never shifts the fold. |
+| `/explore` | The conversation: intake, questions, the three paths.                          |
+| `/plan`    | The plan for the path you chose.                                               |
+| `/you`     | Your home when you come back: this week's items first, then your direction, saved resume reviews and job matches. |
+| `/review`  | Resume review, on its own or against a job. `?saved=<id>` reopens a past one.  |
+
+**Why the landing page stopped being the product.** It used to be: starting a session swapped
+the marketing sections out for the conversation, in place. That was right for a first visit and
+wrong for a return one — someone coming back to a plan had to get past a pitch to reach it.
+`/explore` and `/plan` render one session component (`components/SessionExperience.tsx`), so moving
+between the conversation and the plan never remounts it or drops a request in flight; the address
+is kept truthful with `history.pushState`, which the App Router integrates with, so Back works.
+Old links still land: `/coach` and `/?start=…` redirect to `/explore` (see `next.config.ts`).
+
+The header's action follows what this browser holds: **Your plan** when there is one,
+**Continue** mid-conversation, **Try Hachi** otherwise. Starting again over a saved plan is still
+possible, from the chooser — which names the plan it would replace.
+
+Everything is kept in this browser only (there are no accounts): the session, which plan items
+you have ticked, and your last few reviews. `/you` deletes all of it on request.
 
 **"Try Hachi" is a chooser, not a link.** Every CTA used to be a silent deep link that dropped
 you into a running conversation with a stranger's resume already loaded. The dialog now answers
@@ -80,6 +96,22 @@ trusted to the prompt: every rewrite is checked in code before it is returned, a
 not present in the candidate's own words and not inside a blank causes the whole finding to be
 discarded and logged. An eval enforces the same rule on real output at every build, and fails
 the build if a fabrication is introduced deliberately.
+
+**…or invent the work itself.** Numbers were not the only fabrication: a live review turned "Sat
+in on sprint planning" into "…contributing to task estimation and prioritisation discussions",
+with no number in sight. Rewrites may sharpen the verb and restructure, but not describe work the
+resume never mentions; when a line has no outcome, the rewrite asks for one with a blank naming
+the *kind* of result. In code: a rewrite that states three or more terms the resume never uses,
+with no blank, is dropped; one that asks about such terms with a blank is kept and the terms are
+named in the UI — "check before you use this". Every rewrite is shown as a diff of the
+candidate's own line, so what Hachi added is visible before anything is copied.
+
+**A workspace, not a report.** Line edits are grouped by kind ("Lines that don't show an
+outcome · 6"), said as what to do (*Fix first / Worth doing / Polish*), with a map of the review
+that stays beside you on wide screens. Against a job, each requirement is *Shown*, *Partly
+shown*, *Not on your resume* — never "missing", since absent from a resume is not the same as
+lacking the skill — or *Can't tell from your resume*, followed by the few changes worth making
+before applying.
 
 **Links are chosen, not generated.** Student reviews suggest where to look for internships from
 a hardcoded, region-filtered registry; the model picks by id and the URL is looked up in code, so
@@ -177,12 +209,17 @@ percentiles, and the timeout budgets are sized against them.
 
 ```
 app/
-  page.tsx                 server shell; renders the landing sections into HomeExperience
-  about/ privacy/ review/  the three other surfaces
+  page.tsx                 the landing page (server-rendered)
+  explore/ plan/           the session, on its two faces
+  you/                     the returning person's home
+  about/ privacy/ review/  the other surfaces
   api/                     coach, parse-resume, generate-opener, resume-review,
                            job-description, events, journey, review-feedback
 components/
-  HomeExperience.tsx       landing ⇄ session swap; owns intake state and errors
+  SessionExperience.tsx    /explore and /plan; owns intake state and errors
+  home/                    /you, and the landing page's "continue" bar
+  ui/                      shared components: Button, fields, Disclosure, StatusGlyph,
+                           EvidenceQuote, Diff
   StartHachi.tsx           the "Try Hachi" chooser dialog (file picker lives here)
   ResumeUpload.tsx         the intake screen: dropzone, paste box, sample picker
   ChatWindow.tsx           the conversation
@@ -190,6 +227,9 @@ components/
 lib/
   intake.ts                one parse-resume → generate-opener pipeline, all surfaces
   pending-intake.ts        carries a picked File across one client navigation
+  session-store.ts         read-only view of the saved session, for pages that aren't it
+  plan-progress.ts         ticked plan items, per plan version
+  review-history.ts        the last few reviews, kept in this browser
   protected-routes.ts      the cost surface BotId guards; shared by client and test
   ai/                      coach.ts, schemas, output-limits, resilience
   resume-review/           the second surface's pipeline, schemas, persona, registry
@@ -325,7 +365,9 @@ injection resistance) need live calls and are skipped there.
    the chooser, or the link under the upload box):
    - Pick a sample profile again if you would rather not upload anything; if you already
      supplied a resume to the coach, it carries over.
-   - Check the detected experience level at the top, and the reasoning behind it. Override it to
+   - Check the detected experience level at the top, and the reasoning behind it. When the call
+     is close, the review pauses after step 1 and asks you to confirm the level before it runs —
+     the expensive half never runs at a bar you had no chance to correct. Override it to
      `Student` and watch the whole review re-run at a different bar — project suggestions and
      internship platforms appear, and the tone of what counts as serious changes.
    - Look for a rewrite containing a blank like `[X%]`. That is the tool refusing to invent a

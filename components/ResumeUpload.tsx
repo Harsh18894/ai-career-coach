@@ -7,6 +7,7 @@ import { offersPasteFallback, type ClientError } from '@/lib/errors';
 import { SAMPLE_PROFILES, type SampleProfile } from '@/lib/samples';
 import { LIMITS, formatBytes } from '@/lib/limits';
 import { validateResumeFile } from '@/lib/intake';
+import { Button } from '@/components/ui/Button';
 
 /**
  * The intake screen: a dropzone, a paste box, and the two ways out of both.
@@ -121,25 +122,25 @@ export default function ResumeUpload({
   const pasteVisible =
     showTextFallback || (intakeError ? offersPasteFallback(intakeError.code) : false);
 
+  // One treatment for every secondary way in: plain, underlined, a full-size target.
+  const altClass =
+    'inline-flex min-h-10 items-center gap-1.5 rounded-control text-left text-small font-semibold text-ink underline decoration-border-control underline-offset-4 transition-colors hover:decoration-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi';
+
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <div className="text-center mb-10">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
-          <span className="text-ink">Find your </span>
-          <span className="bg-hachi bg-clip-text text-transparent">
-            next career move
-          </span>
-        </h1>
-        <p className="mt-4 text-lg text-ink-muted max-w-xl mx-auto leading-relaxed">
-          Upload your resume, have a brief conversation with Hachi, a sharp career mentor, and unlock your <strong>personalized career paths.</strong>
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-2xl">
+      {/* Says what happens, in the same words as the chooser the header opens — this is the
+          same decision, reached by address instead of by button. It used to be a second hero:
+          "unlock your personalized career paths", in a gradient. */}
+      <h1 className="text-title-1 font-semibold tracking-[-0.025em] text-ink">Start with your resume</h1>
+      <p className="mt-2 max-w-xl text-lead leading-relaxed text-ink-muted">
+        Hachi reads it, asks a few questions about where you want to go, then shows you three
+        directions and a week-by-week plan for the one you pick.
+      </p>
 
       <div
-        className={`relative overflow-hidden rounded-2xl border-2 border-dashed p-10 text-center transition-colors duration-200 ${dragActive
-          ? 'border-hachi/30 '
-          : 'border-border-soft bg-paper'
-          }`}
+        className={`mt-8 flex flex-col gap-4 rounded-sheet border border-dashed p-6 transition-colors duration-[var(--duration-press)] sm:flex-row sm:items-center sm:justify-between sm:p-8 ${
+          dragActive ? 'border-hachi bg-surface' : 'border-border-control bg-surface'
+        }`}
         onDragEnter={handleDrag}
         onDragOver={handleDrag}
         onDragLeave={handleDrag}
@@ -153,165 +154,138 @@ export default function ResumeUpload({
           onChange={handleChange}
           aria-label="Upload resume PDF"
         />
-
-        <div className="flex flex-col items-center justify-center py-6">
-          <div className="p-3.5 rounded-full bg-hachi text-white shadow-sm mb-4 transition-transform duration-150 hover:scale-105">
-            <Upload className="w-7 h-7" />
+        <div className="flex items-start gap-3">
+          <Upload aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-ink-muted" />
+          <div>
+            <p className="text-body font-semibold text-ink">Drop your resume PDF here</p>
+            <p className="mt-0.5 text-small text-ink-muted">PDF, up to {formatBytes(LIMITS.maxUploadBytes)}</p>
           </div>
-
-          <p className="text-lg font-semibold text-ink mb-1">
-            Drag &amp; drop your resume PDF here
-          </p>
-          <p className="text-sm text-ink-muted mb-6">
-            {`Only PDF formats up to ${formatBytes(LIMITS.maxUploadBytes)} are accepted`}
-          </p>
-
-          <button
-            type="button"
-            onClick={onButtonClick}
-            className="px-6 py-2.5 bg-hachi text-white rounded-xl font-semibold shadow-sm hover:opacity-90 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 transition-all duration-150"
-          >
-            Select file
-          </button>
         </div>
+        <Button onClick={onButtonClick} className="shrink-0 self-start sm:self-auto">
+          Choose a PDF
+        </Button>
       </div>
 
-      <>
-          <div className="mt-5 text-center">
-            <button
-              type="button"
-              onClick={() => setShowSamplePicker((prev) => !prev)}
-              aria-expanded={showSamplePicker}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border-soft bg-white text-sm font-semibold text-ink hover:border-hachi/30 hover:text-hachi hover:bg-hachi/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi transition-colors"
-            >
-              <FlaskConical className="w-4 h-4" />
-              Try with a sample resume
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showSamplePicker ? 'rotate-180' : ''}`} />
-            </button>
-            <p className="mt-2 text-xs text-ink-muted">
-              Prefer not to upload anything? Start from one of three fictional profiles.
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={() => setShowSamplePicker((prev) => !prev)}
+          aria-expanded={showSamplePicker}
+          className={altClass}
+        >
+          <FlaskConical aria-hidden="true" className="h-4 w-4" />
+          Try with a sample resume
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 transition-transform duration-[var(--duration-disclose)] motion-reduce:transition-none ${showSamplePicker ? 'rotate-180' : ''}`}
+          />
+        </button>
+        <p className="text-small text-ink-muted">Prefer not to upload anything? Start from one of three fictional profiles.</p>
+
+        {showSamplePicker && (
+          <div className="mt-3 animate-fade-in">
+            <ul className="grid gap-2">
+              {SAMPLE_PROFILES.map((sample) => (
+                <li key={sample.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleUseSample(sample)}
+                    className="flex w-full items-baseline justify-between gap-4 rounded-control border border-border-soft bg-surface px-4 py-3 text-left transition-colors hover:border-border-control focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+                  >
+                    <span>
+                      <span className="block text-small font-semibold text-ink">{sample.label}</span>
+                      <span className="mt-0.5 block text-small text-ink-muted">{sample.blurb}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-ink-muted">→</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-caption text-ink-muted">
+              These profiles are invented for the demo — they are not real people.
             </p>
           </div>
+        )}
+      </div>
 
-          {showSamplePicker && (
-            <div className="mt-3 grid gap-2 animate-fade-in">
-              {SAMPLE_PROFILES.map((sample) => (
-                <button
-                  key={sample.id}
-                  type="button"
-                  onClick={() => handleUseSample(sample)}
-                  className="text-left p-4 rounded-xl border border-border-soft bg-white hover:border-hachi/30 hover:bg-hachi/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi transition-colors"
-                >
-                  <span className="block text-sm font-semibold text-ink">{sample.label}</span>
-                  <span className="block mt-0.5 text-xs text-ink-muted">{sample.blurb}</span>
-                </button>
-              ))}
-              <p className="text-xs text-ink-muted/70 text-center mt-1">
-                These profiles are invented for the demo — they are not real people.
-              </p>
-            </div>
-          )}
+      {/* Every other way in, as one quiet list rather than four centred sentences. The paste box
+          is always reachable, not only after a parse failure: offersPasteFallback is false for a
+          network or rate-limit error, which used to hide the one workaround when it was needed. */}
+      <ul className="mt-6 grid gap-0.5 border-t border-border-soft pt-4">
+        <li>
+          <button type="button" onClick={() => setShowTextFallback(true)} className={altClass}>
+            Paste your resume text instead
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={onStartWithoutResume} className={altClass}>
+            No resume? Build your profile in chat instead
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            onClick={() => setShowLinkedinHelp((prev) => !prev)}
+            aria-expanded={showLinkedinHelp}
+            className={altClass}
+          >
+            <Link2 aria-hidden="true" className="h-3.5 w-3.5" />
+            Use your LinkedIn profile
+            <ChevronDown
+              aria-hidden="true"
+              className={`h-3.5 w-3.5 transition-transform duration-[var(--duration-disclose)] motion-reduce:transition-none ${showLinkedinHelp ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </li>
+        <li>
+          <Link href="/review" className={altClass}>
+            Just want your resume checked? Get a line-by-line review
+          </Link>
+        </li>
+      </ul>
 
-          <p className="mt-4 text-center text-sm text-ink-muted">
-            Just want your resume checked?{' '}
-            <Link
-              href="/review"
-              className="font-semibold text-hachi underline-offset-2 hover:text-hachi hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
-            >
-              Get a line-by-line review instead
-            </Link>
-          </p>
+      {showLinkedinHelp && (
+        <div className="mt-3 animate-fade-in rounded-sheet border border-border-soft bg-surface p-5 text-small text-ink-muted">
+          <p className="mb-2 font-semibold text-ink">LinkedIn can save your profile as a PDF, which works here:</p>
+          <ol className="list-decimal space-y-1.5 pl-5">
+            <li>
+              <span className="font-medium text-ink">Log in</span> to LinkedIn on a desktop browser.
+            </li>
+            <li>
+              Click the <span className="font-medium text-ink">Me</span> icon at the top and select <span className="font-medium text-ink">View Profile</span>.
+            </li>
+            <li>
+              Click <span className="font-medium text-ink">More</span> (or <span className="font-medium text-ink">Resources</span>) below your photo and headline.
+            </li>
+            <li>
+              Select <span className="font-medium text-ink">Save to PDF</span>.
+            </li>
+            <li>Choose the downloaded PDF above.</li>
+          </ol>
+        </div>
+      )}
 
-          {/* Always available, not only after a parse failure. `offersPasteFallback` is false
-              for a network or rate-limit error, which used to leave the one workaround
-              unreachable at exactly the moment it was needed. */}
-          <p className="mt-2 text-center text-sm text-ink-muted">
-            No PDF handy?{' '}
-            <button
-              type="button"
-              onClick={() => setShowTextFallback(true)}
-              className="font-semibold text-hachi underline-offset-2 hover:text-hachi hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
-            >
-              Paste your resume text instead
-            </button>
-          </p>
-
-          <p className="mt-2 text-center text-sm text-ink-muted">
-            Don&apos;t have a resume ready?{' '}
-            <button
-              type="button"
-              onClick={onStartWithoutResume}
-              className="font-semibold text-hachi underline-offset-2 hover:text-hachi hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
-            >
-              Build your profile in chat instead
-            </button>
-          </p>
-
-          <p className="mt-2 text-center text-sm text-ink-muted">
-            <button
-              type="button"
-              onClick={() => setShowLinkedinHelp((prev) => !prev)}
-              aria-expanded={showLinkedinHelp}
-              className="inline-flex items-center gap-1.5 font-semibold text-hachi underline-offset-2 hover:text-hachi hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
-            >
-              <Link2 className="w-3.5 h-3.5" />
-              Or share your LinkedIn profile
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showLinkedinHelp ? 'rotate-180' : ''}`} />
-            </button>
-          </p>
-
-          {/* Placed at the point of decision rather than only in the footer: the question
-              "where does my resume go" occurs to people as they are about to hand it over. */}
-          <p className="mt-4 text-center text-xs text-ink-muted/70">
-            <Link
-              href="/privacy"
-              className="underline-offset-2 hover:text-ink-muted hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi rounded"
-            >
-              What happens to your resume
-            </Link>
-          </p>
-
-          {showLinkedinHelp && (
-            <div className="mt-3 p-5 bg-paper border border-border-soft rounded-xl text-sm text-ink-muted animate-fade-in">
-              <p className="font-semibold text-ink mb-2">
-                Follow the below steps to download your LinkedIn profile as a PDF and upload it here:
-              </p>
-              <ol className="list-decimal pl-5 space-y-1.5">
-                <li>
-                  <span className="font-medium text-ink">Log in</span> to your LinkedIn account on a desktop browser.
-                </li>
-                <li>
-                  Click the <span className="font-medium text-ink">Me</span> icon at the top of the page and select <span className="font-medium text-ink">View Profile</span>.
-                </li>
-                <li>
-                  Click the <span className="font-medium text-ink">More</span> or <span className="font-medium text-ink">Resources</span> button located below your profile picture and headline.
-                </li>
-                <li>
-                  Select <span className="font-medium text-ink">Save to PDF</span> from the dropdown menu.
-                </li>
-                <li>
-                  Wait a few moments for the download to complete into your default downloads folder.
-                </li>
-                <li>
-                  Upload the downloaded PDF above to start your career analysis.
-                </li>
-              </ol>
-            </div>
-          )}
-      </>
+      {/* Placed at the point of decision rather than only in the footer: the question
+          "where does my resume go" occurs to people as they are about to hand it over. */}
+      <p className="mt-4 text-caption text-ink-muted">
+        <Link
+          href="/privacy"
+          className="inline-flex min-h-6 items-center rounded underline underline-offset-2 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+        >
+          What happens to your resume
+        </Link>
+      </p>
 
       {shownError && (
-        <div role="alert" className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-red-700">
-          <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
-          <div className="flex-1 text-sm">
-            <p>{shownError.message}</p>
-          </div>
+        <div role="alert" className="mt-4 flex items-start gap-3 rounded-control border border-state-critical/40 bg-state-critical-tint p-4 text-state-critical">
+          <AlertCircle aria-hidden="true" className="mt-0.5 h-5 w-5 flex-shrink-0" />
+          <p className="flex-1 text-small">{shownError.message}</p>
         </div>
       )}
 
       {pasteVisible && (
-        <form onSubmit={handleManualSubmit} className="mt-6 p-6 bg-white border border-border-soft rounded-2xl shadow-sm">
-          <label htmlFor="manual-resume-text" className="block text-sm font-semibold text-ink mb-2">
+        <form onSubmit={handleManualSubmit} className="mt-6 rounded-sheet border border-border-soft bg-surface p-5 sm:p-6">
+          <label htmlFor="manual-resume-text" className="mb-2 block text-small font-semibold text-ink">
             Paste your resume contents, professional experience, and career history here:
           </label>
           <textarea
@@ -320,20 +294,16 @@ export default function ResumeUpload({
             onChange={(e) => setManualText(e.target.value)}
             maxLength={LIMITS.maxResumeChars}
             rows={6}
-            placeholder="Paste your titles, duties, skills, and dates of employment here..."
-            className="w-full p-4 rounded-xl border border-border-soft bg-white text-ink focus:ring-2 focus:ring-hachi focus:border-transparent outline-none transition"
+            placeholder="Titles, what you did, skills, and dates…"
+            className="block w-full rounded-control border border-border-control bg-surface p-4 font-yours text-[14px] leading-relaxed text-ink outline-none transition-colors placeholder:font-sans placeholder:text-ink-muted focus-visible:border-hachi focus-visible:ring-2 focus-visible:ring-hachi/30"
           />
-          <div className="mt-4 flex justify-between items-center gap-4">
-            <span className="text-xs text-ink-muted">
-              Min 150 characters · Current length: {manualText.length}
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <span className="text-caption tabular-nums text-ink-muted">
+              {manualText.length < 150 ? `${150 - manualText.length} more characters needed` : `${manualText.length} characters`}
             </span>
-            <button
-              type="submit"
-              disabled={manualText.length < 150}
-              className="px-5 py-2 bg-hachi hover:opacity-90 text-white disabled:opacity-50 disabled:pointer-events-none rounded-xl font-semibold shadow-sm hover:shadow-md transition-all duration-150 whitespace-nowrap"
-            >
-              Analyze text profile
-            </button>
+            <Button type="submit" disabled={manualText.length < 150} className="whitespace-nowrap">
+              Start with this text
+            </Button>
           </div>
         </form>
       )}

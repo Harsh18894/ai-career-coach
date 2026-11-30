@@ -63,13 +63,13 @@ function PathCard({ path, isOpen, onToggle }: { path: SamplePath; isOpen: boolea
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border bg-surface transition-[border-color,box-shadow] duration-200 ${
+      className={`flex flex-col rounded-sheet border bg-surface transition-[border-color,box-shadow] duration-200 ${
         isOpen ? 'border-hachi/40 shadow-[0_2px_16px_rgba(255,90,54,0.08)]' : 'border-border-soft'
       }`}
     >
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
-          <span className="font-mono text-xs font-semibold tracking-widest text-ink-muted">{path.index}</span>
+          <span className="text-xs font-semibold tabular-nums tracking-widest text-ink-muted">{path.index}</span>
           <span className="text-right">
             <span className="block text-xs font-semibold uppercase tracking-wider text-hachi">{tier.label}</span>
             <span className="block text-xs text-ink-muted">{path.timeline}</span>
@@ -103,7 +103,7 @@ function PathCard({ path, isOpen, onToggle }: { path: SamplePath; isOpen: boolea
         <div id={panelId} className="rise-in border-t border-border-soft px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
           <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink">
             Why Hachi thinks this
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
           </h4>
           <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
             {withEvidenceMarks(path.fitRationale, path.evidence)}
@@ -117,14 +117,14 @@ function PathCard({ path, isOpen, onToggle }: { path: SamplePath; isOpen: boolea
                   key={e}
                   className="inline-flex items-center gap-1.5 rounded-full border border-hachi/25 bg-hachi/6 px-2.5 py-1 text-xs font-medium text-ink"
                 >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-hachi" />
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
                   {e}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-4 rounded-xl bg-paper p-3.5">
+          <div className="mt-4 rounded-sheet bg-paper p-3.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-ink">
               Ambition check — {VERDICT_COPY[path.ambition.verdict]}
             </p>

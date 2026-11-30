@@ -1,83 +1,96 @@
 'use client';
 
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import type { Finding } from '@/lib/resume-review/schemas';
+import { EvidenceQuote } from '@/components/ui/EvidenceQuote';
+import { Diff } from '@/components/ui/Diff';
 import { CopyButton, FeedbackButtons, PlaceholderText, SeverityChip } from './ReviewPrimitives';
 
 /* =====================================================================================
- * One finding, presented as a diff rather than as advice.
+ * One finding: your line, Hachi's rewrite shown as the edit it is, and why.
  *
- * "Your bullets could be more quantified" is something the candidate already suspects and
- * cannot act on. Showing the exact line they wrote, the exact line to replace it with, and one
- * sentence on why is the whole difference between a review and a lecture.
+ * The rewrite is a DIFF against your own line, not a fresh paragraph. Words Hachi added are
+ * underlined and words it removed are struck through, so the one judgement only the candidate
+ * can make — "is everything it added true of me?" — happens before the Copy button, not after
+ * an interviewer asks. When post-validation found terms the resume never mentions
+ * (claimsToCheck), they are named outright.
+ *
+ * Three typefaces carry who is speaking: the resume line in the "your words" face, the
+ * rewrite in the interface face, and the reason in Hachi's voice.
  * ===================================================================================== */
-
-const DIMENSION_LABELS: Record<string, string> = {
-  section_completeness: 'Missing section',
-  quantified_impact: 'Impact not quantified',
-  ats_parse_safety: 'Parsing risk',
-  action_verb_strength: 'Weak opener',
-  signal_to_length: 'Length and emphasis',
-  narrative_coherence: 'Career narrative',
-  evidence_portfolio: 'Evidence',
-  requirement_coverage: 'Job requirement',
-};
 
 export function FindingCard({
   finding,
+  context,
   onVote,
 }: {
   finding: Finding;
+  /** Where in the resume this is — the role or section — since findings are grouped by kind. */
+  context?: string;
   onVote: (verdict: 'up' | 'down') => void;
 }) {
-  const hasRewrite = Boolean(finding.suggestedText);
+  const rewrite = finding.suggestedText ?? '';
+  const hasOriginal = finding.originalText.trim() !== '';
+  const claims = finding.claimsToCheck ?? [];
 
   return (
-    <article className="rounded-2xl border border-border-soft bg-white p-4 shadow-sm sm:p-5">
-      <header className="mb-3 flex flex-wrap items-center gap-2">
+    <article className="grid gap-3 border-t border-border-soft py-5 first:border-t-0 first:pt-1">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <SeverityChip severity={finding.severity} />
-        <span className="text-xs font-semibold text-ink-muted">
-          {DIMENSION_LABELS[finding.dimension] ?? finding.dimension}
-        </span>
+        {context && <span className="text-small text-ink-muted">{context}</span>}
       </header>
 
-      {finding.originalText.trim() !== '' && (
-        <div className="rounded-xl border border-border-soft bg-paper p-3">
-          <p className="mb-1 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
-            Currently
-          </p>
-          <p className="text-sm leading-relaxed text-ink">{finding.originalText}</p>
+      {/* Verbatim by construction: post-validation canonicalises originalText to the resume's
+          own text and drops any finding whose quote is not found there. */}
+      {hasOriginal && (
+        <EvidenceQuote source="Your line" block>
+          {finding.originalText}
+        </EvidenceQuote>
+      )}
+
+      {rewrite && (
+        <div className="grid gap-2">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-caption font-semibold uppercase tracking-[0.08em] text-ink-muted">
+              {hasOriginal ? 'Suggested rewrite' : 'Suggested'}
+            </p>
+            <CopyButton text={rewrite} />
+          </div>
+          {hasOriginal ? (
+            <Diff
+              before={finding.originalText}
+              after={rewrite}
+              className="text-body text-ink"
+              renderText={(text) => <PlaceholderText text={text} />}
+            />
+          ) : (
+            <p className="text-body leading-relaxed text-ink">
+              <PlaceholderText text={rewrite} />
+            </p>
+          )}
+
+          {claims.length > 0 && (
+            <p className="border-l-2 border-state-caution py-0.5 pl-3 text-small text-ink">
+              <span className="font-semibold">Check before you use this.</span> It mentions{' '}
+              {claims.slice(0, 5).map((term, i) => (
+                <React.Fragment key={term}>
+                  {i > 0 && (i === Math.min(claims.length, 5) - 1 ? ' and ' : ', ')}
+                  <span className="font-semibold">{term}</span>
+                </React.Fragment>
+              ))}
+              , which your resume doesn’t. Keep those parts only if they’re true and you can talk about them.
+            </p>
+          )}
+          {finding.addedPlaceholders.length > 0 && (
+            <p className="text-small text-ink-muted">
+              You fill in: <PlaceholderText text={finding.addedPlaceholders.join(' ')} />
+            </p>
+          )}
         </div>
       )}
 
-      {hasRewrite && (
-        <>
-          <div className="flex justify-center py-1.5" aria-hidden="true">
-            <ArrowDown className="h-4 w-4 text-ink-muted/50" />
-          </div>
-
-          <div className="rounded-xl border border-hachi/30 bg-hachi/5 p-3">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold tracking-wide text-hachi uppercase">
-                Suggested
-              </p>
-              <CopyButton text={finding.suggestedText ?? ''} />
-            </div>
-            <p className="text-sm leading-relaxed text-ink">
-              <PlaceholderText text={finding.suggestedText ?? ''} />
-            </p>
-            {finding.addedPlaceholders.length > 0 && (
-              <p className="mt-2 text-xs text-amber-800">
-                You fill in: {finding.addedPlaceholders.join(', ')}
-              </p>
-            )}
-          </div>
-        </>
-      )}
-
-      <footer className="mt-3 flex flex-wrap items-start justify-between gap-3">
-        <p className="min-w-0 flex-1 text-sm leading-relaxed text-ink-muted">{finding.reason}</p>
+      <footer className="flex flex-wrap items-start justify-between gap-3">
+        <p className="min-w-0 flex-1 font-voice text-[15.5px] leading-relaxed text-ink-muted">{finding.reason}</p>
         <FeedbackButtons onVote={onVote} />
       </footer>
     </article>

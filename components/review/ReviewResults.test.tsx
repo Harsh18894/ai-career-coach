@@ -85,13 +85,23 @@ describe('placeholder rendering', () => {
 
 describe('finding presentation', () => {
   it('shows the original and the rewrite as a diff, not as abstract advice', () => {
-    renderResults(makeResult({ findings: [makeFinding()] }));
+    const { container } = renderResults(makeResult({ findings: [makeFinding()] }));
 
-    expect(screen.getByText('Currently')).toBeInTheDocument();
+    expect(screen.getByText('Your line')).toBeInTheDocument();
     expect(screen.getByText('Worked on the billing service.')).toBeInTheDocument();
-    expect(screen.getByText('Suggested')).toBeInTheDocument();
-    expect(screen.getByText('Owned the billing service.')).toBeInTheDocument();
+    expect(screen.getByText('Suggested rewrite')).toBeInTheDocument();
+    // The edit itself: what Hachi added is marked, and announced as added.
+    const added = Array.from(container.querySelectorAll('article ins')).map((n) => n.textContent).join(' ');
+    expect(added).toMatch(/Owned/);
+    expect(added).toMatch(/^added: /);
     expect(screen.getByText('States a duty rather than an outcome.')).toBeInTheDocument();
+  });
+
+  it('names terms the resume never mentions, so the candidate checks them before copying', () => {
+    renderResults(makeResult({ findings: [makeFinding({ claimsToCheck: ['win', 'rate', 'pipeline'] })] }));
+    const note = screen.getByText(/check before you use this/i).closest('p')!;
+    expect(note).toHaveTextContent(/win, rate and pipeline/);
+    expect(note).toHaveTextContent(/only if they’re true/);
   });
 
   it('labels severity in text, never by colour alone', () => {
@@ -104,11 +114,13 @@ describe('finding presentation', () => {
       })
     );
 
-    expect(screen.getByText('Critical')).toBeInTheDocument();
-    expect(screen.getByText('Polish')).toBeInTheDocument();
+    // On each finding, as a word — "Fix first", not "Critical": what to do, not a verdict.
+    const labels = screen.getAllByRole('article').map((a) => a.querySelector('header')!.textContent);
+    expect(labels.some((l) => l?.includes('Fix first'))).toBe(true);
+    expect(labels.some((l) => l?.includes('Polish'))).toBe(true);
   });
 
-  it('orders findings within a role by severity', () => {
+  it('orders findings within a kind by severity', () => {
     renderResults(
       makeResult({
         findings: [
@@ -118,13 +130,19 @@ describe('finding presentation', () => {
       })
     );
 
-    const chips = screen.getAllByText(/^(Critical|Improvement|Polish)$/);
-    expect(chips[0]).toHaveTextContent('Critical');
+    const first = screen.getAllByRole('article')[0];
+    expect(first.querySelector('header')).toHaveTextContent('Fix first');
   });
 
-  it('groups findings under the role their bullet belongs to', () => {
-    renderResults(makeResult({ findings: [makeFinding()] }));
-    expect(screen.getByRole('heading', { name: 'Engineer · Acme' })).toBeInTheDocument();
+  it('groups findings by kind, and names the role each one belongs to', () => {
+    renderResults(
+      makeResult({
+        findings: [makeFinding({ id: 'a' }), makeFinding({ id: 'b', targetBulletId: 'bullet-2' })],
+      })
+    );
+    // One group for the kind, with its count — not the same advice card after card.
+    expect(screen.getByRole('button', { name: /Lines that don’t show an outcome\s*2 lines/ })).toBeInTheDocument();
+    expect(screen.getAllByRole('article')[0]).toHaveTextContent('Engineer · Acme');
   });
 
   it('offers copy-to-clipboard on a rewrite', () => {
@@ -138,7 +156,7 @@ describe('finding presentation', () => {
         findings: [makeFinding({ suggestedText: null, targetSection: 'Education', targetBulletId: null })],
       })
     );
-    expect(screen.queryByText('Suggested')).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Suggested/)).not.toBeInTheDocument();
   });
 
   it('records a vote once, with the finding\'s shape', async () => {
@@ -199,7 +217,7 @@ describe('section ordering by persona and path', () => {
 
     const html = container.innerHTML;
     expect(html.indexOf('Start here: build evidence')).toBeGreaterThan(-1);
-    expect(html.indexOf('Start here: build evidence')).toBeLessThan(html.indexOf('Line-by-line'));
+    expect(html.indexOf('Start here: build evidence')).toBeLessThan(html.indexOf('Line by line'));
   });
 
   it('attributes platform links to the curated registry and opens them safely', () => {
@@ -237,7 +255,7 @@ describe('section ordering by persona and path', () => {
     );
 
     const html = container.innerHTML;
-    expect(html.indexOf('The story your resume tells')).toBeLessThan(html.indexOf('Line-by-line'));
+    expect(html.indexOf('The story your resume tells')).toBeLessThan(html.indexOf('Line by line'));
   });
 
   it('leads the against-job path with the recruiter scan, then coverage, then findings', () => {
@@ -266,7 +284,7 @@ describe('section ordering by persona and path', () => {
     const html = container.innerHTML;
     const scan = html.indexOf('The 10–15 second scan');
     const coverage = html.indexOf('What the job asks for');
-    const findings = html.indexOf('Line-by-line');
+    const findings = html.indexOf('Line by line');
 
     expect(scan).toBeGreaterThan(-1);
     expect(scan).toBeLessThan(coverage);
@@ -285,9 +303,35 @@ describe('section ordering by persona and path', () => {
       })
     );
 
-    expect(screen.getByText('Covered')).toBeInTheDocument();
-    expect(screen.getByText('Partly covered')).toBeInTheDocument();
-    expect(screen.getByText('Not addressed')).toBeInTheDocument();
+    expect(screen.getByText('Shown')).toBeInTheDocument();
+    expect(screen.getByText('Partly shown')).toBeInTheDocument();
+    // "Not on your resume", never "missing": absent from a resume is not the same as lacking it.
+    expect(screen.getByText('Not on your resume')).toBeInTheDocument();
+  });
+
+  it('has a fourth state for when the resume cannot tell either way', () => {
+    renderResults(
+      makeResult({
+        path: 'against_job',
+        requirementCoverage: [{ requirement: 'Production Kafka', status: 'unclear', evidenceInResume: null, howToAddress: 'x' }],
+      })
+    );
+    expect(screen.getByText('Can’t tell from your resume')).toBeInTheDocument();
+  });
+
+  it('leads with the few changes worth making before applying, from the requirement map', () => {
+    renderResults(
+      makeResult({
+        path: 'against_job',
+        requirementCoverage: [
+          { requirement: 'Java', status: 'absent', evidenceInResume: null, howToAddress: 'Name where you read Java.' },
+          { requirement: 'Postgres', status: 'covered', evidenceInResume: null, howToAddress: 'n/a' },
+        ],
+      })
+    );
+    const section = screen.getByRole('region', { name: 'Before you apply' });
+    expect(section).toHaveTextContent('Name where you read Java.');
+    expect(section).not.toHaveTextContent('Postgres');
   });
 
   it('states that requirement coverage is a surface match, not a fit verdict', () => {

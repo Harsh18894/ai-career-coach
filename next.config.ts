@@ -120,11 +120,17 @@ const nextConfig: NextConfig = {
   // map of the client either.
   productionBrowserSourceMaps: false,
 
-  /* /coach was folded into "/" — the session and the page that explains it are the same
-   * place now. Anything already linking to the old route (a Reddit comment, a bookmark) lands
-   * on the home page rather than a 404. */
+  /* The session moved twice: /coach was folded into "/", and "/" became a landing page again
+   * with the session at /explore. Old links keep working:
+   *   /coach            → /explore
+   *   /?start=<intent>  → /explore?start=<intent>   (the chooser's old deep links; the query is
+   *                        passed through by Next, so the intent survives the hop)
+   * Not permanent: these are this app's own routes, and a 308 would be cached by browsers. */
   async redirects() {
-    return [{ source: '/coach', destination: '/', permanent: false }];
+    return [
+      { source: '/coach', destination: '/explore', permanent: false },
+      { source: '/', has: [{ type: 'query', key: 'start' }], destination: '/explore', permanent: false },
+    ];
   },
 
   async headers() {

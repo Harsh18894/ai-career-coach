@@ -17,10 +17,10 @@ import MessageBubble from './MessageBubble';
 
 const base = { id: 'm1', createdAt: new Date().toISOString() };
 
-function bubbleFor(role: 'user' | 'assistant', content = 'Backend, Python and SQL.') {
+/** The element that carries the message text's colour and face. */
+function textBlockFor(role: 'user' | 'assistant', content = 'Backend, Python and SQL.') {
   const { container } = render(<MessageBubble message={{ ...base, role, content }} />);
-  // The bubble is the element carrying the rounded-2xl treatment.
-  return container.querySelector('[class*="rounded-2xl"]') as HTMLElement;
+  return container.querySelector(role === 'user' ? '.font-yours' : '.font-voice') as HTMLElement;
 }
 
 describe('MessageBubble', () => {
@@ -29,26 +29,31 @@ describe('MessageBubble', () => {
     expect(screen.getByText(/Backend, Python and SQL/)).toBeInTheDocument();
   });
 
-  it('never gives the user bubble white text without a dark background', () => {
-    const bubble = bubbleFor('user');
-    const cls = bubble.className;
-    if (cls.includes('text-white')) {
-      expect(
-        /bg-(ink|hachi|black|slate-[789]00)/.test(cls),
-        `user bubble has text-white but no dark background: "${cls}"`
-      ).toBe(true);
-    }
+  it('gives the user’s message a foreground and background that are a contrast-checked pair', () => {
+    // The original defect: text-white left behind with no dark background. The pairing used now —
+    // evidence on evidence-tint — is one lib/design-tokens.test.ts holds to WCAG AA.
+    const cls = textBlockFor('user').className;
+    expect(cls).toContain('text-evidence');
+    expect(cls).toContain('bg-evidence-tint');
+    expect(cls).not.toContain('text-white');
   });
 
-  it('keeps the assistant bubble legible on its light card', () => {
-    const cls = bubbleFor('assistant').className;
+  it('keeps Hachi’s message legible: ink text on the page, never white', () => {
+    const cls = textBlockFor('assistant').className;
+    expect(cls).toContain('text-ink');
     expect(cls).not.toContain('text-white');
-    expect(/bg-(white|surface)/.test(cls)).toBe(true);
   });
 
   it('distinguishes the two speakers by more than nothing', () => {
     // Whatever the treatment is, the two must not render identically — otherwise a transcript
-    // reads as one voice talking to itself.
-    expect(bubbleFor('user').className).not.toBe(bubbleFor('assistant').className);
+    // reads as one voice talking to itself. Now: different faces as well as different sides.
+    expect(textBlockFor('user')).not.toBeNull();
+    expect(textBlockFor('assistant')).not.toBeNull();
+    expect(textBlockFor('user').className).not.toBe(textBlockFor('assistant').className);
+  });
+
+  it('says who is speaking in words, since the visual cues are not read out', () => {
+    render(<MessageBubble message={{ ...base, role: 'assistant', content: 'Which part?' }} />);
+    expect(screen.getByText('Hachi said:', { exact: false })).toBeInTheDocument();
   });
 });

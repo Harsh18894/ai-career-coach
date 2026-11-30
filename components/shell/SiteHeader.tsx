@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { readSession, sessionStatus, type SessionStatus } from '@/lib/session-store';
 import { BRAND } from '@/lib/brand';
 import { StartHachiButton } from '@/components/StartHachi';
 
@@ -23,9 +25,46 @@ export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
       <span className="font-semibold tracking-[-0.01em] text-ink">{BRAND.name.toUpperCase()}</span>
-      <span aria-hidden="true" className="h-[7px] w-[7px] translate-y-[-1px] rounded-full bg-hachi" />
+      <span aria-hidden="true" className="h-[7px] w-[7px] translate-y-[-1px] rounded-full bg-signal" />
     </span>
   );
+}
+
+/**
+ * The header's one action depends on what this browser already holds: someone with a plan is
+ * taken back to it, someone mid-conversation is offered to continue, and only a newcomer is
+ * offered to start. Starting again over a saved plan is still possible — from the chooser,
+ * which says what it would replace.
+ *
+ * Read after mount (it is this browser's storage) and again on every navigation, so it is right
+ * the moment a plan is made or a session is started over.
+ */
+function useSessionStatus(): SessionStatus {
+  const pathname = usePathname();
+  const [status, setStatus] = useState<SessionStatus>('none');
+  useEffect(() => {
+    queueMicrotask(() => setStatus(sessionStatus(readSession())));
+  }, [pathname]);
+  return status;
+}
+
+function HeaderAction({ className, onNavigate }: { className: string; onNavigate?: () => void }) {
+  const status = useSessionStatus();
+  if (status === 'plan') {
+    return (
+      <Link href="/you" onClick={onNavigate} className={className}>
+        Your plan
+      </Link>
+    );
+  }
+  if (status !== 'none') {
+    return (
+      <Link href="/explore" onClick={onNavigate} className={className}>
+        Continue
+      </Link>
+    );
+  }
+  return <StartHachiButton label={`Try ${BRAND.name}`} className={className} />;
 }
 
 export function SiteHeader() {
@@ -47,15 +86,12 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
-              className="rounded text-sm text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+              className="inline-flex min-h-6 items-center rounded text-sm text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               {l.label}
             </Link>
           ))}
-          <StartHachiButton
-            label={`Try ${BRAND.name}`}
-            className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-paper transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-          />
+          <HeaderAction className="inline-flex min-h-9 items-center rounded-control bg-ink px-4 py-2 text-sm font-semibold text-paper transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper" />
         </nav>
 
         {/* Mobile: one button, one panel. No drawer library, no overlay animation. */}
@@ -64,7 +100,7 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi sm:hidden"
+          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-control text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi sm:hidden"
         >
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
           <span aria-hidden="true" className="relative block h-4 w-5">
@@ -93,9 +129,9 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <StartHachiButton
-            label={`Try ${BRAND.name}`}
-            className="mt-2 block w-full rounded-lg bg-ink px-4 py-3 text-center text-[15px] font-semibold text-paper"
+          <HeaderAction
+            onNavigate={() => setOpen(false)}
+            className="mt-2 block w-full rounded-control bg-ink px-4 py-3 text-center text-[15px] font-semibold text-paper"
           />
         </nav>
       )}

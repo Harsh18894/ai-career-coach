@@ -31,9 +31,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border-soft bg-white p-6 shadow-sm">
+    <section className="rounded-sheet border border-border-soft bg-surface p-6">
       <h2 className="flex items-center gap-2.5 text-lg font-semibold text-ink">
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-hachi/8">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-control bg-hachi/8">
           <Icon className="h-4 w-4 text-hachi" />
         </span>
         {title}
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
             </a>
             .
           </p>
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+          <p className="rounded-control bg-state-caution-tint px-3 py-2 text-state-caution">
             The practical advice: this is a demo on the public internet. If part of your resume
             is genuinely sensitive, edit it out before pasting. Nothing here needs your full
             address or date of birth to be useful.
@@ -104,10 +104,16 @@ export default function PrivacyPage() {
             never written to disk. But &ldquo;nothing is stored&rdquo; would not be true, so
             here is everything that is:
           </p>
-          <div className="overflow-x-auto">
+          {/* Scrolls sideways on the narrowest phones, so it has to be reachable by keyboard. */}
+          <div
+            className="overflow-x-auto rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+            tabIndex={0}
+            role="region"
+            aria-label="What is stored on the server"
+          >
             <table className="mt-1 w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-border-soft text-xs font-semibold uppercase tracking-wide text-ink-muted/70">
+                <tr className="border-b border-border-soft text-xs font-semibold uppercase tracking-wide text-ink-muted">
                   <th className="pb-2 pr-4 font-semibold">What</th>
                   <th className="pb-2 pr-4 font-semibold">Where</th>
                   <th className="pb-2 font-semibold">How long</th>
@@ -161,8 +167,10 @@ export default function PrivacyPage() {
               </code>
               <span>
                 Your conversation and the profile built from your resume, so a refresh does not
-                lose it. Plus a random session id used to group cost telemetry — it identifies a
-                session, not a person.
+                lose it, and which items of your plan you have ticked. Your last few resume reviews
+                and job comparisons, so you can reopen them — these quote lines from your resume, so
+                they are your own text and are treated that way. Plus a random session id used to
+                group cost telemetry — it identifies a session, not a person.
               </span>
             </li>
             <li className="flex gap-2">
@@ -182,7 +190,13 @@ export default function PrivacyPage() {
           <ul className="ml-1 list-disc space-y-1.5 pl-4">
             <li>
               <strong className="font-semibold text-ink">Start over</strong> in the chat
-              header wipes the conversation, the profile, and the stored resume text immediately.
+              header wipes the conversation, the profile, your plan and its ticks, and the stored
+              resume text immediately, after asking you to confirm.
+            </li>
+            <li>
+              <strong className="font-semibold text-ink">Delete everything stored here</strong>,
+              at the bottom of your home page (/you), removes all of the above — including saved
+              reviews — after asking you to confirm. Each saved review also has its own Remove.
             </li>
             <li>Closing the tab clears the stored resume text on its own.</li>
             <li>
@@ -248,7 +262,7 @@ export default function PrivacyPage() {
           How the coaching actually works
         </Link>
         <Link
-          href="/"
+          href="/explore"
           className="font-medium text-hachi underline underline-offset-2 hover:text-hachi"
         >
           Back to the app

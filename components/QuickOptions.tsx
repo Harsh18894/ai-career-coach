@@ -95,7 +95,7 @@ export default function QuickOptions({
   };
 
   return (
-    <div className="p-5 rounded-2xl border border-hachi/30 my-6 space-y-3 animate-fade-in max-w-xl mx-auto">
+    <div className="p-5 rounded-sheet border border-hachi/30 my-6 space-y-3 animate-fade-in max-w-xl mx-auto">
       <div className={`flex items-center justify-between gap-2 ${!prompt && !onCancel ? 'hidden' : ''}`}>
         {prompt && (
           <h4 className="text-sm font-semibold text-ink flex items-center gap-2">
@@ -126,9 +126,9 @@ export default function QuickOptions({
               onClick={() => (multiSelect ? togglePreset(value) : onSelect(value))}
               disabled={disabled || showCustomInput}
               aria-pressed={multiSelect ? isChecked : undefined}
-              className={`w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-between gap-2 ${isChecked
+              className={`w-full text-left px-4 py-2.5 rounded-control border text-sm font-medium transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-between gap-2 ${isChecked
                 ? 'border-hachi/30 bg-hachi text-white'
-                : 'border-border-soft bg-white text-ink hover:border-hachi/30 hover:bg-hachi/5'
+                : 'border-border-soft bg-surface text-ink hover:border-hachi/30 hover:bg-hachi/5'
                 }`}
             >
               <span>{opt.label}</span>
@@ -164,7 +164,7 @@ export default function QuickOptions({
             type="button"
             onClick={() => setShowCustomInput(true)}
             disabled={disabled}
-            className="w-full text-left px-4 py-2.5 rounded-xl border border-dashed border-border-soft bg-transparent text-sm font-medium text-ink-muted hover:border-hachi/30 hover:text-hachi disabled:opacity-50 disabled:pointer-events-none transition-colors duration-150"
+            className="w-full text-left px-4 py-2.5 rounded-control border border-dashed border-border-soft bg-transparent text-sm font-medium text-ink-muted hover:border-hachi/30 hover:text-hachi disabled:opacity-50 disabled:pointer-events-none transition-colors duration-150"
           >
             Something else
           </button>
@@ -181,7 +181,7 @@ export default function QuickOptions({
               onKeyDown={(e) => {
                 if (e.key === 'Enter') submitCustom();
               }}
-              className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-white text-sm text-ink outline-none focus:ring-2 focus:ring-hachi focus:border-transparent transition disabled:opacity-50"
+              className="w-full px-4 py-2.5 rounded-control border border-border-control bg-surface text-sm text-ink outline-none focus:ring-2 focus:ring-hachi focus:border-transparent transition disabled:opacity-50"
             />
             <div className="flex justify-end gap-3 text-xs">
               <button
@@ -191,7 +191,7 @@ export default function QuickOptions({
                   setCustomText('');
                 }}
                 disabled={disabled}
-                className="px-4 py-2 hover:bg-paper rounded-lg text-ink-muted font-semibold transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none"
+                className="px-4 py-2 hover:bg-paper rounded-control text-ink-muted font-semibold transition-colors duration-150 disabled:opacity-50 disabled:pointer-events-none"
               >
                 Back
               </button>
@@ -199,7 +199,7 @@ export default function QuickOptions({
                 type="button"
                 onClick={submitCustom}
                 disabled={disabled || !customText.trim()}
-                className="px-4 py-2 bg-hachi hover:opacity-90 text-white rounded-lg font-semibold shadow-sm hover:shadow-md transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none"
+                className="px-4 py-2 bg-hachi hover:opacity-90 text-white rounded-control font-semibold transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none"
               >
                 {multiSelect ? 'Add' : 'Send'}
               </button>
@@ -212,7 +212,7 @@ export default function QuickOptions({
             type="button"
             onClick={submitSelection}
             disabled={disabled || selected.length === 0}
-            className="w-full mt-1 px-4 py-2.5 rounded-xl bg-hachi hover:opacity-90 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none"
+            className="w-full mt-1 px-4 py-2.5 rounded-control bg-hachi hover:opacity-90 text-white text-sm font-semibold transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none"
           >
             Continue{selected.length > 0 ? ` (${selected.length} selected)` : ''}
           </button>

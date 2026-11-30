@@ -201,16 +201,16 @@ export default function AboutPage() {
       </div>
 
       {/* Entry points */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-6">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <FileInput className="w-4 h-4 text-white" />
           </span>
           <span>How to get started</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {entryPoints.map((ep, idx) => (
-            <div key={idx} className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div key={idx} className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink text-sm mb-1">{ep.title}</h3>
               <p className="text-xs text-ink-muted leading-relaxed">{ep.desc}</p>
             </div>
@@ -219,30 +219,30 @@ export default function AboutPage() {
       </section>
 
       {/* Assumptions Section */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-6">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <Shield className="w-4 h-4 text-white" />
           </span>
           <span>Core assumptions we make</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-ink-muted">
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">Your resume needs a text layer</h3>
               <p className="text-xs leading-relaxed">
                 We assume an uploaded resume has real, selectable text in it. A scanned image with no text layer cannot be
                 read. Use the no-resume guided chat instead if that happens to you.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">Salary ranges are estimates</h3>
               <p className="text-xs leading-relaxed">
                 Salary numbers are indicative, estimated by the model from your seniority, region, and industry. We are not
                 pulling live numbers from a labor market database in this demo.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">No recommendation without real direction</h3>
               <p className="text-xs leading-relaxed">
                 Two hard checks sit in front of every recommendation: at least one real skill or domain, and a genuine
@@ -252,16 +252,16 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">Your session stays on your device</h3>
               <p className="text-xs leading-relaxed">
                 To keep this demo simple, your conversation lives in your browser&apos;s{' '}
-                <code className="px-1 py-0.5 bg-border-soft/70 rounded text-[11px]">localStorage</code>. There is no
+                <code className="px-1 py-0.5 bg-border-soft/70 rounded text-caption">localStorage</code>. There is no
                 account, no login, and no external database. Refresh the page and you pick up right where you left off
                 on that device.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">Persona inference</h3>
               <p className="text-xs leading-relaxed">
                 The model places your situation into one of three reference archetypes (pivoting, growing in place, or
@@ -269,7 +269,7 @@ export default function AboutPage() {
                 frames each path.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div className="p-4 rounded-sheet bg-paper border border-border-soft">
               <h3 className="font-semibold text-ink mb-1">Adaptive, not scripted</h3>
               <p className="text-xs leading-relaxed">
                 Both the understanding chat and the no-resume questions are generated turn by turn from everything said
@@ -281,9 +281,9 @@ export default function AboutPage() {
       </section>
 
       {/* Steps Section */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-6">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet flex-shrink-0">
             <BookOpen className="w-4 h-4 text-white" />
           </span>
           <span>How a session unfolds</span>
@@ -301,9 +301,9 @@ export default function AboutPage() {
       </section>
 
       {/* Workflow Section */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-6">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <Compass className="w-4 h-4 text-white" />
           </span>
           <span>Conversation state machine</span>
@@ -318,20 +318,20 @@ export default function AboutPage() {
         </p>
 
         {/* Visual State flow chart */}
-        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-2 max-w-3xl mx-auto p-6 rounded-2xl border border-border-soft">
+        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-2 max-w-3xl mx-auto p-6 rounded-sheet border border-border-soft">
           {stateFlow.map((s, idx) => {
             const c = colorClasses[s.color];
             return (
               <React.Fragment key={s.stage}>
                 <div
-                  className={`flex flex-col items-center p-3.5 ${c.bg} rounded-xl shadow-sm border ${c.border} w-[140px] text-center`}
+                  className={`flex flex-col items-center p-3.5 ${c.bg} rounded-sheet border ${c.border} w-[140px] text-center`}
                 >
-                  <span className={`text-[10px] font-semibold tracking-wide uppercase ${c.text}`}>Stage {idx + 1}</span>
+                  <span className={`text-caption font-semibold tracking-wide uppercase ${c.text}`}>Stage {idx + 1}</span>
                   <span className="text-xs font-bold text-ink mt-1">{s.label}</span>
-                  <span className="text-[10px] text-ink-muted mt-0.5">{s.sub}</span>
+                  <span className="text-caption text-ink-muted mt-0.5">{s.sub}</span>
                 </div>
                 {idx < stateFlow.length - 1 && (
-                  <ArrowRight className="w-4 h-4 text-ink-muted/50 flex-shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-border-control flex-shrink-0" />
                 )}
               </React.Fragment>
             );
@@ -340,9 +340,9 @@ export default function AboutPage() {
       </section>
 
       {/* Evals Section */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-2">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <FlaskConical className="w-4 h-4 text-white" />
           </span>
           <span>How we test the coach</span>
@@ -357,9 +357,9 @@ export default function AboutPage() {
           {evalChecks.map((check, idx) => {
             const Icon = check.icon;
             return (
-              <div key={idx} className="p-4 rounded-xl bg-paper border border-border-soft">
+              <div key={idx} className="p-4 rounded-sheet bg-paper border border-border-soft">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <Icon className="w-4 h-4 text-rose-500 flex-shrink-0" />
+                  <Icon className="w-4 h-4 text-state-critical flex-shrink-0" />
                   <h3 className="font-semibold text-ink text-sm">{check.title}</h3>
                 </div>
                 <p className="text-xs text-ink-muted leading-relaxed">{check.desc}</p>
@@ -371,9 +371,9 @@ export default function AboutPage() {
 
       {/* Under the hood */}
       {/* Resume review */}
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-2">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <FileSearch className="w-4 h-4 text-white" />
           </span>
           <span>The resume review, and why it works this way</span>
@@ -385,14 +385,14 @@ export default function AboutPage() {
 
         <h3 className="font-semibold text-ink text-sm mb-3">Two ways to be reviewed</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h4 className="font-semibold text-ink text-sm mb-1">On its own merits</h4>
             <p className="text-xs text-ink-muted leading-relaxed">
               No job attached. The question is whether this resume is doing its job for someone at your stage — which
               means the standard it is held to changes depending on who you are.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h4 className="font-semibold text-ink text-sm mb-1">Against one specific job</h4>
             <p className="text-xs text-ink-muted leading-relaxed">
               Paste the description or give a link. It reads your resume the way a recruiter would in the ten or fifteen
@@ -412,7 +412,7 @@ export default function AboutPage() {
         </p>
         <div className="space-y-2 mb-4">
           {reviewPersonas.map((row) => (
-            <div key={row.persona} className="p-4 rounded-xl bg-paper border border-border-soft">
+            <div key={row.persona} className="p-4 rounded-sheet bg-paper border border-border-soft">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1">
                 <h4 className="font-semibold text-ink text-sm">{row.persona}</h4>
                 <span className="text-xs text-ink-muted">{row.who}</span>
@@ -425,25 +425,25 @@ export default function AboutPage() {
           It shows you which one it picked and why, and you can change it in one click — the review re-runs at the new
           bar. Getting this wrong is the worst thing it could do: telling an experienced engineer to go find an
           internship would be both wrong and insulting, so it is never decided silently. If the call is close, it says
-          so and asks you to confirm before you read anything. Someone changing career gets treated as two things at
+          so and asks you to confirm the level before the review runs. Someone changing career gets treated as two things at
           once: judged on writing and structure at the level their years earn, but on domain evidence against the field
           they are moving into.
         </p>
 
-        <div className="p-5 rounded-xl bg-amber-50 border border-amber-200 mb-8">
-          <h3 className="font-semibold text-amber-900 text-sm mb-1 flex items-center gap-2">
+        <div className="p-5 rounded-sheet bg-state-caution-tint border border-state-caution/50 mb-8">
+          <h3 className="font-semibold text-state-caution text-sm mb-1 flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 flex-shrink-0" />
             It will not invent a number for you
           </h3>
-          <p className="text-xs text-amber-900 leading-relaxed">
+          <p className="text-xs text-state-caution leading-relaxed">
             This is the rule everything else bends around. It would be trivial to turn &ldquo;worked on the billing
             service&rdquo; into &ldquo;drove a 40% reduction in billing latency&rdquo; — it reads better, and it is a
             lie you would have to defend in an interview you would then fail. So where a line needs a number you have
             not given, you get a blank instead:{' '}
-            <span className="font-mono bg-amber-100 px-1 rounded-sm ring-1 ring-amber-300">[X%]</span>, for you to fill
+            <span className="font-yours bg-state-caution-tint px-1 rounded-sm ring-1 ring-state-caution/40">[X%]</span>, for you to fill
             in with something true.
           </p>
-          <p className="text-xs text-amber-900 leading-relaxed mt-2">
+          <p className="text-xs text-state-caution leading-relaxed mt-2">
             And this is not left to the model&apos;s good intentions. Every suggested rewrite is checked in code before
             you see it: any number that is not already in your own words, and not inside a blank, means the whole
             suggestion is thrown away rather than shown to you. The same check runs automatically against a set of test
@@ -452,7 +452,7 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h4 className="font-semibold text-ink text-sm mb-1">Where the links come from</h4>
             <p className="text-xs text-ink-muted leading-relaxed">
               If you are a student, the review suggests places to look for internships. Those links are not written by
@@ -462,7 +462,7 @@ export default function AboutPage() {
               because pointing someone in Ohio at an India-only jobs board wastes their afternoon.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h4 className="font-semibold text-ink text-sm mb-1">A good resume is allowed to come back quiet</h4>
             <p className="text-xs text-ink-muted leading-relaxed">
               If there is nothing serious wrong, it says so and stops. A tool that always finds ten problems is not
@@ -486,15 +486,15 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="bg-white border border-border-soft rounded-2xl p-6 md:p-8 shadow-sm">
+      <section className="bg-surface border border-border-soft rounded-sheet p-6 md:p-8">
         <h2 className="text-xl font-bold text-ink flex items-center gap-3 mb-6">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-ink shadow-sm flex-shrink-0">
+          <span className="flex items-center justify-center w-9 h-9 rounded-sheet bg-ink flex-shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
           </span>
           <span>Under the hood</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-muted">
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">The right model for each job</h3>
             <p className="text-xs leading-relaxed">
               Structured extraction (reading your resume, tracking signals) runs on a smaller, cheaper model, since that
@@ -502,7 +502,7 @@ export default function AboutPage() {
               run on a stronger model, because you read those directly and they need real reasoning.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">Feels instant, even mid-thought</h3>
             <p className="text-xs leading-relaxed">
               The moment you send a message, the coach&apos;s reply bubble appears right away with a thinking animation
@@ -511,7 +511,7 @@ export default function AboutPage() {
               pace, so they still feel like they are being typed live.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">It remembers what matters, not everything</h3>
             <p className="text-xs leading-relaxed">
               The durable facts about you (your profile, everything gathered so far) get folded directly into every
@@ -519,14 +519,14 @@ export default function AboutPage() {
               history every single time.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">Work happens in parallel where it can</h3>
             <p className="text-xs leading-relaxed">
               Locking in a path kicks off your tailored closing note and your full execution roadmap at the same time,
               instead of waiting for one to finish before starting the other.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">One quick-pick pattern, used everywhere</h3>
             <p className="text-xs leading-relaxed">
               Wherever the coach asks something with a real, answerable set of options, single choice or multi-select,
@@ -536,7 +536,7 @@ export default function AboutPage() {
               stays free text on purpose.
             </p>
           </div>
-          <div className="p-4 rounded-xl bg-paper border border-border-soft">
+          <div className="p-4 rounded-sheet bg-paper border border-border-soft">
             <h3 className="font-semibold text-ink mb-1 text-sm">Difficulty tiers carry through to the plan</h3>
             <p className="text-xs leading-relaxed">
               Conservative, Realistic, and Ambitious are not just labels on a path card. The roadmap you get for a
@@ -550,8 +550,8 @@ export default function AboutPage() {
       {/* Back button */}
       <div className="text-center pt-4">
         <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-hachi hover:opacity-90 text-white rounded-xl font-semibold shadow-sm hover:shadow-md transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
+          href="/explore"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-hachi hover:opacity-90 text-white rounded-control font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
         >
           <span>Return to chat with Hachi</span>
         </Link>

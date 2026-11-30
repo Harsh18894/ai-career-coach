@@ -1,30 +1,75 @@
 @import "tailwindcss";
 
 /* =====================================================================================
- * Hachi's palette: Paper, Ink, Orange.
+ * Hachi's design tokens — the one place colour, type, space, radius, depth and motion are set.
  *
- * Each colour has a job, and the whole system depends on the third one being rare:
+ * Every value below is a ROLE, not a swatch: components ask for "the action colour" or "the
+ * evidence face", never for a hex. lib/design-tokens.test.ts reads this block and fails the
+ * build if a pairing the interface relies on drops below its WCAG 2.2 AA contrast threshold.
  *
- *   Paper  — the world. Backgrounds, editorial space, the page itself.
- *   Ink    — authority. Headlines, body, structure, data.
- *   Orange — Hachi's voice. The user's position, primary actions, evidence markers,
- *            selected states. Nothing else. It is valuable because it is scarce, so a
- *            second orange element in a section is usually a mistake, not an emphasis.
- *   White  — content surfaces that sit ON paper: cards, inputs, previews.
+ * ------------------------------------------------------------------------------- Colour
+ *   Paper    — the page.                     Surface — inputs, the resume page, overlays.
+ *   Ink      — text and structure.           Muted   — secondary text (6.3:1 on paper).
+ *   Action   — `hachi`. Buttons, links, selected states, focus. 5.0:1 on paper, 5.7:1 under
+ *              white text. The class keeps the brand's name so every call site carries it.
+ *   Signal   — the bright brand orange. NON-TEXT marks only: the "you" dot, the brand dot,
+ *              small bullets. It measures 2.7:1, so it never carries text, a fill under text,
+ *              or a focus ring. A test enforces that.
+ *   Evidence — the user's own verbatim words, quoted back (6.5:1). Paired with the
+ *              `yours` face, so provenance is visible twice.
+ *   State    — good / caution / critical. Always beside a glyph and a word, never alone.
+ *   Borders  — `border-control` (3.1:1) where a boundary must be found, like an input.
+ *              `border-soft` for hairlines and dividers, which are decoration.
  *
- * The previous indigo/violet identity is gone. No gradients as a primary device.
+ * ------------------------------------------------------------------------------- Type
+ *   Three faces, and the face says who is speaking:
+ *     font-sans   Schibsted Grotesk — the interface.
+ *     font-voice  Source Serif 4    — Hachi's own words and interpretations.
+ *     font-yours  IBM Plex Mono     — the user's verbatim words, quoted. Nothing else.
+ *   Scale: caption 12 · small 14 · body 16 · lead 18 · title-3 22 · title-2 28 · title-1 36
+ *   · display 48. Numbers that line up use tabular-nums in the interface face.
+ *
+ * ------------------------------------------------------------------------------- Space
+ *   Tailwind's 4px scale, used at 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 (1 2 3 4 6 8 12 18).
+ *
+ * ------------------------------------------------------------------------------- Shape & depth
+ *   Radius: chip 2 · control 6 · sheet 10. Pills only for status chips.
+ *   Elevation: the page is flat. One shadow, `shadow-overlay`, for things that float.
+ *
+ * ------------------------------------------------------------------------------- Motion
+ *   Durations by purpose, not one preset: press 120 · disclose 200 · route 240 ·
+ *   progress 400 · draw 900 (ms). Easing: `ease-standard` for most, `ease-draw` for lines.
+ *   Under reduced motion every animation below arrives finished.
  * ===================================================================================== */
 
 :root {
-  --paper: #f5f0e8;
-  --ink: #111111;
-  --ink-muted: #5f5a55;
-  --hachi: #ff5a36;
+  /* Colour */
+  --paper: #f3f0e9;
   --surface: #ffffff;
-  --border-soft: #ded8cf;
+  --ink: #15130f;
+  --ink-muted: #5c574f;
+  --hachi: #b93a14;
+  --signal: #ff5a36;
+  --evidence: #2d5a73;
+  --evidence-tint: #e6ecee;
+  --state-good: #2e6b3f;
+  --state-good-tint: #e8f0ea;
+  --state-caution: #8a5300;
+  --state-caution-tint: #f6eedc;
+  --state-critical: #a1271b;
+  --state-critical-tint: #f7e6e3;
+  --border-soft: #ddd7cc;
+  --border-control: #8f887c;
 
   --background: var(--paper);
   --foreground: var(--ink);
+
+  /* Motion */
+  --duration-press: 120ms;
+  --duration-disclose: 200ms;
+  --duration-route: 240ms;
+  --duration-progress: 400ms;
+  --duration-draw: 900ms;
 }
 
 @theme inline {
@@ -33,14 +78,54 @@
 
   /* Named so intent is readable at the call site: bg-paper, text-ink, bg-hachi. */
   --color-paper: var(--paper);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-hachi: var(--hachi);
-  --color-surface: var(--surface);
+  --color-signal: var(--signal);
+  --color-evidence: var(--evidence);
+  --color-evidence-tint: var(--evidence-tint);
+  --color-state-good: var(--state-good);
+  --color-state-good-tint: var(--state-good-tint);
+  --color-state-caution: var(--state-caution);
+  --color-state-caution-tint: var(--state-caution-tint);
+  --color-state-critical: var(--state-critical);
+  --color-state-critical-tint: var(--state-critical-tint);
   --color-border-soft: var(--border-soft);
+  --color-border-control: var(--border-control);
 
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Faces (loaded by next/font in app/layout.tsx). */
+  --font-sans: var(--font-face-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-voice: var(--font-face-voice), Georgia, "Times New Roman", serif;
+  --font-yours: var(--font-face-yours), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type scale. Line heights travel with the size. */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.55;
+  --text-title-3: 22px;
+  --text-title-3--line-height: 1.25;
+  --text-title-2: 28px;
+  --text-title-2--line-height: 1.2;
+  --text-title-1: 36px;
+  --text-title-1--line-height: 1.1;
+  --text-display: 48px;
+  --text-display--line-height: 1.05;
+
+  /* Shape and depth */
+  --radius-chip: 2px;
+  --radius-control: 6px;
+  --radius-sheet: 10px;
+  --shadow-overlay: 0 12px 32px -8px rgb(21 19 15 / 0.25), 0 2px 6px rgb(21 19 15 / 0.08);
+
+  /* Easing */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-fade-in: fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-slide-up: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -48,6 +133,9 @@
 
 html {
   background: var(--paper);
+  /* The site header is sticky (~57-65px). Anything scrolled to — an anchor, scrollIntoView, a
+     control receiving keyboard focus — stops below it rather than underneath it (WCAG 2.4.11). */
+  scroll-padding-top: 5rem;
 }
 
 body {

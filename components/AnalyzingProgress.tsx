@@ -3,70 +3,117 @@
 import React, { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 
-export interface AnalyzingStep {
+/* =====================================================================================
+ * The waiting screen for a long model call — honest by construction.
+ *
+ * This replaced a component that rotated through five named "steps" on a 3.2-second timer and
+ * looped back to the first one (`% steps.length`). Nothing drove those steps: each wait is ONE
+ * model call that cannot report progress, so on a 40-second deck the user watched the same
+ * sequence restart twice, and some lines named checks the code never ran. That is precisely the
+ * fluent-but-hollow impression the rest of the product is built to avoid.
+ *
+ * So the rules now are:
+ *   - A stage names only what is actually happening. A stage changes only when the caller's
+ *     real work moves on (see the intake, which genuinely makes two calls in sequence).
+ *   - The typical duration is stated, from measured call times (llm_call durationMs in the
+ *     logs), so the wait has a known shape instead of an indefinite spinner.
+ *   - Past 20 seconds the elapsed time is shown, so a slow call reads as slow, not as stalled.
+ *   - Past the typical maximum, it says so plainly — the server's own timeouts end a stuck call,
+ *     and the caller then offers a retry, so "it will stop on its own" is true.
+ *
+ * Screen readers hear the stage when it changes (role="status"), not a number every second:
+ * the ticking counter is aria-hidden.
+ * ===================================================================================== */
+
+export interface WaitStage {
+  /** What is happening, in the user's terms. */
   title: string;
-  subtitle: string;
+  /** One line of context — never a claim about a check that does not run. */
+  detail: string;
+  /** Measured range for this call, in seconds. */
+  typicalSeconds: [number, number];
 }
 
-// Backend processing here is a sequential chain of LLM calls (extractProfile, then
-// generateOpeningMessage) that can genuinely take a long time — a single static "loading..."
-// line gives no sense of progress over that whole window and reads as stalled. Rotating
-// through what the coach is actually doing keeps it feeling like real, ongoing analysis
-// (a trust signal) instead of an indefinite spinner, so users don't drop off mid-wait.
-export const RESUME_ANALYSIS_STEPS: AnalyzingStep[] = [
-  { title: 'Reading your resume...', subtitle: 'Pulling out your roles, skills, and education...' },
-  { title: 'Mapping your career trajectory...', subtitle: 'Tracing role transitions, tenure, and domain shifts...' },
-  { title: 'Spotting the gaps that matter...', subtitle: 'Checking your profile against what recruiters actually screen for...' },
-  { title: 'Calibrating to your experience level...', subtitle: 'Making sure every suggestion fits where you actually are...' },
-  { title: 'Almost there...', subtitle: 'Your coach is drafting a personalized opening for your session...' },
-];
+/** extractProfile — measured 7.6–10.4 s. */
+export const INTAKE_READING: WaitStage = {
+  title: 'Reading your resume',
+  detail: 'Pulling out your roles, skills and dates.',
+  typicalSeconds: [5, 15],
+};
 
-// generatePaths is a single ~34s call that cannot stream, so the wait needs to name what is
-// actually happening rather than showing an indefinite spinner. Each line corresponds to real
-// work in the prompt (see generatePaths in lib/ai/coach.ts): three distinct directions, a
-// market-calibrated salary band, and an honest ambition check per path.
-export const PATH_GENERATION_STEPS: AnalyzingStep[] = [
-  { title: 'Reading back everything you said...', subtitle: 'Your profile, plus the skills and direction from this conversation...' },
-  { title: 'Shortlisting directions that actually fit...', subtitle: 'Three genuinely different paths, not three versions of one...' },
-  { title: 'Calibrating to your market...', subtitle: 'Salary bands in local currency for the market you named...' },
-  { title: 'Running the ambition check...', subtitle: "Being honest about whether each target matches your evidence..." },
-  { title: 'Writing up the three paths...', subtitle: 'Each one has to cite something real from your background...' },
-];
+/** generateOpeningMessage — measured 3.9–4.5 s. */
+export const INTAKE_OPENER: WaitStage = {
+  title: 'Writing Hachi’s first question',
+  detail: 'Based on what stood out in your resume.',
+  typicalSeconds: [3, 10],
+};
 
-// generateRoadmap is the other long non-streamed call (~32s). Same reasoning.
-export const ROADMAP_GENERATION_STEPS: AnalyzingStep[] = [
-  { title: 'Sizing the gap for this path...', subtitle: 'Working out where you actually start from for this specific move...' },
-  { title: 'Choosing the phases...', subtitle: 'Courses, a portfolio project, practice, then applications...' },
-  { title: 'Laying out the weeks...', subtitle: 'Concrete things to do each week, not a reading list...' },
-  { title: 'Checking the pace is realistic...', subtitle: 'Against the hours a week you can genuinely give it...' },
-];
+/** generatePaths — a single call that cannot stream; measured 22.6–37.0 s. */
+export const PATH_GENERATION: WaitStage = {
+  title: 'Writing your three paths',
+  detail: 'From your background and everything you have said here.',
+  typicalSeconds: [20, 40],
+};
+
+/** generateRoadmap — measured 26.3–32.3 s. */
+export const ROADMAP_GENERATION: WaitStage = {
+  title: 'Building your week-by-week plan',
+  detail: 'Sized to where you are starting from on this path.',
+  typicalSeconds: [25, 40],
+};
+
+const SHOW_ELAPSED_AFTER_S = 20;
+/** How far past the typical maximum before the copy admits it is slow. */
+const SLOW_MARGIN_S = 15;
 
 interface AnalyzingProgressProps {
-  steps: AnalyzingStep[];
-  intervalMs?: number;
+  stage: WaitStage;
+  /** e.g. "Step 1 of 2" — only when the caller really has sequential steps. */
+  stepLabel?: string;
 }
 
-export default function AnalyzingProgress({ steps, intervalMs = 3200 }: AnalyzingProgressProps) {
-  const [index, setIndex] = useState(0);
+/** The clock belongs to the stage: a new stage is a new wait, so the timer remounts with it.
+ * Keyed on the title rather than the object, so a caller re-creating an equal stage object
+ * does not reset the count. */
+export default function AnalyzingProgress(props: AnalyzingProgressProps) {
+  return <WaitClock key={props.stage.title} {...props} />;
+}
+
+function WaitClock({ stage, stepLabel }: AnalyzingProgressProps) {
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    setIndex(0);
-    if (steps.length <= 1) return;
-    const id = setInterval(() => {
-      setIndex((prev) => (prev + 1) % steps.length);
-    }, intervalMs);
+    const startedAt = Date.now();
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
     return () => clearInterval(id);
-  }, [steps, intervalMs]);
+  }, []);
 
-  const current = steps[index] ?? steps[0];
+  const [min, max] = stage.typicalSeconds;
+  const typical = min <= 5 && max <= 10 ? `Usually under ${max} seconds.` : `Usually ${min}–${max} seconds.`;
+  const slow = elapsed > max + SLOW_MARGIN_S;
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4" role="status">
-      <Loader2 className="w-10 h-10 text-hachi animate-spin" />
-      <div key={index} className="space-y-1 text-center animate-fade-in">
-        <p className="text-base font-medium text-ink">{current.title}</p>
-        <p className="text-sm text-ink-muted">{current.subtitle}</p>
+    <div className="mx-auto flex max-w-sm flex-col items-center justify-center gap-4 text-center">
+      <Loader2 aria-hidden="true" className="h-9 w-9 animate-spin text-hachi motion-reduce:animate-none" />
+      <div role="status" className="space-y-1">
+        {stepLabel && (
+          <p className="text-caption font-semibold uppercase tracking-[0.14em] text-ink-muted">{stepLabel}</p>
+        )}
+        <p className="text-base font-medium text-ink">{stage.title}</p>
+        <p className="text-sm text-ink-muted">{stage.detail}</p>
       </div>
+      <p className="text-sm text-ink-muted">
+        {slow ? (
+          'Taking longer than usual. If something has gone wrong it will stop on its own, and you can try again.'
+        ) : (
+          <>
+            {typical}
+            {elapsed >= SHOW_ELAPSED_AFTER_S && (
+              <span aria-hidden="true" className="tabular-nums"> {elapsed} seconds so far.</span>
+            )}
+          </>
+        )}
+      </p>
     </div>
   );
 }

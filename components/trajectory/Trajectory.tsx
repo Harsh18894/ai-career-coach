@@ -50,13 +50,15 @@ const ROWS = [0.16, 0.5, 0.84];
  * Two presets, because one does not fit both. The destination labels are SVG <text>, which
  * does not wrap and does not shrink — so the space they need has to exist in the viewBox.
  *
- * The wide preset deliberately lets its labels sit PAST the 520-unit viewBox and relies on
- * `overflow-visible` to paint them; there is room in the hero's grid column for that. At 375px
- * there is no room, and the page edge cut "Revenue Operations Manager" to "Revenue Opera…".
+ * Both presets keep every label INSIDE the viewBox, where nothing downstream can clip it.
+ * The wide preset used to let its labels run past a 520-unit viewBox on `overflow-visible`,
+ * trusting the hero's grid column to have room. At 1440px it did not: the page cut "Principal
+ * Revenue Operations" to "Principal Revenue Operatio…", the same failure the compact preset had
+ * already been built to fix at 375px.
  *
- * So the compact preset shortens the diagram itself — a shorter trunk and nearer destinations —
- * to buy the label the width it needs INSIDE the viewBox, where nothing can clip it. Same
- * drawing, same interaction; only the proportions change.
+ * So both presets now buy the label its width the same way — a shorter trunk and nearer
+ * destinations — and Trajectory.test.tsx asserts the fit for both. Same drawing, same
+ * interaction; only the proportions change.
  * ----------------------------------------------------------------------------------- */
 export type Geometry = {
   width: number;
@@ -74,15 +76,15 @@ export type Geometry = {
 };
 
 export const WIDE: Geometry = {
-  width: 520,
+  width: 560,
   height: 340,
-  originX: 54,
-  branchX: 210,
-  destX: 430,
-  labelGap: 20,
+  originX: 40,
+  branchX: 150,
+  destX: 300,
+  labelGap: 18,
   fontSize: 13,
-  padRight: 0,
-  dashLength: 620,
+  padRight: 8,
+  dashLength: 520,
 };
 
 export const COMPACT: Geometry = {
@@ -126,7 +128,9 @@ function TrajectoryDiagram({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       className={`w-full h-auto overflow-visible ${className}`}
-      role="img"
+      // A group, not an image: role="img" makes everything inside presentational, which hid
+      // the three destination buttons from screen readers while leaving them in the Tab order.
+      role="group"
       // Deliberately NOT aria-hidden on the inactive preset: which one that is depends on the
       // viewport, and this attribute cannot. `display:none` from the Tailwind class already
       // removes the hidden one from the accessibility tree, and unlike aria-hidden it is
@@ -166,13 +170,13 @@ function TrajectoryDiagram({
         })}
 
         {/* The user. The only continuously moving element on the page. */}
-        <circle cx={originX} cy={originY} r="12" fill="var(--hachi)" opacity="0.14" />
-        <circle cx={originX} cy={originY} r="6" fill="var(--hachi)" className="trajectory-you" />
+        <circle cx={originX} cy={originY} r="12" fill="var(--signal)" opacity="0.14" />
+        <circle cx={originX} cy={originY} r="6" fill="var(--signal)" className="trajectory-you" />
         <text
           x={originX}
           y={originY + 30}
           textAnchor="middle"
-          className="fill-ink-muted text-[11px] font-semibold tracking-[0.14em]"
+          className="fill-ink-muted text-caption font-semibold tracking-[0.14em]"
         >
           YOU
         </text>
@@ -186,15 +190,18 @@ function TrajectoryDiagram({
               className="trajectory-node"
               style={{ animationDelay: `${0.75 + i * 0.13}s` }}
             >
-              <foreignObject x={destX - 14} y={y - 14} width="28" height="28" overflow="visible">
+              <foreignObject x={destX - 17} y={y - 17} width="34" height="34" overflow="visible">
                 <button
                   type="button"
                   aria-describedby={isActive ? cardId : undefined}
                   onMouseEnter={() => setActive(dest.id)}
                   onMouseLeave={() => setActive((cur) => (cur === dest.id ? null : cur))}
                   onFocus={() => setActive(dest.id)}
+                  // iOS Safari does not focus a button on tap, so a tap needs its own handler
+                  // for "Select a destination" to be true on a phone.
+                  onClick={() => setActive(dest.id)}
                   onBlur={() => setActive((cur) => (cur === dest.id ? null : cur))}
-                  className="grid h-7 w-7 place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+                  className="grid h-[34px] w-[34px] place-items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 >
                   <span className="sr-only">{dest.label}</span>
                   <span
@@ -206,7 +213,9 @@ function TrajectoryDiagram({
                 </button>
               </foreignObject>
 
+              {/* Read once, as the button's name — not a second time as loose text. */}
               <text
+                aria-hidden="true"
                 x={destX + labelGap}
                 y={y + 4}
                 fontSize={fontSize}
@@ -272,7 +281,7 @@ export function TrajectoryHero({ destinations }: { destinations: Destination[] }
         {activeItem ? (
           <div
             id={`${uid}-card`}
-            className="rise-in rounded-xl border border-border-soft bg-surface p-4 shadow-[0_1px_2px_rgba(17,17,17,0.04)]"
+            className="rise-in rounded-sheet border border-border-soft bg-surface p-4 shadow-[0_1px_2px_rgba(17,17,17,0.04)]"
           >
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <p className="font-semibold text-ink">{activeItem.label}</p>
@@ -282,14 +291,14 @@ export function TrajectoryHero({ destinations }: { destinations: Destination[] }
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{activeItem.calibration}</p>
             <p className="mt-2 flex gap-2 text-sm leading-relaxed text-ink">
-              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-hachi" />
+              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-signal" />
               <span>{activeItem.evidence}</span>
             </p>
           </div>
         ) : (
           <p className="px-1 text-sm text-ink-muted">
-            <span className="hidden sm:inline">Hover a destination to see why it is there.</span>
-            <span className="sm:hidden">Tap a destination to see why it is there.</span>
+            {/* One instruction for every input: pointer, touch and keyboard all select. */}
+            Select a destination to see why it is there.
           </p>
         )}
       </div>
@@ -304,7 +313,7 @@ export function TrajectoryHero({ destinations }: { destinations: Destination[] }
 export function TrajectoryMark({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 44 12" className={className} aria-hidden="true" focusable="false">
-      <circle cx="5" cy="6" r="4" fill="var(--hachi)" />
+      <circle cx="5" cy="6" r="4" fill="var(--signal)" />
       <path d="M11 6 H33" stroke="var(--border-soft)" strokeWidth="1.5" strokeLinecap="round" />
       <circle cx="38" cy="6" r="3.5" fill="var(--ink)" />
     </svg>

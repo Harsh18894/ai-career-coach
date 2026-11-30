@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import Link from 'next/link';
 import { Send, RotateCcw, AlertTriangle, Sparkles, Compass, Globe, FlaskConical } from 'lucide-react';
 import { Profile, CareerPath, Roadmap, AdaptiveQuestion } from '@/lib/ai/schemas';
@@ -18,21 +19,22 @@ import { sessionHeaders, startNewSession, currentSampleId } from '@/lib/session'
 import { findSampleProfile } from '@/lib/samples';
 import MessageBubble from './MessageBubble';
 import ThinkingBubble from './ThinkingBubble';
-import PathDeck from './PathDeck';
+import PathComparison from './paths/PathComparison';
 import RoadmapTitleCard from './RoadmapTitleCard';
-import RoadmapPanel from './RoadmapPanel';
 import QuickOptions, { type QuickOption } from './QuickOptions';
 import { CareerPlan } from './plan/CareerPlan';
 import { PlanStages } from './plan/PlanStages';
 import { DemoLimitNotice, isDemoLimit } from './DemoLimitNotice';
 import { SessionFeedback } from './SessionFeedback';
-import AnalyzingProgress, { PATH_GENERATION_STEPS, ROADMAP_GENERATION_STEPS } from './AnalyzingProgress';
+import ResetConfirm from './ResetConfirm';
+import AnalyzingProgress, { PATH_GENERATION, ROADMAP_GENERATION } from './AnalyzingProgress';
 import { PathDeckSkeleton, RoadmapSkeleton } from './Skeletons';
 import { clearStashedResumeText } from '@/lib/resume-stash';
 import { startSpan, endSpan } from '@/lib/journey';
 import { track } from '@/lib/analytics';
 import type { FunnelPath } from '@/lib/analytics-events';
 import { STORAGE_KEYS } from '@/lib/brand';
+import { clearPlanProgress } from '@/lib/plan-progress';
 
 // Readiness gating for the UNDERSTANDING phase: ask at least this many questions before
 // recommending, recommend regardless after the cap so the conversation can't stall forever,
@@ -146,14 +148,42 @@ interface ChatWindowProps {
   initialProfile: Profile | null;
   initialOpener: AdaptiveQuestion | null;
   onReset: () => void;
+  /**
+   * Where the session starts:
+   *   undefined  restore whatever is saved in this browser (the original behaviour)
+   *   null       a NEW session — never overwritten by an older one still in storage, which is
+   *              what used to happen when someone started a sample over a saved conversation
+   *   a state    resume exactly this saved session (the caller already read it)
+   */
+  initialState?: ConversationState | null;
+  /** Open on the conversation even when a plan exists — the /explore address. */
+  startInConversation?: boolean;
+  /** Keep the address in step with the face shown: /plan for the plan, /explore otherwise. */
+  syncUrl?: boolean;
 }
 
 export default function ChatWindow({
   initialProfile,
   initialOpener,
   onReset,
+  initialState,
+  startInConversation = false,
+  syncUrl = false,
 }: ChatWindowProps) {
   const [state, setState] = useState<ConversationState>(() => {
+    if (initialState) return initialState;
+    // undefined: restore whatever this browser saved. Read here, while the first state is being
+    // decided, rather than in a mount effect that rendered the default and then replaced it.
+    // ChatWindow mounts only on the client (its caller waits for storage first), but the guard
+    // keeps a server render harmless.
+    if (initialState === undefined && typeof window !== 'undefined') {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) ?? 'null');
+        if (parsed && parsed.profile && parsed.messages && parsed.messages.length > 0) return parsed;
+      } catch (e) {
+        console.error('Failed to restore session:', e);
+      }
+    }
     if (initialProfile && initialOpener) {
       return {
         ...INITIAL_STATE,
@@ -204,14 +234,54 @@ export default function ChatWindow({
 
   const [inputValue, setInputValue] = useState('');
   const [isThinking, setIsThinking] = useState(false);
+  /** The reply being streamed right now, if any — held back from the announcement until whole. */
+  const [streamingId, setStreamingId] = useState<string | null>(null);
   const [isRoadmapLoading, setIsRoadmapLoading] = useState(false);
   // Distinct from isThinking: the deck wait is ~34s and gets a sized skeleton plus named steps,
   // where an ordinary turn (~8s) gets the typing bubble. Using one flag for both would mean
   // either a skeleton flashing for eight seconds or a bare dot animation for thirty-four.
   const [isRecommending, setIsRecommending] = useState(false);
-  /* Which face of the post-decision experience is showing. Local, not persisted: coming back
-   * to the session should land on the plan, which is the artifact, not on the transcript. */
-  const [conversationOpen, setConversationOpen] = useState(false);
+  /* Which face of the post-decision experience is showing. Not persisted: the ADDRESS says which
+   * face to open (/plan or /explore), and coming back to a session with a plan lands on the
+   * plan, which is the artifact, not on the transcript. */
+  const [conversationOpen, setConversationOpen] = useState(startInConversation);
+
+  /**
+   * Switches face, and — when this session owns the address — records it as a history entry, so
+   * Back from the plan returns to the conversation. pushState rather than a router navigation:
+   * the App Router integrates it without remounting anything, so nothing in flight is dropped.
+   */
+  const showConversation = (open: boolean) => {
+    setConversationOpen(open);
+    if (!syncUrl) return;
+    const target = open ? '/explore' : '/plan';
+    if (window.location.pathname !== target) window.history.pushState(null, '', target);
+  };
+
+  const latestReply = [...state.messages].reverse().find((m) => m.role === 'assistant');
+  const latestReplyAnnouncement =
+    latestReply && latestReply.id !== streamingId && latestReply.content
+      ? `Hachi said: ${latestReply.content.replace(/\*\*/g, '')}`
+      : '';
+
+  /* When the face changes (or the session first appears), the control that was focused has
+   * usually just unmounted — "Ask Hachi", "Your plan", the intake's submit button — and focus
+   * falls to <body>, so the next Tab starts again from the site header. Put it on the new
+   * face's heading instead. Left alone when focus is already somewhere inside the page. */
+  useEffect(() => {
+    const scope = document.getElementById('main-content') ?? document.body;
+    const active = document.activeElement;
+    if (active && active !== document.body && scope.contains(active)) return;
+    scope.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
+  }, [conversationOpen]);
+
+  // Back and Forward between the two faces.
+  useEffect(() => {
+    if (!syncUrl) return;
+    const onPop = () => setConversationOpen(window.location.pathname !== '/plan');
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [syncUrl]);
 
   /** Which intake this session came through, for segmenting the funnel. Derived rather than
    * passed down: the sample flag already lives in session meta, and a profile-less session is
@@ -238,9 +308,11 @@ export default function ChatWindow({
   // Countries detected on the resume, surfaced as quick-select options when ASK_COUNTRY fires.
   const [detectedCountries, setDetectedCountries] = useState<string[]>([]);
 
-  // Every site below renders a <QuickOptions> panel and disables the main chat box for the same
-  // duration — gates are kept as simple booleans so the textarea's `disabled` condition (further
-  // down) can OR them all together in one place.
+  // Every site below renders a <QuickOptions> panel. The options are SHORTCUTS, not a gate: the
+  // main chat box stays live beside them, and anything typed there answers the same question
+  // (handleSend routes by stage). It used to be disabled while a panel showed, under a
+  // placeholder inviting the person to "tell me more" — a field that asked for typing and then
+  // refused it. `anyQuickOptionsShowing` now only chooses the placeholder.
   const isFirstUnderstandingReply = state.stage === 'UNDERSTANDING' && state.understandingMessageCount === 0;
   // Only the no-resume transition reaches this with pendingTurnOptions still null (it stays on
   // the streaming free-text path) — the resume-upload opener already populated pendingTurnOptions
@@ -253,8 +325,6 @@ export default function ChatWindow({
     showDirectionOptions || showCountryOptions || showProfileBuildIntroOptions || showAskPreferencesOptions ||
     state.pendingTurnOptions !== null;
 
-  // For roadmap adjustment feedback — QuickOptions (inside RoadmapPanel) owns the typed text.
-  const [showRoadmapFeedbackInput, setShowRoadmapFeedbackInput] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   /** The transcript's own scroll container. Scrolling is done on THIS element, never via
@@ -322,19 +392,13 @@ export default function ChatWindow({
     };
   }, [state.messages, isThinking, state.currentPaths, showRejectReasonInput, state.roadmap, isRoadmapLoading]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.session);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.profile && parsed.messages && parsed.messages.length > 0) {
-          setState(parsed);
-        }
-      } catch (e) {
-        console.error('Failed to restore session:', e);
-      }
-    }
-  }, []);
+  /* Which deck and which roadmap have already been counted, so restoring a saved session (a
+   * reload, a return visit) does not log deck_shown / roadmap_viewed again. Before this, one
+   * test session logged deck_shown four times — once per reload. */
+  // Restoring is not seeing them again: whatever the session starts with was already counted.
+  const trackedDeckRef = useRef(state.deckCount ?? 0);
+  const trackedRoadmapRef = useRef(state.roadmapVersion ?? 0);
+
 
   // Save to localStorage on state changes — debounced. `state` changes on every individual
   // streamed token (each chunk produces a new `messages` array), and a synchronous
@@ -384,18 +448,20 @@ export default function ChatWindow({
    * belongs to a page load that no longer exists — reports nothing rather than a fiction.
    * --------------------------------------------------------------------------------- */
   useEffect(() => {
-    if (state.currentPaths && state.currentPaths.length > 0) {
+    if (state.currentPaths && state.currentPaths.length > 0 && state.deckCount > trackedDeckRef.current) {
+      trackedDeckRef.current = state.deckCount;
       endSpan('intake_to_first_paths');
       track('deck_shown', { path: funnelPath });
     }
-  }, [state.currentPaths, funnelPath]);
+  }, [state.currentPaths, state.deckCount, funnelPath]);
 
   useEffect(() => {
-    if (state.roadmap) {
+    if (state.roadmap && state.roadmapVersion > trackedRoadmapRef.current) {
+      trackedRoadmapRef.current = state.roadmapVersion;
       endSpan('lock_to_roadmap');
       track('roadmap_viewed', { path: funnelPath });
     }
-  }, [state.roadmap, funnelPath]);
+  }, [state.roadmap, state.roadmapVersion, funnelPath]);
 
   const handleProfileBuildAnswer = async (textToSend: string) => {
     const userMessage: ChatMessage = makeMessage('user', textToSend);
@@ -546,37 +612,42 @@ export default function ChatWindow({
     const decoder = new TextDecoder();
     let accumulatedContent = '';
 
-    if (reader) {
-      // A failure here is a stream that died after the headers were already sent, so the
-      // partial text is on screen. It is deliberately NOT cleared — the caller reports the
-      // failure and offers a retry, leaving what Hachi managed to say visible.
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          accumulatedContent += decoder.decode(value);
+    setStreamingId(messageId);
+    try {
+      if (reader) {
+        // A failure here is a stream that died after the headers were already sent, so the
+        // partial text is on screen. It is deliberately NOT cleared — the caller reports the
+        // failure and offers a retry, leaving what Hachi managed to say visible.
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            accumulatedContent += decoder.decode(value);
 
-          // The typing indicator is dismissed by the FIRST token, not by the end of the stream.
-          // Previously every caller cleared isThinking only after awaiting this function, so the
-          // bubble sat underneath a reply that was already visibly arriving — for the whole
-          // stream. The point of streaming is that the wait ends when text appears; leaving a
-          // "still thinking" indicator up through it gives that back.
-          if (accumulatedContent) setIsThinking(false);
+            // The typing indicator is dismissed by the FIRST token, not by the end of the stream.
+            // Previously every caller cleared isThinking only after awaiting this function, so the
+            // bubble sat underneath a reply that was already visibly arriving — for the whole
+            // stream. The point of streaming is that the wait ends when text appears; leaving a
+            // "still thinking" indicator up through it gives that back.
+            if (accumulatedContent) setIsThinking(false);
 
-          setState((prev) => ({
-            ...prev,
-            messages: prev.messages.map((m) =>
-              m.id === messageId ? { ...m, content: accumulatedContent } : m
-            ),
-          }));
+            setState((prev) => ({
+              ...prev,
+              messages: prev.messages.map((m) =>
+                m.id === messageId ? { ...m, content: accumulatedContent } : m
+              ),
+            }));
+          }
+        } catch {
+          throw new ClientApiError({
+            code: 'UPSTREAM_ERROR',
+            message:
+              "Hachi's reply was cut off partway through. What you can see above is what came through — you can retry to get a complete answer.",
+          });
         }
-      } catch {
-        throw new ClientApiError({
-          code: 'UPSTREAM_ERROR',
-          message:
-            "Hachi's reply was cut off partway through. What you can see above is what came through — you can retry to get a complete answer.",
-        });
       }
+    } finally {
+      setStreamingId(null);
     }
 
     return accumulatedContent;
@@ -827,6 +898,91 @@ export default function ChatWindow({
     }
   };
 
+  /**
+   * One user turn, from a transcript that already ends with the person's message: analyze, then
+   * decline / recommend / ask the next question. Shared by handleSend (which appends the
+   * message first) and by recovery (where the message was saved but the reply never arrived).
+   */
+  const runUserTurn = async (updatedMessages: ChatMessage[]) => {
+    // The branch decision below (decline / recommend / continue) depends on this result,
+    // so it's awaited before anything else.
+    const analyzeData = await postCoach<{ signals: UserSignals }>({
+      action: 'analyze',
+      messages: updatedMessages,
+      signals: state.signals,
+    });
+    const nextSignals = analyzeData.signals || state.signals;
+
+    // The candidate just answered "which country?" — re-attempt recommend with the
+    // (possibly now-populated) country; runRecommendFlow re-checks needsCountry server-side
+    // and either proceeds or re-asks, so there's no separate "still ambiguous" branch needed here.
+    if (state.stage === 'ASK_COUNTRY') {
+      setState((prev) => ({ ...prev, signals: nextSignals, messages: updatedMessages }));
+      await runRecommendFlow(updatedMessages, nextSignals);
+      setIsThinking(false);
+      return;
+    }
+
+    // Count user messages sent since entering the UNDERSTANDING phase
+    // (not the raw message array length, since guided profile-building turns precede it)
+    const understandingMessageCount = state.understandingMessageCount + 1;
+    const noUsefulInfoStreak = nextSignals.hasUsableInfo === false ? state.noUsefulInfoStreak + 1 : 0;
+
+    setState((prev) => ({
+      ...prev,
+      signals: nextSignals,
+      noUsefulInfoStreak,
+    }));
+
+    const shouldDecline = state.stage === 'UNDERSTANDING' && noUsefulInfoStreak >= NO_USABLE_INFO_DECLINE_STREAK;
+    const shouldRecommend =
+      state.stage === 'UNDERSTANDING' &&
+      !shouldDecline &&
+      ((understandingMessageCount >= MIN_UNDERSTANDING_TURNS && nextSignals.readyForRecommendation) ||
+        understandingMessageCount >= MAX_UNDERSTANDING_TURNS);
+
+    // The candidate has stonewalled every question — stop probing and decline honestly
+    // instead of fabricating a recommendation from nothing.
+    if (shouldDecline) {
+      setState((prev) => ({
+        ...prev,
+        stage: 'CLOSED',
+        understandingMessageCount,
+        messages: updatedMessages,
+      }));
+
+      await streamCoachTurn(updatedMessages, { kind: 'insufficient_info' }, nextSignals);
+      setIsThinking(false);
+    } else if (shouldRecommend) {
+      setState((prev) => ({
+        ...prev,
+        understandingMessageCount,
+        messages: updatedMessages,
+      }));
+
+      await runRecommendFlow(updatedMessages, nextSignals, {
+        transitionMessage: "Got it. Let me compile three career paths tailored specifically to what we've discussed...",
+      });
+      setIsThinking(false);
+    } else {
+      // A roadmap follow-up gets its own non-onboarding instruction; it stays free-text/
+      // streamed (post-roadmap "stay and iterate" chat is open-ended by design). Every other
+      // ongoing UNDERSTANDING turn uses the structured, options-generating path instead.
+      setState((prev) => ({ ...prev, understandingMessageCount }));
+
+      if (state.stage === 'ROADMAP' && state.chosenPath && state.roadmap) {
+        await streamCoachTurn(
+          updatedMessages,
+          { kind: 'roadmap_followup', chosenPath: state.chosenPath, roadmap: state.roadmap },
+          nextSignals
+        );
+      } else {
+        await postUnderstandingTurn(updatedMessages, nextSignals);
+      }
+      setIsThinking(false);
+    }
+  };
+
   const handleSend = async (textToSend: string) => {
     if (!textToSend.trim() || isThinking) return;
 
@@ -860,85 +1016,7 @@ export default function ChatWindow({
       turn: turnNumber,
     });
 
-    const attempt = async () => {
-        // The branch decision below (decline / recommend / continue) depends on this result,
-        // so it's awaited before anything else.
-        const analyzeData = await postCoach<{ signals: UserSignals }>({
-          action: 'analyze',
-          messages: updatedMessages,
-          signals: state.signals,
-        });
-        const nextSignals = analyzeData.signals || state.signals;
-
-        // The candidate just answered "which country?" — re-attempt recommend with the
-        // (possibly now-populated) country; runRecommendFlow re-checks needsCountry server-side
-        // and either proceeds or re-asks, so there's no separate "still ambiguous" branch needed here.
-        if (state.stage === 'ASK_COUNTRY') {
-          setState((prev) => ({ ...prev, signals: nextSignals, messages: updatedMessages }));
-          await runRecommendFlow(updatedMessages, nextSignals);
-          setIsThinking(false);
-          return;
-        }
-
-        // Count user messages sent since entering the UNDERSTANDING phase
-        // (not the raw message array length, since guided profile-building turns precede it)
-        const understandingMessageCount = state.understandingMessageCount + 1;
-        const noUsefulInfoStreak = nextSignals.hasUsableInfo === false ? state.noUsefulInfoStreak + 1 : 0;
-
-        setState((prev) => ({
-          ...prev,
-          signals: nextSignals,
-          noUsefulInfoStreak,
-        }));
-
-        const shouldDecline = state.stage === 'UNDERSTANDING' && noUsefulInfoStreak >= NO_USABLE_INFO_DECLINE_STREAK;
-        const shouldRecommend =
-          state.stage === 'UNDERSTANDING' &&
-          !shouldDecline &&
-          ((understandingMessageCount >= MIN_UNDERSTANDING_TURNS && nextSignals.readyForRecommendation) ||
-            understandingMessageCount >= MAX_UNDERSTANDING_TURNS);
-
-        // The candidate has stonewalled every question — stop probing and decline honestly
-        // instead of fabricating a recommendation from nothing.
-        if (shouldDecline) {
-          setState((prev) => ({
-            ...prev,
-            stage: 'CLOSED',
-            understandingMessageCount,
-            messages: updatedMessages,
-          }));
-
-          await streamCoachTurn(updatedMessages, { kind: 'insufficient_info' }, nextSignals);
-          setIsThinking(false);
-        } else if (shouldRecommend) {
-          setState((prev) => ({
-            ...prev,
-            understandingMessageCount,
-            messages: updatedMessages,
-          }));
-
-          await runRecommendFlow(updatedMessages, nextSignals, {
-            transitionMessage: "Got it. Let me compile three career paths tailored specifically to what we've discussed...",
-          });
-          setIsThinking(false);
-        } else {
-          // A roadmap follow-up gets its own non-onboarding instruction; it stays free-text/
-          // streamed (post-roadmap "stay and iterate" chat is open-ended by design). Every other
-          // ongoing UNDERSTANDING turn uses the structured, options-generating path instead.
-          setState((prev) => ({ ...prev, understandingMessageCount }));
-
-          if (state.stage === 'ROADMAP' && state.chosenPath && state.roadmap) {
-            await streamCoachTurn(
-              updatedMessages,
-              { kind: 'roadmap_followup', chosenPath: state.chosenPath, roadmap: state.roadmap },
-              nextSignals
-            );
-          } else {
-            await postUnderstandingTurn(updatedMessages, nextSignals);
-          }
-          setIsThinking(false);
-        }
-    };
+    const attempt = () => runUserTurn(updatedMessages);
 
     // Retrying re-runs the same turn from the user's message. Any assistant text the
     // failed attempt produced is dropped first, so a cut-off reply is replaced rather
@@ -1086,6 +1164,8 @@ export default function ChatWindow({
         roadmapVersion: prev.roadmapVersion + 1,
         roadmapPanelOpen: false,
       }));
+      // The plan is the point of everything before it: show it, at its own address.
+      showConversation(false);
     } catch (err) {
       roadmapError = err;
     }
@@ -1111,7 +1191,6 @@ export default function ChatWindow({
     const feedbackMessage: ChatMessage = makeMessage('user', `Adjust the roadmap: ${feedback.trim()}`);
 
     const submittedFeedback = feedback.trim();
-    setShowRoadmapFeedbackInput(false);
     setIsRoadmapLoading(true);
     setState((prev) => ({
       ...prev,
@@ -1137,6 +1216,103 @@ export default function ChatWindow({
       failTurn(err, () => handleUpdateRoadmap(submittedFeedback));
     } finally {
       setIsRoadmapLoading(false);
+    }
+  };
+
+  /* -----------------------------------------------------------------------------------
+   * Recovering work that never arrived.
+   *
+   * Every long wait here is one request, and its result exists only in this page's memory until
+   * it lands. Reload the page, or let a phone discard the tab, during the ~30 s plan build and
+   * the saved session says "plan" with no plan in it — no loader, no retry, nothing to press.
+   * The same is true of a reply or a deck that was in flight.
+   *
+   * Nothing is resumed server-side (that would need a job store). Instead the saved state is
+   * read for what is missing, and the same request is offered again. Derived, not stored:
+   * when nothing is in flight and the transcript is waiting on Hachi, something was lost.
+   * --------------------------------------------------------------------------------- */
+  const lastMessage = state.messages[state.messages.length - 1];
+  const interruption: 'plan' | 'reply' | null =
+    isThinking || isRecommending || isRoadmapLoading
+      ? null
+      : state.stage === 'ROADMAP' && state.chosenPath && !state.roadmap
+        // Shown even beside an error: a failed plan build after locking in had no retry at all.
+        ? 'plan'
+        : lastMessage?.role === 'user' &&
+            !apiError &&
+            state.currentPaths === null &&
+            (['UNDERSTANDING', 'ASK_COUNTRY', 'ASK_PREFERENCES', 'RECOMMENDING'] as const).includes(
+              state.stage as 'UNDERSTANDING'
+            )
+          ? 'reply'
+          : null;
+
+  /** Builds the plan for the path already chosen — the request lock-in makes, made again. */
+  const handleBuildPlan = async () => {
+    if (!state.chosenPath) return;
+    setApiError(null);
+    setIsRoadmapLoading(true);
+
+    const attempt = async () => {
+      const roadmapData = await postCoach<{ roadmap: Roadmap }>({
+        action: 'roadmap',
+        profile: state.profile,
+        chosenPath: state.chosenPath,
+        signals: state.signals,
+      });
+      setState((prev) => ({
+        ...prev,
+        roadmap: roadmapData.roadmap,
+        roadmapVersion: prev.roadmapVersion + 1,
+        roadmapPanelOpen: false,
+      }));
+      showConversation(false);
+    };
+
+    try {
+      await attempt();
+    } catch (err) {
+      failTurn(err, async () => {
+        setIsRoadmapLoading(true);
+        try {
+          await attempt();
+        } finally {
+          setIsRoadmapLoading(false);
+        }
+      });
+    } finally {
+      setIsRoadmapLoading(false);
+    }
+  };
+
+  /** Answers the person's last message, which was saved before its reply was lost. */
+  const handleGetReply = async () => {
+    setApiError(null);
+    setIsThinking(true);
+    const messages = state.messages;
+
+    const attempt = async () => {
+      if (state.stage === 'ASK_PREFERENCES') {
+        // The saved answer is the change request itself, exactly as handleAskPreferencesAnswer sends it.
+        await runRecommendFlow(messages, state.signals, {
+          changeRequests: state.changeRequests ?? messages[messages.length - 1].content,
+        });
+        return;
+      }
+      if (state.stage === 'RECOMMENDING') {
+        // A "show me different paths" whose new deck never arrived.
+        await runRecommendFlow(messages, state.signals);
+        return;
+      }
+      await runUserTurn(messages);
+    };
+
+    try {
+      await attempt();
+    } catch (err) {
+      failTurn(err, attempt);
+    } finally {
+      setIsThinking(false);
     }
   };
 
@@ -1170,8 +1346,32 @@ export default function ChatWindow({
     }
   };
 
+  /** Where the "start over" confirmation is showing, beside whichever button asked for it. */
+  const [confirmingReset, setConfirmingReset] = useState<null | 'header' | 'footer'>(null);
+
+  /**
+   * Starting over destroys the conversation, the paths and any plan with its marked progress,
+   * so it is confirmed first. The one exception is a session that already ended with nothing
+   * to keep (declined, or closed off-topic): there, asking again would only be friction.
+   */
+  const requestReset = (where: 'header' | 'footer') => {
+    const hasSomethingToLose = Boolean(state.roadmap) || state.shownPaths.length > 0 || state.stage !== 'CLOSED';
+    if (!hasSomethingToLose) {
+      handleResetSession();
+      return;
+    }
+    setConfirmingReset(where);
+  };
+
   const handleResetSession = () => {
     localStorage.removeItem(STORAGE_KEYS.session);
+    // Plan marks live under their own keys. Left behind, a new session's first plan (version 1
+    // again) would open showing the previous session's ticks.
+    try {
+      clearPlanProgress(localStorage);
+    } catch {
+      /* storage unavailable — nothing was stored either */
+    }
     // The resume text carried over to the review surface is part of "start over" too. Without
     // this, /privacy's claim that reset clears it would be false — and the review page would
     // still be holding the resume of a session the user just wiped.
@@ -1195,6 +1395,19 @@ export default function ChatWindow({
    * competes with the thing the user came back for. */
   const hasPlan = Boolean(state.roadmap && state.chosenPath);
 
+  /* Hachi's closing reflection — the reply to "I've chosen: …" — belongs with the plan it is
+   * about. It streamed into the conversation while the plan was being built, and then the plan
+   * replaced the conversation, so the most personal thing Hachi said was the least seen. It stays
+   * in the transcript too; the plan shows it. */
+  let closingNote: string | null = null;
+  for (let i = state.messages.length - 1; i >= 0; i--) {
+    const message = state.messages[i];
+    if (message.role === 'user' && message.content.startsWith("I've chosen:")) {
+      closingNote = state.messages.slice(i + 1).find((m) => m.role === 'assistant' && m.content.trim())?.content ?? null;
+      break;
+    }
+  }
+
   if (hasPlan && !conversationOpen) {
     return (
       <div className="flex flex-1 flex-col bg-paper animate-fade-in">
@@ -1211,7 +1424,7 @@ export default function ChatWindow({
                 retryAfterSeconds={apiError.retryAfterSeconds}
               />
             ) : (
-              <div role="alert" className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+              <div role="alert" className="flex items-start gap-3 rounded-sheet border border-state-critical/40 bg-state-critical-tint p-4 text-state-critical">
                 <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{apiError.message}</p>
@@ -1219,7 +1432,7 @@ export default function ChatWindow({
                     <button
                       type="button"
                       onClick={handleRetry}
-                      className="mt-3 rounded-lg border border-red-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
+                      className="mt-3 rounded-control border border-state-critical/40 bg-surface px-3.5 py-1.5 text-sm font-semibold text-state-critical transition-colors hover:bg-state-critical-tint"
                     >
                       Try again
                     </button>
@@ -1236,19 +1449,20 @@ export default function ChatWindow({
             chosenPath={state.chosenPath!}
             roadmap={state.roadmap!}
             roadmapVersion={state.roadmapVersion}
+            closingNote={closingNote}
             onAdjust={handleUpdateRoadmap}
             isAdjusting={isRoadmapLoading}
-            onAskHachi={() => setConversationOpen(true)}
+            onAskHachi={() => showConversation(true)}
           />
         </div>
 
         {/* The assistant, always one tap away. */}
         <button
           type="button"
-          onClick={() => setConversationOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-paper shadow-lg transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
+          onClick={() => showConversation(true)}
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-paper shadow-overlay transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
         >
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-hachi" />
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />
           Ask Hachi
         </button>
       </div>
@@ -1256,80 +1470,92 @@ export default function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full bg-white animate-fade-in">
-      {hasPlan && (
-        /* Returning to the plan from the conversation. */
-        <div className="flex items-center justify-between border-b border-border-soft px-5 py-2.5">
-          <button
-            type="button"
-            onClick={() => setConversationOpen(false)}
-            className="inline-flex items-center gap-2 rounded text-sm font-semibold text-ink transition-colors hover:text-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
-          >
-            <span aria-hidden="true">‹</span>
-            Back to your plan
-          </button>
-          <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Conversation</span>
-        </div>
-      )}
-
-      {/* Header Info Banner */}
-      <div className="px-6 py-3.5 border-b border-border-soft flex justify-between items-center flex-shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div className="w-2 h-2 rounded-full bg-hachi" aria-hidden="true" />
-          <span className="text-xs font-semibold text-ink-muted">
-            Hachi session: {state.profile?.name || 'Active candidate'}
-          </span>
-          {state.signals.intentGuess !== 'unknown' && (
-            <span className="text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5 text-hachi rounded-full border border-hachi/30">
-              {state.signals.intentGuess.replace('_', ' ')}
-            </span>
+    <div className="flex flex-col flex-1 min-h-0 w-full bg-paper animate-fade-in">
+      {/* The session bar: one quiet line under the site header. It used to be a second header —
+          pills for the persona guess, the review link and the sample flag, plus a bordered
+          button — stacked under the first, ~125px of chrome before the conversation began.
+          With a plan, the way back to it leads the same line rather than adding a second bar. */}
+      <div className="flex min-h-11 flex-shrink-0 items-center justify-between gap-3 border-b border-border-soft px-4 py-1.5 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2">
+          {hasPlan && (
+            <button
+              type="button"
+              onClick={() => showConversation(false)}
+              aria-label="Back to your plan"
+              className="-ml-2 inline-flex min-h-8 flex-shrink-0 items-center gap-1.5 rounded-control px-2 text-small font-semibold text-ink transition-colors hover:text-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+            >
+              <span aria-hidden="true">‹</span>
+              Your plan
+            </button>
           )}
+          <p className="min-w-0 truncate text-small text-ink-muted">
+            <span className="font-semibold text-ink">{state.profile?.name ? `${state.profile.name}’s session` : 'Your session'}</span>
+            {/* Persistent for the whole session: nothing here is a real person's career, and a
+                reviewer should never have to wonder whether it is. */}
+            {sampleLabel && (
+              <span title={`Fictional sample profile: ${sampleLabel}`}>
+                {' · '}
+                <FlaskConical aria-hidden="true" className="mb-0.5 inline h-3.5 w-3.5" /> Fictional sample
+              </span>
+            )}
+          </p>
+        </div>
+        <div className="flex flex-shrink-0 items-center gap-1 sm:gap-3">
           <Link
             href="/review"
-            className="rounded-full border border-border-soft bg-white px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-ink-muted uppercase transition-colors hover:border-hachi/30 hover:text-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+            className="hidden min-h-8 items-center rounded-control px-2 text-small font-semibold text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi sm:inline-flex"
           >
             Review this resume
           </Link>
-          {/* Persistent for the whole session: nothing here is a real person's career, and a
-              reviewer should never have to wonder whether it is. */}
-          {sampleLabel && (
-            <span
-              title={`Fictional sample profile: ${sampleLabel}`}
-              className="inline-flex items-center gap-1 rounded-full border border-hachi/30 bg-hachi/8 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-hachi"
-            >
-              <FlaskConical className="w-3 h-3" aria-hidden="true" />
-              Sample profile
-            </span>
-          )}
+          <button
+            type="button"
+            onClick={() => requestReset('header')}
+            aria-expanded={confirmingReset === 'header'}
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-control px-2 text-small font-semibold text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+          >
+            <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+            {/* "Start over" is also what /privacy calls this control. */}
+            <span>Start over</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={handleResetSession}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-paper border border-border-soft text-ink-muted rounded-lg text-xs font-semibold transition-colors duration-150"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>New session</span>
-        </button>
       </div>
 
-      {/* Body: chat column, plus a roadmap side panel once a roadmap exists */}
+      {confirmingReset === 'header' && (
+        <ResetConfirm
+          hasPlan={Boolean(state.roadmap)}
+          hasPaths={state.shownPaths.length > 0}
+          onConfirm={handleResetSession}
+          onCancel={() => setConfirmingReset(null)}
+        />
+      )}
+
+      {/* Body: the chat column. The plan used to dock beside it here as a second, older copy
+          of the plan view; it is now one tap away instead, in the session bar and the card below. */}
       <div className="flex flex-1 min-h-0 w-full overflow-hidden">
       <div className="flex flex-col flex-1 min-w-0 min-h-0">
 
       {/* Messages Feed Area */}
       <div ref={messagesContainerRef} className="flex-1 overflow-y-auto px-6 py-4">
       <div className="max-w-4xl mx-auto w-full space-y-4">
+        {/* The conversation's heading, for heading navigation and as the place focus lands when
+            this face opens. Not shown: the session bar above already says whose session it is. */}
+        <h1 tabIndex={-1} className="sr-only">Your conversation with Hachi</h1>
+        {/* Hachi's newest reply, read out once it is whole. Without this a screen reader heard
+            "Hachi is typing", then nothing, and had to go looking for the answer. Text already
+            present when the page loads is not announced, so restoring a session stays quiet. */}
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {latestReplyAnnouncement}
+        </div>
         {state.messages.map((msg) => (
           <MessageBubble key={msg.id} message={msg} />
         ))}
 
         {/* Render paths inline if available */}
         {state.currentPaths && state.currentPaths.length > 0 && (
-          <PathDeck
+          <PathComparison
             paths={state.currentPaths}
+            profile={state.profile}
             deckCount={state.deckCount}
-            selectedIndex={state.selectedPathIndex}
-            onSelectIndex={(index) => setState((prev) => ({ ...prev, selectedPathIndex: index }))}
             onSelectPath={handleSelectPath}
             onRegenerate={() => {
               if (state.deckCount >= 2) {
@@ -1348,7 +1574,7 @@ export default function ChatWindow({
             skeleton shaped like the RoadmapTitleCard that replaces it. */}
         {isRoadmapLoading && !state.roadmap && (
           <div className="my-8">
-            <AnalyzingProgress steps={ROADMAP_GENERATION_STEPS} />
+            <AnalyzingProgress stage={ROADMAP_GENERATION} />
             <RoadmapSkeleton />
           </div>
         )}
@@ -1357,14 +1583,14 @@ export default function ChatWindow({
             session that ended honestly. Asking before that measures patience, not usefulness. */}
         {(state.roadmap || state.stage === 'CLOSED') && <SessionFeedback path={funnelPath} />}
 
-        {/* Compact, clickable summary — the full roadmap lives in the side panel, never as a chat bubble */}
+        {/* Compact, clickable summary — the full plan is its own view (/plan), never a chat bubble */}
         {state.roadmap && (
           <RoadmapTitleCard
             title={state.chosenPath?.title ?? 'Your execution roadmap'}
             totalDuration={state.roadmap.totalDuration}
             weeklyHoursCommitment={state.roadmap.weeklyHoursCommitment}
             tier={state.chosenPath?.tier ?? null}
-            onOpen={() => setState((prev) => ({ ...prev, roadmapPanelOpen: true }))}
+            onOpen={() => showConversation(false)}
           />
         )}
 
@@ -1451,7 +1677,7 @@ export default function ChatWindow({
             named steps so the wait reads as work rather than as a hang. */}
         {isRecommending && (
           <div className="my-6">
-            <AnalyzingProgress steps={PATH_GENERATION_STEPS} />
+            <AnalyzingProgress stage={PATH_GENERATION} />
             <PathDeckSkeleton />
           </div>
         )}
@@ -1459,6 +1685,35 @@ export default function ChatWindow({
         {/* Suppressed while a skeleton is showing — two indicators for one wait reads as two
             things happening. */}
         {isThinking && !isRecommending && !isRoadmapLoading && <ThinkingBubble />}
+
+        {/* Something was in flight when the page went away. Says what is missing and offers the
+            same request again, in the place the missing thing would have appeared. */}
+        {interruption && (
+          <section
+            aria-labelledby="interrupted-title"
+            className="my-4 rounded-sheet border border-border-control bg-paper p-4 sm:p-5"
+          >
+            <h3 id="interrupted-title" className="text-[15px] font-semibold text-ink">
+              {interruption === 'plan'
+                ? 'Your plan didn’t finish building.'
+                : state.stage === 'RECOMMENDING' || state.stage === 'ASK_PREFERENCES'
+                  ? 'Your new paths didn’t arrive.'
+                  : 'Hachi’s reply didn’t arrive.'}
+            </h3>
+            <p className="mt-1 text-sm text-ink-muted">
+              {interruption === 'plan'
+                ? `This happens if the page was reloaded or the connection dropped while it was being written. “${state.chosenPath?.title}” is still your chosen path.`
+                : 'This happens if the page was reloaded or the connection dropped while it was being written. What you said is saved.'}
+            </p>
+            <Button className="mt-3" onClick={interruption === 'plan' ? handleBuildPlan : handleGetReply}>
+              {interruption === 'plan'
+                ? 'Build my plan'
+                : state.stage === 'RECOMMENDING' || state.stage === 'ASK_PREFERENCES'
+                  ? 'Show my paths'
+                  : 'Get Hachi’s reply'}
+            </Button>
+          </section>
+        )}
 
         {/* A spend cap or a rate limit is the demo working as designed, not a fault, so it gets
             an honest explanation and the companion figure rather than a red alert box. */}
@@ -1470,7 +1725,7 @@ export default function ChatWindow({
         )}
 
         {apiError && !isDemoLimit(apiError.code) && (
-          <div role="alert" className="my-4 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-red-700">
+          <div role="alert" className="my-4 p-4 bg-state-critical-tint border border-state-critical/40 rounded-sheet flex items-start gap-3 text-state-critical">
             <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium">{apiError.message}</p>
@@ -1479,7 +1734,7 @@ export default function ChatWindow({
                   type="button"
                   onClick={handleRetry}
                   disabled={isThinking}
-                  className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white border border-red-300 text-red-700 rounded-lg text-sm font-semibold hover:bg-red-50 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors"
+                  className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-surface border border-state-critical/40 text-state-critical rounded-control text-sm font-semibold hover:bg-state-critical-tint disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Retry
@@ -1500,13 +1755,22 @@ export default function ChatWindow({
             <p className="text-ink-muted text-sm font-medium">
               The mentoring session is closed. I wish you the best in your career journey.
             </p>
-            <button
-              type="button"
-              onClick={handleResetSession}
-              className="px-6 py-2.5 bg-hachi hover:opacity-90 text-white rounded-xl font-semibold shadow-sm hover:shadow-md transition-all duration-150"
-            >
-              Start a new coaching session
-            </button>
+            {confirmingReset === 'footer' ? (
+              <ResetConfirm
+                hasPlan={Boolean(state.roadmap)}
+                hasPaths={state.shownPaths.length > 0}
+                onConfirm={handleResetSession}
+                onCancel={() => setConfirmingReset(null)}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => requestReset('footer')}
+                className={buttonClasses('primary')}
+              >
+                Start a new coaching session
+              </button>
+            )}
           </div>
         ) : (
           <div className="max-w-4xl mx-auto space-y-2">
@@ -1515,7 +1779,7 @@ export default function ChatWindow({
                 <button
                   type="button"
                   onClick={handleEndSession}
-                  className="text-xs font-semibold text-ink-muted hover:text-ink transition-colors duration-150"
+                  className="inline-flex min-h-8 items-center rounded-control px-2 text-caption font-semibold text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
                 >
                   I&rsquo;m all set — end session
                 </button>
@@ -1537,25 +1801,25 @@ export default function ChatWindow({
                   onKeyDown={handleKeyDown}
                   placeholder={
                     anyQuickOptionsShowing
-                      ? 'Choose an option above, or tell me more...'
+                      ? 'Or type your own answer…'
                       : state.stage === 'ROADMAP'
-                        ? 'Comment on your roadmap, or anything else...'
-                        : 'Type your response here...'
+                        ? 'Ask about your plan…'
+                        : 'Type your answer…'
                   }
-                  disabled={isThinking || isRoadmapLoading || state.currentPaths !== null || anyQuickOptionsShowing}
+                  disabled={isThinking || isRoadmapLoading || state.currentPaths !== null}
                   // The same ceiling the server enforces (lib/limits.ts). Applied here so the
                   // limit is felt as a text field that stops accepting characters rather than as
                   // a rejected request after the user has written something long.
                   maxLength={LIMITS.maxChatMessageChars}
                   rows={1}
-                  className="w-full pl-4 pr-12 py-3 rounded-xl border border-border-soft bg-white text-ink outline-none focus:ring-2 focus:ring-hachi focus:border-transparent resize-none max-h-32 transition disabled:opacity-50 disabled:bg-paper"
+                  className="block max-h-32 min-h-12 w-full resize-none rounded-control border border-border-control bg-surface px-4 py-3 text-body text-ink outline-none transition-colors placeholder:text-ink-muted focus-visible:border-hachi focus-visible:ring-2 focus-visible:ring-hachi/30 disabled:bg-paper disabled:opacity-60"
                 />
               </div>
               <button
                 type="submit"
-                disabled={!inputValue.trim() || isThinking || isRoadmapLoading || state.currentPaths !== null || anyQuickOptionsShowing}
+                disabled={!inputValue.trim() || isThinking || isRoadmapLoading || state.currentPaths !== null}
                 aria-label="Send message"
-                className="p-3.5 bg-hachi text-white rounded-xl hover:opacity-90 disabled:opacity-40 disabled:pointer-events-none transition-all duration-150 shadow-sm hover:shadow-md"
+                className={buttonClasses('primary', 'md', 'h-12 w-12 shrink-0 px-0!')}
               >
                 <Send className="w-5 h-5" />
               </button>
@@ -1565,25 +1829,6 @@ export default function ChatWindow({
       </div>
 
       </div>
-
-      {/* The roadmap side panel is kept for the conversation view, where "show me the plan
-          again" while mid-chat is still a reasonable thing to want. On the plan view itself it
-          would be a panel showing what the page already is. */}
-      {state.roadmap && (
-        <RoadmapPanel
-          roadmap={state.roadmap}
-          roadmapVersion={state.roadmapVersion}
-          tier={state.chosenPath?.tier ?? null}
-          open={state.roadmapPanelOpen}
-          onClose={() => setState((prev) => ({ ...prev, roadmapPanelOpen: false }))}
-          isUpdating={isRoadmapLoading}
-          showFeedbackInput={showRoadmapFeedbackInput}
-          onOpenFeedbackInput={() => setShowRoadmapFeedbackInput(true)}
-          onCancelFeedback={() => setShowRoadmapFeedbackInput(false)}
-          onSubmitFeedback={handleUpdateRoadmap}
-        />
-      )}
-
       </div>
     </div>
   );

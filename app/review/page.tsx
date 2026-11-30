@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
 import { asClientError, isRetryable, type ClientError } from '@/lib/errors';
 import {
@@ -15,6 +15,8 @@ import { ReviewIntake, type IntakeResult } from '@/components/review/ReviewIntak
 import { PersonaBanner } from '@/components/review/PersonaBanner';
 import { ReviewResults } from '@/components/review/ReviewResults';
 import { BackLink } from '@/components/shell/BackLink';
+import { getReview, listReviews, reviewCounts, saveReview, type SavedReview } from '@/lib/review-history';
+import { relativeDay } from '@/lib/display';
 
 /* =====================================================================================
  * The resume-review surface.
@@ -30,7 +32,9 @@ import { BackLink } from '@/components/shell/BackLink';
  * honest two-step progress indicator, since the pipeline genuinely is two requests.
  * ===================================================================================== */
 
-type Phase = 'intake' | 'preparing' | 'reviewing' | 'done';
+/** `confirming` is the pause between the two requests for a close-call level: the review has not
+ * run, so the person can correct the bar before paying the 30–45 seconds for it. */
+type Phase = 'intake' | 'preparing' | 'confirming' | 'reviewing' | 'done';
 
 type Session = {
   resumeText: string;
@@ -48,6 +52,32 @@ export default function ReviewPage() {
   const [error, setError] = useState<ClientError | null>(null);
   const [retry, setRetry] = useState<(() => Promise<void>) | null>(null);
   const [notAResume, setNotAResume] = useState(false);
+  /** Once the person has answered the close-call question, it stops being asked. */
+  const [levelConfirmed, setLevelConfirmed] = useState(false);
+  /** A review opened from history (/review?saved=<id>), shown as it was. */
+  const [saved, setSaved] = useState<SavedReview | null>(null);
+  /** This browser's recent reviews, offered above the intake. */
+  const [recent, setRecent] = useState<SavedReview[]>([]);
+  useEffect(() => {
+    queueMicrotask(() => setRecent(listReviews()));
+  }, [phase]);
+
+  // /review?saved=<id> — reopen a past review from this browser's history.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('saved');
+    if (!id) return;
+    const entry = getReview(id);
+    queueMicrotask(() => {
+      if (entry) {
+        setSaved(entry);
+        setPhase('done');
+      } else {
+        // Removed, or from another browser: say so plainly instead of showing nothing.
+        setError({ code: 'UNKNOWN', message: 'That saved review isn’t in this browser any more. You can run a new one below.' });
+      }
+      window.history.replaceState(null, '', '/review');
+    });
+  }, []);
 
   const fail = (err: unknown, retryFn?: () => Promise<void>) => {
     const clientError = asClientError(err);
@@ -76,6 +106,13 @@ export default function ReviewPage() {
       setReview(response);
       setActivePersona(response.result.persona);
       setPhase('done');
+      // Kept in this browser, so a refresh or a later visit does not lose a 40–80 second review.
+      saveReview({
+        path: current.path,
+        jobTitle: current.jobDescription?.title ?? null,
+        company: current.jobDescription?.company ?? null,
+        response,
+      });
     } catch (err) {
       // Keep whatever review is already on screen — an override that fails should not wipe the
       // one the user was reading.
@@ -89,6 +126,8 @@ export default function ReviewPage() {
     setError(null);
     setNotAResume(false);
     setReview(null);
+    setSaved(null);
+    setLevelConfirmed(false);
 
     try {
       const prepared = await prepareReview(intake.resumeText);
@@ -108,11 +147,28 @@ export default function ReviewPage() {
       };
       setSession(next);
       setActivePersona(prepared.classification.persona);
+
+      // A close call stops here and asks. This is what the prepare/review split was for: the
+      // level decides the whole bar, so it is settled before the expensive half runs, not
+      // corrected afterwards by running it twice.
+      if (needsPersonaConfirmation(prepared.classification)) {
+        setPhase('confirming');
+        return;
+      }
       await executeReview(next);
     } catch (err) {
       setPhase('intake');
       fail(err, () => handleStart(intake));
     }
+  };
+
+  const handleConfirmLevel = async (persona: ReviewPersona) => {
+    if (!session) return;
+    setLevelConfirmed(true);
+    setActivePersona(persona);
+    // No override when they kept the detected level: the review then runs exactly as an
+    // unambiguous one would, with the classifier's own confidence.
+    await executeReview(session, persona === session.classification.persona ? undefined : persona);
   };
 
   const handleOverride = async (persona: ReviewPersona) => {
@@ -124,7 +180,8 @@ export default function ReviewPage() {
   const busy = phase === 'preparing' || phase === 'reviewing';
 
   return (
-    <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:py-10">
+    // Results get the width for their side rail on large screens; the intake stays at reading width.
+    <div className={`mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:py-10 ${phase === 'done' ? 'lg:max-w-5xl' : ''}`}>
       <header className="mb-6">
         <BackLink />
         <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Resume review</h1>
@@ -135,7 +192,7 @@ export default function ReviewPage() {
       </header>
 
       {notAResume && (
-        <div role="alert" className="mb-5 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div role="alert" className="mb-5 flex items-start gap-2 rounded-sheet border border-state-caution/50 bg-state-caution-tint p-4 text-sm text-state-caution">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             That does not look like a resume, so there is nothing to review. Upload or paste a resume
@@ -145,8 +202,8 @@ export default function ReviewPage() {
       )}
 
       {error && (
-        <div role="alert" className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4">
-          <div className="flex items-start gap-2 text-sm text-red-700">
+        <div role="alert" className="mb-5 rounded-sheet border border-state-critical/40 bg-state-critical-tint p-4">
+          <div className="flex items-start gap-2 text-sm text-state-critical">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span className="font-medium">{error.message}</span>
           </div>
@@ -162,7 +219,7 @@ export default function ReviewPage() {
                 void run();
               }}
               disabled={busy}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-control border border-state-critical/40 bg-surface px-3.5 py-1.5 text-sm font-semibold text-state-critical transition-colors hover:bg-state-critical-tint disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Try again
@@ -171,10 +228,50 @@ export default function ReviewPage() {
         </div>
       )}
 
+      {phase === 'intake' && recent.length > 0 && (
+        <section aria-labelledby="recent-reviews" className="mb-8">
+          <h2 id="recent-reviews" className="text-caption font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            Your recent reviews
+          </h2>
+          <ul className="mt-2">
+            {recent.slice(0, 4).map((entry) => {
+              const counts = reviewCounts(entry);
+              const name =
+                entry.path === 'against_job'
+                  ? [entry.jobTitle, entry.company].filter(Boolean).join(' at ') || 'Against a job'
+                  : 'Resume on its own';
+              return (
+                <li key={entry.id} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border-soft py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSaved(entry);
+                      setPhase('done');
+                      window.scrollTo({ top: 0 });
+                    }}
+                    className="inline-flex min-h-6 items-center text-left font-semibold text-ink underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+                  >
+                    {name}
+                  </button>
+                  <span className="text-small tabular-nums text-ink-muted">
+                    {relativeDay(entry.savedAt)} ·{' '}
+                    {counts.requirements
+                      ? `${counts.requirements.shown} of ${counts.requirements.total} requirements shown`
+                      : counts.fixFirst > 0
+                        ? `${counts.fixFirst} to fix first`
+                        : 'nothing urgent'}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       {phase === 'intake' && <ReviewIntake onStart={handleStart} busy={busy} />}
 
       {busy && (
-        <div className="rounded-2xl border border-border-soft bg-white p-6 text-center">
+        <div className="rounded-sheet border border-border-soft bg-surface p-6 text-center">
           <Loader2 className="mx-auto h-7 w-7 animate-spin text-hachi" />
           <p className="mt-3 font-semibold text-ink">
             {phase === 'preparing' ? 'Reading your resume…' : 'Reviewing…'}
@@ -187,14 +284,50 @@ export default function ReviewPage() {
         </div>
       )}
 
-      {session && activePersona && (phase === 'done' || phase === 'reviewing') && (
+      {saved && phase === 'done' && (
+        <div className="space-y-5">
+          {/* Shown as it was. Changing the level would need the resume itself, which history
+              deliberately does not keep — so that is a new review, offered at the bottom. */}
+          <p className="rounded-control border border-border-soft bg-surface px-4 py-3 text-small text-ink-muted">
+            Saved review from <span className="font-semibold text-ink">{relativeDay(saved.savedAt)}</span>, at{' '}
+            {saved.response.result.persona.replace('_', ' ')} level
+            {saved.path === 'against_job' && (saved.jobTitle || saved.company)
+              ? `, against ${[saved.jobTitle, saved.company].filter(Boolean).join(' at ')}`
+              : ''}
+            . To review at a different level, run it again.
+          </p>
+          <ReviewResults
+            result={saved.response.result}
+            groupIndex={saved.response.groups}
+            onVote={(findingId, verdict) => {
+              const finding = saved.response.result.findings.find((entry) => entry.id === findingId);
+              if (!finding) return;
+              sendFindingFeedback({
+                findingId,
+                verdict,
+                dimension: finding.dimension,
+                severity: finding.severity,
+                persona: saved.response.result.persona,
+                path: saved.response.result.path,
+              });
+            }}
+          />
+        </div>
+      )}
+
+      {session && activePersona && (phase === 'done' || phase === 'reviewing' || phase === 'confirming') && (
         <div className={`space-y-5 ${phase === 'reviewing' ? 'mt-5' : ''}`}>
           <PersonaBanner
+            // Remounted when the question is answered, so the options panel it opened to ask
+            // closes again instead of lingering beside the running review.
+            key={levelConfirmed ? 'confirmed' : 'unconfirmed'}
             classification={session.classification}
             activePersona={activePersona}
-            needsConfirmation={needsPersonaConfirmation(session.classification)}
+            needsConfirmation={needsPersonaConfirmation(session.classification) && !levelConfirmed}
             busy={busy}
             onOverride={handleOverride}
+            confirming={phase === 'confirming'}
+            onConfirm={handleConfirmLevel}
           />
 
           {phase === 'done' && review && (
@@ -218,7 +351,7 @@ export default function ReviewPage() {
         </div>
       )}
 
-      {phase === 'done' && (
+      {(phase === 'done' || phase === 'confirming') && (
         <div className="mt-8 border-t border-border-soft pt-5 text-center">
           <button
             type="button"
@@ -226,10 +359,11 @@ export default function ReviewPage() {
               setPhase('intake');
               setSession(null);
               setReview(null);
+              setSaved(null);
               setActivePersona(null);
               setError(null);
             }}
-            className="text-sm font-semibold text-hachi underline-offset-2 hover:underline"
+            className="inline-flex min-h-10 items-center text-sm font-semibold text-hachi underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
           >
             Review a different resume
           </button>

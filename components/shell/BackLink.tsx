@@ -27,7 +27,7 @@ export function BackLink({ href = '/', label = 'Back' }: { href?: string; label?
           router.back();
         }
       }}
-      className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+      className="inline-flex min-h-6 items-center gap-1.5 rounded text-sm font-medium text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
     >
       <span aria-hidden="true">‹</span>
       {label}

@@ -205,7 +205,9 @@ async function main(): Promise<void> {
   // Referenced so an event added to the union without a place in STEPS is a visible omission
   // rather than a silently missing row.
   const unplaced = FUNNEL_EVENTS.filter(
-    (e) => !STEPS.includes(e) && !['session_feedback', 'client_error', 'rate_limited', 'budget_exceeded'].includes(e)
+    (e) =>
+      !STEPS.includes(e) &&
+      !['session_feedback', 'client_error', 'rate_limited', 'budget_exceeded', 'home_view', 'plan_item_done'].includes(e)
   );
 
   process.stdout.write(`${render(report)}\n`);
