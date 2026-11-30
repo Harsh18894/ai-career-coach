@@ -6,13 +6,14 @@ import { usePathname } from 'next/navigation';
 import { readSession, sessionStatus, type SessionStatus } from '@/lib/session-store';
 import { BRAND } from '@/lib/brand';
 import { StartHachiButton } from '@/components/StartHachi';
+import { HachiLogo } from '@/components/brand/HachiMark';
 
 /* =====================================================================================
- * The header. Wordmark, three links, one action.
+ * The header. Logo, three links, one action.
  *
- * "HACHI ●" — the orange dot is the wordmark's punctuation and the same dot that means "you"
- * in the trajectory diagram. It is the smallest possible carrier of the identity, which is why
- * it can sit in a 56px bar without a logo lockup.
+ * The logo is the mark (components/brand/HachiMark.tsx) beside the name. The mark's orange dot
+ * is the one that used to punctuate the "HACHI ●" wordmark, and the one that means "you" in the
+ * trajectory diagram, so the identity carried over rather than starting again.
  * ===================================================================================== */
 
 const LINKS = [
@@ -21,13 +22,8 @@ const LINKS = [
   { href: '/privacy', label: 'Privacy' },
 ];
 
-export function Wordmark({ className = '' }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
-      <span className="font-semibold tracking-[-0.01em] text-ink">{BRAND.name.toUpperCase()}</span>
-      <span aria-hidden="true" className="h-[7px] w-[7px] translate-y-[-1px] rounded-full bg-signal" />
-    </span>
-  );
+export function Wordmark({ className = '', size = 20 }: { className?: string; size?: number }) {
+  return <HachiLogo size={size} className={className} />;
 }
 
 /**
@@ -77,7 +73,7 @@ export function SiteHeader() {
           href="/"
           className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
-          <Wordmark className="text-[15px]" />
+          <Wordmark className="text-[17px]" />
           <span className="sr-only">{BRAND.name} — home</span>
         </Link>
 

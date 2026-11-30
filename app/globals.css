@@ -200,6 +200,7 @@ body {
    while something is genuinely being generated. Deliberately 2.4s and 4 degrees — at a faster
    rate or a wider arc it reads as an excited dog, which is the wrong note beside "this is
    taking a while". Transform origin is the base of the tail, not the shape's centre. */
+/* The resting dog on the demo-limit notice (components/Illustrations.tsx). */
 @keyframes hachi-tail-wag {
   0%, 100% { transform: rotate(-4deg); }
   50% { transform: rotate(4deg); }
@@ -210,11 +211,57 @@ body {
   animation: hachi-tail-wag 2.4s ease-in-out infinite;
 }
 
+/* Hachi's mark at work (components/brand/HachiMark.tsx).
+   thinking: the branch draws in from the stem, holds, then draws out toward the dot, and the
+   dot lands as the line reaches it. typing: the line holds and the dot breathes. */
+@keyframes hachi-branch-draw {
+  0% { stroke-dashoffset: 1; }
+  45%, 70% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+@keyframes hachi-dot-land {
+  0%, 35% { transform: scale(0.55); opacity: 0.45; }
+  50% { transform: scale(1.15); opacity: 1; }
+  60%, 80% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.55); opacity: 0.45; }
+}
+
+@keyframes hachi-dot-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.55; }
+}
+
+.hachi-mark__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hachi-mark--thinking .hachi-mark__branch {
+  stroke-dasharray: 1;
+  animation: hachi-branch-draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.hachi-mark--thinking .hachi-mark__dot {
+  animation: hachi-dot-land 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.hachi-mark--typing .hachi-mark__dot {
+  animation: hachi-dot-breathe 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-slide-up,
-  .hachi-tail {
-    animation: none;
+  .hachi-mark__branch,
+  .hachi-mark__dot {
+    animation: none !important;
+  }
+
+  /* At rest the mark is whole: no half-drawn branch left behind. Matches the specificity of
+     the thinking rule above, and wins by coming later. */
+  .hachi-mark .hachi-mark__branch {
+    stroke-dasharray: none;
   }
 }
 

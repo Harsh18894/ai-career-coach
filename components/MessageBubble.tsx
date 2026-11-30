@@ -1,12 +1,14 @@
 'use client';
 
 import React, { memo } from 'react';
-import HachiAvatar from './HachiAvatar';
+import { HachiAvatar } from '@/components/brand/HachiMark';
 import { ShieldAlert } from 'lucide-react';
 import { ChatMessage } from '@/lib/state/conversation';
 
 interface MessageBubbleProps {
   message: ChatMessage;
+  /** This reply is still arriving: the avatar's dot breathes until it is whole. */
+  isStreaming?: boolean;
 }
 
 // Simple custom parser to render basic markdown-style text (**bold**, paragraphs, list items)
@@ -62,7 +64,7 @@ function renderInlineElements(text: string) {
 // every *unchanged* message object keeps its same reference — only the actively-streaming one
 // gets a new object. React.memo lets every other bubble (and its markdown-lite parsing below)
 // skip re-rendering on every token instead of re-running on each one.
-function MessageBubble({ message }: MessageBubbleProps) {
+function MessageBubble({ message, isStreaming = false }: MessageBubbleProps) {
   const isAssistant = message.role === 'assistant';
   const isSystem = message.role === 'system';
 
@@ -88,7 +90,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
   if (isAssistant) {
     return (
       <div className="my-6 flex w-full items-start gap-3 animate-fade-in" title={time}>
-        <HachiAvatar />
+        <HachiAvatar state={isStreaming ? 'typing' : 'idle'} />
         <div className="min-w-0 max-w-[68ch] pt-1 font-voice text-[17px] leading-[1.6] text-ink">
           {/* The avatar is decorative, so the speaker is said in words for screen readers. */}
           <span className="sr-only">Hachi said: </span>

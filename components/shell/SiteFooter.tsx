@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="border-t border-border-soft bg-paper">
       <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <Wordmark className="text-sm" />
+          <Wordmark className="text-[15px]" size={18} />
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
             <Link href="/review" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">

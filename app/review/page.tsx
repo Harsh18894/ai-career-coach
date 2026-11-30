@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, Loader2, RotateCcw } from 'lucide-react';
+import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { HachiMark } from '@/components/brand/HachiMark';
 import { asClientError, isRetryable, type ClientError } from '@/lib/errors';
 import {
   prepareReview,
@@ -272,7 +273,7 @@ export default function ReviewPage() {
 
       {busy && (
         <div className="rounded-sheet border border-border-soft bg-surface p-6 text-center">
-          <Loader2 className="mx-auto h-7 w-7 animate-spin text-hachi" />
+          <HachiMark size={36} state="thinking" className="mx-auto text-ink" />
           <p className="mt-3 font-semibold text-ink">
             {phase === 'preparing' ? 'Reading your resume…' : 'Reviewing…'}
           </p>

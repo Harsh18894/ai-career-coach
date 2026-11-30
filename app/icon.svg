@@ -1,24 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hachi">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <!--
-    Provisional brand mark. Original artwork, drawn from primitives — not a traced photo, not a
-    likeness of any specific dog, and deliberately not Doge or any recognisable character.
-
-    Constrained hard by the size it has to survive: at 16px a favicon is roughly a dozen legible
-    pixels, so this is a head silhouette and two ears and nothing else. Muzzle, eyes and collar
-    were tried and all turn to mud below 24px.
-
-    Marked provisional because the illustration system is Task C3 and the tone is not signed off
-    yet. If the fold illustration lands somewhere different in style, this should follow it
-    rather than the other way round.
+    Hachi's tab icon: the mark from components/brand/HachiMark.tsx (same paths, same dot — a test
+    checks they match) on a paper tile. Enlarged within the tile and drawn heavier than the
+    on-page mark, because at 16px a 1.5px line disappears. The tile is light, like the product;
+    its hairline edge keeps it from dissolving into a white tab bar, and the ink line keeps it
+    legible in a dark one.
   -->
-  <rect width="32" height="32" rx="8" fill="#4f46e5"/>
-  <g fill="#ffffff">
-    <!-- Ears: dropped, angled slightly forward — the attentive posture the brief asks for. -->
-    <path d="M9.2 9.6c-1.9.6-2.9 2.6-2.4 4.6.4 1.6 1.3 2.8 2.4 3.4z"/>
-    <path d="M22.8 9.6c1.9.6 2.9 2.6 2.4 4.6-.4 1.6-1.3 2.8-2.4 3.4z"/>
-    <!-- Head: a soft wedge, wider at the brow, tapering to the muzzle. -->
-    <path d="M16 8.5c3.9 0 7 2.6 7 6.4 0 4.4-3.1 8.6-7 8.6s-7-4.2-7-8.6c0-3.8 3.1-6.4 7-6.4z"/>
+  <rect x="0.5" y="0.5" width="23" height="23" rx="5.5" fill="#f3f0e9" stroke="#ddd7cc"/>
+  <g transform="translate(12 12) scale(1.1) translate(-12.45 -12.05)">
+    <path d="M7.5 4V20" fill="none" stroke="#15130f" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M7.5 13C7.5 10.2 9.6 8.5 12 8.5C14.6 8.5 16.5 10.3 16.5 13V15.6" fill="none" stroke="#15130f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16.5" cy="19.2" r="1.85" fill="#ff5a36"/>
   </g>
-  <!-- Nose: the one detail that still reads small, because it is a solid dot with contrast. -->
-  <circle cx="16" cy="18.4" r="1.5" fill="#4f46e5"/>
 </svg>

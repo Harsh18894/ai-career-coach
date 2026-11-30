@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { HachiMark } from '@/components/brand/HachiMark';
 
 /* =====================================================================================
  * The waiting screen for a long model call — honest by construction.
@@ -94,7 +94,7 @@ function WaitClock({ stage, stepLabel }: AnalyzingProgressProps) {
 
   return (
     <div className="mx-auto flex max-w-sm flex-col items-center justify-center gap-4 text-center">
-      <Loader2 aria-hidden="true" className="h-9 w-9 animate-spin text-hachi motion-reduce:animate-none" />
+      <HachiMark size={40} state="thinking" className="text-ink" />
       <div role="status" className="space-y-1">
         {stepLabel && (
           <p className="text-caption font-semibold uppercase tracking-[0.14em] text-ink-muted">{stepLabel}</p>

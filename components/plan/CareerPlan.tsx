@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import type { CareerPath, Profile, Roadmap, RoadmapPhase } from '@/lib/ai/schemas';
 import { TIER_TIMELINE } from '@/lib/ai/tiers';
 import { TIER_COPY, withoutIndicativePrefix } from '@/lib/display';
+import { HachiMark } from '@/components/brand/HachiMark';
 import { itemKey, loadPlanProgress, savePlanProgress, summarizeProgress } from '@/lib/plan-progress';
 import { track } from '@/lib/analytics';
 import { PlanProgress } from './PlanProgress';
@@ -185,7 +186,8 @@ export function CareerPlan({
       {/* ---------------- Hachi's note on the choice ---------------- */}
       {closingNote && (
         <section aria-labelledby="plan-note" className="mt-10 border-l-2 border-ink pl-5">
-          <h2 id="plan-note" className="text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          <h2 id="plan-note" className="flex items-center gap-2 text-caption font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            <HachiMark size={14} className="text-ink" />
             A note from Hachi
           </h2>
           <div className="mt-3 grid gap-3 font-voice text-[17px] leading-[1.6] text-ink">

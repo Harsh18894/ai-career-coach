@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Loader2 } from 'lucide-react';
+import { HachiMark } from '@/components/brand/HachiMark';
 import ResumeUpload from '@/components/ResumeUpload';
 import ChatWindow from '@/components/ChatWindow';
 import AnalyzingProgress, { INTAKE_READING, INTAKE_OPENER } from '@/components/AnalyzingProgress';
@@ -254,7 +254,7 @@ export function SessionExperience({ entry }: { entry: 'explore' | 'plan' }) {
     <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col sm:min-h-[calc(100dvh-4rem)]">
       {isInitializing ? (
         <div className="flex w-full flex-1 flex-col items-center justify-center gap-4 px-4 py-8 sm:py-12" role="status">
-          <Loader2 aria-hidden="true" className="h-8 w-8 animate-spin text-hachi motion-reduce:animate-none" />
+          <HachiMark size={36} state="thinking" className="text-ink" />
           <p className="text-sm font-medium text-ink-muted">Loading your session…</p>
         </div>
       ) : isIntakeLoading ? (

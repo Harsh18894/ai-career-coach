@@ -28,6 +28,7 @@ import { DemoLimitNotice, isDemoLimit } from './DemoLimitNotice';
 import { SessionFeedback } from './SessionFeedback';
 import ResetConfirm from './ResetConfirm';
 import AnalyzingProgress, { PATH_GENERATION, ROADMAP_GENERATION } from './AnalyzingProgress';
+import { HachiMark } from '@/components/brand/HachiMark';
 import { PathDeckSkeleton, RoadmapSkeleton } from './Skeletons';
 import { clearStashedResumeText } from '@/lib/resume-stash';
 import { startSpan, endSpan } from '@/lib/journey';
@@ -1462,7 +1463,7 @@ export default function ChatWindow({
           onClick={() => showConversation(true)}
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-paper shadow-overlay transition-transform duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi focus-visible:ring-offset-2"
         >
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal" />
+          <HachiMark size={17} weight={1.6} className="text-paper" />
           Ask Hachi
         </button>
       </div>
@@ -1547,7 +1548,7 @@ export default function ChatWindow({
           {latestReplyAnnouncement}
         </div>
         {state.messages.map((msg) => (
-          <MessageBubble key={msg.id} message={msg} />
+          <MessageBubble key={msg.id} message={msg} isStreaming={msg.id === streamingId} />
         ))}
 
         {/* Render paths inline if available */}
