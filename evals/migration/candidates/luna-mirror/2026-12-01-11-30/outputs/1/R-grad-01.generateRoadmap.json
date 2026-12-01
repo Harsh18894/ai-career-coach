@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your four-month Data Engineering internship at Quill Analytics and existing Python, SQL, Airflow, dbt, and Snowflake skills give you strong overlap with Junior Data Engineer requirements; the main gap is demonstrating production-style ownership. A VP of Engineering role within 12 months is not realistic from an internship-level starting point, so this roadmap focuses on earning an entry-level role and building toward that longer-term goal.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a production-style data pipeline portfolio project",
+      "description": "Create and publish an end-to-end pipeline that demonstrates ingestion, transformation, orchestration, testing, and clear operational documentation.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Define the project and data architecture",
+          "items": [
+            "Choose a public dataset with recurring updates, such as US government or transit data, and document its source, license, and expected schema.",
+            "Write a one-page design covering ingestion, storage, dbt transformations, orchestration, data quality checks, and failure handling.",
+            "Create a GitHub repository with a clear project scope, setup instructions, and a small initial issue list."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Implement reliable Python ingestion",
+          "items": [
+            "Build a Python ingestion job with configuration, structured logging, retries, and useful error messages.",
+            "Store raw data in a local warehouse-friendly format and make reruns idempotent.",
+            "Add pytest coverage for parsing, validation, and duplicate or malformed records."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Model and test data with dbt",
+          "items": [
+            "Create staging and analytics models using dbt with documented sources and model descriptions.",
+            "Add dbt tests for uniqueness, not-null fields, accepted values, and key relationships.",
+            "Use DuckDB locally or a free warehouse tier to demonstrate SQL modeling without requiring paid infrastructure."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Orchestrate and improve operational quality",
+          "items": [
+            "Run ingestion and dbt transformations through an Airflow DAG with sensible task dependencies and retries.",
+            "Add a lightweight Docker-based development setup and GitHub Actions checks for Python tests and dbt validation.",
+            "Measure one query or transformation and document a practical performance improvement."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Polish the deliverable and explain tradeoffs",
+          "items": [
+            "Add an architecture diagram, data dictionary, setup guide, sample outputs, and troubleshooting notes to the README.",
+            "Test the project from a clean checkout and fix unclear setup steps or brittle assumptions.",
+            "Prepare a five-minute walkthrough explaining design choices, data quality, failure recovery, and what you would change at larger scale."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate Junior Data Engineer interviews and on-the-job work",
+      "description": "Use timed exercises and realistic interview simulations to practice SQL, Python, pipeline debugging, and communicating engineering decisions.",
+      "weeks": [
+        {
+          "week": 6,
+          "focus": "Timed SQL and data modeling practice",
+          "items": [
+            "Complete two 45-minute SQL sessions covering joins, aggregations, window functions, CTEs, and deduplication.",
+            "Model a small analytics schema from a business prompt and explain the grain, keys, and tradeoffs aloud.",
+            "Review incorrect answers and record a short list of recurring mistakes."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Python and pipeline debugging simulations",
+          "items": [
+            "Complete two timed Python exercises involving parsing, transformations, file handling, and edge cases.",
+            "Simulate a failed scheduled pipeline: inspect logs, identify the failure, propose a safe rerun, and explain prevention steps.",
+            "Practice writing a focused test for a faulty transformation and explaining how it protects downstream consumers."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Full interview and project walkthrough",
+          "items": [
+            "Run one mock technical interview with a peer or through a U.S.-accessible interview-practice community, including SQL and Python questions.",
+            "Run one behavioral mock using STAR stories from the Quill Analytics internship and the portfolio project.",
+            "Give the five-minute project walkthrough, then answer follow-up questions about orchestration, testing, warehouse choices, and scale."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply for Junior Data Engineer roles in the United States",
+      "description": "Target entry-level and junior full-time roles, using the portfolio project and internship outcomes to make evidence of hands-on ability easy to assess.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Prepare application materials and a focused target list",
+          "items": [
+            "Tailor a one-page resume toward Junior Data Engineer roles, highlighting measurable internship contributions and the new pipeline project.",
+            "Update LinkedIn and GitHub with a consistent data engineering headline, project link, and concise project description.",
+            "Build a list of 20-25 U.S. roles using LinkedIn Jobs, Indeed, company career pages, and Austin-area employers; prioritize junior, associate, and early-career titles."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Begin focused applications and outreach",
+          "items": [
+            "Submit 5-7 tailored applications to relevant full-time roles, matching resume language honestly to each posting.",
+            "Contact 3 alumni, former internship colleagues, or Austin-area data professionals with concise requests for advice or referrals.",
+            "Join a relevant U.S. data engineering community or local Austin tech meetup and participate with a specific project question or learning."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Broaden relevant employer coverage",
+          "items": [
+            "Submit 5-7 applications across data platform, analytics engineering, and junior data engineering roles that fit the existing skill set.",
+            "Use company career sites to identify suitable roles at Austin employers and U.S. companies hiring remotely.",
+            "Track role, date, contact, required skills, and follow-up date in a simple application spreadsheet."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Follow up and improve based on responses",
+          "items": [
+            "Send polite follow-ups on applications or referrals where appropriate and keep notes on recruiter feedback.",
+            "Review job descriptions and screening outcomes for repeated gaps; revise resume bullets or project explanations without overstating experience.",
+            "Submit 5-7 additional targeted applications and ask one peer or mentor to review the updated resume."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Maintain application momentum and interview readiness",
+          "items": [
+            "Submit 5-7 targeted applications, including suitable associate and early-career openings beyond Austin.",
+            "Complete one timed SQL practice session and one project walkthrough rehearsal to stay ready for screens.",
+            "Reconnect with relevant contacts and share the finished project link when it adds useful context."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review the funnel and plan the next search cycle",
+          "items": [
+            "Review application conversion by source and role type, then prioritize the channels producing recruiter screens.",
+            "Submit 5-7 applications to current, well-matched openings and schedule follow-ups for active conversations.",
+            "If interview invitations are limited, revise the resume and project presentation using the evidence from the first six weeks of applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "This is a coherent senior-nurse resume with a clear bridge into clinical informatics: ward leadership, an electronic-observations rollout, staff training, and an audit-linked improvement are all visible. The audit result is strong evidence, but several other bullets still describe responsibilities or activity without stating an outcome; at this experience level, that leaves important parts of the scope unproven. The resume surfaces most essential requirements, while some desirable informatics experience is not shown.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present, as expected for this career stage."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The sepsis audit has a clear measured result; other bullets mostly quantify activity or scope rather than outcomes."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text has recognizable sections and no visible interleaving, pseudo-tables, or other listed parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets use direct verbs; the e-obs and infection-prevention entries could lead more clearly with an action."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent Band 6 role gets the most space, with a concise amount of detail for the earlier role."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The progression from Band 5 respiratory nursing to Band 6 ward leadership and digital-system work supports the stated informatics direction."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The essential clinical experience, registration, implementation, training, and audit requirements are visible; some desirable informatics requirements are not."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-dbc0680e64-b-788e776811",
+        "targetSection": null,
+        "originalText": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants.",
+        "suggestedText": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants, with [ward-level outcome and how it was measured].",
+        "reason": "The bed and team counts establish scope, but a resulting improvement or other measurable outcome would show the impact of your shift leadership.",
+        "addedPlaceholders": [
+          "[ward-level outcome and how it was measured]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a6f221920a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-dbc0680e64-b-0d807ee5df",
+        "targetSection": null,
+        "originalText": "Clinical lead for the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team.",
+        "suggestedText": "Led the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team, which [what changed as a result, and by how much].",
+        "reason": "The rollout activities are relevant and specific, but the bullet does not show what improved or changed because of them.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b1f35a44da"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-dbc0680e64-b-5e3bf4f02c",
+        "targetSection": null,
+        "originalText": "Mentor student nurses; practice assessor for 4 students a year.",
+        "suggestedText": "Mentor student nurses; act as practice assessor for 4 students a year, with [student-development outcome and how it was assessed].",
+        "reason": "The number of students shows the scale of the mentoring, but an outcome would make the value of this responsibility clearer.",
+        "addedPlaceholders": [
+          "[student-development outcome and how it was assessed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7b6113f9c4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-7d2a3ff323-b-4d40c075b1",
+        "targetSection": null,
+        "originalText": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation.",
+        "suggestedText": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation, with [patient-care outcome and how it was measured].",
+        "reason": "This describes clinical duties but does not show a patient-care result or other measurable outcome from this role.",
+        "addedPlaceholders": [
+          "[patient-care outcome and how it was measured]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-53cdda4136"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-7d2a3ff323-b-ce5bc5fbe5",
+        "targetSection": null,
+        "originalText": "Ward link nurse for infection prevention.",
+        "suggestedText": "Served as ward link nurse for infection prevention, with [specific infection-prevention outcome and how it was measured].",
+        "reason": "The link-nurse responsibility is relevant, but without a result it does not show what changed through that work.",
+        "addedPlaceholders": [
+          "[specific infection-prevention outcome and how it was measured]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-848bd67b1b"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The move from Band 5 respiratory nursing to Band 6 acute medical leadership reads as a deliberate progression, and the e-obs rollout and audit support the stated move toward informatics.",
+      "scopeGrowth": "The current role shows shift coordination for a 28-bed ward and training 40 staff. The resume gives some evidence of wider scope, though outcomes beyond the audit are not stated.",
+      "spaceAllocation": "The most recent role has the most detail, while the earlier role is concise and relevant to the clinical foundation.",
+      "influenceBeyondDelivery": "The e-obs rollout, training, audit findings, and student assessment suggest influence beyond individual patient care. The resume could make the resulting effects of most of this work clearer.",
+      "overall": "The sequence reads as a coherent clinical-to-informatics arc rather than an unconnected list of jobs. The main narrative gap is limited evidence of measurable outcomes across several responsibilities."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "A registered adult nurse with seven years of acute-care experience, current Band 6 leadership, e-obs rollout involvement, and a sepsis-compliance improvement from 71% to 89%.",
+      "whatIsMissingUpTop": "A direct phone number is not included. The summary states the informatics direction, but does not add evidence of SQL, Power BI, or a formal informatics qualification.",
+      "fifteenSecondVerdict": "The clinical informatics direction is credible from the rollout and audit evidence, and the essential experience is easy to spot. Several other bullets state duties or activity without outcomes, and some desirable requirements are not evidenced.",
+      "worksWell": [
+        "The summary clearly names the intended move into clinical informatics.",
+        "The e-obs rollout, staff training, and audit result are relevant and specific.",
+        "NMC registration and more than five years of clinical experience are apparent."
+      ],
+      "worksAgainst": [
+        "Several bullets quantify team, training, or student scope without showing a resulting outcome.",
+        "Multidisciplinary training is not explicit.",
+        "The resume does not show clinical requirements or user stories, SQL or Power BI familiarity, or a recognised informatics qualification."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "Current NMC registration with at least 5 years post-registration clinical experience.",
+        "status": "covered",
+        "evidenceInResume": "NMC registration: active; the summary states 7 years on acute medical wards, and the role dates show nursing experience from September 2017 to the present.",
+        "howToAddress": "The current registration and experience are visible; retain this evidence prominently."
+      },
+      {
+        "requirement": "Experience leading the implementation of a clinical system on a ward or unit.",
+        "status": "covered",
+        "evidenceInResume": "The resume states that the candidate was clinical lead for the ward's e-obs rollout and trained 40 staff, wrote a quick-reference guide, and logged go-live issues.",
+        "howToAddress": "Keep this evidence prominent and add the rollout's outcome if you can support it with a real measure."
+      },
+      {
+        "requirement": "Delivering training to multidisciplinary staff.",
+        "status": "partial",
+        "evidenceInResume": "The resume says 40 staff were trained, but does not identify the staff groups or establish that they were multidisciplinary.",
+        "howToAddress": "If accurate, name the staff groups trained and retain the stated training count."
+      },
+      {
+        "requirement": "Using data or audit to improve a clinical process.",
+        "status": "covered",
+        "evidenceInResume": "The candidate audited sepsis-screening compliance monthly for 12 months; compliance rose from 71% to 89% after e-obs prompts were adjusted following the audit findings.",
+        "howToAddress": "Keep this result prominent; it directly demonstrates the requirement."
+      },
+      {
+        "requirement": "Experience writing clinical requirements or user stories for an IT supplier.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this experience, add a specific example of the requirements or user stories you wrote and the context in which they were used; do not imply it from logging go-live issues."
+      },
+      {
+        "requirement": "Familiarity with SQL or a reporting tool such as Power BI.",
+        "status": "unclear",
+        "evidenceInResume": "Excel appears in the skills list, but the resume does not specify SQL, Power BI, or how Excel is used for reporting.",
+        "howToAddress": "If accurate, name the reporting tools you have used and briefly show the type of reporting or analysis you performed."
+      },
+      {
+        "requirement": "A recognised informatics qualification (e.g. NHS Digital Academy, BCS).",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you hold a recognised informatics qualification, add its exact name; otherwise, do not suggest that you have one."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "111 full-time month(s) (~9.3 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s experience remains within nursing and acute clinical care; e-obs leadership and interest in clinical informatics are related extensions, not a clear career switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Amara Mensah-Boateng",
+      "email": "amara.mb@email.com",
+      "phone": null,
+      "location": "Manchester, United Kingdom",
+      "links": []
+    },
+    "summary": "Registered Nurse (adult) with 7 years on acute medical wards, the last 3 as a Band 6 Senior Staff Nurse. Clinical lead for our ward's switch to electronic observations, and the person the ward calls when the system misbehaves. Looking to move into clinical informatics.",
+    "roles": [
+      {
+        "id": "role-dbc0680e64",
+        "title": "Senior Staff Nurse (Band 6), Acute Medical Unit",
+        "company": "Northfield General Hospital, NHS Foundation Trust",
+        "location": "Manchester",
+        "startDate": "April 2021",
+        "endDate": "Present",
+        "durationMonths": 68,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-dbc0680e64-b-788e776811",
+            "text": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants."
+          },
+          {
+            "id": "role-dbc0680e64-b-0d807ee5df",
+            "text": "Clinical lead for the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team."
+          },
+          {
+            "id": "role-dbc0680e64-b-c8638ef623",
+            "text": "Audited sepsis-screening compliance monthly for 12 months; compliance rose from 71% to 89% after the e-obs prompts were adjusted following my audit findings."
+          },
+          {
+            "id": "role-dbc0680e64-b-5e3bf4f02c",
+            "text": "Mentor student nurses; practice assessor for 4 students a year."
+          }
+        ]
+      },
+      {
+        "id": "role-7d2a3ff323",
+        "title": "Staff Nurse (Band 5), Respiratory Ward",
+        "company": "Northfield General Hospital, NHS Foundation Trust",
+        "location": "Manchester",
+        "startDate": "September 2017",
+        "endDate": "March 2021",
+        "durationMonths": 43,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-7d2a3ff323-b-4d40c075b1",
+            "text": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation."
+          },
+          {
+            "id": "role-7d2a3ff323-b-ce5bc5fbe5",
+            "text": "Ward link nurse for infection prevention."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-c6cabd3d8c",
+        "institution": "University of Salford",
+        "degree": "BSc (Hons)",
+        "fieldOfStudy": "Adult Nursing",
+        "location": null,
+        "startDate": null,
+        "endDate": "2017",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Acute care",
+      "NIV",
+      "sepsis screening",
+      "clinical audit",
+      "staff training",
+      "e-obs (System C CareFlow)",
+      "Excel",
+      "rostering"
+    ],
+    "other": [
+      {
+        "heading": "NMC registration",
+        "content": "active"
+      }
+    ]
+  },
+  "dropped": []
+}

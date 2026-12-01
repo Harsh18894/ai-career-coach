@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your education leadership and data-analysis skills strongly overlap with this path: you have intermediate self-taught SQL, Python and pandas, plus two portfolio projects. The main gap is proving your analysis in a professional setting, so this plan focuses on one industry-realistic project, role-specific practice and targeted applications.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an education-data case study",
+      "description": "Create a portfolio-grade analysis using public UK education data. Show reproducible SQL or Python work, explain the limits of the data, and connect findings to decisions an education leader could make.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a decision-relevant question",
+          "items": [
+            "Review Explore Education Statistics and DfE school performance data; select one source and note its definitions and update date.",
+            "Frame a question a school or trust could act on, such as how absence rates relate to attainment across school characteristics.",
+            "Write a one-page project brief with intended audience, measures, assumptions and potential limitations."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Acquire and understand the data",
+          "items": [
+            "Download the selected public dataset and record its source, licence and relevant documentation.",
+            "Use SQL or pandas to inspect fields, row counts, missingness, duplicates and value ranges.",
+            "Create a concise data dictionary and flag comparability or coverage issues."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Prepare reproducible analysis",
+          "items": [
+            "Clean and validate the data with documented, repeatable steps.",
+            "Use SQL joins and aggregations to create an analysis-ready table; check join keys and row counts.",
+            "Save a short quality-check log and explain any exclusions."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Analyse patterns and uncertainty",
+          "items": [
+            "Calculate relevant rates and group comparisons, checking denominators and small-group caveats.",
+            "Use a SQL window function or pandas equivalent to rank or compare groups appropriately.",
+            "Separate descriptive findings from causal claims and write down at least two alternative explanations."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Communicate findings visually",
+          "items": [
+            "Build two clear charts in Python or a spreadsheet, with accessible labels and units.",
+            "Create a compact dashboard or visual summary that answers the original question without overstating precision.",
+            "Ask a non-technical colleague to review the charts and revise one confusing element."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Turn analysis into a portfolio case study",
+          "items": [
+            "Write a concise case study covering the question, method, key findings, limitations and recommended next action.",
+            "Publish a clean, reproducible notebook or repository with a README and no sensitive or identifiable data.",
+            "Prepare a two-minute verbal walkthrough and a one-slide summary for a school or trust leader."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise analyst tasks and interviews",
+      "description": "Simulate the analysis, communication and interview tasks common in UK education analytics roles. Use timed exercises and feedback rather than adding more courses or building another project.",
+      "weeks": [
+        {
+          "week": 7,
+          "focus": "Timed SQL case",
+          "items": [
+            "Complete a 45-minute SQL exercise using joins, aggregations and a window function on a public or sample education dataset.",
+            "Explain your query choices, validation checks and one limitation aloud in five minutes.",
+            "Review errors and make a short checklist of recurring SQL issues."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Stakeholder briefing simulation",
+          "items": [
+            "Present your case study to a non-technical listener in five minutes, then answer questions about the recommended action.",
+            "Practise explaining uncertainty, missing data and why an observed relationship does not prove causation.",
+            "Revise your explanation based on feedback from a colleague or recorded self-review."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Analysis prioritisation case",
+          "items": [
+            "Run a 60-minute mock task: interpret a short education-data brief, identify the necessary measures and outline a suitable analysis.",
+            "Deliver a one-page response with findings, caveats and a practical next step.",
+            "Practise a structured answer about how you would clarify an ambiguous request from a school or trust."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target UK education analytics roles",
+      "description": "Translate your education leadership and portfolio evidence into applications for relevant full roles. Use UK job boards, public-sector vacancy channels and employer career pages; tailor each application to the role's data and stakeholder requirements.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Position your experience for analyst roles",
+          "items": [
+            "Rewrite your CV profile and skills section around SQL, Python, education data and decision support, without implying professional analytics employment.",
+            "Convert your assessment-tracking improvement into a concise impact example, distinguishing your work from the portfolio projects.",
+            "Update your LinkedIn profile and portfolio links so the case study is easy to find."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Build a focused UK vacancy pipeline",
+          "items": [
+            "Search LinkedIn Jobs, Indeed UK, Civil Service Jobs and employer career pages for education data, performance and insights analyst roles.",
+            "Include UK education trusts, local authorities, universities, education charities and relevant public bodies in your search.",
+            "Create a tracker for role requirements, closing dates, contact details and application status; shortlist suitable roles."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Submit tailored applications",
+          "items": [
+            "Submit two tailored applications, matching evidence to each person specification and using the employer's requested format.",
+            "For public-sector or trust roles, address essential criteria with specific examples from your leadership and analysis experience.",
+            "Ask a trusted reviewer to check one application for clarity and accurate claims."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Expand and improve the pipeline",
+          "items": [
+            "Submit two more tailored applications and follow up on any eligible earlier applications.",
+            "Use a short LinkedIn message to connect with one UK education-data professional or recruiter, asking a focused question rather than requesting a referral.",
+            "Review any responses and refine CV wording or search criteria accordingly."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview readiness and sustained applications",
+          "items": [
+            "Complete a 30-minute mock interview covering motivation, stakeholder communication, data quality and your case study.",
+            "Prepare concise examples of leadership, process improvement and handling uncertainty using a structured interview format.",
+            "Submit two additional tailored applications and set a weekly routine for continuing UK vacancy searches and follow-ups."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year.\nAttended two intra-college hackathons.\nVolunteered at the annual technical festival helping with event registration and scheduling.\nClass representative for one semester."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  }
+}

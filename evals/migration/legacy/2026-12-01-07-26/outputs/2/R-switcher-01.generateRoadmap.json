@@ -1,0 +1,157 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have the core technical tools (SQL, Python, data visualization) and domain experience in education — you mainly need portfolio-grade, end-to-end evidence and interview practice to convert that into Education Data Analyst roles. Your lack of a professional data role is the credibility gap, not a skills gap.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio: 3 polished end-to-end education analyses",
+      "description": "Produce three GitHub-hosted case studies (SQL + Python notebooks + one published dashboard each) that demonstrate data cleaning, analysis, policy-relevant insight, and a short write-up targeted at MAT/Local Authority stakeholders.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project plan, repo and dataset selection",
+          "items": [
+            "Create a single GitHub repo and folder structure (data/, notebooks/, sql/, dashboards/, writeups/).",
+            "Define three project questions (suggested: attainment gaps by pupil group; attendance/exclusion trends; budget-per-pupil vs outcomes).",
+            "List public UK data sources to use (DfE school performance tables, absence statistics, school-level finances, and Kaggle/OSS synthetic MAT datasets) and note any access limits.",
+            "Set up environment: Python venv, install pandas, matplotlib/seaborn, jupyter, sqlalchemy, statsmodels; set up a local SQLite/Postgres instance for SQL work."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data acquisition and initial profiling",
+          "items": [
+            "Download / ingest chosen datasets; document provenance in README (links, last-updated, licensing).",
+            "Run automated profiling (pandas-profiling or custom scripts) on each dataset and save reports to repo.",
+            "Create a short data dictionary for each file and note join keys to support later SQL modeling."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "SQL schema & core joins",
+          "items": [
+            "Design simple schema/tables for analysis (e.g., schools table, cohorts table, attainment table) and load them into SQLite/Postgres.",
+            "Write and save core SQL queries to generate cohort aggregates (attendance rates, attainment by pupil group).",
+            "Commit SQL scripts and example query outputs to repo; include a README showing how to reproduce results locally."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Project 1: Attainment gap analysis — cleaning & EDA (Python)",
+          "items": [
+            "Notebook 1: data cleaning, constructing cohort indicators (FSM, SEND, EAL, etc.), handle missingness and document assumptions.",
+            "Produce key EDA visualisations (distribution plots, group comparisons) and a short interpretive markdown cell for each figure.",
+            "Save a 1-page case summary (problem, data, findings, recommended actions for MAT leaders)."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Project 1: Dashboard & publish",
+          "items": [
+            "Create an interactive dashboard in Power BI or Tableau for the attainment analysis (filters for year, pupil group, school).",
+            "Publish the dashboard to Power BI Service or Tableau Public and link it in repo.",
+            "Write up a concise one-page stakeholder-facing brief (3-5 bullets of actionable recommendations)."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Project 2: Attendance & exclusions — transformation and simple impact checks",
+          "items": [
+            "Notebook 2: compute attendance/exclusion rates by cohort and generate time-series summaries.",
+            "Perform basic comparative stats (difference-in-means, t-tests, cohort pre/post comparisons) and document limitations.",
+            "Commit transformed datasets and analysis outputs; prepare visuals for dashboard."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Project 2: Dashboard, narrative & publish",
+          "items": [
+            "Build a focused dashboard showing attendance trends and cohort disparities; include explanatory text boxes with suggested short-term interventions.",
+            "Publish dashboard and add a write-up stressing interpretation for a MAT/LA audience (impact, limitations, next-data-needed).",
+            "Polish README and add clear reproduction steps for reviewers."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Project 3: Resource allocation/budget vs outcomes — analysis + modelling",
+          "items": [
+            "Notebook 3: link school-level budget/spend (or synthetic proxy) to attainment/attendance aggregates; construct per-pupil metrics.",
+            "Run a simple regression (OLS) to show association, include robustness checks and caveats (controls for pupil composition).",
+            "Create a short dashboard or visuals demonstrating where resource reallocation could produce measurable changes; finalize write-up."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview & on-the-job simulation practice",
+      "description": "Timed technical tasks, stakeholder presentation drills, and mock interviews focused on the Education Data Analyst role and MAT/LA stakeholder interactions.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL & Python coding practice",
+          "items": [
+            "Do two timed SQL problems on HackerRank/Mode Analytics (set 45–60 minutes each) using education-like schemas; save solutions to repo.",
+            "Complete one short Python data-cleaning exercise (30–45 minutes) and commit a clean, well-documented notebook.",
+            "Request feedback from a peer/mentor or post one notebook for quick review in an analytics Slack/LinkedIn group."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Case presentation rehearsal (stakeholder-facing)",
+          "items": [
+            "Prepare a 10–12 minute slide deck summarising one project (question → method → findings → recommendation) aimed at a MAT board.",
+            "Record the presentation (video or Zoom) and time it; collect feedback from 2 recipients (colleague, ex-colleague, or data meet contact).",
+            "Draft 6–8 STAR-format answers to common behavioural questions (leadership, project trade-offs, data privacy) referencing your teaching/head role."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Mock interviews (technical + stakeholder)",
+          "items": [
+            "Schedule and complete: one technical interview (SQL/Python/statistics), one stakeholder interview (explain findings to non-technical leader).",
+            "Do a live take-home case: 2–3 hour analysis with deliverables (notebook + short slide deck) under simulated deadline.",
+            "Log feedback, iterate on answers/demos, and update repo/readme and presentation based on critiques."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications, networking and offer negotiation",
+      "description": "Apply to Education Data Analyst roles, use network outreach to convert openings, and prepare to negotiate interviews/offers in the UK market.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "CV, LinkedIn and application materials",
+          "items": [
+            "Update CV with a 'Data & Impact' section showing three project bullets each with clear metric/impact (links to GitHub and dashboards).",
+            "Rewrite LinkedIn headline and summary to highlight Education Data Analyst focus; add project links and upload one dashboard screenshot.",
+            "Prepare two cover-letter templates tailored to MAT and Local Authority roles; save as editable files for quick reuse."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Targeted applications & networking",
+          "items": [
+            "Apply to 8–12 relevant roles over the week across TES, Eteach, local authority jobs pages, and GOV.UK (search for 'Education Data Analyst', 'Management Information Analyst').",
+            "Message 12 targeted contacts: MAT/LA data leads, analytics managers, and recruiters on LinkedIn with a two-line intro and a link to your portfolio (use the first-move tactic: share your published analysis).",
+            "Join/participate in UK-focused groups (Education Data & Analytics Slack, Data in Education UK on LinkedIn) and post a short thread about one insight from your portfolio."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview scheduling, follow-ups and negotiation prep",
+          "items": [
+            "Respond to recruiters promptly, schedule interviews, and send tailored prep notes for each role (stakeholders, success metrics, likely data sources).",
+            "Prepare salary and offer negotiation notes for UK market (reference the £34k–£48k range and local Leeds adjustments); decide your minimum acceptable package.",
+            "If offers are delayed or scarce, prepare a 3-month continuation plan (add one extra project or pursue Power BI/Tableau certification) and set new weekly targets."
+          ]
+        }
+      ]
+    }
+  ]
+}

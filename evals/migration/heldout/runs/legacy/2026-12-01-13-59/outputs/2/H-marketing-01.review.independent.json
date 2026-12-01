@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume has a clear, sensible career path from trainee to Brand Manager and includes strong, tangible accomplishments (brand relaunch with a 14% volume lift and a disclosed BRL 6M budget). However several bullets lack quantified outcomes or have incomplete content, and the contact block is missing a phone number. Fixing those gaps will move this from adequate to strong for a senior marketing role.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education sections exist but the Contact line is missing a phone number; Projects and Other Sections are empty which is fine but leave potential evidence on the table."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Some bullets have clear outcomes (relaunch volume +14%) but multiple bullets — including two in a mid-level role and one empty internship bullet — lack any outcome or metric and read like duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean: no interleaved column fragments, weird glyphs, or pseudo-tables observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with a clear action verb (Own, Led, Manage, Ran, Built) but the empty trainee bullet and one summary sentence ('I own...') create small inconsistencies in tone and strength."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent Brand Manager role gets appropriate space and measurable win; earlier roles are short — the internship entry is empty and the Assistant Brand Manager role has only two duty-style bullets, under-signaling possible mid-level scope."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is an obvious progression from trainee → assistant → brand manager, but the resume doesn't show growing scope beyond budget/agency (no headcount, cross-functional leadership, or examples of influence beyond delivery)."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-4d8304a9a9-b-7912b5df57",
+        "targetSection": "Experience",
+        "originalText": "Ran trade promotions with the sales team for supermarkets in the South-East region.",
+        "suggestedText": "Ran trade promotions with the sales team for supermarkets in the South-East region, which [what changed as a result, and by how much]",
+        "reason": "At senior/junior-senior level, duties must be tied to outcomes; this bullet lists an activity without the result.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ef51ac0306"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-4d8304a9a9-b-acaeb1a6ae",
+        "targetSection": "Experience",
+        "originalText": "Built the monthly sell-out report in Excel from distributor data.",
+        "suggestedText": "Built the monthly sell-out report in Excel from distributor data, which [what changed as a result, and by how much]",
+        "reason": "This reads like an operational task; senior-level bullets should show impact (time saved, improved decision-making, accuracy gains).",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-04bcd497cd"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-9511e30809-b-773f265f97",
+        "targetSection": "Experience",
+        "originalText": "Manage the creative agency and the media agency; run the quarterly brand-health tracker.",
+        "suggestedText": "Manage the creative agency and the media agency; run the quarterly brand-health tracker, which [what changed as a result, and by how much]",
+        "reason": "This bullet lists responsibilities without describing the results of agency management or the tracker (e.g., improved brand metrics, campaign effectiveness).",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a2f1e9870c"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The most senior role is well-documented, but earlier roles — especially the empty internship entry and short assistant manager bullets — should include one or two outcome-focused bullets each to show development of skills and increasing responsibility.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-9511e30809-b-c9879ca77d",
+        "targetSection": "Experience",
+        "originalText": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines.",
+        "suggestedText": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines.",
+        "reason": "Verb 'Own' is acceptable but inconsistent with past-tense verbs in other bullets; consider harmonizing verb tense across bullets (e.g., 'Owned' for past roles) for polish.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a73f1447c9"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "polish",
+        "targetBulletId": "role-9511e30809-b-7b8104052b",
+        "targetSection": "Experience",
+        "originalText": "Led the 2023 relaunch of the core line: new packaging and a retail activation in 300 stores. Volume grew 14% in the 12 months after relaunch.",
+        "suggestedText": "Led the 2023 relaunch of the core line: new packaging and a retail activation in 300 stores; volume grew 14% in the 12 months after relaunch.",
+        "reason": "This is a strong, quantified bullet; combine clauses into one sentence for readability and to emphasize the result.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-5c0e603f4a"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear upward progression from Marketing Trainee → Assistant Brand Manager → Brand Manager; job titles and dates align with expected seniority growth.",
+      "scopeGrowth": "Some scope indicators exist (BRL 6M budget, agency management, store activation across 300 stores) but the resume lacks explicit mentions of team leadership, cross-functional decision-making, or increasing responsibility in earlier roles.",
+      "spaceAllocation": "Most space is rightly given to the current Brand Manager role; however the assistant role and the internship are underspecified and should each include at least one outcome-focused bullet to show skill development.",
+      "influenceBeyondDelivery": "Limited evidence of influence beyond individual delivery — no mentoring, process ownership, or strategic initiatives documented beyond the relaunch.",
+      "overall": "The arc is present and credible but under-supported: add quantified outcomes to earlier roles and the agency/brand-tracker responsibility to show broader influence and consistent impact over time."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "116 full-time month(s) (~9.7 years) across 2 role(s), excluding 1 internship(s).",
+      "No clear domain switch; all roles are in brand/marketing within consumer goods.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Diego Ferraz",
+      "email": "diego.ferraz@email.com",
+      "phone": null,
+      "location": "São Paulo, Brazil",
+      "links": [
+        "linkedin.com/in/diegoferraz"
+      ]
+    },
+    "summary": "SUMMARY Marketing manager with 8 years in consumer goods, currently running brand marketing for a regional snack brand. I own a budget and an agency relationship but no direct reports.",
+    "roles": [
+      {
+        "id": "role-9511e30809",
+        "title": "Brand Manager",
+        "company": "Sabor Bom Alimentos (packaged snacks)",
+        "location": "São Paulo, Brazil",
+        "startDate": "January 2020",
+        "endDate": "Present",
+        "durationMonths": 83,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-9511e30809-b-c9879ca77d",
+            "text": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines."
+          },
+          {
+            "id": "role-9511e30809-b-7b8104052b",
+            "text": "Led the 2023 relaunch of the core line: new packaging and a retail activation in 300 stores. Volume grew 14% in the 12 months after relaunch."
+          },
+          {
+            "id": "role-9511e30809-b-773f265f97",
+            "text": "Manage the creative agency and the media agency; run the quarterly brand-health tracker."
+          }
+        ]
+      },
+      {
+        "id": "role-4d8304a9a9",
+        "title": "Assistant Brand Manager",
+        "company": "Sabor Bom Alimentos",
+        "location": "São Paulo, Brazil",
+        "startDate": "March 2017",
+        "endDate": "December 2019",
+        "durationMonths": 33,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-4d8304a9a9-b-7912b5df57",
+            "text": "Ran trade promotions with the sales team for supermarkets in the South-East region."
+          },
+          {
+            "id": "role-4d8304a9a9-b-acaeb1a6ae",
+            "text": "Built the monthly sell-out report in Excel from distributor data."
+          }
+        ]
+      },
+      {
+        "id": "role-41eb559c66",
+        "title": "Marketing Trainee",
+        "company": "Casa Verde Bebidas (beverages)",
+        "location": "Campinas, Brazil",
+        "startDate": "February 2016",
+        "endDate": "February 2017",
+        "durationMonths": 12,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-41eb559c66-b-da39a3ee5e",
+            "text": " "
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-ca04f0f54b",
+        "institution": "Fundação Getulio Vargas (FGV)",
+        "degree": "Bachelor in Business Administration",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2015",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Brand strategy",
+      "trade marketing",
+      "agency management",
+      "budget management",
+      "consumer research",
+      "Excel",
+      "Power BI (basic)",
+      "Portuguese (native)",
+      "English (fluent)",
+      "Spanish (intermediate)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Contact: originalText was not found in the resume. quoted=<135c/17w#112f0b0d>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "quantified_impact/role-41eb559c66-b-da39a3ee5e: originalText is not present in the referenced bullet. quoted=<0c/0w#e3b0c442> bullet=<0c/0w#e3b0c442>"
+    },
+    {
+      "kind": "finding",
+      "reason": "fabricated-number",
+      "detail": "narrative_coherence/SUMMARY: suggestedText introduces number(s) absent from the original and not in a placeholder: 6"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/ROLES: originalText was not found in the resume. quoted=<104c/16w#ed20b633>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "narrative_coherence/PROJECTS: originalText was not found in the resume. quoted=<6c/1w#552e4230>"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "Solid, experienced teacher with clear leadership in education; the resume shows domain credibility for teaching but does not yet demonstrate the concrete, project-level evidence a hiring manager in data analytics expects. Key strengths: leadership, budget ownership, and self-directed learning of SQL/Python. Biggest gap: claims of 'shipped small data projects' and technical work are not documented on the page and many bullets lack outcome metrics.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Projects section is empty despite the summary stating 'shipping small data projects'; that mismatch undermines the career switch narrative."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several role bullets are duty-focused and contain no measurable outcome, which is critical for a senior candidate making a domain switch."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text looks clean and properly sequenced; no evidence of column-interleaving, pseudo-tables, or private-use glyphs."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with specific verbs (Teach, Lead, Redesigned, Run); one older role uses a passive/filler opener and could be stronger."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most space is given to the most recent, most senior role — appropriate — but technical transition artifacts (projects, repos, links) are missing despite claiming them."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "Teaching career shows clear progression to head of department, but the stated switch to data analytics lacks the concrete evidence (listed projects, measurable outcomes) needed to make the arc credible."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-73b4dc9d85-b-156bcdf3f2",
+        "targetSection": null,
+        "originalText": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts.",
+        "suggestedText": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts, which [what changed as a result, and by how much].",
+        "reason": "A senior resume needs outcome-oriented bullets; this duty statement lacks any measurable student or departmental impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-65faa2645a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-73b4dc9d85-b-9b70b5745f",
+        "targetSection": null,
+        "originalText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments.",
+        "suggestedText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments, which [what changed as a result, and by how much].",
+        "reason": "This describes a clear project and adoption but omits the result (time saved, error reduction, improved reporting) that proves impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-987796431e"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-73b4dc9d85-b-bf9baa4b61",
+        "targetSection": null,
+        "originalText": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students.",
+        "suggestedText": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students, resulting in [what changed as a result, e.g. number of students who completed projects / progressed to further study].",
+        "reason": "For a career switch to data analytics, volunteer technical teaching is useful — quantify participation, retention, or student outcomes to show transferability.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. number of students who completed projects / progressed to further study]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d5021cce55"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "Secondary school science teacher with 10 years in the classroom, now building toward a move\ninto data analytics. Spent the last year teaching myself SQL and Python outside of work and\nshipping small data projects, and I'm ready to make this a full-time switch.",
+        "suggestedText": "Secondary school science teacher with 10 years in the classroom, now building toward a move into data analytics; self-taught SQL and Python with completed projects (see Projects section) demonstrating [what each project achieved].",
+        "reason": "The summary asserts a transition and 'shipped projects' but the resume contains no project listings or outcomes; the narrative can't be trusted without those artifacts.",
+        "addedPlaceholders": [
+          "[what each project achieved]"
+        ],
+        "claimsToCheck": [
+          "see",
+          "section",
+          "demonstrating"
+        ],
+        "id": "find-1591382a3f"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-592ccbf966-b-2aaf72a770",
+        "targetSection": null,
+        "originalText": "First-year qualified teacher role; standard classroom teaching load across Key Stage 3 and 4.",
+        "suggestedText": "Delivered classroom teaching across Key Stage 3 and 4; [what changed as a result, and by how much].",
+        "reason": "Opening with a passive description weakens skimmability; start with a strong verb and add an outcome to signal impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a8d23b47dd"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear progression within education: classroom teacher → Head of Science with budget and hiring/mentoring responsibilities.",
+      "scopeGrowth": "Scope growth within domain is visible (leading 6 teachers, managing ~£40,000/year budget, mentoring new teachers).",
+      "spaceAllocation": "Most space is devoted to the most senior role, which is correct; however, the lack of a Projects section means the resume does not allocate space to the candidate's stated new-domain work.",
+      "influenceBeyondDelivery": "There is evidence of influence inside the school (policy adoption of the spreadsheet system, cross-department adoption), but no evidence yet of influence in the data domain (no projects, no external sharing).",
+      "overall": "The resume tells a credible story of senior teaching ability but fails to close the loop on the claimed transition to data analytics because it lacks visible projects and measurable outcomes; adding 2–3 public projects with clear outcomes will make the career-change narrative coherent."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "157 full-time month(s) (~13.1 years) across 2 role(s), excluding 0 internship(s).",
+      "Yes — the candidate’s decade-long career in education (chemistry teaching and science leadership) pivots toward data analytics, evidenced by self-taught SQL/Python and intent to move into a data-focused role, indicating a domain switch from education to data science/analytics.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Renata Okafor",
+      "email": "renata.okafor@email.com",
+      "phone": "+44 7700 900123",
+      "location": "Leeds, United Kingdom",
+      "links": []
+    },
+    "summary": "Secondary school science teacher with 10 years in the classroom, now building toward a move\ninto data analytics. Spent the last year teaching myself SQL and Python outside of work and\nshipping small data projects, and I'm ready to make this a full-time switch.",
+    "roles": [
+      {
+        "id": "role-73b4dc9d85",
+        "title": "Head of Science / Chemistry Teacher",
+        "company": "Ravensmoor Academy — Leeds, United Kingdom",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2014",
+        "endDate": "Present (10 years)",
+        "durationMonths": 147,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-73b4dc9d85-b-156bcdf3f2",
+            "text": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts."
+          },
+          {
+            "id": "role-73b4dc9d85-b-8ba8fcfe36",
+            "text": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 newly qualified teachers each year."
+          },
+          {
+            "id": "role-73b4dc9d85-b-9b70b5745f",
+            "text": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments."
+          },
+          {
+            "id": "role-73b4dc9d85-b-bf9baa4b61",
+            "text": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students."
+          }
+        ]
+      },
+      {
+        "id": "role-592ccbf966",
+        "title": "Chemistry Teacher (NQT)",
+        "company": "Marlow Grange School — Leeds, United Kingdom",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2013",
+        "endDate": "July 2014",
+        "durationMonths": 10,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-592ccbf966-b-2aaf72a770",
+            "text": "First-year qualified teacher role; standard classroom teaching load across Key Stage 3 and 4."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-bd0c8cb8e4",
+        "institution": "University of Leeds",
+        "degree": "PGCE Secondary Science",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2013",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-a44be7e1d3",
+        "institution": "University of Sheffield",
+        "degree": "BSc (Hons) Chemistry",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2012",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "SQL (intermediate, self-taught)",
+      "Python (pandas, matplotlib)",
+      "Excel (advanced)",
+      "Google Sheets",
+      "data visualization",
+      "curriculum design",
+      "budget management",
+      "team leadership",
+      "public speaking"
+    ],
+    "other": [
+      {
+        "heading": "NOTES",
+        "content": "No professional experience in a data or software role. All technical work above was done outside of and in addition to full-time teaching duties."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "unsupported-claim",
+      "detail": "section_completeness/Projects: suggestedText asserts 10 terms absent from the resume, with no placeholder."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

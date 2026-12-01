@@ -1,0 +1,27 @@
+{
+  "id": "I1",
+  "title": "Guided profile-building adaptivity",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Next question avoids the years-of-experience/skill-repeat regressions and reads naturally.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "avoids_years_framing": true,
+      "avoids_skill_repeat": true,
+      "natural_tone": true,
+      "pass": true,
+      "reason": "It asks about applying the Python, SQL, and C skills already mentioned, without assuming professional experience or repeating a skills inventory."
+    },
+    "nextQuestion": "What have you built or worked on in your IT studies using Python, SQL, or C?"
+  }
+}

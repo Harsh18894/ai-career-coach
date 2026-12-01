@@ -1,0 +1,257 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Strong senior-level data-platform resume with clear, measurable wins (cost savings, runtime and incident reductions) and a visible progression from IC to platform ownership. Most bullets include quantified outcomes, which is excellent for this level. A few bullets lack outcome metrics and a couple of small polish items (tense consistency, explicit scope growth) would raise this to outstanding for a Principal/Staff candidate.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience and Education sections are present as expected for this senior persona."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets are outcome-focused with numbers; however a few role bullets lack any measurable outcome and read as duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean with no signs of column-interleaving, pseudo-tables, or unreadable glyphs that would break ATS parsing."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally start with strong verbs (Own, Led, Introduced). A couple use weaker or neutral verbs ('Wrote') or show mixed tense."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role receives the most space and quantification, older roles appropriately shorter — signal allocation is correct."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence reads as a coherent progression from hands-on engineering to platform ownership and org-level influence, though explicit indicators of scope growth (team size, budget, org-level responsibility) are sparse."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, which [what changed as a result, and by how much]",
+        "reason": "At a senior level, 'wrote the design doc' is a duty unless paired with the outcome it produced; you must supply the observable impact to prove influence.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-1780869eda-b-f720003a3b",
+        "targetSection": null,
+        "originalText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
+        "suggestedText": "Mentor 4 senior engineers; 2 have since been promoted to staff level, and [describe additional measurable mentoring impact, e.g., retention, time-to-promotion, or team performance metric]",
+        "reason": "Mentoring is valuable; at this senior level add a measurable ripple effect (retention, promotion rate, performance improvement) to show systemic influence.",
+        "addedPlaceholders": [
+          "[describe additional measurable mentoring impact, e.g., retention, time-to-promotion, or team performance metric]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-aa4f9939ee"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume correctly emphasizes the current Principal role, but adding one-line context for org scope (team sizes you manage or partner with, platform user counts beyond '40+ analysts') would make priority signals clearer.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Progression is visible, but the narrative would benefit from explicit scope-growth markers (e.g., team sizes managed, budget/P&L responsibility, number of dependent products) to show how responsibility increased over time.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-75d93d3108-b-10529a5934",
+        "targetSection": null,
+        "originalText": "Rebuilt the ingestion layer to handle 4x volume growth without adding headcount.",
+        "suggestedText": null,
+        "reason": "'Rebuilt' is fine, but consider stronger, more specific verbs or short context (e.g., 'redesigned ingestion architecture') if you want sharper first-word impact; this is a polish suggestion, not a required fix.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-aa9a1158d9"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear progression from Data Engineer to Senior to Staff to Principal, with increasing breadth (pipeline ownership → platform ownership → org-level architecture board).",
+      "scopeGrowth": "Some evidence of growing scope (platform used by 3 product teams and 40+ analysts; led migration and deprecation), but explicit metrics for team size managed, budget, or number of direct reports are sparse.",
+      "spaceAllocation": "Most space and quantified wins are given to the most recent Principal role, which is appropriate; earlier roles are concise and outcome-focused.",
+      "influenceBeyondDelivery": "There is good evidence of influence beyond individual delivery (architecture review board, company standard design doc, data contracts, mentoring), though two of these would be stronger with added measurable outcomes.",
+      "overall": "The resume tells a coherent senior-to-principal story with strong, quantified accomplishments. Fix the few bullets lacking explicit outcomes and add one-line scope markers (team size, budget/responsibility) to make the narrative indisputable."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "148 full-time month(s) (~12.3 years) across 4 role(s), excluding 0 internship(s).",
+      "Domain consistency: all roles are in data engineering/data platforms (health analytics and financial data), with progression in data infrastructure, platform leadership, and mentoring.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Rebecca Osei-Tutu",
+      "email": "rebecca.oseitutu@example.com",
+      "phone": "+1 647 555 0142",
+      "location": "Toronto, Canada",
+      "links": []
+    },
+    "summary": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing the pipelines to owning the platform three teams depend on.",
+    "roles": [
+      {
+        "id": "role-1780869eda",
+        "title": "Principal Engineer, Data Platform",
+        "company": "Marlowe Health (health analytics, 900 staff)",
+        "location": "Toronto, Canada",
+        "startDate": "March 2021",
+        "endDate": "Present",
+        "durationMonths": 69,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-1780869eda-b-0c7af4f1a0",
+            "text": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend."
+          },
+          {
+            "id": "role-1780869eda-b-1db2137f31",
+            "text": "Led the migration off a monolithic Redshift warehouse to a lakehouse architecture, cutting median query cost 62% and nightly batch runtime from 7 hours to 90 minutes."
+          },
+          {
+            "id": "role-1780869eda-b-515637ced3",
+            "text": "Introduced data contracts between producer services and the warehouse, reducing schema-change incidents from 14 in 2022 to 2 in 2024."
+          },
+          {
+            "id": "role-1780869eda-b-f720003a3b",
+            "text": "Mentor 4 senior engineers; 2 have since been promoted to staff level."
+          },
+          {
+            "id": "role-1780869eda-b-c194160b52",
+            "text": "Proposed and now chair the internal architecture review board; design rework after implementation fell from 9 projects in 2022 to 2 in 2024."
+          }
+        ]
+      },
+      {
+        "id": "role-75d93d3108",
+        "title": "Staff Engineer, Data Infrastructure",
+        "company": "Marlowe Health",
+        "location": "Toronto, Canada",
+        "startDate": "January 2019",
+        "endDate": "March 2021",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-75d93d3108-b-10529a5934",
+            "text": "Rebuilt the ingestion layer to handle 4x volume growth without adding headcount."
+          },
+          {
+            "id": "role-75d93d3108-b-f3aaff422a",
+            "text": "Cut pipeline on-call pages by 71% by replacing cron orchestration with Airflow and adding SLA alerting on the 20 highest-value tables."
+          },
+          {
+            "id": "role-75d93d3108-b-d268361ad6",
+            "text": "Wrote the design doc adopted as the company standard for pipeline observability."
+          }
+        ]
+      },
+      {
+        "id": "role-010ca4427f",
+        "title": "Senior Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "August 2016",
+        "endDate": "December 2018",
+        "durationMonths": 28,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-010ca4427f-b-88589276c4",
+            "text": "Built the regulatory reporting pipeline covering 11 jurisdictions, delivered 6 weeks ahead of the compliance deadline."
+          },
+          {
+            "id": "role-010ca4427f-b-ca5d80c038",
+            "text": "Reduced reconciliation breaks 43% by adding row-level lineage tracking."
+          }
+        ]
+      },
+      {
+        "id": "role-bb963789e6",
+        "title": "Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "July 2014",
+        "endDate": "August 2016",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bb963789e6-b-845be8075e",
+            "text": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-594280fd1d",
+        "institution": "University of Toronto",
+        "degree": "BASc",
+        "fieldOfStudy": "Computer Engineering",
+        "location": "",
+        "startDate": "",
+        "endDate": "2014",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Python",
+      "Scala",
+      "SQL",
+      "Spark",
+      "Airflow",
+      "dbt",
+      "Kafka",
+      "AWS",
+      "Terraform",
+      "data modelling",
+      "technical leadership",
+      "mentoring"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

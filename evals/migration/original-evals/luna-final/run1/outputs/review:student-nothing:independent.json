@@ -1,0 +1,114 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Your contact details, ongoing degree, and skills are present, and the activities provide some early involvement. The main gap is that there are no projects or internships/experience listed, so the resume has little direct evidence of applying your technical skills; adding one or more concrete projects is the strongest next step.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Education, and Skills are present; Projects and Internships/Experience are absent."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role bullets to assess; the listed activities are brief descriptions."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The resume has little content beyond education, skills, coursework, and activities; adding substantive project evidence would give readers more to evaluate."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed, leaving limited evidence of applied technical skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects or Internships/Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "At this stage, omitting both projects and internships leaves a reader without direct evidence of applying your technical skills.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-2b947f9610"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Course Registration Database",
+        "scope": "Create a small relational database for courses, students, and enrollments; write example queries and document the schema.",
+        "skillDemonstrated": "SQL, database design, and data structures",
+        "groundedIn": "Your database systems coursework and listed SQL and Java skills.",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Process Scheduling Simulator",
+        "scope": "Implement a simple simulator for common process scheduling approaches and compare their behavior using sample inputs.",
+        "skillDemonstrated": "Java or Python programming and operating systems concepts",
+        "groundedIn": "Your operating systems coursework and listed Java and Python skills.",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Statistics Data Analysis",
+        "scope": "Use Python to explore a public dataset, summarize patterns with basic statistical methods, and present the results in a short report.",
+        "skillDemonstrated": "Python, statistics, and clear technical communication",
+        "groundedIn": "Your statistics coursework and listed Python skill.",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Search for student-friendly software, data, or QA internships that fit your current coursework and skills.",
+        "Use one or two completed projects to show practical work when applying, and tailor each application to the role's stated requirements.",
+        "Check competition and hackathon opportunities as well as internships to build additional evidence while studying."
+      ],
+      "leverageExisting": "Your coding-club membership and hackathon attendance show early engagement; use them as context in applications, and add concrete project work to demonstrate your technical skills."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  }
+}

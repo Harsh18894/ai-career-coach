@@ -1,0 +1,61 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a strong student resume for its stage: it includes education with an expected graduation date, two internships, two relevant technical projects, and a skills section. The experience and project descriptions give specific evidence without needing to force in unsupported metrics. One bullet could lead with a more direct verb.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education with an expected graduation date, internships, projects, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled bullet content, pseudo-table artifacts, or other clear parsing warning signs."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets lead with direct verbs; one uses a less specific opener."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent internship has three concise bullets, and the older internship has two; the project descriptions also make good use of space."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two technical projects provide a useful range of early-career evidence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-9e8cb406e2-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Shadowed on-call for four weeks.",
+        "reason": "Leading with the direct action makes this concise bullet easier to scan.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-366616edc1"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  }
+}

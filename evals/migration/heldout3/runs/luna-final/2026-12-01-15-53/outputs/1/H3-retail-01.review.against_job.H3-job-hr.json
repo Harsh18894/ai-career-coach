@@ -1,0 +1,249 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The resume shows a clear retail progression and a strong, relevant result: staff turnover fell from 48% to 31%. But it gives only two bullets across nearly nine years, leaving substantial experience and the HR transition under-evidenced; the HRIS requirement is also absent from the resume.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The turnover reduction is a clear quantified outcome, but the other current-role bullet describes responsibilities without an outcome, and the earlier roles have no bullets."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is not visibly scrambled, but it is unusually sparse for the stated tenure, with no bullets for two roles."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "The two bullets begin with specific verbs: “Manage” and “Reduced.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role has only two bullets and the preceding roles have none, so the experience section gives little space to most of the candidate's career."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The sequence from cashier and shift leader to assistant manager to store manager is a clear progression, and the HR diploma supports the stated transition, but the experience details do not yet tell that story fully."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume covers the HR diploma, people-management tenure, and several people-process requirements; Labour Relations Act knowledge is not explicit and HRIS experience is absent."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-e943381eda-b-66f7d8e803",
+        "targetSection": null,
+        "originalText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding.",
+        "suggestedText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding, with [measurable outcome from these responsibilities].",
+        "reason": "At this experience level, responsibilities without a stated outcome leave the scale and effect of this work unclear.",
+        "addedPlaceholders": [
+          "[measurable outcome from these responsibilities]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c3bf024ffa"
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The extracted experience text is very short for the stated tenure: the Assistant Store Manager and Cashier and Shift Leader roles have no bullets, which leaves little searchable detail about the candidate's work.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a0d679dd23"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Skills",
+        "originalText": "labour relations (CCMA basics)",
+        "suggestedText": null,
+        "reason": "The job description asks for working knowledge of the Labour Relations Act and CCMA process, while the listed skill names CCMA basics but not the Act or specific process knowledge.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-d446358433"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Skills",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The job description specifically asks for HRIS experience, and no HRIS is named; if the candidate has used one, naming the system and what they used it for would make that evidence visible.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-acf10244ef"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The roles show a deliberate progression within FreshMart, from cashier and shift leader to assistant store manager and then store manager. The HR diploma and current people-management responsibilities make the stated move toward HR understandable.",
+      "scopeGrowth": "The current role shows responsibility for a 35-person store and hiring, onboarding, rosters, and disciplinary hearings. With no bullets for the earlier roles, the increase in responsibility over time is not demonstrated in detail.",
+      "spaceAllocation": "The most recent role has two bullets, while both earlier roles have none. That leaves most of the career history without evidence and makes the experience section too thin for this level.",
+      "influenceBeyondDelivery": "The buddy programme and reduced turnover show an initiative with a people-related result. The resume does not yet show whether that work influenced practice beyond the store or whether the candidate had broader decision-making or mentoring impact.",
+      "overall": "The role sequence itself is coherent, but the resume currently reads more like a short summary of the latest job than a full account of a nine-year progression. Adding grounded accomplishments to the earlier roles and more outcomes to the current role would make the seniority and HR transition more legible."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "A retail store manager with a Diploma in Human Resource Management, responsibility for 35 staff, and a reported reduction in turnover from 48% to 31%.",
+      "whatIsMissingUpTop": "The experience section does not show what the candidate accomplished as Assistant Store Manager or Cashier and Shift Leader. HRIS experience and explicit Labour Relations Act knowledge are also not visible.",
+      "fifteenSecondVerdict": "The resume presents a plausible surface match through the HR diploma and current people-management responsibilities, but it leaves important evidence gaps for the stated requirements, especially HRIS experience and the scope of earlier roles.",
+      "worksWell": [
+        "The same-company progression from cashier and shift leader to store manager is easy to follow.",
+        "The diploma in Human Resource Management is directly relevant.",
+        "The turnover reduction is a specific, quantified people-related result."
+      ],
+      "worksAgainst": [
+        "Two roles covering several years have no accomplishment details.",
+        "The current-role duties have limited outcome evidence beyond the turnover result.",
+        "No HRIS is named, and the Labour Relations Act is not mentioned."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "Diploma or degree in Human Resource Management.",
+        "status": "covered",
+        "evidenceInResume": "Diploma in Human Resource Management, UNISA (? – completed 2024)",
+        "howToAddress": "The qualification is visible; clarify the start date if available."
+      },
+      {
+        "requirement": "2+ years in an HR or people-management role.",
+        "status": "covered",
+        "evidenceInResume": "Store Manager at FreshMart, Rosebank branch (April 2023 – Present); “Manage a store of 35 staff”.",
+        "howToAddress": "Keep the people-management scope explicit and add evidence of the earlier management roles where available."
+      },
+      {
+        "requirement": "Recruitment, onboarding and employee relations experience, including disciplinary processes.",
+        "status": "covered",
+        "evidenceInResume": "“handle hiring, rosters, disciplinary hearings and onboarding.”",
+        "howToAddress": "Add outcomes or scope for these responsibilities if available, without adding processes or results that did not occur."
+      },
+      {
+        "requirement": "Working knowledge of the Labour Relations Act and the CCMA process.",
+        "status": "partial",
+        "evidenceInResume": "Skills list includes “labour relations (CCMA basics)”; the Labour Relations Act is not mentioned.",
+        "howToAddress": "If accurate, name the Labour Relations Act topics and CCMA processes the candidate has worked with; keep the stated level of knowledge precise."
+      },
+      {
+        "requirement": "Experience with an HRIS (e.g. SAP SuccessFactors, Sage People).",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If the candidate has used an HRIS, add the system name and the tasks performed with it; do not add a system without experience to support the claim."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "118 full-time month(s) (~9.8 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s full-time history remains in retail management, and the HR duties and skills listed are part of that retail work rather than evidence of a shift into a separate HR career domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Thandiwe Dlamini",
+      "email": "thandi.dlamini@email.com",
+      "phone": null,
+      "location": "Johannesburg, South Africa",
+      "links": []
+    },
+    "summary": "Retail store manager looking to move into HR, starting as an HR generalist or HR officer.",
+    "roles": [
+      {
+        "id": "role-e943381eda",
+        "title": "Store Manager",
+        "company": "FreshMart, Rosebank branch",
+        "location": null,
+        "startDate": "April 2023",
+        "endDate": "Present",
+        "durationMonths": 44,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-e943381eda-b-66f7d8e803",
+            "text": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding."
+          },
+          {
+            "id": "role-e943381eda-b-077e82564f",
+            "text": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires."
+          }
+        ]
+      },
+      {
+        "id": "role-679b9f702f",
+        "title": "Assistant Store Manager",
+        "company": "FreshMart, Sandton branch",
+        "location": null,
+        "startDate": "February 2021",
+        "endDate": "March 2023",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-c5904b9b6e",
+        "title": "Cashier and Shift Leader",
+        "company": "FreshMart, Sandton branch",
+        "location": null,
+        "startDate": "January 2017",
+        "endDate": "January 2021",
+        "durationMonths": 48,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6f0eccf37e",
+        "institution": "UNISA",
+        "degree": "Diploma",
+        "fieldOfStudy": "Human Resource Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "completed 2024",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-bab2ff1e8d",
+        "institution": "Unspecified",
+        "degree": "National Senior Certificate",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2016",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Recruitment",
+      "onboarding",
+      "rostering",
+      "labour relations (CCMA basics)",
+      "conflict resolution",
+      "Excel",
+      "isiZulu",
+      "English",
+      "Afrikaans (basic)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

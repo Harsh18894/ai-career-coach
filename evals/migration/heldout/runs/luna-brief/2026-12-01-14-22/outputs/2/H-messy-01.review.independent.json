@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The sequence from QA tester to junior developer to backend developer at one company shows a plausible progression, and the deployment-time reduction is a strong, specific result. But the senior-level story is not yet established: the current role has little evidence of outcomes beyond that one result, and the earlier roles describe duties without showing their scope or impact.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present; no expected section is missing."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The deployment bullet gives a clear measurable outcome; other bullets mostly list technologies or duties, or provide scale without explaining the result."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled content, pseudo-tables, or other parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Some bullets begin with clear verbs, but the technology fragment and vague wording in the earlier roles weaken the skim."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The current role has only three brief bullets for about five years, leaving too little evidence of its scope and outcomes."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence suggests progression within software, but the resume does not yet demonstrate growing ownership or senior-level influence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-56cbf2e77b-b-31872b838e",
+        "targetSection": null,
+        "originalText": "java spring boot, postgres.",
+        "suggestedText": "Used java spring boot, postgres to [deliver a specific outcome, and by how much].",
+        "reason": "A technology list does not show what changed through your work, so add a defensible outcome and its measure.",
+        "addedPlaceholders": [
+          "[deliver a specific outcome, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6c50375e78"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-56cbf2e77b-b-9d07588279",
+        "targetSection": null,
+        "originalText": "built the shipment tracking api (about 1.2M requests/day).",
+        "suggestedText": "Built the shipment tracking api (about 1.2M requests/day), which [what changed as a result, and by how much].",
+        "reason": "The request volume establishes scale, but not the outcome or value of building the API.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a286a06df7"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-fbc3509672-b-067b2f1ff5",
+        "targetSection": null,
+        "originalText": "mostly bug fixes + writing tests (junit)",
+        "suggestedText": "Handled bug fixes and wrote tests (junit), resulting in [specific improvement, and by how much].",
+        "reason": "This describes assigned work but gives no result or measure, leaving the contribution difficult to assess.",
+        "addedPlaceholders": [
+          "[specific improvement, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-040a769d14"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-ee81281e77-b-70a88362b4",
+        "targetSection": null,
+        "originalText": "manual testing on mobile games, wrote test cases",
+        "suggestedText": "Performed manual testing on mobile games and wrote test cases, resulting in [specific improvement, and by how much].",
+        "reason": "The bullet lists duties but does not show what the testing changed or how much it affected the work.",
+        "addedPlaceholders": [
+          "[specific improvement, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e819551819"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The move from QA to junior developer to backend developer suggests progression, but the sparse evidence does not show increasing ownership, ambiguity handled, or influence expected at this experience level.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The current role spans about five years but has only three short bullets, so add grounded evidence of its scope and outcomes to make the most relevant work carry appropriate weight.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence from contract QA to junior development to backend development at the same company is a coherent starting arc.",
+      "scopeGrowth": "The API's stated daily request volume and the deployment-time improvement show some scale, but there is little evidence of how responsibility or ambiguity grew across roles.",
+      "spaceAllocation": "The most recent role is listed first, but its three brief bullets provide limited detail for roughly five years of experience.",
+      "influenceBeyondDelivery": "The resume does not show mentoring, cross-team leverage, or decisions with lasting influence.",
+      "overall": "The career sequence is understandable, but it currently reads more like a list of roles than a demonstrated senior-level progression."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "95 full-time month(s) (~7.9 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s QA testing and subsequent backend development roles are all within software and technology, with no clear shift into a different professional domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "kenji watanabe",
+      "email": "kenji.w@email.com",
+      "phone": null,
+      "location": "osaka japan",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-56cbf2e77b",
+        "title": "backend dev",
+        "company": "Hoshizora Logistics",
+        "location": "osaka",
+        "startDate": "2021",
+        "endDate": "now",
+        "durationMonths": 71,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-56cbf2e77b-b-31872b838e",
+            "text": "java spring boot, postgres."
+          },
+          {
+            "id": "role-56cbf2e77b-b-9d07588279",
+            "text": "built the shipment tracking api (about 1.2M requests/day)."
+          },
+          {
+            "id": "role-56cbf2e77b-b-ea68ea443d",
+            "text": "moved our deploys from manual to github actions, deploy time went from ~2h to 15 min"
+          }
+        ]
+      },
+      {
+        "id": "role-fbc3509672",
+        "title": "junior dev",
+        "company": "same company",
+        "location": null,
+        "startDate": "2020",
+        "endDate": "2021",
+        "durationMonths": 12,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-fbc3509672-b-067b2f1ff5",
+            "text": "mostly bug fixes + writing tests (junit)"
+          }
+        ]
+      },
+      {
+        "id": "role-ee81281e77",
+        "title": "contract QA tester",
+        "company": "Pixelnori Games",
+        "location": "remote",
+        "startDate": "2019",
+        "endDate": "2020",
+        "durationMonths": 12,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-ee81281e77-b-70a88362b4",
+            "text": "manual testing on mobile games, wrote test cases"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-316dd0f51b",
+        "institution": "Osaka Prefecture University",
+        "degree": "BEng",
+        "fieldOfStudy": "Information Engineering",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "java",
+      "spring",
+      "postgres",
+      "docker",
+      "github actions",
+      "aws basics",
+      "junit",
+      "linux"
+    ],
+    "other": [
+      {
+        "heading": "also",
+        "content": "AWS Certified Cloud Practitioner (2022)"
+      },
+      {
+        "heading": "languages",
+        "content": "japanese native, english business level (TOEIC 815)"
+      },
+      {
+        "heading": "want",
+        "content": "something more senior, maybe platform/devops, open to tokyo or remote"
+      }
+    ]
+  },
+  "dropped": []
+}

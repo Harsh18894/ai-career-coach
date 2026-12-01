@@ -1,0 +1,73 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a strong senior resume: it shows a clear progression from data engineering to platform ownership, with quantified outcomes and evidence of technical influence. One bullet could do more to make the scale or effect of its company-wide adoption explicit.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets connect work to measurable outcomes; the pipeline observability standard bullet is the notable exception."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is coherent and shows no evident parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally open with specific, active verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent and senior roles receive the most space, and the bullets are concise."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence communicates a clear progression in data-platform scope and leadership."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, with [measurable result or scope of adoption].",
+        "reason": "At senior level, quantifying the adoption or its effect would clarify the reach and impact of this company-wide standard.",
+        "addedPlaceholders": [
+          "[measurable result or scope of adoption]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence reads as deliberate progression: data engineering, senior engineering, infrastructure leadership, then principal-level platform ownership.",
+      "scopeGrowth": "Scope growth is visible in the move from a risk data mart and regulatory pipelines to a platform used by multiple teams and dozens of analysts, with substantial operational and cost outcomes.",
+      "spaceAllocation": "The most recent and senior role receives the most space, while earlier roles are concise and focused on relevant outcomes.",
+      "influenceBeyondDelivery": "There is evidence of influence beyond individual delivery through mentoring, an architecture review board, and a design document adopted as a company standard.",
+      "overall": "The resume presents a coherent senior-level arc, with increasing platform scope and influence supported by concrete outcomes."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "150 full-time month(s) (~12.5 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s career has consistently focused on data engineering and data platforms, with increasing technical leadership rather than a shift to a different domain.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  }
+}

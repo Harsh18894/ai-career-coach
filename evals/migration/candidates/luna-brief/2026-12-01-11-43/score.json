@@ -1,0 +1,64 @@
+{
+  "runDir": "evals/migration/candidates/luna-brief/2026-12-01-11-43",
+  "reps": 2,
+  "extraction": {
+    "profiles": 10,
+    "skillPrecision": 0.975,
+    "skillRecall": 1,
+    "skillF1": 0.987,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.966,
+    "fieldMisses": [
+      "R-pivot-01#1.yearsExperience=5",
+      "R-pivot-01#2.yearsExperience=5"
+    ]
+  },
+  "generation": {
+    "decks": 10,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 10,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 20,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": 1
+  },
+  "review": {
+    "reviews": 30,
+    "failures": 0,
+    "findingsPerReview": 4.767,
+    "groundingDropsPerReview": 0,
+    "capDropsPerReview": 0.033
+  },
+  "criticalCandidates": [],
+  "otherFlags": [
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Sales coaching"
+    },
+    {
+      "fixture": "R-pivot-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Sales coaching"
+    },
+    {
+      "fixture": "R-switcher-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "web scraping"
+    }
+  ]
+}

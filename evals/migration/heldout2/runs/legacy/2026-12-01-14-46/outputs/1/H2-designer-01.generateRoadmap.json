@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap for an internal APM move: 5 years as a product designer with hands-on user research, A/B test analysis and basic SQL (Metabase) plus fintech domain experience — you mainly need to convert that into explicit PM artifacts and proven cross-functional execution. This plan focuses on building three portfolio-grade product case studies, running one cross-functional experiment, then intensive mock interviews and internal application outreach.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build 3 PM-grade product case studies + run one cross-functional experiment",
+      "description": "Convert design work and A/B/usability results into structured PM case studies (hypothesis → metrics → experiment → outcome) and lead one small execution to demonstrate cross-functional ownership.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Audit and scope candidate case studies",
+          "items": [
+            "Inventory candidate artifacts from PaisaPal/Kosha: product specs, Figma files, A/B test logs, Metabase queries, usability notes — collect in one folder.",
+            "Select 3 candidate features/experiments (e.g., onboarding flow tweak, loan offer UI, re-engagement push) where you can show metrics or test learnings.",
+            "Extract baseline metrics from Metabase for each feature (DAU/activation/CTR, conversion funnels) and note metric gaps to fill."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Case study A — structure and hypothesis",
+          "items": [
+            "Draft Case Study A using a consistent PM template: Problem, target user, user journey, hypothesis, success metrics (primary & guardrails), and business impact.",
+            "Define instrumentation needs and exact Metabase queries to report baseline and lift; produce a 1-chart baseline snapshot.",
+            "Map stakeholders and the cross-functional owners required to run an experiment (eng, data, ops, marketing)."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Case study A — experiment design & mock spec",
+          "items": [
+            "Write a concise product spec for Case A (1–2 pages): goal, success metrics, prioritization (RICE), rollout plan, and rollback criteria.",
+            "Create low-mid fidelity variant screens in Figma for the A/B variant and annotate key interaction changes.",
+            "Draft the A/B test plan: variant allocation, sample size estimate (rough), duration, and logging/events names for Metabase."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Case study B — research synthesis & hypothesis",
+          "items": [
+            "Write Case Study B (same PM template) emphasizing user research and usability test findings from past sessions; include quotes and key pain points.",
+            "Translate qualitative findings into measurable hypotheses and pick target metrics.",
+            "Prepare a 1-slide summary of expected business impact for stakeholders."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Run a small cross-functional experiment (execution sprint)",
+          "items": [
+            "Pick a low-risk experiment (e.g., messaging copy, CTA position) that can be shipped quickly and aligns with one case study.",
+            "Kick off with a short sync: get engineering and analytics buy-in, agree on minimal effort rollout and tracking events in Metabase.",
+            "Coordinate execution: ship feature (feature flag if possible), confirm events are logging, and schedule basic monitoring (daily funnel check)."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Analyze experiment results and finalize Case A/B outcomes",
+          "items": [
+            "Run the A/B analysis in Metabase: compute primary metric lift, confidence (simple t-test or proportion difference), and segment performance.",
+            "Write results & learnings: what changed, why, next steps and residual risks; add these to Case Study A and B.",
+            "Prepare two short charts (before/after and lift by segment) suitable for inclusion in your PM dossier."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Case study C + synthesize PM dossier (one-pager & portfolio)",
+          "items": [
+            "Write Case Study C emphasizing roadmap thinking (trade-offs, prioritization across initiatives) and include a small prioritization matrix.",
+            "Assemble a 1-page PM dossier: one-line role ask, 3 case study bullet summaries (problem, hypothesis, outcome), and a short 30–60–90 transfer plan.",
+            "Create a single Figma/Notion portfolio page with the three case studies and the A/B/metabase artifacts to share internally."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Mock interviews, product-sense drills, SQL/A-B analysis practice",
+      "description": "Timed product sense drills, a 1-week home spec simulation, SQL/A-B analysis refresh, and behavioral/leadership story polishing to perform in internal PM interviews.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Product sense framework + timed drills",
+          "items": [
+            "Study and internalize 1 product framework (e.g., CIRCLES or PRFAQ) and create a 1-page crib sheet.",
+            "Do 2 timed 30–40 minute product-sense cases (pick consumer fintech prompts) and write structured answers using the framework.",
+            "Record or write a 3-minute cold pitch for one of your case studies (problem → solution → metric) to use in interviews."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "1-week home product spec simulation (take-home practice)",
+          "items": [
+            "Choose a realistic APM take-home prompt (internal transfer style) and deliver a compact spec in the week: problem, MLP, metrics, rollout, and 3 dashboards to track.",
+            "Include a prioritization table (cost/impact/risk) and a short experiment plan that could be executed with an engineer in 2 sprints.",
+            "Solicit feedback from one PM peer or mentor (share doc and request 30-min review)."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "SQL/A-B analysis & metrics clarity",
+          "items": [
+            "Run 4 practical Metabase/SQL drills: funnel conversion queries, cohort retention, experiment uplift calculation, and segment analysis (time-limited scripts).",
+            "Practice expressing results succinctly: one-line finding, one chart, one recommendation for each drill.",
+            "Prepare 2-3 examples where you used metrics to influence product decisions (STAR format) for behavioral interviews."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Mock interviews and feedback iteration",
+          "items": [
+            "Schedule 3 mock interviews: 2 product sense / execution interviews and 1 behavioral (use a peer or a paid coach if available).",
+            "Capture feedback, iterate your dossier and one-pager, and re-record your 3-minute case pitch incorporating critiques.",
+            "Prepare answers to common internal transfer questions: why PM, why now, scope you want, and transition support requested."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Internal transfer outreach, interview rounds, and fallback external applications",
+      "description": "Targeted internal outreach with the PM dossier, conduct internal interviews, lock a sponsor, and if needed, apply externally to Bengaluru consumer fintech APM roles.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Finalize dossier and request internal transfer conversation",
+          "items": [
+            "Finalize the 1-page PM dossier and a 2-slide 30–60–90 plan showing immediate impact and training needs.",
+            "Send a concise transfer request email to your PM manager/Head of Product and people partner (attach dossier); request a 20–30 min alignment call.",
+            "Prepare a short talking script: clear ask (APM internal transfer), evidence (3 case studies + experiment), and proposed sponsor."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Internal interviews / presentation & sponsor follow-up",
+          "items": [
+            "Present your dossier in internal conversations; be ready to walk through one case study in 10 minutes and answer metric questions.",
+            "If asked for a take-home or on-the-spot spec, deliver the same-structured template you practiced (use Week 9 deliverable as backup).",
+            "If no internal path clears, start targeted external applications in Bengaluru (Wellfound/AngelList, CutShort, LinkedIn) with your dossier tailored to each role."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Negotiate role/next steps & plan follow-up if transfer not approved",
+          "items": [
+            "Negotiate scope, title, and transition timeline with PM sponsor and People Ops; agree on success metrics for the first 3 months.",
+            "If transfer isn't possible, prepare an external interview pack: 3 tailored case studies, a shortlist of Bengaluru consumer fintech startups, and 6 application messages/templates for LinkedIn/Wellfound/CutShort.",
+            "Join/announce to product communities to widen reach: The Product Folks (India) Slack, Product Management India (LinkedIn), and relevant Bengaluru PM meetups for warm intros."
+          ]
+        }
+      ]
+    }
+  ]
+}

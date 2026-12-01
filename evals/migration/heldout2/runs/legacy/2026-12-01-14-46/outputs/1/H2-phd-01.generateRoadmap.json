@@ -1,0 +1,174 @@
+{
+  "skillLevel": "good",
+  "summary": "Good — Dr. Tran already has strong domain credibility and core technical skills (Python, scikit-learn, pandas, statistics, Git, data visualization and 8 years of research experience) that map closely to a Senior Applied Data Scientist in genomics; the primary gaps are production deployment/MLOps, SQL/engineering hygiene and explicit business translation which this plan closes with a focused end‑to‑end project plus interview practice and applications.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 16,
+  "totalDuration": "16 weeks (~4 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "End-to-end production project: deploy a genomics/diagnostics model",
+      "description": "Build a production-style, portfolio-grade project: data pipeline, model, FastAPI endpoint, container, CI/CD and GCP deployment; include a concise one-page business case converting metrics to clinical/operational impact.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project scope, hypothesis & repo setup",
+          "items": [
+            "Choose a realistic dataset + clinical label (examples: TCGA classification subset, GEO dataset with phenotype, or a public diagnostics expression dataset). Document source and licensing in README.",
+            "Define product hypothesis, stakeholders, and 2–3 success metrics (e.g. AUROC, sensitivity at fixed specificity, time-to-decision saved).",
+            "Create GitHub repo, set up branch strategy, add README scaffold, CODE_OF_CONDUCT/LICENSE, and issue tracker."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data ingestion pipeline & reproducible preprocessing",
+          "items": [
+            "Write a reproducible data ingestion pipeline (Python scripts or Makefile) that downloads/processes raw files and outputs versioned artifacts.",
+            "Implement EDA notebooks (pandas/scanpy or Seurat export) to check class balance, missingness, batch effects; save summary figures.",
+            "Add a data README and small sample dataset for quick demos (do not commit sensitive data)."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Feature engineering & baseline models",
+          "items": [
+            "Implement domain-aware feature transforms (normalization, batch correction, clinical covariates) as modular functions.",
+            "Train baseline models with scikit-learn (logistic regression, tree-based) with stratified CV; persist pipelines with joblib or sklearn-pipeline.",
+            "Record baseline metrics and create a short notebook summarizing model behaviour."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Model evaluation, calibration & clinical metrics",
+          "items": [
+            "Perform error analysis: per-subgroup performance, calibration (Platt/isotonic) and confusion-matrix tradeoffs relevant to diagnostics (sensitivity/specificity, PPV/NPV).",
+            "Produce plots and a short section in README explaining clinical implications of thresholds.",
+            "Decide final model candidate and export artifact (versioned)."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Production engineering: packaging, tests & SQL basics",
+          "items": [
+            "Refactor code into a small Python package/module with clear API (predict(), preprocess()). Add type hints.",
+            "Add unit tests using pytest for key data transforms and predict() behaviour; run locally.",
+            "Add a small SQL step or sqlite demo for feature lookup or metadata storage (show ability to join clinical metadata)."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "API layer (FastAPI) and input validation",
+          "items": [
+            "Build a FastAPI app that wraps the packaged model with Pydantic input/output schemas and a /health endpoint.",
+            "Include request validation, error handling and a small example client script to call the endpoint.",
+            "Document the API endpoints in README and add an OpenAPI example."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Containerization (Docker) & local integration tests",
+          "items": [
+            "Write an optimized Dockerfile for the FastAPI app (multi-stage build), build image and run it locally.",
+            "Create integration tests that call the live container endpoint (use pytest + requests) and run them locally.",
+            "Add a small README section on image size and runtime requirements for reviewers."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "CI/CD pipeline (GitHub Actions) and automated tests",
+          "items": [
+            "Create GitHub Actions workflow to run linting, pytest, build Docker image and push to GitHub Container Registry on tag.",
+            "Add a workflow job that runs unit/integration tests and fails on coverage threshold for core modules.",
+            "Document the CI flow and any secrets needed (do not commit secrets)."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Cloud deploy to GCP (Cloud Run) and secrets",
+          "items": [
+            "Deploy container to GCP Cloud Run (or Cloud Run on GKE) and push a demo endpoint; use Cloud Build or GitHub Actions to deploy on push.",
+            "Use Secret Manager or environment variables for any keys; test secure access and demonstrate a sample inference.",
+            "Record deployment steps in a deploy.md and capture screenshots of service logs and endpoint responses."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Observability, explainability & business case",
+          "items": [
+            "Add basic monitoring/logging (response times, error rates) and a lightweight inference log sink (e.g., stackdriver logs, or append to BigQuery/Cloud Storage).",
+            "Run SHAP or other explainability for a few cases and add a short interpretable summary for clinicians.",
+            "Write a 1-page business case: quantify expected impact (e.g., % reduction in follow-up tests, minutes saved per clinician, expected change in triage accuracy) and include assumptions and sensitivity."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview & on-the-job simulation practice",
+      "description": "Timed mock interviews and simulated tasks focused on product ownership, system design for clinical ML, data engineering hygiene and behavioural senior‑IC stories.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "ML system-design mock (diagnostics focus)",
+          "items": [
+            "Run a 60–90 minute mock system-design interview with a peer/coach: design an ML inference service for a diagnostic lab covering data ingestion, validation, latency, monitoring and regulatory/privacy tradeoffs.",
+            "Prepare a 1‑page architecture diagram and rehearse explaining tradeoffs in 10 minutes.",
+            "Collect feedback and iterate the diagram and talking points."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Timed take-home & coding/data-engineering exercise",
+          "items": [
+            "Complete a timed 2–3 hour take-home mini-case: reproduce a small analysis, write a predict() function and document assumptions; simulate real take-home constraints.",
+            "Do a 45-minute live coding task (pandas/sklearn) with a peer; focus on readability and testability.",
+            "Revise code based on feedback, add missing tests, and time your deliverables to match common take-home windows."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Behavioural, product stories & negotiation practice",
+          "items": [
+            "Prepare 6 STAR stories emphasizing product ownership, cross-functional influence, and measurable impact (use PhD/postdoc examples: designed experiment -> changed process -> X% improvement).",
+            "Deliver a 10–15 minute portfolio presentation (project demo + 1-page business case) to a colleague and collect feedback.",
+            "Run a negotiation role-play (salary & scope) and prepare reference briefs for referees."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications, networking & closing",
+      "description": "Apply to roles in Melbourne/remote, perform targeted outreach using the project and business case as hook, and prepare to schedule and convert interviews into offers.",
+      "weeks": [
+        {
+          "week": 14,
+          "focus": "Resume/LinkedIn & targeted employer list",
+          "items": [
+            "Create two ATS‑friendly resumes: (A) Genomics/Diagnostics (product-oriented), (B) Clinical ML/Applied DS; each with quantified bullets from the project.",
+            "Update LinkedIn headline and summary to highlight production deployment and business impact; pin the project repo and one-page business case.",
+            "Compile a target employer list in Melbourne and remote-friendly companies (examples: CSL, pathology providers, medtech/genomics startups, and clinical AI teams) and set application priorities."
+          ]
+        },
+        {
+          "week": 15,
+          "focus": "Apply & network (outreach plan)",
+          "items": [
+            "Apply to 3–5 prioritized roles this week; tailor each application (cover note + one‑page business case PDF appended).",
+            "Send 8–12 personalised LinkedIn messages to hiring managers/recruiters and 4 existing academic/industry contacts with the one-page case and ask for introductions.",
+            "Post a short demo tweet/LinkedIn post linking to the project (non-sensitive), and join/discuss in AusBiotech, Bioinformatics/Melbourne Data Science Meetups and relevant Slack/Discord groups."
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Follow-ups, on-site prep & negotiation readiness",
+          "items": [
+            "Follow up on all submitted applications (3–5 templates for follow-up emails), schedule interviews and share the demo link.",
+            "Prepare an interview cheat-sheet: STAR bullets, system-design diagram, API/CI/CD talking points, and a short negotiation brief with target salary range (AUD 140k–170k) and preferred equity/bonus expectations.",
+            "Confirm referees, share project summary with them, and be ready to present the 10–15 minute portfolio demo on short notice."
+          ]
+        }
+      ]
+    }
+  ]
+}

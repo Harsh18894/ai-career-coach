@@ -1,0 +1,155 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has the expected core sections and a clear backend-development focus, but it reads as a list of recurring duties rather than a senior-level record of impact. Across 12 years, the bullets provide no outcomes or quantified scope, and the sequence does not show how responsibility grew; that is the main issue to address.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The experience bullets describe responsibilities but do not state outcomes or quantify scope."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with clear verbs, though several describe participation or routine work without showing ownership."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role has the most bullets, but the roles give similar weight to routine duties and do not prioritize the strongest or most senior contributions."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The roles stay within backend development, but the resume does not make increasing scope or responsibility visible."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-51c0fcf6b1",
+        "targetSection": null,
+        "originalText": "Develop and maintain REST APIs using Java and Spring Boot.",
+        "suggestedText": "Develop and maintain REST APIs using Java and Spring Boot, resulting in [measurable outcome and by how much].",
+        "reason": "At this experience level, a core responsibility without a stated result leaves the scope and value of the work unclear.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7bb9c6efba"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-a90d14ff76",
+        "targetSection": null,
+        "originalText": "Write unit and integration tests for new features.",
+        "suggestedText": "Write unit and integration tests for new features, resulting in [measurable outcome and by how much].",
+        "reason": "The bullet names a task but gives no evidence of what changed because of the testing work.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-44cffa4c8c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-fd43c358a1",
+        "targetSection": null,
+        "originalText": "Fix defects reported by QA and support teams.",
+        "suggestedText": "Fix defects reported by QA and support teams, resulting in [measurable outcome and by how much].",
+        "reason": "Without a result or scale, this reads as a routine duty rather than evidence of contribution.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e884a9186b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-e0be56821d",
+        "targetSection": null,
+        "originalText": "Developed REST APIs using Java and Spring.",
+        "suggestedText": "Developed REST APIs using Java and Spring, resulting in [measurable outcome and by how much].",
+        "reason": "This central responsibility lacks an outcome, making it difficult to assess the impact of four years of work in the role.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-972912b546"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-d82c50883b",
+        "targetSection": null,
+        "originalText": "Developed backend services in Java.",
+        "suggestedText": "Developed backend services in Java, resulting in [measurable outcome and by how much].",
+        "reason": "The bullet identifies the work but gives no result or scope that would show the contribution made.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-633795eacc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d3f4ac2bab-b-c5ad332af8",
+        "targetSection": null,
+        "originalText": "Assisted with development of backend components in Java.",
+        "suggestedText": "Assisted with development of backend components in Java, resulting in [measurable outcome and by how much].",
+        "reason": "Even in an early-career role, a result would help distinguish the contribution from a general description of assigned work.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-88d91cb316"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The progression from junior developer to backend developer is visible in titles and dates, but the experience entries do not show increasing ownership, scope, or influence, so the career arc reads more like repeated duties than senior-level progression.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The titles show a move from junior Java developer to backend developer, but the two consecutive roles at one employer and later roles are described with largely repeated responsibilities, so progression is not demonstrated in the work itself.",
+      "scopeGrowth": "No team size, system scale, decision-making scope, or increasing ambiguity is described, leaving growth in responsibility difficult to judge.",
+      "spaceAllocation": "The most recent role has the most bullets, but those bullets are routine duties; the resume does not use its space to distinguish the strongest or most senior work.",
+      "influenceBeyondDelivery": "There is no evidence of mentoring, cross-team influence, or decisions whose effects extended beyond individual delivery.",
+      "overall": "The resume presents a consistent backend-development specialty, but not yet a coherent senior-level story of growing scope and impact."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "173 full-time month(s) (~14.4 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate's roles and skills remain consistently focused on Java backend software development, with no visible shift to a different career domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with FP&A needs: 50 months in group reporting, IFRS/HGB knowledge, SAP FI/CO and advanced Excel give you the accounting rigour and systems literacy FP&A employers want; you mainly need a demonstrable driver-based model, dashboarding and partner-style storytelling to prove the fit.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio project — driver-based FP&A model + KPI dashboard (shipping or manufacturing)",
+      "description": "Build an end-to-end, driver-based P&L and cash model for a shipping or manufacturing business, plus a short Power BI dashboard and a one-page scenario memo you can show in interviews or internal discussions.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project scope, data sources and KPI selection",
+          "items": [
+            "Decide vertical: shipping (suggested) or manufacturing — pick Nordhafen P&L or a public shipping peer for realism",
+            "List 8–12 core drivers and KPIs (shipping: TEU/tonnage, voyage days, freight rate, bunker/fuel cost, port fees; manufacturing: throughput, yield, unit variable cost, capacity utilisation)",
+            "Gather 2–3 years historical P&L, monthly if available (use Nordhafen internal data or downloaded public filings/simulated dataset)",
+            "Create project folder and data tab templates in Excel (raw, mapping, assumptions)"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Structure the model and assumptions layer",
+          "items": [
+            "Design modular workbook: Drivers & assumptions, Revenue, Variable costs, Fixed costs, Capex & depreciation, Cash flow linkages",
+            "Translate P&L line items into drivers (e.g. revenue = freight rate * TEU * utilisation)",
+            "Document all assumptions on a single assumptions sheet with sources and conservative/base/optimistic values",
+            "Set up version control and an assumptions change log"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build revenue and volume modules",
+          "items": [
+            "Implement monthly revenue/volume schedule using chosen drivers with formulas that support scenario inputs",
+            "Add seasonality and growth assumptions (use simple seasonality factors or historical monthly patterns)",
+            "Validate by reconciling modeled historical revenue to the raw historicals within 1–3%",
+            "Save a checkpoint copy and note any data gaps"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Model variable and direct cost behavior",
+          "items": [
+            "Create driver-based variable cost schedules (fuel per voyage, port fees per call, materials per unit)",
+            "Link variable costs to volume module and test sensitivities (+10% / -10%)",
+            "Add simple unit-cost roll-ups to feed gross profit",
+            "Document cost behaviour assumptions (step-fixed, linear, lumpy)"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Fixed costs, overhead allocation and EBITDA",
+          "items": [
+            "Build fixed cost schedule with monthly phasing and annual escalators (salaries, leases, insurance)",
+            "Design a simple overhead allocation method to business units/routes if relevant",
+            "Compute EBITDA bridge and reconcile to historic reporting",
+            "Add comments on manager-level KPIs (EBITDA margin, contribution margin)"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Cash flow, working capital and balance sheet link",
+          "items": [
+            "Build cash flow from operating activities: integrate receivables, payables, inventory (or voyage receivables) assumptions",
+            "Add capex schedule and simple depreciation schedule",
+            "Link to closing cash and include a basic debt schedule if applicable",
+            "Validate cash flow against any historical cash statements"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Scenarios, sensitivities and KPI dashboard wireframe",
+          "items": [
+            "Create 3 scenarios (base / downside / upside) with clear driver changes and build toggles",
+            "Run 5 key sensitivity tables (e.g. freight rate, fuel, utilisation, FX) and capture outputs",
+            "Sketch Power BI dashboard wireframe (pages: Executive summary, Monthly trends, Scenarios & what-if)",
+            "Prepare dataset extracts (CSV) for Power BI from the model"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build Power BI (or Tableau) dashboard and finalize deliverables",
+          "items": [
+            "Import model outputs into Power BI, create visuals for top KPIs, monthly trends, and scenario comparison",
+            "Create a one-page scenario memo (1 page) summarising key drivers, scenario impacts on EBITDA & cash, and recommended actions",
+            "Finalize an executive slide (3 slides): model overview, scenario summary, ask/recommendation",
+            "Package: Excel model (clean), Power BI pbix, memo and slide deck ready for sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulated FP&A partner work and interviews",
+      "description": "Practice presenting the project, timed modelling, and behavioural/technical interview rehearsals focused on FP&A/business partnering in shipping/manufacturing.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Presentation rehearsal and feedback",
+          "items": [
+            "Deliver the 10-minute executive presentation (record video) of your one-page memo to a peer or mentor and collect feedback",
+            "Refine slides and memo based on feedback; shorten language for non-finance audience",
+            "Prepare 3 short ‘talking points’ for likely stakeholder questions (commercial, operations, treasury)"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Timed modelling test and technical Q&A",
+          "items": [
+            "Simulate a 60–90 minute timed modelling test: rebuild a small driver calculation and sanity-check outputs under time pressure",
+            "Prepare 15–20 technical Q&As: consolidation vs management reporting, SAP FI/CO mapping to management accounts, working capital mechanics",
+            "Record concise answers (bullet notes) and rehearse speaking them aloud"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Case interview & stakeholder roleplay",
+          "items": [
+            "Run a mock case interview with a finance peer or recruiter: 30–45 minute case on margin improvement or forecast cut",
+            "Perform stakeholder roleplays: CFO (challenge), Ops Manager (pushback), Business Unit Head (need simpler KPIs)",
+            "Refine storylines and one-minute elevator pitch for your model and recommendations"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications & networking in Hamburg (internal + external)",
+      "description": "Apply to FP&A / Business Partner roles, run targeted outreach in Hamburg shipping/manufacturing, and prepare for real interviews using your project as evidence.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "CV, LinkedIn and ATS-ready materials",
+          "items": [
+            "Update CV: feature the project in a 3-line achievement (driver-based model, dashboard, scenario memo) and quantify impact where possible",
+            "Revise LinkedIn headline and summary to target FP&A roles in shipping/manufacturing in Hamburg (use keywords: FP&A, Business Partner, Driver-based modelling, Power BI)",
+            "Prepare two role-specific cover letter templates: external FP&A role and internal business-partnering pitch to Nordhafen"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply and outreach — channels & targets",
+          "items": [
+            "Apply to 8–12 roles across LinkedIn, StepStone, eFinancialCareers, Xing and company career pages (Hapag-Lloyd, HHLA, BLG Logistics, thyssenkrupp, Nordhafen internal openings)",
+            "Contact 8–10 relevant recruiters/agencies in Hamburg (Michael Page, Hays, Robert Walters) with a one-paragraph pitch and project link",
+            "Send 8 personalised LinkedIn messages to FP&A hiring managers/CFOs in Hamburg referencing your project and asking for a short intro call"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview follow-up and plan B (internal transition)",
+          "items": [
+            "Prepare answers for common FP&A interview questions using STAR + model evidence (walk through assumptions and scenario impacts)",
+            "For internal move: schedule a conversation with your manager or HR, present the one-page memo and ask about FP&A/secondment opportunities",
+            "Track applications, follow up on outstanding applications, and set 2-week interview cadence (if no replies, iterate CV and outreach message)"
+          ]
+        }
+      ]
+    }
+  ]
+}

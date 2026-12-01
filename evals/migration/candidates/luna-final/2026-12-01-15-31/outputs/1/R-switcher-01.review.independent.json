@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "The resume makes the career switch explicit and backs it with relevant self-directed projects, SQL/Python learning, and transferable leadership and analysis experience. The main weakness is that the projects describe what was built and intended, but not what the analysis found; the teaching role also shows substantial responsibility without clearly stating outcomes. The move from classroom teaching to analytics is understandable, but the role sequence itself is mostly a list rather than a fuller progression story.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present; projects and skills also provide useful career-switch context."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Some scale is quantified, including department size, budget, and adoption by other departments, but outcomes are often not stated."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and does not show interleaved fragments, pseudo-tables, or other clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally begin with direct verbs such as “Teach,” “Lead,” and “Redesigned”; weak openers are not a notable issue."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The space given to teaching is understandable for a long career, but the target-domain projects would benefit from more outcome detail."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The teaching-to-analytics switch is stated clearly, though the job sequence shows limited role-to-role progression beyond becoming Head of Science."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a0e58e63c6-b-8ba8fcfe36",
+        "targetSection": null,
+        "originalText": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 newly qualified teachers each year.",
+        "suggestedText": "Lead a department of 6 teachers as Head of Science since 2019, managing timetabling, a ~£40,000/year lab-equipment budget, and mentoring 2 newly qualified teachers each year; [measurable result of this leadership, and how it was measured].",
+        "reason": "The team, budget, and mentoring figures establish scope, but a senior-level account should also show what changed because of that responsibility.",
+        "addedPlaceholders": [
+          "[measurable result of this leadership, and how it was measured]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-cf4c1e02b6"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-a0e58e63c6-b-9b70b5745f",
+        "targetSection": null,
+        "originalText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments.",
+        "suggestedText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments; [what improved as a result, and by how much].",
+        "reason": "Adoption by three departments is useful evidence of reach, but the bullet does not say what the new system improved.",
+        "addedPlaceholders": [
+          "[what improved as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ce0574306d"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence shows a move from an initial qualified-teacher role to a long-running Head of Science role, followed by a stated transition toward analytics. The career switch is explicit, but the role-to-role arc is otherwise limited.",
+      "scopeGrowth": "Leadership scope is visible through a department of 6, an annual equipment budget, and mentoring responsibilities. The resume does not show outcomes or increasing scope over time within the current role.",
+      "spaceAllocation": "The current teaching role appropriately receives the most experience space. The two analytics projects are relevant, but their outcomes need to be clearer to make the target direction carry more weight.",
+      "influenceBeyondDelivery": "Mentoring and the assessment system's adoption by three other departments show influence beyond classroom delivery. The resume does not yet explain the results of that influence.",
+      "overall": "The switch is credible as a direction because it is stated plainly and supported by recent learning and projects. The overall story would be stronger if the projects showed findings and validation, and the leadership experience connected its scope to outcomes."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "158 full-time month(s) (~13.2 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate has spent most of their full-time career in teaching and is now visibly pivoting toward data analytics through recent training, technical projects, and stated plans to make the switch full-time.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Renata Okafor",
+      "email": "renata.okafor@email.com",
+      "phone": "+44 7700 900123",
+      "location": "Leeds, United Kingdom",
+      "links": []
+    },
+    "summary": "Secondary school science teacher with 10 years in the classroom, now building toward a move into data analytics. Spent the last year teaching myself SQL and Python outside of work and shipping small data projects, and I'm ready to make this a full-time switch.",
+    "roles": [
+      {
+        "id": "role-a0e58e63c6",
+        "title": "Head of Science / Chemistry Teacher",
+        "company": "Ravensmoor Academy",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2014",
+        "endDate": "Present",
+        "durationMonths": 147,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a0e58e63c6-b-156bcdf3f2",
+            "text": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts."
+          },
+          {
+            "id": "role-a0e58e63c6-b-8ba8fcfe36",
+            "text": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 newly qualified teachers each year."
+          },
+          {
+            "id": "role-a0e58e63c6-b-9b70b5745f",
+            "text": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments."
+          },
+          {
+            "id": "role-a0e58e63c6-b-bf9baa4b61",
+            "text": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students."
+          }
+        ]
+      },
+      {
+        "id": "role-80afef214b",
+        "title": "Chemistry Teacher (NQT)",
+        "company": "Marlow Grange School",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2013",
+        "endDate": "July 2014",
+        "durationMonths": 11,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-80afef214b-b-2aaf72a770",
+            "text": "First-year qualified teacher role; standard classroom teaching load across Key Stage 3 and 4."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-bd0c8cb8e4",
+        "institution": "University of Leeds",
+        "degree": "PGCE Secondary Science",
+        "fieldOfStudy": "Secondary Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "2013",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-a44be7e1d3",
+        "institution": "University of Sheffield",
+        "degree": "BSc (Hons) Chemistry",
+        "fieldOfStudy": "Chemistry",
+        "location": null,
+        "startDate": null,
+        "endDate": "2012",
+        "isOngoing": false
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-d8a0200428",
+        "title": "Department Exam Results Analysis",
+        "description": "Built a project analyzing 5 years of anonymized department exam results to identify which intervention strategies correlated with the largest grade improvements — SQL for the queries, Python for the analysis, a small dashboard for the write-up.",
+        "bullets": [],
+        "technologies": [
+          "SQL",
+          "Python"
+        ]
+      },
+      {
+        "id": "proj-80a42118b8",
+        "title": "Regional GCSE Science Outcomes Comparison",
+        "description": "Built a second project scraping and cleaning public exam-board results data to compare GCSE science outcomes across schools in the region, published as a write-up with charts.",
+        "bullets": [],
+        "technologies": []
+      }
+    ],
+    "skills": [
+      "SQL (intermediate, self-taught)",
+      "Python (pandas, matplotlib)",
+      "Excel (advanced)",
+      "Google Sheets",
+      "data visualization",
+      "curriculum design",
+      "budget management",
+      "team leadership",
+      "public speaking"
+    ],
+    "other": [
+      {
+        "heading": "RECENT SELF-DIRECTED WORK (last 12 months)",
+        "content": "Completed an online data analytics certificate covering SQL, Python (pandas), and data visualization, self-funded, alongside full-time teaching."
+      },
+      {
+        "heading": "NOTES",
+        "content": "No professional experience in a data or software role. All technical work above was done outside of and in addition to full-time teaching duties."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "quantified_impact/Projects: originalText was not found in the resume. quoted=<278c/41w#e1056803>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "quantified_impact/Projects: originalText was not found in the resume. quoted=<218c/32w#8d8bc5df>"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Strong operational fit: 11 years in warehousing with WMS Manhattan, inventory control, logistics coordination and a Google Project Management Certificate mean most core skills for a regional Logistics Coordinator / Inventory Planner are present. The gap is demonstrable analytics (Excel forecasting, basic SQL/BI) and a short, portfolio-grade proof of planner work — so you need project-grade deliverables plus interview practice rather than basic coursework.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio & Planner Project — build 2 portfolio-grade deliverables",
+      "description": "Create a compact, interviewer-ready portfolio: (A) a PM-driven case study showing measurable improvement (pick accuracy / scheduling), and (B) an inventory-planning dashboard + simple forecasting/reorder model using WMS extracts. Include short SQL examples and WMS screenshots.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project planning & data collection",
+          "items": [
+            "Audit available WMS Manhattan reports and exports you can legally use; list metrics (pick accuracy, cycle counts, inventory by SKU/location, receipts/shipments).",
+            "Export 3 months (or more) of anonymized historical inventory and transaction data (or create a realistic sample dataset if exports are limited).",
+            "Set 2–3 success metrics and baseline numbers (e.g., pick accuracy %, days of inventory) and build a simple Gantt/timeline for the portfolio project."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data cleanup & exploratory analysis in Excel",
+          "items": [
+            "Import WMS extracts into Excel; clean data, normalize SKU/location fields, remove duplicates.",
+            "Build pivot tables: inventory by SKU, monthly usage, receipts vs. shipments, top 20 SKUs by volume and value.",
+            "Calculate stock turns and days of supply for a sample SKU set and document findings in a one-page notes file."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build simple demand-forecast & safety-stock model",
+          "items": [
+            "Create 2 forecasting approaches in Excel: (a) moving average (3–6 periods), (b) Excel FORECAST.LINEAR for selected SKUs.",
+            "Calculate demand variability and a safety-stock formula (e.g., Z * sigma * sqrt(lead time)); show how service level impacts safety stock.",
+            "Document assumptions and produce a 1-page summary of recommended reorder points for 10 representative SKUs."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Reorder policy & scenario simulation",
+          "items": [
+            "Design a practical reorder policy table (reorder point, min/max, reorder qty) for the sample SKU set using your forecast and safety stock outputs.",
+            "Simulate 2 scenarios (e.g., 20% demand increase, +2 day lead time) in Excel and capture impacts on stockouts and inventory days.",
+            "Create one-page recommendations you can present to hiring managers showing tradeoffs and cost/availability impact."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Dashboard: Excel pivot dashboard and Power BI starter",
+          "items": [
+            "Build an Excel dashboard (pivot charts) that shows inventory by location, aging, top SKUs, pick accuracy trend — include slicers.",
+            "Import the cleaned dataset into Power BI Desktop and create 3 key visuals (inventory by location, trend of pick accuracy, top SKUs by movement).",
+            "Export 2–3 screenshots from WMS and dashboards to include in the portfolio and note data refresh steps."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Basic SQL & automated report samples",
+          "items": [
+            "Write and test 4 simple SQL examples against your sample dataset (SELECT with WHERE, GROUP BY; JOIN between transactions and master SKU table; simple aggregates).",
+            "Save these queries with short comments explaining how they'd be used for monthly planner reports (turns, on-hand, aging).",
+            "If possible, automate an Excel extract (Power Query) to refresh the dashboard; document the refresh steps."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Write PM case study & quantify impact",
+          "items": [
+            "Draft a 1–2 page case study (use your PM certificate framework) describing a pick-accuracy improvement or training/scheduling change you led, including baseline, intervention, metrics, and outcomes.",
+            "Create a 1-page executive summary with bullets for interviews and a short 8–10 slide presentation for hiring managers.",
+            "Prepare a short metrics appendix (before/after charts) you can attach to applications."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Finalize portfolio and presentation-ready artifacts",
+          "items": [
+            "Assemble the 3-part portfolio: (1) PM case study, (2) dashboard screenshots + live Power BI file or Excel workbook, (3) WMS report samples and 3 SQL snippets.",
+            "Produce a 1-page portfolio index and a public/private link (Google Drive or GitHub Gist for SQL) and a short readme explaining data anonymization.",
+            "Create a 7–10 minute recorded walkthrough video of the dashboard + a 30–60 second pitch for LinkedIn/outreach."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Targeted practice: technical drills & interview simulations",
+      "description": "Timed technical drills (Excel/SQL), inventory-planning case simulations and behavioral interviews tailored to logistics/coordinator roles.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed Excel & SQL drills",
+          "items": [
+            "30–45 minute timed Excel drill: from raw WMS extract to pivot/dashboard slice (record time and outputs).",
+            "30–45 minute timed SQL drill: write queries to produce on-hand by SKU and monthly usage (save queries and results).",
+            "Post drills to a forum or a peer for feedback (supply chain Slack, LinkedIn, or an operations contact)."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Inventory planning case (timed)",
+          "items": [
+            "Complete a 60–90 minute inventory planning case: given 6–12 months demand, produce forecast, safety stock, reorder points and a 5-minute recommended action plan.",
+            "Record a 10-minute walkthrough video of your solution (use slides or the dashboard) to refine presentation pacing.",
+            "Collect feedback from one technical contact or a recruiter and iterate your assumptions/documentation."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Behavioral & stakeholder interviews",
+          "items": [
+            "Run two mock interviews: one behavioral (STAR for leadership/process change) and one hiring-manager technical (walk through your portfolio and dashboard).",
+            "Refine 6 STAR stories focused on cross-functional communication, inventory problem-solving, and process improvement.",
+            "Prepare a 3–4 question list to ask hiring managers about KPIs, systems, and team structure for Logistics Coordinator / Inventory Planner roles."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply, outreach & pipeline management (Columbus, OH focus)",
+      "description": "Aggressive, targeted job search: apply to coordinator/planner roles, outreach to hiring managers and recruiters, and use portfolio in every outreach.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Resume, LinkedIn & target company list",
+          "items": [
+            "Create 2 ATS-optimized resume variants (Logistics Coordinator / Inventory Planner) with keywords: forecast, safety stock, WMS, inventory control, demand planning.",
+            "Update LinkedIn headline and summary to include 'Logistics Coordinator | Inventory Planning | WMS Manhattan | Portfolio' and add portfolio link.",
+            "Build a target list of 20 Columbus-area employers and 15 roles (include 3PLs, regional distributors, retail DCs, local manufacturers) to pursue."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply & direct outreach",
+          "items": [
+            "Apply to 5–7 prioritized roles (LinkedIn, Indeed, company websites) using tailored resumes and one-sentence portfolio highlights in cover notes.",
+            "Send personalized LinkedIn messages to 8–12 hiring managers/recruiters at target companies with a short pitch and portfolio link (use your 30–60s pitch).",
+            "Post a concise LinkedIn update noting you’re open to Logistics Coordinator / Inventory Planner roles and link to the portfolio (tag relevant local groups)."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow-ups, informational interviews & staffing agencies",
+          "items": [
+            "Follow up on all applications and outreach (1-week polite follow-up template); track responses in a simple pipeline spreadsheet (status, contact, next step).",
+            "Schedule and conduct 2–3 informational interviews with local contacts or ASCM/ASCM-Columbus members; solicit feedback on your portfolio and role fit.",
+            "Reach out to operations/staffing recruiters (Robert Half, Aerotek, local logistics recruiters), submit portfolio, and prepare for first-round interviews using your practice materials."
+          ]
+        }
+      ]
+    }
+  ]
+}

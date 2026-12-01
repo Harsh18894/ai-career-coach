@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student resume with three relevant projects, a clear skills section, and an expected graduation date. The project descriptions give useful evidence of practical work; the main next step is to use them to support internship applications and add internship experience when available.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education with an expected graduation date, projects, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most project descriptions use direct verbs; “Handled” is less specific than the rest."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The project descriptions are concise and give relevant detail across the three projects."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "The resume has three projects, including a deployed campus marketplace; internships are the main additional evidence to pursue."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "Handled auth, image\nupload, and search.",
+        "suggestedText": "Implemented auth, image upload, and search.",
+        "reason": "A more specific opening verb makes your contribution easier to understand at a glance.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-b97a9a99a5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "unstop"
+      ],
+      "approach": [
+        "Search for student internships in machine learning, data analysis, and full-stack development.",
+        "Tailor each application around the closest matching project and link to the relevant code or write-up.",
+        "Use Unstop competitions and challenges to find additional opportunities to demonstrate your skills."
+      ],
+      "leverageExisting": "Use the Transit Delay Predictor to support applications involving data or machine learning, and the deployed Campus Marketplace to demonstrate full-stack work."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 90000 33333",
+      "location": "Pune, India",
+      "links": [
+        "github.com/example-meera"
+      ]
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-a8213d9086",
+        "institution": "Deccan Institute of Science",
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected June 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-e4bfe03b03",
+        "title": "Transit Delay Predictor",
+        "description": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two years of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted baseline against a simple moving average. Wrote the evaluation harness and a short write-up explaining where the model fails.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "matplotlib"
+        ]
+      },
+      {
+        "id": "proj-fcc66a738e",
+        "title": "Campus Marketplace",
+        "description": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image upload, and search. Deployed and used by roughly 60 students over one semester.",
+        "bullets": [],
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "proj-42ea7d8b22",
+        "title": "Recipe Tagger (coursework)",
+        "description": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "scikit-learn"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "pandas",
+      "scikit-learn",
+      "Git",
+      "Docker (basic)"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "machine learning, databases, web systems, linear algebra"
+      },
+      {
+        "heading": "ACTIVITIES",
+        "content": "Runs a small reading group on applied ML papers within the department."
+      }
+    ]
+  },
+  "dropped": []
+}

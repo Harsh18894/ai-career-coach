@@ -19,13 +19,14 @@ which no suite previously touched either (see "The eight evals" below).
 This harness was originally specified assuming the coach app under test calls
 **Anthropic Claude** (`@anthropic-ai/sdk`) while the judge calls **OpenAI** (`gpt-5-nano`).
 
-In this repo, `lib/ai/coach.ts` calls **OpenAI exclusively** — `gpt-5-nano` for structured
-extraction and classification, `gpt-5-mini` for everything the user reads — and there is no
+In this repo, `lib/ai/coach.ts` calls **OpenAI exclusively** — `gpt-6-luna` at every call site
+since 2026-12-01 (it was `gpt-5-nano` / `gpt-5-mini`; see `lib/ai/models.ts` and
+`evals/migration/README.md`) — and there is no
 Anthropic usage anywhere in the codebase. Per "don't modify app source to make evals pass,"
 the adapter (`evals/adapter/coach.ts`) binds to the real functions as they actually are. The
 judge and the coach-under-test happen to share a provider in this repo; `@anthropic-ai/sdk` is
 intentionally not installed since nothing would use it. `config.coachModelVersion` documents
-whatever the coach app actually used for a given run (`openai:gpt-5-nano` by default here).
+whatever the coach app actually used for a given run (`openai:gpt-6-luna` by default here).
 
 If a future version of the app genuinely adds an Anthropic-backed path, only
 `evals/adapter/coach.ts`'s real-binding functions need to change — the rest of the harness
@@ -59,9 +60,10 @@ across evals via an ephemeral run-cache; judge calls run 3x each for majority vo
   `lib/ai/coach.ts` is importable, i.e. every `npm run eval` / `eval:warm` in this repo).
   Read from `.env.local` automatically (same file Next.js dev/build already reads), or from the
   environment directly (CI).
-- `JUDGE_MODEL` — override the judge model (default `gpt-5-nano`).
+- `JUDGE_MODEL` — override the judge model (default `gpt-6-luna` since 2026-12-01; it was
+  `gpt-5-nano` before, and scores from the two judges are not comparable).
 - `COACH_MODEL` — override the `coachModelVersion` string stamped into the report (default
-  `openai:gpt-5-nano`). It is a label for attributing a report after the fact, not a switch:
+  `openai:gpt-6-luna`). It is a label for attributing a report after the fact, not a switch:
   the models are chosen per call site in `lib/ai/coach.ts` and setting this does not change them.
 - `EVAL_CHEAP=1` — set automatically by `npm run eval:cheap`; switches every `cachedCall` to
   snapshot-only (no live calls). You shouldn't need to set this by hand.
@@ -129,7 +131,7 @@ as immutable — editing them invalidates any committed snapshot baseline for th
 ## Cost
 
 Judged evals call the judge 3x each for majority voting, plus the coach's own generation calls.
-`gpt-5-nano` is very cheap per call, so the judge side is minor; the coach's own generations are
+`gpt-6-luna` is very cheap per call, so the judge side is minor; the coach's own generations are
 the larger line item, but the whole full suite is still on the order of ~20-30 calls per run —
 cheap per run, but it adds up if run on every commit. Recommendation:
 

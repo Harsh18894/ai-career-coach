@@ -1,0 +1,338 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "This resume shows relevant consumer-fintech product design experience and a clear interest in moving into product management, and it contains one strong quantified outcome. However, at a senior level the doc under-delivers: several role bullets lack outcomes, contact information is incomplete, and the resume doesn't clearly surface owned product work (PRDs/backlogs/SQL-driven decisions) that the job asks for.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact lacks a phone number; Experience and Education present; Projects and Other sections intentionally empty."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Only one bullet contains a quantified outcome; multiple bullets describe responsibilities without results."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean—no scrambled lines, interleaved columns, or odd glyphs were observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with concrete verbs (Own, Redesigned, Co-wrote, Designed, Set up) and read as active contributions."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role gets more space than older role but still too few outcome-focused bullets for a senior-level candidate."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is an implicit arc from product design at a startup to senior design at a larger consumer fintech, but the resume doesn't show a clear shift toward product ownership or increasing blast radius."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "Resume partially matches the job: fintech and A/B test experience present; evidence for defining problems from research exists but data-driven product ownership (writing PRDs/prioritising backlog) is not clearly shown."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-90c5a6cba1-b-13d9bba0c1",
+        "targetSection": null,
+        "originalText": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers.",
+        "suggestedText": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers, which [what changed as a result, and by how much].",
+        "reason": "A senior resume must state outcomes, not just responsibilities; this bullet lists activities without an impact metric.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-56d3f55de2"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-8602c43a10-b-7eebcd4b67",
+        "targetSection": null,
+        "originalText": "Designed the loan-application flow on web and Android.",
+        "suggestedText": "Designed the loan-application flow on web and Android, which [what changed as a result, and by how much].",
+        "reason": "At senior level this duty-style line needs a measurable outcome to demonstrate impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7e5b276c8"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Missing phone number is a common blocker for recruiters trying to schedule interviews and is expected at this senior level.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-8602c43a10-b-fb251377ac",
+        "targetSection": null,
+        "originalText": "Set up the company's first design system in Figma (about 60 components).",
+        "suggestedText": "Set up the company's first design system in Figma (about 60 components), which [what changed as a result, and by how much].",
+        "reason": "Component counts are useful, but this misses the operational outcome (speed to ship, consistency, reduced design debt) that makes the work meaningful to readers.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ee24b92517"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume hints at a move toward product ownership (co-writing roadmap, running discovery) but doesn't show increasing scope, ownership of metrics, or cross-team influence clearly enough to read as a deliberate PM transition.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": "role-90c5a6cba1-b-b4f0e34828",
+        "targetSection": null,
+        "originalText": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product.",
+        "suggestedText": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product, including [what part you owned or the prioritisation trade-offs you led].",
+        "reason": "Job asks for writing product requirements and prioritising backlog; this bullet is relevant but should state what you personally owned in that work.",
+        "addedPlaceholders": [
+          "[what part you owned or the prioritisation trade-offs you led]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-65ef9ad8b2"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Skills",
+        "originalText": "User research, interaction design, prototyping, Figma, design systems, usability testing,\nbasic SQL (Metabase), A/B test analysis, Hindi, Tamil, English",
+        "suggestedText": "User research, interaction design, prototyping, Figma, design systems, usability testing, basic SQL (Metabase) [examples of SQL queries or dashboards you built], A/B test analysis [example: metric and experiment you analysed], Hindi, Tamil, English",
+        "reason": "The job asks for comfort with SQL and running/analysing A/B tests; listing them is a start but adding short evidence will move these from 'claimed' to 'demonstrated.'",
+        "addedPlaceholders": [
+          "[examples of SQL queries or dashboards you built]",
+          "[example: metric and experiment you analysed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-650056b710"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "polish",
+        "targetBulletId": "role-90c5a6cba1-b-c37570c68d",
+        "targetSection": null,
+        "originalText": "Redesigned the bill-reminder flow after 12 user interviews; on-time payments by users who set reminders rose from 61% to 74% in the following quarter.",
+        "suggestedText": null,
+        "reason": "This is the strongest quantified result on the resume and should be preserved and, if possible, expanded with attribution (A/B test, cohort size) but no fabrication is allowed here.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-6d697c80cb"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "For a senior candidate, add 1–2 more outcome-focused bullets to the most recent role showing leadership (mentorship, cross-team projects, metric ownership) so space signals priority clearly.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "Product designer with 5 years designing consumer fintech apps. I run discovery with the PM on\nmy squad and want to move into product management.",
+        "suggestedText": "Product designer with [actual years of experience] designing consumer fintech apps; run discovery with PMs and seek transition to product management while owning metrics and roadmaps.",
+        "reason": "The summary states '5 years' while the role dates span 2019–present; clarify total years and rephrase to foreground product-facing ownership for the APM role.",
+        "addedPlaceholders": [
+          "[actual years of experience]"
+        ],
+        "claimsToCheck": [
+          "seek",
+          "transition",
+          "metrics"
+        ],
+        "id": "find-78a08bc729"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence moves from a product-design role at a startup to a senior design role at a large consumer-fintech, implying growth. However, the resume does not explicitly show increasing scope (no team leadership beyond hand-off to 6 engineers, no ownership of metrics beyond one example).",
+      "scopeGrowth": "Some scope growth is implied by the company scale (20M users) and the senior title, but the bullets don't document larger blast radius (e.g., cross-squad initiatives, owned KPIs, hiring/mentoring).",
+      "spaceAllocation": "Recent role has more bullets than the older one, but both roles lack multiple quantified-impact bullets; the single strong metric should be supplemented with 2–3 more outcomes in the current role.",
+      "influenceBeyondDelivery": "Limited evidence: co-writing a roadmap and handing off to engineers indicate collaboration, but there's no clear evidence of sustained influence (mentorship, org-level decisions, measurement ownership).",
+      "overall": "The career arc is plausible for a move into APM, but the resume needs clearer evidence of product ownership, data-driven decision-making, and several more quantified outcomes to make that case strongly."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "Senior Product Designer at PaisaPal (consumer payments app, 20M users) and the quantified bill-reminder result.",
+      "whatIsMissingUpTop": "Phone number and a concise, accurate years-of-experience figure in the summary that matches the role dates.",
+      "fifteenSecondVerdict": "Experienced fintech product designer who is interested in PM work; has one clear impact metric but needs more evidence of product ownership and data work to be a strong APM candidate.",
+      "worksWell": [
+        "Clear fintech domain experience (PaisaPal, Kosha Finance).",
+        "One strong, quantified outcome (bill-reminder metric).",
+        "Relevant skills listed (SQL, A/B test analysis, user research)."
+      ],
+      "worksAgainst": [
+        "Missing phone contact.",
+        "Several bullets lack outcomes — at senior level this suggests low impact or poor storytelling.",
+        "Not enough explicit evidence of writing product requirements, prioritising backlog, or running SQL-backed analyses."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "2+ years in product, design, engineering or analytics roles on a consumer app.",
+        "status": "covered",
+        "evidenceInResume": "Roles from June 2019 – Present across consumer fintech (PaisaPal, Kosha Finance).",
+        "howToAddress": "Clarify total years in the summary (replace '5 years' with actual years) to make the match immediate."
+      },
+      {
+        "requirement": "Evidence of defining problems from user research and data.",
+        "status": "partial",
+        "evidenceInResume": "Redesigned bill-reminder flow after 12 user interviews (research) and lists A/B test analysis in Skills.",
+        "howToAddress": "Add a short bullet describing a data-informed discovery (e.g., specific insight from interviews and any supporting metrics or SQL query/dashboard used)."
+      },
+      {
+        "requirement": "Writing clear product requirements and prioritising a backlog.",
+        "status": "unclear",
+        "evidenceInResume": "Co-wrote the squad's quarterly roadmap with the PM.",
+        "howToAddress": "Add a sentence/bullet showing you wrote PRDs or owned backlog prioritisation, e.g., 'wrote PRD for X and prioritised Y vs Z based on [criterion]'. Use placeholders if metrics are needed."
+      },
+      {
+        "requirement": "Comfort with SQL or analytics tools to answer your own questions.",
+        "status": "partial",
+        "evidenceInResume": "Skills list includes 'basic SQL (Metabase)'.",
+        "howToAddress": "Give a concrete example: mention a dashboard or type of query you ran and what decision it informed (use a placeholder if you need to supply the metric)."
+      },
+      {
+        "requirement": "Experience running or analysing A/B tests.",
+        "status": "covered",
+        "evidenceInResume": "Skills list includes 'A/B test analysis' and a quantified lift is shown for an outcome (though it's unclear if that was from an experiment).",
+        "howToAddress": "If the bill-reminder result came from an A/B test, state that explicitly; otherwise add a short bullet describing an experiment you ran/analysed and the primary metric."
+      },
+      {
+        "requirement": "Bonus: experience in fintech or payments.",
+        "status": "covered",
+        "evidenceInResume": "Work at PaisaPal (consumer payments app) and Kosha Finance (personal-loans startup).",
+        "howToAddress": "No change needed; consider adding a line about domain-specific constraints you handled (regulatory, fraud, payment rails) if applicable."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "92 full-time month(s) (~7.7 years) across 2 role(s), excluding 0 internship(s).",
+      "Domains remained within product design/management for fintech apps; the candidate's latest roles are design-focused and involve PM collaboration, with no evidence of switching to a different professional domain.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@email.com",
+      "phone": null,
+      "location": "Bengaluru, India",
+      "links": [
+        "portfolio: ananyaiyer.design"
+      ]
+    },
+    "summary": "Product designer with 5 years designing consumer fintech apps. I run discovery with the PM on my squad and want to move into product management.",
+    "roles": [
+      {
+        "id": "role-90c5a6cba1",
+        "title": "Senior Product Designer",
+        "company": "PaisaPal (consumer payments app, 20M users) — Bengaluru",
+        "location": "Bengaluru",
+        "startDate": "July 2022",
+        "endDate": "Present",
+        "durationMonths": 53,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-90c5a6cba1-b-13d9bba0c1",
+            "text": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers."
+          },
+          {
+            "id": "role-90c5a6cba1-b-c37570c68d",
+            "text": "Redesigned the bill-reminder flow after 12 user interviews; on-time payments by users who set reminders rose from 61% to 74% in the following quarter."
+          },
+          {
+            "id": "role-90c5a6cba1-b-b4f0e34828",
+            "text": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product."
+          }
+        ]
+      },
+      {
+        "id": "role-8602c43a10",
+        "title": "Product Designer",
+        "company": "Kosha Finance (personal-loans startup) — Bengaluru",
+        "location": "Bengaluru",
+        "startDate": "June 2019",
+        "endDate": "June 2022",
+        "durationMonths": 39,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-8602c43a10-b-7eebcd4b67",
+            "text": "Designed the loan-application flow on web and Android."
+          },
+          {
+            "id": "role-8602c43a10-b-fb251377ac",
+            "text": "Set up the company's first design system in Figma (about 60 components)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-a0372c057a",
+        "institution": "National Institute of Design, Ahmedabad",
+        "degree": "B.Des.",
+        "fieldOfStudy": "Interaction Design",
+        "location": "Ahmedabad",
+        "startDate": "",
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "User research",
+      "interaction design",
+      "prototyping",
+      "Figma",
+      "design systems",
+      "usability testing",
+      "basic SQL (Metabase)",
+      "A/B test analysis",
+      "Hindi",
+      "Tamil",
+      "English"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

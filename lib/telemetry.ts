@@ -34,7 +34,9 @@ import { classifyUpstreamError } from './errors';
 
 /**
  * USD per 1M tokens. Source: https://developers.openai.com/api/docs/pricing
- * (the Standard tier table), read on 2026-08-10.
+ * (the Standard tier table), read on 2026-08-10; gpt-6-luna and gpt-6.1-terra read on
+ * 2026-12-01, ahead of the gpt-5-nano / gpt-5-mini shutdown on 2026-12-11. Terra's long-context
+ * rate (over 272K input tokens) is not modelled: no call here comes near it.
  *
  * `cachedInput` applies to the portion of prompt_tokens that OpenAI reports as cached — those
  * are billed at the discounted rate and are a SUBSET of prompt_tokens, not an addition to it.
@@ -46,6 +48,8 @@ import { classifyUpstreamError } from './errors';
 export const MODEL_PRICING: Record<string, { input: number; cachedInput: number; output: number }> = {
   'gpt-5-mini': { input: 0.25, cachedInput: 0.025, output: 2.0 },
   'gpt-5-nano': { input: 0.05, cachedInput: 0.005, output: 0.4 },
+  'gpt-6-luna': { input: 0.1, cachedInput: 0.01, output: 0.5 },
+  'gpt-6.1-terra': { input: 1.0, cachedInput: 0.05, output: 5.0 },
 };
 
 /** Tokens are per-million-priced; this keeps the arithmetic readable at the call site. */

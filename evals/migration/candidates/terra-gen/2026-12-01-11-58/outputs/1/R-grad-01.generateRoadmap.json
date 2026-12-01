@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your data engineering internship and experience with SQL, dbt, Airflow, and Snowflake give you strong overlap with Junior Data Engineer requirements; the main gap is proving those skills in a complete, reliable pipeline. A VP of Engineering role within 12 months without individual-contributor experience is not realistic; treat this role as a first step toward longer-term leadership.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a portfolio-grade data pipeline",
+      "description": "Use a small sample of public NYC taxi trip data to demonstrate ingestion, dimensional modeling, dbt testing, scheduled Airflow execution, and operational documentation.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope and ingest",
+          "items": [
+            "Choose one month of NYC TLC trip records and define two reporting questions, such as trips and revenue by pickup zone and day.",
+            "Set up a Git repository, Docker-based PostgreSQL, and an ingestion script that loads a bounded sample.",
+            "Document the source, schema, setup steps, and initial architecture diagram."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Model and transform",
+          "items": [
+            "Profile nulls, duplicates, timestamps, and unusual fares in the raw data using SQL.",
+            "Create dbt staging models and a trip fact table with date and pickup-zone dimensions.",
+            "Write SQL queries that answer the two reporting questions."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Test and document",
+          "items": [
+            "Add dbt not-null, uniqueness, and relationship tests where the data supports them, plus a check for invalid trip durations.",
+            "Document model grain, assumptions, and known data-quality limitations in dbt and the README.",
+            "Run the pipeline end to end and record example outputs and test results."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Schedule the first working pipeline",
+          "items": [
+            "Create an Airflow DAG that sequences ingestion, dbt models, and tests with a daily schedule.",
+            "Deploy the containerized stack locally or to a low-cost cloud VM, using environment variables rather than committed secrets.",
+            "Trigger a run, inspect Airflow logs, and publish a short architecture write-up in the repository."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Reliability and reruns",
+          "items": [
+            "Make ingestion idempotent for a selected date partition and demonstrate that a rerun does not duplicate records.",
+            "Configure retries and a failure notification or clearly documented alerting mechanism.",
+            "Simulate a failed task, recover it, and document the investigation and rerun steps."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "SQL performance",
+          "items": [
+            "Use PostgreSQL EXPLAIN ANALYZE on a representative reporting query and record its baseline plan and runtime.",
+            "Test an appropriate index or query rewrite, compare results, and explain the tradeoff.",
+            "Review incremental loading and partitioning options, noting when they would be useful at larger scale."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Portfolio polish",
+          "items": [
+            "Add automated checks for the ingestion script and a reproducible command for running dbt tests.",
+            "Update the README with a diagram, setup instructions, sample results, failure recovery, and performance findings.",
+            "Write two accurate resume bullets describing your own work and results; exclude secrets and shut down any paid resources when not in use."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate junior data engineer interviews",
+      "description": "Practice explaining and operating data systems under interview conditions without adding another course or project.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL",
+          "items": [
+            "Complete three timed SQL exercises covering joins, aggregations, window functions, and null handling.",
+            "Explain one query plan and how you would investigate a slow join in a 15-minute mock interview.",
+            "Review mistakes and repeat one exercise without notes."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Modeling and pipeline scenarios",
+          "items": [
+            "Do a 45-minute mock case: define the grain and design a fact table and dimensions for a reporting request.",
+            "Walk through a simulated Airflow failure, including logs, retries, data-quality checks, and safe reruns.",
+            "Give a five-minute explanation of your portfolio architecture and its limitations; ask a peer for feedback."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Behavioral and technical mock",
+          "items": [
+            "Prepare concise STAR stories from both internships covering collaboration, a technical problem, and a lesson learned.",
+            "Complete a 60-minute mock interview combining SQL, dbt testing, and behavioral questions with a peer or mentor.",
+            "Record feedback and rehearse clear answers to the two weakest questions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to junior data engineering roles",
+      "description": "Target full-time entry-level data engineering and analytics engineering roles in Austin and eligible US remote markets; track responses and adapt the search.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Launch a focused search",
+          "items": [
+            "Tailor your resume and LinkedIn headline to data engineering, using accurate internship impact and a link to the finished pipeline.",
+            "Find and submit four tailored applications through company career pages, LinkedIn Jobs, or Built In Austin.",
+            "Start a tracker for role, location, application date, contact, and follow-up."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Outreach and applications",
+          "items": [
+            "Submit four to six applications for junior data engineer or entry-level analytics engineer roles that match your skills.",
+            "Contact three former colleagues, alumni, or Austin data professionals with a specific request for advice or a referral where appropriate.",
+            "Practice one timed SQL question and review your project explanation for screening calls."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Follow up and interview",
+          "items": [
+            "Submit four to six tailored applications and follow up on earlier applications when a contact or appropriate channel is available.",
+            "Attend one relevant Austin technology meetup or virtual data-engineering community event and make two follow-up connections.",
+            "Prepare for any scheduled screens; otherwise, complete one SQL and pipeline-troubleshooting mock."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review and adjust",
+          "items": [
+            "Submit four to six further applications, expanding to eligible US remote roles if the Austin pool is limited.",
+            "Review response rates and feedback; revise resume keywords or role targeting without overstating experience.",
+            "Prepare questions on on-call expectations, mentorship, data quality, and compensation for upcoming interviews."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The resume clearly shows product marketing experience and includes the expected core sections, but its bullets describe activities without measurable outcomes or clear ownership. Against this backend engineering description, it does not show the requested engineering experience or technologies. A role-specific resume will generally perform better than a generic one; use the review-against-a-job path with a target description and add relevant evidence only where it is accurate.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, education and skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "None of the experience bullets reports a quantified outcome; the two product lines describe scope, not impact."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets open with vague participation language, making ownership difficult to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role receives more space than the earlier role, but much of that space describes activities rather than results."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no clear signs of scrambled content or other parsing artifacts."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume does not show the backend engineering requirements in the supplied job description."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Managed product launch communications across the EMEA region, resulting in [what changed and by how much].",
+        "reason": "Add a defensible outcome and clarify ownership so the regional launch work reads as impact rather than a duty.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Developed positioning and messaging for two product lines, resulting in [what changed and by how much].",
+        "reason": "The number of product lines establishes scope but does not show the outcome of the work.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, resulting in [what changed and by how much].",
+        "reason": "A measurable result would show the effect of this work rather than only the responsibility.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f39d223ef5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Across both roles, add outcomes and their magnitude where you can verify them; none of the current bullets quantifies a result.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f735b98e6e"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A generic resume underperforms a role-tailored one, and this version shows no backend engineering evidence; use the review-against-a-job path and add relevant experience only if you have it.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-23f8a7e3de"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": null,
+        "reason": "Replace the vague opener with a specific verb that accurately describes your contribution and add an outcome if you can substantiate one.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-d961dd0b73"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": {
+      "whatLandsFirst": "A product marketing manager with B2B software experience and an earlier marketing role at the same company.",
+      "whatIsMissingUpTop": "Backend engineering experience, programming languages, database work and measurable outcomes.",
+      "fifteenSecondVerdict": "The resume reads as a marketing profile and does not surface evidence for the backend requirements in this posting.",
+      "worksWell": [
+        "The summary and recent title quickly establish the marketing focus.",
+        "The recent role receives more space than the earlier one."
+      ],
+      "worksAgainst": [
+        "Experience bullets do not quantify outcomes.",
+        "Several bullets obscure ownership with vague openers.",
+        "The stated backend requirements are not evidenced."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "3+ years of professional backend engineering experience.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, add professional backend roles and dates with specific engineering work."
+      },
+      {
+        "requirement": "Strong Java or Python, and comfort reading code in the other.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If accurate, show relevant use of one language and evidence of reading code in the other."
+      },
+      {
+        "requirement": "Production experience with PostgreSQL, including query tuning and schema migrations.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, describe production PostgreSQL work, including tuning and migrations."
+      },
+      {
+        "requirement": "Experience with an event streaming platform such as Kafka.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, name the platform and describe how you used it."
+      },
+      {
+        "requirement": "Willingness to take part in an on-call rotation.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If willing, communicate that in the application or interview; prior on-call experience can also be included if applicable."
+      },
+      {
+        "requirement": "Experience in payments, billing, or another domain with strict correctness requirements.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, identify the domain and describe relevant work; this is a nice-to-have."
+      },
+      {
+        "requirement": "Kubernetes and container orchestration.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, show where and how you used these tools; this is a nice-to-have."
+      },
+      {
+        "requirement": "Experience migrating a production database with minimal downtime.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If applicable, describe the migration and its downtime outcome; this is a nice-to-have."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and skills consistently focus on marketing, progressing from marketing associate to product marketing manager within the same domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Marchetti",
+      "email": "sofia.marchetti@example.com",
+      "phone": "+39 320 000 0000",
+      "location": "Milan, Italy",
+      "links": []
+    },
+    "summary": "Product marketing professional with 4 years of experience in B2B software.",
+    "roles": [
+      {
+        "id": "role-d49c1dfc5b",
+        "title": "Product Marketing Manager",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "March 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d49c1dfc5b-b-b6ea56edda",
+            "text": "Responsible for product launch communications across the EMEA region."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-2d435f7127",
+            "text": "Worked on positioning and messaging for two product lines."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-51924f6173",
+            "text": "Helped with sales enablement materials and competitive briefs."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-aa3a0ee92a",
+            "text": "Involved in customer research interviews."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-4ecd9e5320",
+            "text": "Assisted the demand generation team with campaign copy."
+          }
+        ]
+      },
+      {
+        "id": "role-09d815047e",
+        "title": "Marketing Associate",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "June 2021",
+        "endDate": "March 2023",
+        "durationMonths": 21,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-09d815047e-b-9ed3267f51",
+            "text": "Supported the marketing team with content production."
+          },
+          {
+            "id": "role-09d815047e-b-290db9cacc",
+            "text": "Managed the company blog and social media calendar."
+          },
+          {
+            "id": "role-09d815047e-b-7abdf57396",
+            "text": "Helped organise webinars and trade show presence."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3c497d67ec",
+        "institution": "Università Commerciale di Lombardia",
+        "degree": "MSc",
+        "fieldOfStudy": "Marketing Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "2021",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-b6cbfb044a",
+        "institution": "Università di Milano Nord",
+        "degree": "BA",
+        "fieldOfStudy": "Economics",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Product marketing",
+      "positioning",
+      "messaging",
+      "content",
+      "HubSpot",
+      "Salesforce",
+      "Google Analytics",
+      "Italian (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

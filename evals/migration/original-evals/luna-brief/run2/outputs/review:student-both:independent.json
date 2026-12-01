@@ -1,0 +1,61 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student resume: it includes both internships and named technical projects, alongside education, contact details, and skills. The clearest small improvement is to make the on-call bullet start with a more direct verb.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education with an expected graduation date, internships, projects, and skills are all present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with clear verbs; one uses the less direct phrase “Took part in.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The experience bullets are concise and proportionate to the internships described."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two technically detailed projects provide useful evidence for a student candidate."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-9e8cb406e2-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Shadowed on-call for four weeks.",
+        "reason": "Leading with a direct verb makes the contribution clearer when a reader skims the bullet.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-366616edc1"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  }
+}

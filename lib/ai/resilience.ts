@@ -280,6 +280,24 @@ export async function requestRepair(
   requestOptions: { timeout?: number; maxRetries?: number },
   retryOnTimeout = true
 ): Promise<string> {
+  // Nothing came back: the model spent its whole output budget reasoning (finish_reason
+  // "length" with zero visible tokens). There is no output to correct, and repeating the request
+  // at the same effort repeats the runaway. Measured on gpt-6-luna at medium effort: a job match
+  // used all 5,376 tokens on reasoning, twice. So ask the original question again, one effort
+  // step lower. Never below 'low' — the gpt-5 models reject 'none'.
+  const stripped = rawText.trim();
+  if (!stripped || stripped === '{}') {
+    return withSingleRetry(async () => {
+      const response = await trackedCompletion(
+        openai,
+        withOutputLimit({ ...params, reasoning_effort: stepDownEffort(params.reasoning_effort) }, `${call}:repair`),
+        `${call}:repair`,
+        requestOptions
+      );
+      return response.choices[0]?.message?.content || '{}';
+    }, `${call}:repair`, { retryOnTimeout });
+  }
+
   return withSingleRetry(async () => {
     const response = await trackedCompletion(
       openai,
@@ -303,6 +321,22 @@ export async function requestRepair(
     );
     return response.choices[0]?.message?.content || '{}';
   }, `${call}:repair`, { retryOnTimeout });
+}
+
+/** One reasoning-effort step down, floored at 'low' (see requestRepair). */
+export function stepDownEffort(
+  effort: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['reasoning_effort']
+): OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['reasoning_effort'] {
+  switch (effort) {
+    case 'xhigh':
+      return 'high';
+    case 'high':
+      return 'medium';
+    case 'medium':
+      return 'low';
+    default:
+      return effort;
+  }
 }
 
 type ParseResult<T> =

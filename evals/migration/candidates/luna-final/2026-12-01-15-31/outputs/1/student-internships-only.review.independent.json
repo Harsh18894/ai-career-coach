@@ -1,0 +1,209 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student resume foundation: it includes two relevant internships, education with an expected graduation date, and skills. The clearest next step is to add a project that extends the data and operations experience, and sharpen a couple of internship bullet openers.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education with an expected graduation date, internships, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with clear verbs; two internship bullets use less direct openers."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The bullet count is proportionate to the short internships, and the more recent role has more detail."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships provide relevant evidence; adding a project would further demonstrate applied skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-648daf4dd1-b-df8dc1e6c5",
+        "targetSection": null,
+        "originalText": "Supported the pricing team with spreadsheet analysis of promotional performance.",
+        "suggestedText": "Analyzed promotional performance in spreadsheets for the pricing team.",
+        "reason": "Leading with the analysis itself makes your contribution clearer and more direct.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-68af28a46d"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-648daf4dd1-b-8f8690e349",
+        "targetSection": null,
+        "originalText": "Sat in on supplier negotiation calls and wrote up the notes.",
+        "suggestedText": "Wrote notes during supplier negotiation calls.",
+        "reason": "Starting with the work you completed is stronger than opening with passive attendance.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f6cde368d4"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A project extending your internship experience would give employers another concrete example of your data and operations skills.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f76060d7e6"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Shipment Data Reconciliation Dashboard",
+        "scope": "Use sample or public shipment data to clean and reconcile records, then build a dashboard showing exceptions and data-quality issues.",
+        "skillDemonstrated": "SQL, data cleaning, and Power BI reporting",
+        "groundedIn": "Your Data Operations Intern work reconciling shipment tracking data across three warehouse systems, plus your listed SQL and Power BI skills.",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Promotional Performance Analysis",
+        "scope": "Analyze a public retail or sales dataset to compare promotional performance and summarize the findings in a spreadsheet or Power BI report.",
+        "skillDemonstrated": "Excel analysis, business analysis, and data visualization",
+        "groundedIn": "Your Business Analyst Intern work analyzing promotional performance and your listed advanced Excel and Power BI skills.",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "linkedin",
+        "indeed"
+      ],
+      "approach": [
+        "Search for data operations, business analytics, and reporting internships, including roles that mention SQL, Excel, or Power BI.",
+        "Use your shipment-data reconciliation and promotional analysis experience to tailor applications to each role.",
+        "Contact alumni or professionals in relevant teams through LinkedIn and ask about internship opportunities or referrals."
+      ],
+      "leverageExisting": "Use the Vela Logistics internship to show applied data-cleaning and SQL experience, and the Corvo Retail Group internship to support applications involving business or promotional analysis."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "indeed",
+        "name": "Indeed",
+        "url": "https://www.indeed.com",
+        "notes": "Global, with country-specific domains. Very high volume, so filtering carefully matters more than on smaller boards."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Daniel Ferreira",
+      "email": "daniel.ferreira@example.com",
+      "phone": "+351 900 000 000",
+      "location": "Lisbon, Portugal",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-d6a772d357",
+        "title": "Data Operations Intern",
+        "company": "Vela Logistics",
+        "location": "Lisbon, Portugal",
+        "startDate": "June 2025",
+        "endDate": "September 2025",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-d6a772d357-b-1a1316c43b",
+            "text": "Cleaned and reconciled shipment tracking data across three warehouse systems."
+          },
+          {
+            "id": "role-d6a772d357-b-6c7f566b14",
+            "text": "Wrote SQL queries used by the operations team for their weekly exception report."
+          },
+          {
+            "id": "role-d6a772d357-b-a744ba1e8c",
+            "text": "Documented the reconciliation process so the next intern could run it unaided."
+          }
+        ]
+      },
+      {
+        "id": "role-648daf4dd1",
+        "title": "Business Analyst Intern",
+        "company": "Corvo Retail Group",
+        "location": "Lisbon, Portugal",
+        "startDate": "July 2024",
+        "endDate": "August 2024",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-648daf4dd1-b-df8dc1e6c5",
+            "text": "Supported the pricing team with spreadsheet analysis of promotional performance."
+          },
+          {
+            "id": "role-648daf4dd1-b-8f8690e349",
+            "text": "Sat in on supplier negotiation calls and wrote up the notes."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3e36d11272",
+        "institution": "Instituto Superior do Tejo",
+        "degree": "Licenciatura",
+        "fieldOfStudy": "Information Systems",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "SQL",
+      "Excel (advanced)",
+      "Power BI",
+      "Python (basic)",
+      "Portuguese (native)",
+      "English (fluent)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Treasurer of the student business society."
+      }
+    ]
+  },
+  "dropped": []
+}

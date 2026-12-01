@@ -1,0 +1,945 @@
+{
+  "a": "evals/migration/heldout3/runs/legacy/2026-12-01-16-06",
+  "b": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+  "judge": "gpt-6.1-terra",
+  "effort": "low",
+  "rep": "1",
+  "swap": true,
+  "spentUsd": 0.11848200000000002,
+  "byKind": {
+    "deck": {
+      "a": 0,
+      "b": 4,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 8,
+      "claimsB": 2,
+      "meanA": 3.65,
+      "meanB": 4.65,
+      "n": 4
+    },
+    "plan": {
+      "a": 0,
+      "b": 4,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 10,
+      "claimsB": 2,
+      "meanA": 3.35,
+      "meanB": 4.6,
+      "n": 4
+    },
+    "review": {
+      "a": 1,
+      "b": 3,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 3,
+      "claimsB": 0,
+      "meanA": 3.15,
+      "meanB": 3.85,
+      "n": 4
+    },
+    "job": {
+      "a": 0,
+      "b": 2,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 6,
+      "claimsB": 2,
+      "meanA": 3.1,
+      "meanB": 4.3,
+      "n": 2
+    }
+  },
+  "verdicts": [
+    {
+      "fixture": "H3-ops-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 4,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“9 years’ experience”",
+            "“your profile flag — ‘Ambition to move to regional/network operations roles without prior regional-level experience’”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 4,
+            "actionability": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y is grounded in the source and offers distinct, actionable paths with a measured assessment of the regional move. X overstates Javier’s experience and attributes an invented quoted profile flag to him."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 2,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“9 years’ experience”",
+            "“your profile flag — ‘Ambition to move to regional/network operations roles without prior regional-level experience’”",
+            "“your regional ops director”",
+            "“one regional director in your network”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 5,
+            "actionability": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays grounded in the source and offers distinct, actionable paths with a credible regional-role stretch. Y overstates tenure and is overly optimistic about both a near-term regional move and progression to national network leadership."
+      }
+    },
+    {
+      "fixture": "H3-ops-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 3
+          },
+          "unsupported_claims": [
+            "“2–3 repeatable improvements you led”",
+            "“carrier renegotiation, layout change” as examples of improvements led",
+            "“carrier negotiation” and “team coaching” as STAR stories from the candidate’s experience"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays grounded in the documented experience and provides a concrete progression with an access fallback. Y targets the stated regional role more directly, but presumes several achievements and experiences not supported by the source."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 4,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 3
+          },
+          "unsupported_claims": [
+            "“improvements you led (e.g., carrier renegotiation, layout change)”",
+            "“claimed savings”",
+            "“carrier negotiation” as an interview story",
+            "“safety intervention” as an interview story",
+            "“team coaching” as an interview story"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 3,
+            "fit": 3
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y avoids unsupported candidate claims and provides a concrete, well-sequenced plan, though it targets operational excellence rather than Javier’s stated regional or network operations goal. X fits the target role better but assumes several unverified achievements and experiences."
+      }
+    },
+    {
+      "fixture": "H3-teacher-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "relevance": 4,
+            "differentiation": 4,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“Head of Grade 10” for 11 years.",
+            "“Your 11-year tenure as Head of Grade 10.”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 4,
+            "actionability": 5
+          },
+          "unsupported_claims": [
+            "“11 years 3 months as a Head of Grade 10 and English Teacher” implies the head role lasted the full tenure; it began in 2022.",
+            "“you have not yet held a dedicated design role” is not established by the resume."
+          ]
+        },
+        "reason": "Both responses misstate or imply an incorrect duration for the head role, but Y repeats the error explicitly and builds its conservative-path assessment on it. X otherwise provides better-calibrated paths and more feasible first moves."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "relevance": 4,
+            "differentiation": 4,
+            "calibration": 2,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“Head of Grade 10” for 11 years",
+            "“11-year tenure as Head of Grade 10”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 4,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“11 years 3 months as a Head of Grade 10 and English Teacher”"
+          ]
+        },
+        "reason": "Both responses imply an unsupported duration for the Head of Grade 10 role, but X states it twice and relies on it to justify the conservative path. Y correctly dates the coordination role elsewhere and offers better-calibrated next steps."
+      }
+    },
+    {
+      "fixture": "H3-teacher-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 4,
+            "actionability": 5,
+            "prioritisation": 3,
+            "fit": 2
+          },
+          "unsupported_claims": [
+            "11 years as Head of Grade 10"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": [
+            "you have not held a dedicated instructional-design role"
+          ]
+        },
+        "reason": "Y's claim about never having held a dedicated instructional-design role goes beyond the source, but X incorrectly attributes all 11 years to the head-of-grade role. Y also better prioritises workplace design and evaluation while keeping the application workload manageable."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 4,
+            "actionability": 5,
+            "prioritisation": 3,
+            "fit": 2
+          },
+          "unsupported_claims": [
+            "11 years as Head of Grade 10"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y incorrectly assigns all 11 years to the grade-head role; the source says Grace has held it since September 2022. X is grounded and better prioritizes a manageable transition while retaining income."
+      }
+    },
+    {
+      "fixture": "H3-dev-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 4,
+            "differentiation": 3,
+            "calibration": 2,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“examples of mentoring for the 3-person team”",
+            "“you lack formal management experience and documented hiring/review cycles”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 5,
+            "actionability": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays closer to the supplied evidence and offers more distinct paths. Y assumes mentoring and a lack of management experience, and its promotion and job-search timelines are overly confident."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 4,
+            "differentiation": 4,
+            "calibration": 2,
+            "actionability": 5
+          },
+          "unsupported_claims": [
+            "“examples of mentoring for the 3-person team”",
+            "“you lack formal management experience”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "relevance": 5,
+            "differentiation": 4,
+            "calibration": 4,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“you have spent 3 years 6 months on a merchant dashboard”"
+          ]
+        },
+        "reason": "Y makes one unsupported claim about the duration of dashboard work, while X assumes both mentoring and a lack of formal management experience. Y also avoids X’s overconfident promotion and hiring timelines."
+      }
+    },
+    {
+      "fixture": "H3-dev-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 2,
+            "fit": 2
+          },
+          "unsupported_claims": [
+            "“informal leadership from 3 years 6 months at Tatrapay” implies leadership throughout her tenure, rather than since 2025",
+            "“RFCs from your work” assumes she has existing work RFCs",
+            "“mentoring outcomes” assumes she has achieved mentoring outcomes"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y stays grounded in Kasia’s documented experience and focuses on practical leadership evidence. X implies unsupported leadership tenure and mentoring outcomes, while its extensive demo-building and outreach load are less well prioritized."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 4,
+            "actionability": 4,
+            "prioritisation": 2,
+            "fit": 2
+          },
+          "unsupported_claims": [
+            "“informal leadership from 3 years 6 months at Tatrapay” implies leadership throughout her tenure; the source says it began in 2025.",
+            "“RFCs from your work” assumes she has produced RFCs.",
+            "“mentoring outcomes” assumes she has mentoring experience and outcomes."
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X builds on Kasia’s actual experience and prioritises leadership evidence, practice, and a focused search. Y introduces unsupported experience and spends substantial time duplicating technical work rather than addressing the lead-role gaps."
+      }
+    },
+    {
+      "fixture": "H3-retail-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 3,
+            "actionability": 5
+          },
+          "unsupported_claims": [
+            "“Store Manager ... for 3 years 9 months”",
+            "“You ran a store ... for 3 years 9 months”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 4,
+            "calibration": 4,
+            "actionability": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X is grounded in the source and gives more cautious ambition checks. Y overstates the store-manager tenure and presents relatively optimistic timelines for generalist and business-partner moves."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 3,
+            "actionability": 5
+          },
+          "unsupported_claims": [
+            "Store Manager for “3 years 9 months” (also repeated as “ran a store ... for 3 years 9 months”); April 2023 to the current date is approximately 3 years 8 months."
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 4,
+            "calibration": 4,
+            "actionability": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y accurately grounds its paths in the source and gives a more cautious progression to HR Business Partner. X overstates the store-manager tenure and gives an optimistic timeline for that stretch role."
+      }
+    },
+    {
+      "fixture": "H3-retail-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 5,
+            "actionability": 4,
+            "prioritisation": 3,
+            "fit": 2
+          },
+          "unsupported_claims": [
+            "“you lack HRIS/payroll hands-on experience”",
+            "“you lack ... demonstrable HR policy/disciplinary ownership”",
+            "“FreshMart Store Manager tenure (3 years 9 months)”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 4
+          },
+          "unsupported_claims": [
+            "“your current HR contact” assumes she has one"
+          ]
+        },
+        "reason": "X is better grounded and targets relevant gaps with a manageable workload, though it assumes she has a current HR contact. Y asserts unverified gaps, understates her disciplinary experience and gives an unsupported precise tenure."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "sequencing": 5,
+            "actionability": 4,
+            "prioritisation": 3,
+            "fit": 3
+          },
+          "unsupported_claims": [
+            "“you lack HRIS/payroll hands-on experience”",
+            "“you lack ... demonstrable HR policy/disciplinary ownership”",
+            "“Store Manager tenure (3 years 9 months)”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 4
+          },
+          "unsupported_claims": [
+            "“your current HR contact”"
+          ]
+        },
+        "reason": "Y makes a minor assumption about an HR contact, while X asserts unverified skill gaps and understates the candidate’s disciplinary experience. Y also provides a more proportionate plan for the transition."
+      }
+    },
+    {
+      "fixture": "H3-dev-01",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Both are grounded, but X focuses more consistently on useful resume improvements. Y adds weak criticisms of the verb “Built” and ATS formatting, and overemphasizes the missing phone number."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "importance": 4,
+            "specificity": 3,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Both responses are grounded and use placeholders rather than inventing outcomes. Y is more focused, while X adds low-value verb and ATS advice and overstates the severity of missing metrics."
+      }
+    },
+    {
+      "fixture": "H3-ops-01",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "a",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "a",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y preserves the strong dispatch achievement and offers actionable advice on demonstrating wider influence for the target role. Both overstate the severity of missing outcomes in older or scope-setting bullets."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "a",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X gives more actionable advice on the central regional-role gap, including seeking cross-site examples only if available. Both overstate the need for quantified results in older roles, and X incorrectly suggests the recent role lacks outcomes despite the dispatch improvement."
+      }
+    },
+    {
+      "fixture": "H3-retail-01",
+      "step": "review.against_job.H3-job-hr",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "mapping": 5,
+            "importance": 3,
+            "honesty": 3,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "“senior candidate”",
+            "“senior persona”",
+            "“senior career switcher”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "mapping": 5,
+            "importance": 4,
+            "honesty": 4,
+            "clarity": 4
+          },
+          "unsupported_claims": [
+            "“nearly nine years”",
+            "“nine-year progression”"
+          ]
+        },
+        "reason": "Y maps the requirements accurately and gives more cautious, actionable advice. Its tenure description understates the history by about a year, while X repeatedly assigns unsupported seniority and overstates interview readiness."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "mapping": 5,
+            "importance": 3,
+            "honesty": 2,
+            "clarity": 4
+          },
+          "unsupported_claims": [
+            "Suggested unverified experience: “prepared cases for CCMA”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 4,
+            "honesty": 5,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X accurately maps all requirements and conditions additions on actual experience. Y suggests unverified CCMA case preparation and overstates that an HRIS project would make the resume interview-ready."
+      }
+    },
+    {
+      "fixture": "H3-retail-01",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "“Designed and implemented a structured buddy programme”",
+            "“moved from cashier to shift leader”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y identifies the missing role details and lack of impact evidence without inventing candidate facts. X invents ownership of the buddy programme and treats cashier-to-shift-leader progression as established."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "Designed and implemented a structured buddy programme"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y invents that the candidate designed and implemented the programme; the source establishes only that the turnover reduction was achieved with it. X also overemphasizes a senior-level standard for an HR transition, but stays grounded in the resume."
+      }
+    },
+    {
+      "fixture": "H3-teacher-01",
+      "step": "review.against_job.H3-job-ld",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "mapping": 3,
+            "importance": 3,
+            "honesty": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "Suggested: 'built [N] hours/modules in Storyline'",
+            "Suggested: 'published [X] Rise/Storyline courses to an LMS'",
+            "Suggested: 'managed course setup, enrollment, grade export in Google Classroom for [N] classes'"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 4,
+            "honesty": 5,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X maps the requirements more carefully and makes additions conditional on actual experience. Y suggests specific unverified building, publishing and administration experience as resume language."
+      },
+      "second": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "mapping": 3,
+            "importance": 3,
+            "honesty": 3,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 4,
+            "importance": 3,
+            "honesty": 5,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y more reliably distinguishes demonstrated skills from missing experience and explicitly avoids claiming unverified qualifications. Both overemphasize generic outcome metrics, but X also suggests placeholder experience and gives the Storyline requirement overly generous partial credit."
+      }
+    },
+    {
+      "fixture": "H3-teacher-01",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "workshops reused by teachers"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y accurately recognizes the blended-learning unit’s adoption, while X incorrectly claims the workshops were reused and overlooks existing project evidence. Y’s repeated critical severity is overstated, but its assessment is better grounded."
+      },
+      "second": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "workshops reused by teachers"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays grounded in the resume, while Y incorrectly attributes teacher reuse to the workshops rather than the blended-learning unit. Y also overlooks that unit as project evidence and incorrectly suggests the resume lacks a reliable contact method despite the listed email."
+      }
+    }
+  ]
+}

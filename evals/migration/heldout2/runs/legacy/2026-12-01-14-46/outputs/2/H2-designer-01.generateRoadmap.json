@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong, directly relevant assets — 7 years in product design at payments/fintech, hands-on A/B test analysis and basic SQL — so the main gap is demonstrable end-to-end PM output (SQL-led growth analysis, run/document experiments, and PM case studies). A portfolio-grade project + focused practice and applications across 14 weeks will make you hireable as a Growth PM in Bengaluru startups.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio-grade Growth PM project — Paid→Active funnel deep-dive (consumer payments)",
+      "description": "Deliver a Metabase-backed funnel analysis, 3+ executed or retro-analysed experiments, 3 PM case studies (growth metric, prioritisation, execution) and 3 reusable SQL queries you can show live.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project setup, metric framing & data access",
+          "items": [
+            "Define north-star and precise paid→active conversion metric (e.g., first successful payment within X days); write short metric spec.",
+            "Request/confirm Metabase and analytics event access; locate payment/activation events and user attributes.",
+            "Write first exploratory queries: overall funnel counts and simple conversion rate (SQL templates saved in Metabase)."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Cohort and retention queries — build 3 reusable SQLs",
+          "items": [
+            "Build cohort retention query (weekly cohorts) and export chart to Metabase dashboard.",
+            "Create a time-to-first-payment SQL and a LTV/activation proxy query; parameterize them for easy reuse.",
+            "Document each query in a single-note: purpose, inputs, interpretation, and where it lives in Metabase."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Root-cause analysis & hypotheses generation",
+          "items": [
+            "Segment funnel drop by key dimensions (acquisition source, device, region, payment method) using the queries.",
+            "Draft 6 candidate hypotheses to improve paid→active (UX, pricing, onboarding, incentives, trust signals).",
+            "Prioritise with PIE/ICE and select 5 experiments to design (mark 3 as runnable now, 2 as retrospective analyses)."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Experiment specification, instrumentation and sample-size planning",
+          "items": [
+            "Write full experiment specs for top 2 runnable experiments (goal metric, secondary metrics, variants, success criteria).",
+            "Map required events to analytics (event names, properties) and create an instrumentation checklist to hand to eng/analytics.",
+            "Calculate sample size and expected duration for each experiment; create traffic allocation plan."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Launch experiment 1; prepare experiment 2",
+          "items": [
+            "Partner with engineering/analytics to QA the instrumentation and launch experiment 1 (small scope: e.g., onboarding copy/CTA change).",
+            "Monitor experiment health daily, set up dashboards for interim metrics in Metabase.",
+            "Finalize test plan and assets for experiment 2 (e.g., payment method UX tweak or incentive test)."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Analyze experiment 1, run experiment 2 and document",
+          "items": [
+            "Perform statistical analysis of experiment 1 (compute lift, confidence intervals); write a 1-page result brief with learnings and decisions.",
+            "Launch experiment 2 and ensure monitoring dashboards are live.",
+            "Draft PM case study #1: growth metric + execution (use experiment 1 end-to-end)."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Run small experiment 3 / retrospective analyses; package case studies",
+          "items": [
+            "Design and run a lightweight experiment 3 (e.g., transactional push or email variant) or complete 2 retrospective A/B analyses using historical data.",
+            "Complete PM case study #2 (prioritisation) and #3 (execution + trade-offs); convert all three into a 1-page PDF and a 6–8 slide deck each.",
+            "Assemble portfolio folder: Metabase dashboards, SQL snippets, experiment logs, and one-pager suited for sharing with hiring PMs."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Mock interviews & timed PM practice (Growth-focused)",
+      "description": "Intensive, role-specific practice: growth case interviews, SQL/cohort timed drills, experiment-readout presentations and stakeholder communication roleplays to simulate real hiring loops.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed growth case practice + SQL drills",
+          "items": [
+            "Do 3 timed growth case sessions (30–40 minutes each) with a peer or coach focusing on paid→active funnel problems; record answers.",
+            "Complete 2 timed SQL take-home exercises (30–60 minutes) that replicate cohort/conversion queries; compare with your reusable queries.",
+            "Iterate one of your PM case-study decks based on timing and clarity feedback."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Mock interview rounds (behavior, execution & analytics)",
+          "items": [
+            "Run 3 mock interviews: one product-sense growth case, one analytics deep-dive where you present Metabase dashboards, and one behavioral (leadership/roadmapping).",
+            "Practice crisp experiment readouts: 7–10 minute verbal summary + 2-minute recommendation (simulate stakeholder forum).",
+            "Refine answers to common PM behavioral prompts (prioritisation, trade-offs, stakeholder conflict) using STAR + data examples."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Full-cycle simulation and interview materials finalization",
+          "items": [
+            "Conduct a 90–120 minute mock loop: present portfolio (10–12 min), take a growth case (40 min), answer analytics questions (30 min).",
+            "Polish LinkedIn headline, resume bullet points for PM roles (convert design bullets to PM-impact language: metrics, outcomes, ownership).",
+            "Prepare a shareable 1-page growth case and 1-slide TL;DR of each PM case study to attach to outreach messages."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted outreach, applications & interview pipeline management (Bengaluru consumer payments startups)",
+      "description": "Execute systematic outreach to PM hiring managers and product leads in Bengaluru fintech/consumer payments; apply on key Indian channels and convert interviews into offers.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Target list and outreach prep",
+          "items": [
+            "Build a target list of 25 Bengaluru startups (consumer payments / fintech / neo-banks / wallets) and map contacts: PMs, hiring managers, product leads.",
+            "Draft 3 outreach templates: cold intro + 1-pager, referral request, and response to job posting; localise messages for Bengaluru ecosystem.",
+            "Prepare a tracking sheet (roles, contacts, outreach date, follow-up cadence)."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Applications & focused networking",
+          "items": [
+            "Apply to 8–10 curated growth PM roles via AngelList (Wellfound), CutShort, Hirect and company careers pages; attach 1-pager to key referrable apps.",
+            "Send personalised LinkedIn messages to 12 product folks (focus: short ask + attach 1-page case showing paid→active leak and two proposed experiments).",
+            "Join and post in Bengaluru PM communities (Product School Bengaluru, Mind the Product India Slack/meetups) asking for intro/feedback."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Follow-ups, interviews & event leverage",
+          "items": [
+            "Follow up on earlier outreach (second nudge + new insight from your project); convert warm responses into informational calls.",
+            "Attend a local PM event/meetup and aim to meet 3 hiring contacts; share your one-pager in conversations and request intros.",
+            "Schedule and prepare for first-round interviews; use case study decks as pre-reads when requested."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview loop, debrief & negotiation prep",
+          "items": [
+            "Run scheduled interviews; after each, send concise follow-up summarising your suggested first-90-days plan for the role and link to your one-pager.",
+            "Debrief every interview: update case studies/resume bullets with learnings; iterate messaging for better conversion.",
+            "If offers arrive, prepare a salary/role checklist (team size, ownership, KPIs) and practice negotiation framing aligned to India market (~₹20–35 LPA indicative)."
+          ]
+        }
+      ]
+    }
+  ]
+}

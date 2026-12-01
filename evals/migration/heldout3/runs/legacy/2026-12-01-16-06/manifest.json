@@ -1,0 +1,92 @@
+{
+  "purpose": "Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).",
+  "runId": "2026-12-01-16-06",
+  "startedAt": "2026-12-01T16:06:07.213Z",
+  "baselineCommit": "6946e51a9725ab7ec13dfb5eef48f170ea868d1e",
+  "uncommittedFilesAtRun": 51,
+  "reps": 1,
+  "capUsd": 0.2,
+  "concurrency": 1,
+  "upstash": "disabled for this run",
+  "coachFixtures": [
+    {
+      "id": "H3-ops-01",
+      "signals": {
+        "motivations": [
+          "regional or network operations role",
+          "more strategic scope"
+        ],
+        "constraints": [
+          "Spain",
+          "open to switching companies"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H3-teacher-01",
+      "signals": {
+        "motivations": [
+          "learning and development or instructional design"
+        ],
+        "constraints": [
+          "Calgary",
+          "keep a stable income during the switch"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H3-dev-01",
+      "signals": {
+        "motivations": [
+          "tech lead role",
+          "more ownership"
+        ],
+        "constraints": [
+          "Kraków or remote"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H3-retail-01",
+      "signals": {
+        "motivations": [
+          "move into HR as an HR generalist or officer"
+        ],
+        "constraints": [
+          "Johannesburg"
+        ]
+      },
+      "why": "held-out"
+    }
+  ],
+  "set": "heldout3",
+  "reviewPlan": [
+    {
+      "id": "H3-ops-01",
+      "jobs": []
+    },
+    {
+      "id": "H3-teacher-01",
+      "jobs": [
+        "H3-job-ld"
+      ]
+    },
+    {
+      "id": "H3-dev-01",
+      "jobs": []
+    },
+    {
+      "id": "H3-retail-01",
+      "jobs": [
+        "H3-job-hr"
+      ]
+    }
+  ],
+  "label": "legacy",
+  "modelOverrides": null,
+  "profilesFrom": null,
+  "modelsPerCallSite": "recorded per call in calls.jsonl (model, reasoningEffort, maxOutputTokens)"
+}

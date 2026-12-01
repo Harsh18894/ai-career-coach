@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TrajectoryHero, VIEW, TIER_ROWS, branchPath } from './Trajectory';
-import { HERO_DESTINATIONS } from '@/components/landing/SampleData';
+import { HERO_DIRECTIONS } from '@/components/landing/HeroDirections';
+import sampleRun from '@/components/landing/sample-run.json';
+import { TIER_TIMELINE } from '@/lib/ai/tiers';
 
 /* =====================================================================================
  * The hero trajectory.
@@ -21,7 +23,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const byTier = (tier: string) => HERO_DESTINATIONS.find((d) => d.tier === tier)!;
+const byTier = (tier: string) => HERO_DIRECTIONS.find((d) => d.tier === tier)!;
 const aimHere = byTier('realistic');
 const stretch = byTier('ambitious');
 const safest = byTier('conservative');
@@ -33,7 +35,7 @@ function shownCard(container: HTMLElement) {
 
 describe('TrajectoryHero', () => {
   it('lists the directions top to bottom as biggest stretch, aim here, safest step', () => {
-    render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     const names = screen.getAllByRole('button').map((b) => b.textContent);
     expect(names).toEqual([
       `Biggest stretch${stretch.label}`,
@@ -43,13 +45,13 @@ describe('TrajectoryHero', () => {
   });
 
   it('already explains a direction at rest — the one Hachi points at — rather than an empty prompt', () => {
-    const { container } = render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    const { container } = render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     expect(shownCard(container)).toHaveTextContent(aimHere.label);
     expect(screen.getByRole('button', { name: new RegExp(aimHere.label) })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('keeps every card rendered, so changing it never changes the page layout', () => {
-    const { container } = render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    const { container } = render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     const cards = container.querySelectorAll('[id*="-card-"]');
     expect(cards).toHaveLength(3);
     // All in one grid cell: the area is as tall as the tallest card at all times.
@@ -58,7 +60,7 @@ describe('TrajectoryHero', () => {
 
   it('swaps the card on hover, and on leaving returns to "aim here" without blinking through nothing', async () => {
     vi.useFakeTimers();
-    const { container } = render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    const { container } = render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     const stretchButton = screen.getByRole('button', { name: new RegExp(stretch.label) });
     const safestButton = screen.getByRole('button', { name: new RegExp(safest.label) });
 
@@ -82,13 +84,13 @@ describe('TrajectoryHero', () => {
   });
 
   it('keeps a tapped or focused direction chosen', async () => {
-    const { container } = render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    const { container } = render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     await userEvent.click(screen.getByRole('button', { name: new RegExp(safest.label) }));
     expect(shownCard(container)).toHaveTextContent(safest.label);
   });
 
   it('describes each direction to assistive tech through its own card', () => {
-    render(<TrajectoryHero destinations={HERO_DESTINATIONS} />);
+    render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
     for (const d of [stretch, aimHere, safest]) {
       const button = screen.getByRole('button', { name: new RegExp(d.label) });
       const card = document.getElementById(button.getAttribute('aria-describedby')!)!;
@@ -106,6 +108,25 @@ describe('TrajectoryHero', () => {
       const xs = [mx, hx, c1x, c2x, ex];
       for (let i = 1; i < xs.length; i++) expect(xs[i]).toBeGreaterThanOrEqual(xs[i - 1]);
       expect(ey).toBeCloseTo(VIEW.height * TIER_ROWS[tier]);
+    }
+  });
+
+  it('speaks to any field: no sample job title appears on the homepage illustration', () => {
+    render(<TrajectoryHero destinations={HERO_DIRECTIONS} />);
+    const text = document.body.textContent ?? '';
+    for (const sample of sampleRun.paths) {
+      expect(text).not.toContain(sample.title.split(/\s[—–(]|\s\(/)[0].trim());
+    }
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'Biggest stretchChange direction',
+      'Aim hereStep up',
+      'Safest stepGrow where you are',
+    ]);
+  });
+
+  it('promises the same timelines the plan generator works to', () => {
+    for (const d of HERO_DIRECTIONS) {
+      expect(d.detail).toContain(TIER_TIMELINE[d.tier].monthsLabel.replace('-', '–'));
     }
   });
 });

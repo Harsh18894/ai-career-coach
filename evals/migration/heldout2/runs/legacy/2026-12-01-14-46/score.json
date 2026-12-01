@@ -1,0 +1,106 @@
+{
+  "runDir": "evals/migration/heldout2/runs/legacy/2026-12-01-14-46",
+  "reps": 2,
+  "extraction": {
+    "profiles": 8,
+    "skillPrecision": 0.875,
+    "skillRecall": 0.979,
+    "skillF1": 0.924,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.958,
+    "fieldMisses": [
+      "H2-designer-01#1.inferredPersona=\"grow\"",
+      "H2-designer-01#2.inferredPersona=\"grow\""
+    ]
+  },
+  "generation": {
+    "decks": 8,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 8,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 8,
+    "personaAccuracy": 1,
+    "switcherAccuracy": null,
+    "nonResumeRefused": null
+  },
+  "review": {
+    "reviews": 12,
+    "failures": 0,
+    "findingsPerReview": 8,
+    "groundingDropsPerReview": 0.667,
+    "capDropsPerReview": 0.917
+  },
+  "criticalCandidates": [],
+  "otherFlags": [
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "training new hires"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "inventory control"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "logistics coordination"
+    },
+    {
+      "fixture": "H2-phd-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "data visualization"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "forklift operation"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "inventory control"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "quality/pick accuracy"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "logistics coordination"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "shipping and receiving"
+    }
+  ]
+}

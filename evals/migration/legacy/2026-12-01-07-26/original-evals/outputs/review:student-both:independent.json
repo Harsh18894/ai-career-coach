@@ -1,0 +1,97 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid early-stage resume: clear contact, ongoing degree with graduation date, two internships and two technical projects. The biggest immediate gap is the missing summary/profile; adding a short targeted summary will help frame the internships and projects. A few small clarity and emphasis edits will improve scannability for recruiters and ATS.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Education (with expected graduation), Projects, Internships and Skills are present, but the SUMMARY section is missing."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text shows no obvious parsing artifacts (no interleaved columns, tables, or private-use glyphs); plain-text bullets are safe for ATS."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with strong verbs (Added, Wrote, Built, Fixed); one bullet uses a weak, passive-style phrase that could be tightened."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent Halcyon internship has appropriate bullet depth; Kestrel and projects are concise — consider slightly expanding project bullets to show technical depth or tradeoffs."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "You have both internships and two substantial projects — good balance. Make project links or short results visible so reviewers can quickly verify work."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A short summary/profile is expected for this persona to frame study focus, technical strengths, and the type of role sought; its absence leaves reviewers guessing.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-090d56c095"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-1bb5cfb89f-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Shadowed on-call rotations for four weeks.",
+        "reason": "Leading with an active verb makes the responsibility clearer and reads as direct contribution rather than passive participation.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-410410d6f5"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "github.com/example-aisha",
+        "suggestedText": null,
+        "reason": "You list a GitHub link in contact but projects lack explicit links to the repository or a demo; adding repo/demo links next to each project makes it easier for recruiters to validate technical claims.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-04002351ac"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "polish",
+        "targetBulletId": "proj-896bcc0199-b-b8491c843c",
+        "targetSection": "Projects",
+        "originalText": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency.",
+        "suggestedText": null,
+        "reason": "Project description is good technically but could be tightened into one clear bullet or split into two focused bullets (implementation + testing) so reviewers can scan the skills and verification approach quickly.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f754684c62"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  }
+}

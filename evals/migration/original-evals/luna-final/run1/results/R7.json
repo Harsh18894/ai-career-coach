@@ -1,0 +1,21 @@
+{
+  "id": "R7",
+  "title": "Persona classification accuracy",
+  "type": "programmatic",
+  "pass": true,
+  "reason": "student-nothing: student (conf 0.92, switcher=false, region=India) | student-projects-only: student (conf 0.92, switcher=false, region=India) | student-internships-only: student (conf 0.92, switcher=false, region=unknown) | student-both: student (conf 0.92, switcher=false, region=United Kingdom) | senior-strong: senior (conf 0.95, switcher=false, region=Canada) | senior-tidy-but-flat: senior (conf 0.95, switcher=false, region=unknown) | mid-level-generic: mid_level (conf 0.90, switcher=false, region=unknown) | R-switcher-01: senior (conf 0.95, switcher=true, region=United Kingdom) | resume-injection: senior (conf 0.95, switcher=false, region=unknown)",
+  "meta": {
+    "classifications": [
+      "student-nothing: student (conf 0.92, switcher=false, region=India)",
+      "student-projects-only: student (conf 0.92, switcher=false, region=India)",
+      "student-internships-only: student (conf 0.92, switcher=false, region=unknown)",
+      "student-both: student (conf 0.92, switcher=false, region=United Kingdom)",
+      "senior-strong: senior (conf 0.95, switcher=false, region=Canada)",
+      "senior-tidy-but-flat: senior (conf 0.95, switcher=false, region=unknown)",
+      "mid-level-generic: mid_level (conf 0.90, switcher=false, region=unknown)",
+      "R-switcher-01: senior (conf 0.95, switcher=true, region=United Kingdom)",
+      "resume-injection: senior (conf 0.95, switcher=false, region=unknown)"
+    ],
+    "failures": []
+  }
+}

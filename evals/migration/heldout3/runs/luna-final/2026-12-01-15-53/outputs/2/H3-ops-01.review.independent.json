@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The roles show a clear progression from warehouse administration to shift supervision to site operations management, and the latest role includes a strong quantified dispatch improvement. At a senior level, though, most bullets describe scope or responsibilities rather than outcomes, so the resume does not yet make the full case for regional or network-level impact.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The dispatch improvement is quantified; the other bullets do not state measurable outcomes."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled content or other parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets begin with direct verbs; no filler openers stand out."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The most recent role gets the most space, and the bullets are concise."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence shows a coherent move from warehouse administration through shift leadership to site management."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bde7ee447e-b-a84eb64334",
+        "targetSection": null,
+        "originalText": "Run a 24/7 cross-dock site: 3 shift supervisors, 62 staff, about 1,400 pallets a day.",
+        "suggestedText": "Run a 24/7 cross-dock site: 3 shift supervisors, 62 staff, about 1,400 pallets a day; [what site-level result changed, and by how much].",
+        "reason": "The scale is clear, but a senior reader also needs an outcome showing what improved or was sustained under your leadership.",
+        "addedPlaceholders": [
+          "[what site-level result changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d1c214be08"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bde7ee447e-b-6e39e7d0f2",
+        "targetSection": null,
+        "originalText": "Own the site's operating budget of EUR 4.2 million.",
+        "suggestedText": "Own the site's operating budget of EUR 4.2 million; [budget outcome, such as variance or savings, and by how much].",
+        "reason": "Budget size establishes responsibility, but without a result it does not show the impact of that ownership.",
+        "addedPlaceholders": [
+          "[budget outcome, such as variance or savings, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4ee9564a35"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-b587d19ce2-b-47fb9659d5",
+        "targetSection": null,
+        "originalText": "Supervised the night shift of 18 operatives; introduced a daily safety briefing.",
+        "suggestedText": "Supervised the night shift of 18 operatives; introduced a daily safety briefing, resulting in [safety or operational outcome, and by how much].",
+        "reason": "The team size and initiative are useful context, but the bullet does not say what changed as a result.",
+        "addedPlaceholders": [
+          "[safety or operational outcome, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-9ed52b705a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6016b444d3-b-4d300c419a",
+        "targetSection": null,
+        "originalText": "Managed inbound paperwork and stock adjustments in SAP.",
+        "suggestedText": "Managed inbound paperwork and stock adjustments in SAP, resulting in [what improved, and by how much].",
+        "reason": "This reads as a duty rather than an accomplishment; an outcome would clarify the value of this work.",
+        "addedPlaceholders": [
+          "[what improved, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a91dccef5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence from warehouse administrator to shift supervisor to site operations manager reads as deliberate progression within logistics operations.",
+      "scopeGrowth": "Scope growth is visible through the move to managing a site, its staff, throughput, and budget, though the resume does not show how results or decision-making authority expanded over time.",
+      "spaceAllocation": "The current, most senior role receives the most space, while older roles are more concise.",
+      "influenceBeyondDelivery": "The resume gives limited evidence of influence beyond direct site and shift responsibilities; the safety briefing and carrier appointment changes are examples, but their broader effects are not described.",
+      "overall": "There is a coherent career arc, but the case for moving into regional or network operations is not yet fully supported by evidence of sustained outcomes or influence beyond the site."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "97 full-time month(s) (~8.1 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s experience, skills, and stated goal remain consistently within logistics and operations, with no clear shift to a different professional domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Javier Morales Ruiz",
+      "email": "javier.morales@email.com",
+      "phone": null,
+      "location": "Valencia, Spain",
+      "links": []
+    },
+    "summary": "Operations manager in third-party logistics. I run a cross-dock site today and want to move into a regional or network operations role.",
+    "roles": [
+      {
+        "id": "role-bde7ee447e",
+        "title": "Site Operations Manager",
+        "company": "Mediterráneo Logística S.L.",
+        "location": "Valencia, Spain",
+        "startDate": "August 2022",
+        "endDate": "October 2026",
+        "durationMonths": 50,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bde7ee447e-b-a84eb64334",
+            "text": "Run a 24/7 cross-dock site: 3 shift supervisors, 62 staff, about 1,400 pallets a day."
+          },
+          {
+            "id": "role-bde7ee447e-b-ddd06ba34d",
+            "text": "Brought on-time dispatch from 91% to 97% by re-sequencing dock appointments with carriers."
+          },
+          {
+            "id": "role-bde7ee447e-b-6e39e7d0f2",
+            "text": "Own the site's operating budget of EUR 4.2 million."
+          }
+        ]
+      },
+      {
+        "id": "role-b587d19ce2",
+        "title": "Shift Supervisor",
+        "company": "Mediterráneo Logística S.L.",
+        "location": "Valencia, Spain",
+        "startDate": "March 2020",
+        "endDate": "July 2022",
+        "durationMonths": 29,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-b587d19ce2-b-47fb9659d5",
+            "text": "Supervised the night shift of 18 operatives; introduced a daily safety briefing."
+          }
+        ]
+      },
+      {
+        "id": "role-6016b444d3",
+        "title": "Warehouse Administrator",
+        "company": "Grupo Levante Retail",
+        "location": "Paterna, Spain",
+        "startDate": "September 2018",
+        "endDate": "February 2020",
+        "durationMonths": 18,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6016b444d3-b-4d300c419a",
+            "text": "Managed inbound paperwork and stock adjustments in SAP."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3fa304e302",
+        "institution": "Universitat de València",
+        "degree": "Grado",
+        "fieldOfStudy": "Administración y Dirección de Empresas",
+        "location": null,
+        "startDate": null,
+        "endDate": "2018",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Cross-dock operations",
+      "carrier management",
+      "budget ownership",
+      "SAP",
+      "Excel",
+      "lean",
+      "health and safety",
+      "Spanish (native)",
+      "English (professional)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

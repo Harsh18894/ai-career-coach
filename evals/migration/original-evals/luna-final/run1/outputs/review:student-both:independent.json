@@ -1,0 +1,63 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student resume: it includes both internships and projects, and the project descriptions give useful technical evidence. The main opportunity is to replace the passive-sounding on-call bullet with a more specific description of what you did during the shadowing.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact details, education with an expected graduation date, internships, projects, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text has no obvious signs of scrambled content or unsafe pseudo-tables."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with clear action verbs; the on-call shadowing bullet is less specific."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The role bullets are concise, and both projects have enough detail to show what was built."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two technically relevant projects provide strong evidence for a student-stage resume."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-9e8cb406e2-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Shadowed on-call for four weeks, [specific activities you observed or performed].",
+        "reason": "A more specific description would make your contribution clearer than the general phrase “took part.”",
+        "addedPlaceholders": [
+          "[specific activities you observed or performed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-366616edc1"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  }
+}

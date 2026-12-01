@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have strong, directly relevant skills (Python + scikit-learn, statistics, domain expertise in computational biology and experience running analyses on HPC) so most core requirements for a mid‑level health/genomics data scientist are present; the gap is demonstrable end‑to‑end product work (deployment, ETL/SQL, and stakeholder KPIs). This plan focuses on delivering a single productionized portfolio project and converting it into interview-ready narratives.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio-grade end-to-end genomics/health ML project (deploy + product narrative)",
+      "description": "Build, evaluate and deploy a small, fully reproducible ML pipeline on a public genomics/health dataset, plus a 1-page hiring‑manager summary and polished repo/demo suitable for LinkedIn and CV links.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project scoping, dataset & KPI selection",
+          "items": [
+            "Shortlist 3 public datasets (examples: TCGA via GDC, GEO dataset relevant to a disease, Kaggle clinical/health dataset) and select one with clear labels/targets",
+            "Write a 1‑page project plan: question, stakeholders (clinician/PM), KPIs (AUROC, PPV at operating threshold, latency, cost), stack (Python, scikit-learn/XGBoost, FastAPI, Docker, Postgres/SQLite, GitHub Actions, deploy target: Heroku/GCP Cloud Run)",
+            "Create GitHub repo, initial README, issue board with milestone tickets (data, model, API, deploy, docs)"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data ingestion, EDA and reproducible ETL",
+          "items": [
+            "Download a versioned subset of the dataset and perform EDA (notebooks with plots and summary statistics)",
+            "Implement a small ETL script to clean and transform raw inputs into a stable feature table and store a snapshot in SQLite or Postgres",
+            "Create a data dictionary and unit tests for ETL steps; commit clear instructions in README"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Feature engineering and baseline modeling",
+          "items": [
+            "Engineer domain-relevant features (e.g. gene expression aggregates, clinical covariates) and document rationale in notebook",
+            "Train baseline models (logistic regression, random forest) with cross-validation and capture metrics (AUROC, PR curve)",
+            "Write short note comparing baselines and choosing a candidate for production"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Final model, calibration & domain evaluation",
+          "items": [
+            "Train selected production model (e.g. XGBoost) and evaluate calibration, subgroup performance, and clinically-relevant thresholds",
+            "Produce plots and one-paragraph interpretations for non‑technical stakeholders (what 0.8 probability means in practice)",
+            "Record final model artifact (pickled model or saved pipeline) and describe limitations"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build inference API & containerise",
+          "items": [
+            "Create a FastAPI (or Flask) app exposing a /predict endpoint that loads model and returns JSON predictions with confidence",
+            "Write integration tests for the endpoint and add input validation",
+            "Add Dockerfile and test running the container locally"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Deploy to cloud and lightweight monitoring",
+          "items": [
+            "Deploy container to Heroku or GCP Cloud Run (choose based on cost/comfort) and verify endpoint availability",
+            "Implement simple logging of inputs/predictions (to stdout or a GCP Stackdriver/Heroku log) and a basic health endpoint",
+            "Add a simple CI pipeline (GitHub Actions) that runs tests and builds the container on push"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Product framing & stakeholder materials",
+          "items": [
+            "Draft a 1‑page hiring‑manager summary (problem, dataset, model, KPIs, impact in plain English) and a 2–3 slide decision brief for a non-technical stakeholder",
+            "Create visuals that demonstrate benefit (e.g. confusion matrix at operating point, expected improvement in clinical metric)",
+            "Quantify runtime/cost and describe how model would integrate into an existing clinical workflow"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish deliverables & publish",
+          "items": [
+            "Polish GitHub README with reproducible steps: how to run ETL, train locally, run API and tests",
+            "Record a 3–5 minute demo video (screen + narration) showing model, API, and slides; upload to repo and LinkedIn",
+            "Write a short LinkedIn post linking the project and create a one‑line CV bullet with impact metrics to add to your resume"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview practice: technical, system design and domain case studies",
+      "description": "Targeted, time‑boxed practice for the technical and behavioural parts of mid‑level data scientist interviews in health/genomics, including SQL/pandas coding, ML system design, and genomics-specific case problem solving.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Coding (pandas/ML) and SQL timed practice",
+          "items": [
+            "Complete 2 timed pandas/dataframe problems (45–60 min each) on real-world data (Kaggle kernels or LeetCode/Strata) and record solutions in a short repo",
+            "Do 2 SQL practice problems focused on joins/aggregations (use Mode Analytics or LeetCode SQL) under timed conditions",
+            "Write short README notes for each solution explaining approach and complexity/tradeoffs"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "ML system design and deployment case studies",
+          "items": [
+            "Run a 60–90 minute mock ML system-design interview: design the production pipeline for your deployed project (data ingestion, feature store, retraining, monitoring, rollback)",
+            "Prepare a genomics-specific case (e.g. productising a variant-priority model) and create an architecture diagram plus 3 tradeoffs to discuss (accuracy vs speed, labeling needs, regulatory/ethical constraints)",
+            "Practice explaining monitoring KPIs and mitigation plans in plain language for PMs/clinicians"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Behavioural interviews & take-home simulations",
+          "items": [
+            "Prepare 6 STAR stories tailored to mid-level responsibilities (cross-team collaboration, influencing without authority, delivering under uncertainty) and write concise 3‑line hooks per story",
+            "Simulate a 4-hour take-home: package a small model + README for a non-technical reviewer and get feedback from a peer or mentor",
+            "Arrange 2 mock interviews (one technical, one behavioural) with peers/coach and iterate on feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply, network and convert interviews in the Melbourne / remote Australian market",
+      "description": "Targeted application and networking sprint: update CV/LinkedIn for industry narrative, apply to curated roles, and run outreach to recruiters/hiring managers in Australia and relevant remote positions.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "CV, LinkedIn and target company list",
+          "items": [
+            "Revise CV bullets to outcomes (impact, metrics) and add one-line project link + brief hiring summary; create a role-specific CV template for health/genomics DS roles",
+            "Update LinkedIn headline/summary to an industry-facing pitch (e.g. 'Computational biologist → Data Scientist (Genomics/Health) — deployed ML + product narratives') and pin project post",
+            "Build a target list of 25 roles/companies (Melbourne health-tech and genomics startups, CSIRO/Data61 teams, clinical genomics labs and remote teams that hire in Australia); note application channels (SEEK, LinkedIn, company careers page)"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply broadly and network",
+          "items": [
+            "Submit tailored applications to ~8 roles (use role-specific keywords & one project bullet in cover letter); prioritize roles that mention production ML, clinical data or genomics",
+            "Send personalised outreach messages to 8–12 prospective contacts (hiring managers, recruiters, alumni) with 2‑line intro + one link to demo and ask for 15‑minute chat",
+            "Post your project on LinkedIn with a short, clear impact summary and tag relevant Australian communities (BioMelbourne, Australian Genomics, Data Science Melbourne)"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview follow-up, scheduling and negotiation prep",
+          "items": [
+            "Prepare role-specific interview cheat-sheets (top technical questions, 3 tailored STAR stories, product impact summary) for each active application",
+            "Run 2 more mock interviews focused on expected incoming formats and gather feedback; iterate on answers and timing",
+            "Track responses in a spreadsheet, send polite follow-ups for unacknowledged applications, and prepare a negotiation checklist for offers (market salary reference: AUD 120k–150k in Melbourne)"
+          ]
+        }
+      ]
+    }
+  ]
+}

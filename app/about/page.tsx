@@ -547,6 +547,30 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Moved here from the homepage, which now keeps to what a first visit needs. */}
+      <section id="built-by" className="scroll-mt-24 border-t border-border-soft pt-8">
+        <h2 className="text-xl font-bold text-ink">Who built this</h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+          I&rsquo;m Harsh. Most career advice sounds reasonable and could have been written for anyone,
+          so Hachi is built the other way round: it can&rsquo;t recommend anything it can&rsquo;t trace
+          back to something you actually did.
+        </p>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+          It&rsquo;s named after the idea of a companion who sits beside you rather than assesses you.
+          A side project, built in public and free to use. If it&rsquo;s wrong about you, that&rsquo;s
+          the most useful thing you could tell me.{' '}
+          <a
+            href="https://github.com/Harsh18894/ai-career-coach"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-ink underline decoration-border-control underline-offset-4 hover:decoration-hachi"
+          >
+            The source is on GitHub
+          </a>
+          .
+        </p>
+      </section>
+
       {/* Back button */}
       <div className="text-center pt-4">
         <Link

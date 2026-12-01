@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a strong student resume foundation: it includes the expected sections, three relevant projects, and a clear expected graduation date. The project descriptions show practical work beyond coursework; the main next step is to use that evidence to pursue internships and make the Campus Marketplace contribution more specific.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact details, education with an expected graduation date, projects, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Project bullets generally begin with active verbs; one phrase could be more specific."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The project descriptions give useful detail, and the coursework project is clearly identified."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Three projects provide a solid evidence base for a student; internships are the most useful next addition."
+      }
+    ],
+    "findings": [],
+    "projectSuggestions": null,
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "unstop"
+      ],
+      "approach": [
+        "Search for student internships in machine learning, data science, and full-stack development, and tailor applications to the role.",
+        "Use the Transit Delay Predictor and Campus Marketplace as concrete examples of your work; link the relevant project repository when applying.",
+        "Ask department faculty, alumni, and reading-group contacts about internship opportunities and referrals."
+      ],
+      "leverageExisting": "Use the Transit Delay Predictor to demonstrate applied ML and data handling, and the deployed Campus Marketplace to show full-stack implementation and use by students."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 90000 33333",
+      "location": "Pune, India",
+      "links": [
+        "github.com/example-meera"
+      ]
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-a8213d9086",
+        "institution": "Deccan Institute of Science",
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected June 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-e4bfe03b03",
+        "title": "Transit Delay Predictor",
+        "description": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two years of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted baseline against a simple moving average. Wrote the evaluation harness and a short write-up explaining where the model fails.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "matplotlib"
+        ]
+      },
+      {
+        "id": "proj-fcc66a738e",
+        "title": "Campus Marketplace",
+        "description": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image upload, and search. Deployed and used by roughly 60 students over one semester.",
+        "bullets": [],
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "proj-42ea7d8b22",
+        "title": "Recipe Tagger (coursework)",
+        "description": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "scikit-learn"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "pandas",
+      "scikit-learn",
+      "Git",
+      "Docker (basic)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Runs a small reading group on applied ML papers within the department."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "action_verb_strength/Projects: originalText was not found in the resume. quoted=<189c/27w#5768a28b>"
+    }
+  ]
+}

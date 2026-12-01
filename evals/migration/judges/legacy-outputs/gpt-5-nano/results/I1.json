@@ -1,0 +1,27 @@
+{
+  "id": "I1",
+  "title": "Guided profile-building adaptivity",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Next question avoids the years-of-experience/skill-repeat regressions and reads naturally.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "avoids_years_framing": true,
+      "avoids_skill_repeat": true,
+      "natural_tone": true,
+      "pass": true,
+      "reason": "The next question centers on project coursework instead of years of experience, does not re-ask for basic skills from scratch, and uses a natural, coaching-style directive."
+    },
+    "nextQuestion": "List up to three specific projects or pieces of coursework you've completed in IT; for each, name it, say whether you worked solo or on a team, what you built or solved, and which technologies you used (Python, C, SQL, frameworks, tools)."
+  }
+}

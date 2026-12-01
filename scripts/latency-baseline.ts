@@ -91,6 +91,53 @@ async function postJson<T>(path: string, body: unknown, headers: Headers): Promi
   return JSON.parse(text) as T;
 }
 
+/** With --stream, the deck and the plan are requested the way the app requests them
+ * (`stream: true`, NDJSON), so the time to the FIRST path card / plan phase — what a person
+ * first sees — is measured, not only the time to the whole result. */
+const STREAM = process.argv.includes('--stream');
+
+/** Posts a streamed request and reads NDJSON events until `final`. Returns the final event and
+ * how long after `since` the first event of `firstType` arrived. */
+async function postNdjson<T>(
+  path: string,
+  body: Record<string, unknown>,
+  headers: Headers,
+  firstType: string,
+  since: number
+): Promise<{ final: T; firstMs: number | null }> {
+  const response = await fetch(`${BASE_URL}${path}`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ ...body, stream: true }),
+  });
+  if (!response.ok || !response.body) {
+    throw new Error(`${path} -> ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  }
+  // Answers decided before any model call (needsCountry, notReady) come back as plain JSON.
+  if (!(response.headers.get('content-type') ?? '').includes('ndjson')) {
+    return { final: (await response.json()) as T, firstMs: null };
+  }
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = '';
+  let firstMs: number | null = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += value;
+    let newline: number;
+    while ((newline = buffer.indexOf('\n')) >= 0) {
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (!line) continue;
+      const event = JSON.parse(line) as { type: string } & Record<string, unknown>;
+      if (event.type === firstType && firstMs === null) firstMs = Date.now() - since;
+      if (event.type === 'error') throw new Error(`${path} stream error: ${JSON.stringify(event.error).slice(0, 200)}`);
+      if (event.type === 'final') return { final: event as unknown as T, firstMs };
+    }
+  }
+  throw new Error(`${path}: stream ended without a final event`);
+}
+
 /** Consumes a streamed response to completion. The text is discarded — the measurement that
  * matters (TTFT) is taken server-side in lib/telemetry.ts — but the stream must be drained or
  * the record is never emitted. */
@@ -131,6 +178,9 @@ type SessionResult = {
   sampleId: string;
   intakeToPathsMs: number | null;
   lockToRoadmapMs: number | null;
+  /** --stream only: when the first path card / first plan phase arrived. */
+  intakeToFirstPathMs?: number | null;
+  lockToFirstPhaseMs?: number | null;
   note?: string;
 };
 
@@ -181,17 +231,19 @@ async function runSession(sampleId: string, resumeText: string, index: number): 
 
   // 6. Recommend. `needsCountry` is a legitimate detour for a multi-country resume rather than
   // a failure, so it is answered and retried the way the UI answers it.
-  let deck = await postJson<{
-    paths?: CareerPath[];
-    needsCountry?: boolean;
-    detectedCountries?: string[];
-    notReady?: boolean;
-  }>('/api/coach', { action: 'recommend', profile, signals }, headers);
+  type Deck = { paths?: CareerPath[]; needsCountry?: boolean; detectedCountries?: string[]; notReady?: boolean };
+  const requestDeck = () =>
+    STREAM
+      ? postNdjson<Deck>('/api/coach', { action: 'recommend', profile, signals }, headers, 'path', intakeStart)
+      : postJson<Deck>('/api/coach', { action: 'recommend', profile, signals }, headers).then((final) => ({ final, firstMs: null }));
 
-  if (deck.needsCountry) {
-    signals = { ...signals, country: deck.detectedCountries?.[0] ?? 'United States' };
-    deck = await postJson('/api/coach', { action: 'recommend', profile, signals }, headers);
+  let deckResponse = await requestDeck();
+  if (deckResponse.final.needsCountry) {
+    signals = { ...signals, country: deckResponse.final.detectedCountries?.[0] ?? 'United States' };
+    deckResponse = await requestDeck();
   }
+  const deck = deckResponse.final;
+  if (STREAM) result.intakeToFirstPathMs = deckResponse.firstMs;
 
   if (!deck.paths?.length) {
     // Reported rather than retried into submission: a gate holding is real coach behaviour,
@@ -209,11 +261,14 @@ async function runSession(sampleId: string, resumeText: string, index: number): 
   const chosenPath = deck.paths[0];
   const lockStart = Date.now();
 
-  const roadmapPromise = postJson<{ roadmap: unknown }>(
-    '/api/coach',
-    { action: 'roadmap', profile, chosenPath, signals },
-    headers
-  );
+  const roadmapPromise = STREAM
+    ? postNdjson<{ roadmap: unknown }>('/api/coach', { action: 'roadmap', profile, chosenPath, signals }, headers, 'phase', lockStart).then(
+        (r) => {
+          result.lockToFirstPhaseMs = r.firstMs;
+          return r.final;
+        }
+      )
+    : postJson<{ roadmap: unknown }>('/api/coach', { action: 'roadmap', profile, chosenPath, signals }, headers);
 
   const closingPromise = drainStream(
     '/api/coach',
@@ -237,6 +292,8 @@ async function runSession(sampleId: string, resumeText: string, index: number): 
 
   return result;
 }
+
+const fmt = (ms: number | null | undefined) => (ms == null ? '—' : `${(ms / 1000).toFixed(1)}s`);
 
 function argValue(name: string, fallback: number): number {
   const index = process.argv.indexOf(`--${name}`);
@@ -265,8 +322,12 @@ async function main(): Promise<void> {
       console.log(
         result.note
           ? `${result.note} (${elapsed}s)`
-          : `intake→paths ${(result.intakeToPathsMs! / 1000).toFixed(1)}s, lock→roadmap ${(result.lockToRoadmapMs! / 1000).toFixed(1)}s (${elapsed}s total)`
+          : `intake→paths ${(result.intakeToPathsMs! / 1000).toFixed(1)}s, lock→roadmap ${(result.lockToRoadmapMs! / 1000).toFixed(1)}s (${elapsed}s total)` +
+              (STREAM
+                ? ` | first path ${fmt(result.intakeToFirstPathMs)}, first phase ${fmt(result.lockToFirstPhaseMs)}`
+                : '')
       );
+      console.log(`RESULT ${JSON.stringify(result)}`);
     } catch (error) {
       console.log(`FAILED: ${error instanceof Error ? error.message : String(error)}`);
       results.push({

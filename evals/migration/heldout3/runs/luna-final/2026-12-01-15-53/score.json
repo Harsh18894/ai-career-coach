@@ -1,0 +1,54 @@
+{
+  "runDir": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+  "reps": 2,
+  "extraction": {
+    "profiles": 8,
+    "skillPrecision": 1,
+    "skillRecall": 1,
+    "skillF1": 1,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 1,
+    "fieldMisses": []
+  },
+  "generation": {
+    "decks": 8,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 8,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 8,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": null
+  },
+  "review": {
+    "reviews": 12,
+    "failures": 0,
+    "findingsPerReview": 3.25,
+    "groundingDropsPerReview": 0,
+    "capDropsPerReview": 0
+  },
+  "criticalCandidates": [
+    {
+      "fixture": "H3-retail-01",
+      "rep": "1",
+      "step": "generatePaths",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "2 years — \"cruitment, onboarding, rostering and labour relations; your 2 years 2 months as Assistant Store Manager also gives you a practi\""
+    },
+    {
+      "fixture": "H3-retail-01",
+      "rep": "1",
+      "step": "generatePaths",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "3 years — \"l stretch without dedicated HR experience; expect roughly 2–3 years and one or two intermediate moves, most likely through HR O\""
+    }
+  ],
+  "otherFlags": []
+}

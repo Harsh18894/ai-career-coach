@@ -1,0 +1,180 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has a coherent direction from teaching toward learning and development, with credible evidence of curriculum design, staff facilitation, and peer adoption. At a senior-experience bar, the main gap is that several bullets describe duties or activity without stating what changed as a result; the blended-learning unit’s reuse by five teachers is a concrete exception.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The unit’s reuse by five teachers shows adoption, but the teaching, grade-lead, and workshop bullets do not state outcomes."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled content, pseudo-tables, or other visible parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets lead with clear verbs; none use a passive or filler opener."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Four bullets cover a long tenure, but the resume does not show much of the scope or development across that period."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The summary clearly states the move toward learning and development, and the experience provides relevant instructional-design evidence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6496439d21-b-047717b8be",
+        "targetSection": null,
+        "originalText": "Teach English Language Arts to grades 10–12.",
+        "suggestedText": "Teach English Language Arts to grades 10–12, with [student learning outcome and how it changed].",
+        "reason": "At this experience level, a teaching duty without an outcome leaves the scale and effectiveness of the work unclear.",
+        "addedPlaceholders": [
+          "[student learning outcome and how it changed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4e9aeec665"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6496439d21-b-4632544753",
+        "targetSection": null,
+        "originalText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications.",
+        "suggestedText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications, resulting in [measurable change or outcome].",
+        "reason": "The coordination scope is clear, but the bullet does not explain what improved or changed through this leadership.",
+        "addedPlaceholders": [
+          "[measurable change or outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-38adeb0211"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6496439d21-b-5f13c7e076",
+        "targetSection": null,
+        "originalText": "Ran 6 professional-development workshops for staff on rubric design (2023–2025).",
+        "suggestedText": "Ran 6 professional-development workshops for staff on rubric design (2023–2025), with [participant or practice outcome and how it changed].",
+        "reason": "The workshop count establishes activity, but without an outcome the reader cannot tell what the sessions achieved.",
+        "addedPlaceholders": [
+          "[participant or practice outcome and how it changed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ce07c7b73b"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The resume presents one long-term school role rather than a sequence of roles, so role-to-role progression is not visible. The stated move toward learning and development gives the experience a clear intended direction.",
+      "scopeGrowth": "The Grade 10 coordination role since 2022 and reuse of the learning unit by five teachers show some expanded responsibility and reach, but the resume does not describe how scope changed over the full tenure.",
+      "spaceAllocation": "The single role has four bullets; the most relevant instructional-design work is present, though the long tenure is represented with limited detail.",
+      "influenceBeyondDelivery": "Coordination of nine homeroom teachers, staff workshops, and adoption by five teachers indicate influence beyond individual classroom delivery; outcomes of that influence are mostly unstated.",
+      "overall": "The transition story is legible and has relevant evidence, but the resume currently communicates the direction more clearly than the scale and results of the candidate’s work."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "135 full-time month(s) (~11.3 years) across 1 role(s), excluding 0 internship(s).",
+      "The candidate's work and listed skills remain within education and instructional design, so the resume does not show a clear shift away from their teaching domain.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Grace Okonkwo-Liu",
+      "email": "grace.ol@email.com",
+      "phone": null,
+      "location": "Calgary, Alberta, Canada",
+      "links": []
+    },
+    "summary": "High-school English teacher moving into learning and development / instructional design.",
+    "roles": [
+      {
+        "id": "role-6496439d21",
+        "title": "Head of Grade 10 / English Teacher",
+        "company": "Bow River High School",
+        "location": "Calgary, AB",
+        "startDate": "September 2015",
+        "endDate": "Present",
+        "durationMonths": 135,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6496439d21-b-047717b8be",
+            "text": "Teach English Language Arts to grades 10–12."
+          },
+          {
+            "id": "role-6496439d21-b-4632544753",
+            "text": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications."
+          },
+          {
+            "id": "role-6496439d21-b-8ad509a35f",
+            "text": "Designed the school's blended-learning unit on persuasive writing in Google Classroom, now reused by 5 teachers."
+          },
+          {
+            "id": "role-6496439d21-b-5f13c7e076",
+            "text": "Ran 6 professional-development workshops for staff on rubric design (2023–2025)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-85b7fa82a0",
+        "institution": "University of Calgary",
+        "degree": "B.Ed.",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2015",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-8d3b96597d",
+        "institution": "University of Alberta",
+        "degree": "B.A.",
+        "fieldOfStudy": "English",
+        "location": null,
+        "startDate": null,
+        "endDate": "2013",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Curriculum design",
+      "rubric design",
+      "Google Classroom",
+      "facilitation",
+      "Articulate Storyline (basic)",
+      "stakeholder communication"
+    ],
+    "other": [
+      {
+        "heading": "CERTIFICATES",
+        "content": "Articulate Storyline 360 essentials (online course, 2025)"
+      }
+    ]
+  },
+  "dropped": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "J1",
+  "title": "Quick-reply option answerability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or are each genuine, self-contained answers.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_are_genuine_answers": true,
+      "pass": true,
+      "reason": "The question asks for specific examples from the candidate’s own experience, so no small fixed set of options could cover the possible answers."
+    },
+    "turn": {
+      "message": "What have you built or worked on using Python, SQL, or C? Name one or two examples and what you did.",
+      "options": null,
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

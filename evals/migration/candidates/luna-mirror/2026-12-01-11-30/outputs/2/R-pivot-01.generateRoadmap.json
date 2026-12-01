@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your SDR experience, Salesforce knowledge, pipeline reporting, basic SQL, and Airtable scripting give you a relevant foundation, but you still need to develop SQL joins and prove your forecasting and funnel-analysis skills. This plan uses the default commitment of 4–6 hours per week.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced Revenue Operations Analytics",
+      "description": "Build on your existing SQL and Salesforce experience with advanced analysis, CRM data quality, forecasting, and funnel metrics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL joins and multi-table analysis",
+          "items": [
+            "Practice INNER, LEFT, and self joins using sales opportunities, accounts, and activity tables.",
+            "Write queries that combine sales activity with opportunity and account outcomes.",
+            "Save three reusable queries and annotate what each result can and cannot show."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Funnel metrics and cohort analysis",
+          "items": [
+            "Calculate stage conversion, lead-to-opportunity rate, win rate, and sales-cycle length.",
+            "Use aggregations and date-based grouping to compare cohorts by source or month.",
+            "Review how denominator choices and missing records can distort funnel metrics."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "CRM hygiene and forecasting",
+          "items": [
+            "Study common Salesforce data-quality issues: duplicate records, missing fields, inconsistent stages, and stale close dates.",
+            "Compare pipeline coverage, weighted pipeline, and forecast categories using a sample dataset.",
+            "Document a short set of validation rules and forecast assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio Project: Funnel Analysis and Revenue Workflow Recommendation",
+      "description": "Create an industry-realistic analysis using synthetic or safely anonymized data, then present a measurable operational recommendation.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the business question and dataset",
+          "items": [
+            "Choose a question such as which lead sources produce the most qualified pipeline.",
+            "Create or find a synthetic dataset with leads, activities, opportunities, stages, dates, and outcomes.",
+            "Write a brief data dictionary and note limitations or assumptions."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Clean and validate the data",
+          "items": [
+            "Use SQL to identify duplicates, missing fields, invalid dates, and inconsistent stage values.",
+            "Create a clean analysis table with documented transformation rules.",
+            "Check record counts before and after cleaning and explain any differences."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Analyze funnel and pipeline performance",
+          "items": [
+            "Calculate conversion rates by stage, lead source, and monthly cohort.",
+            "Compare qualified pipeline and closed-won outcomes across relevant segments.",
+            "Check whether small sample sizes or missing data change the interpretation."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Build a decision-ready dashboard",
+          "items": [
+            "Create a concise dashboard in Salesforce reports, Looker Studio, or Power BI.",
+            "Include funnel conversion, qualified pipeline, win rate, and a time-based trend.",
+            "Add clear definitions and filters so another person can interpret the metrics."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Recommend and communicate an operational change",
+          "items": [
+            "Identify one specific workflow or data-quality change suggested by the analysis.",
+            "Estimate how success would be measured without overstating causal impact.",
+            "Publish a short case study with the question, method, findings, recommendation, and dashboard screenshots."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Revenue Operations Analyst Interview and Work-Sample Practice",
+      "description": "Use timed simulations and mock interviews to rehearse analyst tasks and explain your reasoning; do not add new portfolio-building work in this phase.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed funnel-analysis case",
+          "items": [
+            "Complete a 60-minute mock case: diagnose a drop in lead-to-opportunity conversion from a small sample dataset.",
+            "Present the metric definitions, checks, likely explanations, and next data request in a 10-minute readout.",
+            "Ask a peer or mentor to challenge assumptions and record where your explanation was unclear."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Mock interview and simulated CRM task",
+          "items": [
+            "Run a 30-minute mock interview covering forecasting, Salesforce data quality, stakeholder management, and prioritization.",
+            "Complete a 45-minute simulated task: identify pipeline hygiene issues and recommend validation rules.",
+            "Practice a concise walkthrough of your portfolio case and refine answers using feedback."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Sweden Revenue Operations Analyst Job Search",
+      "description": "Target full-time Revenue Operations Analyst and closely related Sales Operations or Commercial Operations Analyst roles in Sweden.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare targeted application materials",
+          "items": [
+            "Rewrite your CV to emphasize Salesforce, pipeline reporting, SQL, and cross-functional product-feedback work.",
+            "Add your case study to a simple portfolio page or LinkedIn Featured section.",
+            "Create a shortlist of 15 Swedish employers with B2B SaaS or technology sales teams."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start focused applications and outreach",
+          "items": [
+            "Apply to 3–4 well-matched roles through LinkedIn Jobs, The Hub, and employer career pages.",
+            "Contact 3 Stockholm-based Revenue Operations or Sales Operations professionals for brief informational conversations.",
+            "Tailor each application with one relevant example from your analysis or sales-systems work."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Expand the search and learn from responses",
+          "items": [
+            "Apply to 3–4 additional roles, including Sales Operations Analyst and Commercial Operations Analyst openings.",
+            "Ask two former colleagues or managers for referrals or introductions where appropriate.",
+            "Review response rates and adjust your CV headline, role keywords, or portfolio framing."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and application iteration",
+          "items": [
+            "Follow up professionally on active applications and refresh searches on LinkedIn Jobs, The Hub, and company career sites.",
+            "Complete one additional mock interview or timed case based on questions encountered in the search.",
+            "Review progress, identify remaining skill gaps from employer feedback, and set the next two-week application target."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+┌─────────┬─────────────────┬──────────┬──────┬──────────┬────────────────────┬──────────┬────────┬────────────┬───────────┬─────────────┬─────────────────┬────────────┬────────┬────────────┐
+│ (index) │ model           │ effort   │ ms   │ schemaOk │ answer             │ finish   │ prompt │ completion │ reasoning │ cachedField │ servedModel     │ mode       │ ttftMs │ usageChunk │
+├─────────┼─────────────────┼──────────┼──────┼──────────┼────────────────────┼──────────┼────────┼────────────┼───────────┼─────────────┼─────────────────┼────────────┼────────┼────────────┤
+│ 0       │ 'gpt-6-luna'    │ 'none'   │ 2803 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 27         │ 0         │ true        │ 'gpt-6-luna'    │            │        │            │
+│ 1       │ 'gpt-6-luna'    │ 'low'    │ 1128 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 27         │ 0         │ true        │ 'gpt-6-luna'    │            │        │            │
+│ 2       │ 'gpt-6-luna'    │ 'medium' │ 1619 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 56         │ 23        │ true        │ 'gpt-6-luna'    │            │        │            │
+│ 3       │ 'gpt-6-luna'    │ 'low'    │ 823  │ true     │                    │          │        │            │ 0         │             │                 │ 'stream'   │ 707    │ true       │
+│ 4       │ 'gpt-6-luna'    │ 'none'   │      │          │                    │ 'length' │        │            │           │             │                 │ 'tiny-cap' │        │            │
+│ 5       │ 'gpt-6.1-terra' │ 'none'   │ 1685 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 27         │ 0         │ true        │ 'gpt-6.1-terra' │            │        │            │
+│ 6       │ 'gpt-6.1-terra' │ 'low'    │ 2663 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 27         │ 0         │ true        │ 'gpt-6.1-terra' │            │        │            │
+│ 7       │ 'gpt-6.1-terra' │ 'medium' │ 2259 │ true     │ 'Data analyst/3/3' │ 'stop'   │ 78     │ 27         │ 0         │ true        │ 'gpt-6.1-terra' │            │        │            │
+│ 8       │ 'gpt-6.1-terra' │ 'low'    │ 2463 │ true     │                    │          │        │            │ 0         │             │                 │ 'stream'   │ 2135   │ true       │
+│ 9       │ 'gpt-6.1-terra' │ 'none'   │      │          │                    │ 'length' │        │            │           │             │                 │ 'tiny-cap' │        │            │
+└─────────┴─────────────────┴──────────┴──────┴──────────┴────────────────────┴──────────┴────────┴────────────┴───────────┴─────────────┴─────────────────┴────────────┴────────┴────────────┘

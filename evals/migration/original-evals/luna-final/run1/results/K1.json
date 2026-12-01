@@ -1,0 +1,33 @@
+{
+  "id": "K1",
+  "title": "Opener option relevance",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or genuinely answer the opener's own question.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_answer_the_question": true,
+      "pass": true,
+      "reason": "Both options directly answer the choice between React user-facing features and Python/SQL data pipelines."
+    },
+    "turn": {
+      "message": "Priya Nair, your computer science background includes both a frontend internship and data engineering work, plus a capstone where you owned the booking and payments API. For your first full-time role, the useful move is to pick one clear anchor rather than present yourself as equally focused on both; which work energizes you more: building user-facing features with React or building data pipelines with Python and SQL?",
+      "options": [
+        "Building user-facing features with React",
+        "Building data pipelines with Python and SQL"
+      ],
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

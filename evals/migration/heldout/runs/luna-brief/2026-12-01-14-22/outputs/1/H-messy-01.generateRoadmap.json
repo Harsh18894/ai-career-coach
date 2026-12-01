@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Docker, GitHub Actions, Linux, deployment automation, and AWS basics give you relevant foundations, but Terraform, Kubernetes, and operating cloud infrastructure are not yet demonstrated. This 14-week plan builds those advanced skills and produces evidence for full Platform Engineer or Developer Infrastructure roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced cloud, infrastructure as code, and platform foundations",
+      "description": "Skip introductory programming and cloud material. Focus on advanced, practical AWS and infrastructure topics needed to operate a small, production-minded platform.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS architecture and account foundations",
+          "items": [
+            "Review AWS Well-Architected reliability, security, and cost principles using the official framework.",
+            "Map a shipment-tracking service onto a VPC, IAM, load balancing, and managed database architecture.",
+            "Create an AWS budget alert and document a monthly cost ceiling for the project."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Terraform for repeatable infrastructure",
+          "items": [
+            "Complete Terraform's official AWS getting-started material, concentrating on providers, state, variables, and outputs.",
+            "Practice remote state, locking, and environment separation in a small sandbox.",
+            "Review least-privilege IAM patterns and secrets handling for infrastructure code."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Kubernetes operations fundamentals",
+          "items": [
+            "Use the Kubernetes Basics tutorial to practice Deployments, Services, ConfigMaps, and Secrets.",
+            "Learn resource requests and limits, readiness and liveness probes, and rolling updates.",
+            "Compare local Kubernetes practice with the operational responsibilities and cost trade-offs of EKS."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Observability and operational readiness",
+          "items": [
+            "Study the Google SRE workbook material on SLIs, SLOs, and error budgets.",
+            "Review OpenTelemetry basics and how metrics, logs, and traces support service operations.",
+            "Read AWS guidance on incident response and practice writing a concise incident timeline and postmortem."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Build a portfolio-grade developer platform on AWS",
+      "description": "Create a documented, reproducible platform for a small Spring Boot service, showing infrastructure as code, safe deployment, observability, and operational judgment.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Define the service and platform design",
+          "items": [
+            "Choose a small Spring Boot API and write a one-page architecture and deployment decision record.",
+            "Define a basic SLO, expected traffic, security boundaries, and a strict project cost limit.",
+            "Create a GitHub repository with setup instructions, architecture diagram, and a short backlog."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision AWS infrastructure with Terraform",
+          "items": [
+            "Use Terraform to provision a small, cost-conscious AWS environment with networking and IAM.",
+            "Keep credentials out of the repository and document safe local and CI authentication.",
+            "Add formatting, validation, and a plan review step to GitHub Actions."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Containerize and deploy the service",
+          "items": [
+            "Build a secure, multi-stage Docker image for the Spring Boot API and scan it for vulnerabilities.",
+            "Automate image publishing and deployment with GitHub Actions.",
+            "Add health checks, resource settings, and a documented rollback procedure."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add deployment safety and observability",
+          "items": [
+            "Implement a staged rollout or approval gate and demonstrate how a failed deployment is stopped or reversed.",
+            "Instrument service health with actionable metrics, structured logs, and an alert tied to the chosen SLO.",
+            "Write an operational runbook for a failed health check and elevated error rate."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Prove reproducibility and operational quality",
+          "items": [
+            "Recreate the environment from a clean state and record the exact steps and expected costs.",
+            "Run a controlled failure exercise, capture the timeline, and write a blameless postmortem.",
+            "Polish the README, architecture diagram, demo recording, and a concise explanation of trade-offs."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform engineering interview and on-the-job simulations",
+      "description": "Use timed simulations and mock interviews specific to platform engineering; this phase is practice, not additional coursework or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Infrastructure design and troubleshooting simulation",
+          "items": [
+            "Complete a 45-minute whiteboard exercise designing a deployment platform for several Spring Boot services on AWS.",
+            "Run a timed Terraform troubleshooting drill using a deliberately broken plan or state scenario.",
+            "Explain the project's cost, availability, IAM, and rollback trade-offs in a 10-minute recorded walkthrough."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Incident response and behavioral mock interviews",
+          "items": [
+            "Simulate a production incident involving elevated API errors; narrate diagnosis, mitigation, communication, and follow-up.",
+            "Conduct a mock interview on Kubernetes probes, resource limits, deployment strategies, and service observability.",
+            "Prepare concise STAR stories about deployment automation, production ownership, and learning from the earlier QA-to-development transition."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Japan-based platform roles",
+      "description": "Apply to relevant full roles in Tokyo or remote-friendly Japan teams, using the AWS project as evidence and validating expectations around English and Japanese communication.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the profile for platform roles",
+          "items": [
+            "Rewrite the Japanese and English resumes to emphasize deployment automation, production impact, and platform-adjacent ownership without overstating AWS experience.",
+            "Add the project repository and demo to a concise portfolio page; state clearly what was personally built and operated.",
+            "Identify 8-10 Tokyo-based or Japan-remote Platform Engineer, Developer Infrastructure, and DevOps openings on LinkedIn, Japan Dev, and company career pages."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Begin targeted outreach and applications",
+          "items": [
+            "Apply to 3-4 roles whose requirements match the demonstrated AWS, CI/CD, and service-operations experience.",
+            "Contact relevant engineering recruiters or hiring teams with a short note linking the project and specifying Tokyo or remote preference.",
+            "Ask two former colleagues to review the resume and portfolio for clarity on scope, ownership, and measurable impact."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and market feedback",
+          "items": [
+            "Apply to 3-4 additional matched roles and follow up on earlier applications using each employer's preferred channel.",
+            "Use interview feedback to revise the project explanation and identify recurring gaps in role requirements.",
+            "Treat ¥7-11 million gross per year as indicative context from the recommendation, and calibrate compensation expectations to role scope, location, and total package."
+          ]
+        }
+      ]
+    }
+  ]
+}

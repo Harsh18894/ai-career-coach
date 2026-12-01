@@ -1,0 +1,214 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has a clear fintech design focus and one strong, quantified outcome in the most recent role. At a senior-level bar, though, most bullets describe responsibilities without showing their results, and the role sequence does not yet make a convincing case for progression toward product management.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "One recent bullet quantifies an outcome; the other bullets do not show what changed as a result of the work."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally open with clear action verbs rather than passive or filler phrases."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The experience section is concise, but the older role has as much bullet space as the recent role despite offering less evidence of impact."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The roles show a consistent product-design domain, but the transition from design toward product management is not yet supported by a clear progression in scope."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bbce21d617-b-13d9bba0c1",
+        "targetSection": null,
+        "originalText": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers.",
+        "suggestedText": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers; [measurable outcome and by how much].",
+        "reason": "At this level, the scope of the work needs a result so readers can assess its impact, not only its responsibilities.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4421fc9c45"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bbce21d617-b-b4f0e34828",
+        "targetSection": null,
+        "originalText": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product.",
+        "suggestedText": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product; [what changed as a result, and by how much].",
+        "reason": "This is the clearest evidence of product-management exposure, but without an outcome its influence and effect on the roadmap are unclear.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-80adf83613"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a679da33ec-b-7eebcd4b67",
+        "targetSection": null,
+        "originalText": "Designed the loan-application flow on web and Android.",
+        "suggestedText": "Designed the loan-application flow on web and Android; [measurable outcome and by how much].",
+        "reason": "The bullet names a deliverable but gives no evidence of its effect on users or the business.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-caf476b468"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a679da33ec-b-fb251377ac",
+        "targetSection": null,
+        "originalText": "Set up the company's first design system in Figma (about 60 components).",
+        "suggestedText": "Set up the company's first design system in Figma (about 60 components); [what improved as a result, and by how much].",
+        "reason": "The component count establishes output, but not whether the system improved consistency, speed, or another outcome.",
+        "addedPlaceholders": [
+          "[what improved as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b62e5556eb"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The two roles establish a consistent design specialty, but the resume does not yet show a clear increase in scope or a sequence of decisions and influence that supports the stated move toward product management.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence moves from Product Designer to Senior Product Designer within consumer fintech, which signals a title progression but not yet a deliberate arc toward product management.",
+      "scopeGrowth": "The recent role names ownership of a squad's design and work with a six-engineer hand-off; the earlier role names a flow and a design system. The resume does not show how responsibility, ambiguity, or decision scope grew.",
+      "spaceAllocation": "The most recent role has three bullets and the earlier role has two, a reasonable distribution, though the recent role could better foreground results and decision scope.",
+      "influenceBeyondDelivery": "Co-writing a roadmap and presenting it to the head of product is relevant evidence of influence, but the resume does not describe its result or show broader leverage such as decisions adopted beyond the squad.",
+      "overall": "This reads as a coherent fintech product-design background, but not yet as a fully evidenced senior-level progression or a compelling transition toward product management."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "89 full-time month(s) (~7.4 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s work and skills remain in product design within consumer fintech, with no clear shift to a different career domain.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@email.com",
+      "phone": null,
+      "location": "Bengaluru, India",
+      "links": [
+        "portfolio: ananyaiyer.design"
+      ]
+    },
+    "summary": "Product designer with 5 years designing consumer fintech apps. I run discovery with the PM on my squad and want to move into product management.",
+    "roles": [
+      {
+        "id": "role-bbce21d617",
+        "title": "Senior Product Designer",
+        "company": "PaisaPal (consumer payments app, 20M users)",
+        "location": "Bengaluru",
+        "startDate": "July 2022",
+        "endDate": "Present",
+        "durationMonths": 53,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bbce21d617-b-13d9bba0c1",
+            "text": "Own design for the bill-payments squad: research, flows, UI and hand-off to 6 engineers."
+          },
+          {
+            "id": "role-bbce21d617-b-c37570c68d",
+            "text": "Redesigned the bill-reminder flow after 12 user interviews; on-time payments by users who set reminders rose from 61% to 74% in the following quarter."
+          },
+          {
+            "id": "role-bbce21d617-b-b4f0e34828",
+            "text": "Co-wrote the squad's quarterly roadmap with the product manager and presented it to the head of product."
+          }
+        ]
+      },
+      {
+        "id": "role-a679da33ec",
+        "title": "Product Designer",
+        "company": "Kosha Finance (personal-loans startup)",
+        "location": "Bengaluru",
+        "startDate": "June 2019",
+        "endDate": "June 2022",
+        "durationMonths": 36,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a679da33ec-b-7eebcd4b67",
+            "text": "Designed the loan-application flow on web and Android."
+          },
+          {
+            "id": "role-a679da33ec-b-fb251377ac",
+            "text": "Set up the company's first design system in Figma (about 60 components)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-d36bf31a79",
+        "institution": "National Institute of Design",
+        "degree": "B.Des.",
+        "fieldOfStudy": "Interaction Design",
+        "location": "Ahmedabad",
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "User research",
+      "interaction design",
+      "prototyping",
+      "Figma",
+      "design systems",
+      "usability testing",
+      "basic SQL (Metabase)",
+      "A/B test analysis",
+      "Hindi",
+      "Tamil",
+      "English"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

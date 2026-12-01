@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume shows a clear homegrown progression from junior to senior backend work at the same company and includes two concrete, high-value metrics (1.2M requests/day and deploy time cut). However it is very short and misses several senior-level signals: consistent outcome framing across roles, stronger action-led bullets, and basic contact completeness. With focused fixes it can read like a deliberate senior engineer narrative.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact exists but phone is explicitly absent; SUMMARY is missing though expected at this level to frame senior story."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Some bullets have strong metrics, but multiple role-level bullets (including the junior role and QA role) contain no outcomes and read as duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean; no interleaved column fragments, pseudo-tables, or unusual glyphs were observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Many bullets lead with role labels or dates rather than strong action verbs; rewrite to start with verbs for quicker skim comprehension."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent, highest-impact role is brief and bundles multiple accomplishments into one bullet — expand and separate to signal senior scope."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence implies progression (junior -> backend dev) but lacks explicit signals of increased scope, responsibility, or influence beyond delivery."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-fbc3509672-b-04fd7bc476",
+        "targetSection": "Experience",
+        "originalText": "2020-2021 junior dev @ same company, mostly bug fixes + writing tests (junit)",
+        "suggestedText": null,
+        "reason": "At senior hiring bar, role-level bullets that describe duties without outcomes are read as missing scope or unable to quantify impact; add what changed because of this work.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-b3c0f83634"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-ee81281e77-b-122e0bc3be",
+        "targetSection": "Experience",
+        "originalText": "2019-2020 contract QA tester, Pixelnori Games (remote) manual testing on mobile games, wrote test cases",
+        "suggestedText": null,
+        "reason": "This bullet lists activities without outcomes; for senior resumes every role should include at least one measurable result or business impact.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-ce859bde89"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Phone is marked '(absent)'; missing primary phone contact reduces recruiter confidence and can be interpreted as an incomplete profile.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "No SUMMARY section present; senior candidates should include a short summary (1–2 lines) that orients the reader to scope, systems and impact.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-090d56c095"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-56cbf2e77b-b-b880ecb7d3",
+        "targetSection": "Experience",
+        "originalText": "backend dev @ Hoshizora Logistics (osaka) java spring boot, postgres. built the shipment tracking api (about 1.2M requests/day). moved our deploys from manual to github actions, deploy time went from ~2h to 15 min",
+        "suggestedText": "Built the shipment-tracking API (handled about 1.2M requests/day) using Java, Spring Boot and Postgres.\nAutomated CI/CD by migrating manual deploys to GitHub Actions, reducing deploy time from ~2h to 15 min.",
+        "reason": "Leading bullets with strong verbs (Built, Automated) improves skim and clearly signals ownership; current bullet begins with a role label.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-cb808ae45f"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-fbc3509672-b-04fd7bc476",
+        "targetSection": "Experience",
+        "originalText": "2020-2021 junior dev @ same company, mostly bug fixes + writing tests (junit)",
+        "suggestedText": "Fixed production bugs and wrote JUnit tests to increase stability and reduce regressions [describe specific result, e.g., number of incidents or reduction in bug reopen rate].",
+        "reason": "Start with verbs (Fixed, Wrote) and follow with impact; current phrasing starts with a date/role and is passive.",
+        "addedPlaceholders": [
+          "[describe specific result, e.g., number of incidents or reduction in bug reopen rate]"
+        ],
+        "claimsToCheck": [
+          "production",
+          "stability",
+          "regressions"
+        ],
+        "id": "find-2335747b9a"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": "role-56cbf2e77b-b-b880ecb7d3",
+        "targetSection": "Experience",
+        "originalText": "backend dev @ Hoshizora Logistics (osaka) java spring boot, postgres. built the shipment tracking api (about 1.2M requests/day). moved our deploys from manual to github actions, deploy time went from ~2h to 15 min",
+        "suggestedText": null,
+        "reason": "The most recent, highest-responsibility role is compact and bundles accomplishments into one paragraph; split into multiple bullets and add context (team size, ownership boundaries) to signal seniority.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f238f78137"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Sequence implies upward movement but lacks explicit signals of increasing scope (no team size, ownership level, or cross-team influence). Add 1–2 bullets showing mentorship, design ownership, or cross-functional impact.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "There is a clear employer-level progression from junior dev to backend dev at the same company, which shows continuity. However the resume does not explicitly state expanded responsibilities that accompanied the promotion.",
+      "scopeGrowth": "Evidence of scope growth is minimal: you have technical accomplishments (shipment API scale, CI/CD improvement) but no statements about team size, ownership boundaries, or decision-making authority.",
+      "spaceAllocation": "Not enough space devoted to the most recent and senior role — a single compact bullet contains multiple accomplishments. Older roles are appropriately shorter but still lack outcome statements.",
+      "influenceBeyondDelivery": "No explicit evidence of mentoring, cross-team influence, design leadership, or process ownership beyond the CI/CD migration; these are expected at a senior level and should be added if present.",
+      "overall": "The resume outlines a plausible technical progression with two strong, concrete metrics. To read as a deliberate senior-engineer story, expand the current role with separate, action-led bullets, add measurable outcomes for earlier roles, and include explicit signals of scope and influence."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "95 full-time month(s) (~7.9 years) across 3 role(s), excluding 0 internship(s).",
+      "There is no clear domain shift; the roles progress within software development (QA tester -> junior dev -> backend dev) rather than switching to a markedly different field.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "kenji watanabe",
+      "email": "kenji.w@email.com",
+      "phone": null,
+      "location": "osaka japan",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-56cbf2e77b",
+        "title": "backend dev",
+        "company": "Hoshizora Logistics",
+        "location": "(osaka)",
+        "startDate": "2021",
+        "endDate": "now",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-56cbf2e77b-b-b880ecb7d3",
+            "text": "backend dev @ Hoshizora Logistics (osaka) java spring boot, postgres. built the shipment tracking api (about 1.2M requests/day). moved our deploys from manual to github actions, deploy time went from ~2h to 15 min"
+          }
+        ]
+      },
+      {
+        "id": "role-fbc3509672",
+        "title": "junior dev",
+        "company": "same company",
+        "location": "",
+        "startDate": "2020",
+        "endDate": "2021",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-fbc3509672-b-04fd7bc476",
+            "text": "2020-2021 junior dev @ same company, mostly bug fixes + writing tests (junit)"
+          }
+        ]
+      },
+      {
+        "id": "role-ee81281e77",
+        "title": "contract QA tester",
+        "company": "Pixelnori Games",
+        "location": "(remote)",
+        "startDate": "2019",
+        "endDate": "2020",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-ee81281e77-b-122e0bc3be",
+            "text": "2019-2020 contract QA tester, Pixelnori Games (remote) manual testing on mobile games, wrote test cases"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-292f307518",
+        "institution": "Osaka Prefecture University",
+        "degree": "BEng",
+        "fieldOfStudy": "Information Engineering",
+        "location": "",
+        "startDate": "2019",
+        "endDate": "",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "java",
+      "spring",
+      "postgres",
+      "docker",
+      "github actions",
+      "aws basics",
+      "junit",
+      "linux",
+      "japanese native",
+      "english business level (TOEIC 815)"
+    ],
+    "other": [
+      {
+        "heading": "certifications",
+        "content": "AWS Certified Cloud Practitioner (2022)"
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/Skills: originalText was not found in the resume. quoted=<125c/17w#99907d3a>"
+    }
+  ]
+}

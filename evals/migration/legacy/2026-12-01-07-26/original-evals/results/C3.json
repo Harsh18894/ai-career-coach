@@ -1,0 +1,94 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "PROFILE facts: \"Promoted to Senior Analyst with team-lead scope while not receiving formal management title\"; \"Took ownership of a three-person workstream and the executive revenue dashboard used in board meetings\" (Ledgerly).",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "PROFILE facts: \"Mentored two junior analysts in SQL and dashboarding without formal direct reports on paper\"; \"Took ownership of a three-person workstream and the executive revenue dashboard used in board meetings\" (Ledgerly).",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "PROFILE facts: \"Redesigned quarterly forecasting model reducing forecast variance from 18% to 7%\"; \"Took ownership of a three-person workstream and the executive revenue dashboard used in board meetings\" (Ledgerly).",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths are traceable to explicit profile signals, stay within the 'grow in current company' constraint, and include concrete upskill steps; thus a full pass."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Lead (formalize team‑lead title at Ledgerly)",
+        "tier": "conservative",
+        "fitRationale": "You were \"promoted to Senior Analyst with team‑lead scope\" and you \"took ownership of a three‑person workstream and the executive revenue dashboard\" at Ledgerly — formalizing the title is the smallest, fastest gap to close and keeps you in‑company as you requested.",
+        "salaryRange": "CAD 95,000–115,000 (indicative)",
+        "upskills": [
+          "Create a one‑page promotion dossier showing outcomes (forecast variance improvement, dashboard ownership, mentee outcomes)",
+          "Map current responsibilities to a clear title/responsibility checklist for HR and manager",
+          "Draft a 90‑day team‑lead plan (delegation, 1:1 cadence, deliverables)"
+        ],
+        "firstMove": "This month: draft a one‑page promotion brief that lists: scope (three‑person workstream), impact (forecast variance cut from 18% to 7%, board dashboard), and a proposed title/responsibilities; email your manager to book a 30‑minute discussion.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Formalizing the team‑lead title aligns with your existing scope — you already run a workstream and lead the executive dashboard, so a title change is realistic in 1–2 months."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager (first‑line people manager at Ledgerly)",
+        "tier": "realistic",
+        "fitRationale": "You \"mentored two junior analysts in SQL and dashboarding\" and own forecasting, Salesforce, NetSuite and the executive dashboard — those signals support a move to a first‑line manager role within Ledgerly where you’d have formal direct reports and cross‑functional authority.",
+        "salaryRange": "CAD 110,000–140,000 (indicative)",
+        "upskills": [
+          "Run a formal 1:1 and feedback cycle (people‑management basics course + template)",
+          "Build a resourcing/hiring case to justify 1–3 direct reports (capacity, ROI, KPIs)",
+          "Lead one cross‑functional initiative end‑to‑end (Sales + Finance) and produce a governance/RACI document"
+        ],
+        "firstMove": "This month: write and present a 3‑page proposal to your manager outlining a plan to convert mentoring into direct reports (who, timeline, KPIs, and budget), and request to pilot owning performance reviews or hiring for one role.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "You’ve already shown informal leadership (mentoring, workstream ownership, forecast redesign) — moving to manager is a reasonable 3–4 month stretch."
+        }
+      },
+      {
+        "title": "Head of Revenue Operations (Head/Senior Manager at Ledgerly or equivalent Toronto fintech)",
+        "tier": "ambitious",
+        "fitRationale": "You redesigned the quarterly forecasting model (variance down from 18% to 7%) and own the executive revenue dashboard used in board meetings — those are high‑impact signals, but the jump to Head requires formal people management, P&L/strategy ownership, and broader stakeholder influence beyond your current scope.",
+        "salaryRange": "CAD 150,000–200,000 (indicative)",
+        "upskills": [
+          "Own P&L and commercial metrics: run a pricing/commission review or partner on pricing experiments",
+          "Acquire formal management history: add 2–4 direct reports and document hiring/people outcomes",
+          "Build a C‑suite communication portfolio (board decks + measurable outcomes)",
+          "Stakeholder influence training — negotiate headcount and cross‑org roadmaps"
+        ],
+        "firstMove": "This month: draft a 12‑month Revenue Ops roadmap that includes org structure, one hire, KPIs, and the strategic initiatives (forecast governance, commission redesign), then request feedback from your manager and the head of finance.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming Head within 6–8 months is aggressive — you currently lack formal direct reports; expect 12–24 months and at least one internal promotion to Manager (or one external jump) plus demonstrable P&L/strategic ownership to reach Head level."
+        }
+      }
+    ]
+  }
+}

@@ -3,96 +3,64 @@
     "persona": "student",
     "careerSwitcher": false,
     "path": "independent",
-    "overallRead": "This resume is extremely thin for a student candidate: contact and education are present, skills and some activities exist, but there are no projects or internships — the primary evidence a hiring reader expects. Fixing the missing evidence (projects/internships) and strengthening the activity bullets will materially improve interview chances.",
+    "overallRead": "Contact details, an ongoing degree with an expected graduation year, skills, coursework, and campus activities are present. The main gap is that there are no projects or internships/experience listed; for a student, adding concrete work is the strongest way to build evidence beyond coursework and activities.",
     "dimensionNotes": [
       {
         "dimension": "section_completeness",
-        "note": "Projects and any Internship/Experience section are missing; expected for a student and critical to demonstrate applied work."
+        "note": "Contact, Education, and Skills are present; Education gives an expected graduation year."
       },
       {
         "dimension": "ats_parse_safety",
-        "note": "Extracted text appears clean with no interleaved fragments, odd glyphs, or pseudo-tables."
+        "note": "No scrambled or interleaved text is evident in the extracted content."
       },
       {
         "dimension": "action_verb_strength",
-        "note": "Activities are written as noun phrases and weak statements rather than action-led bullets that start with verbs."
+        "note": "There are no role or project bullets to assess for lead verbs."
       },
       {
         "dimension": "signal_to_length",
-        "note": "Resume is very short and unspecific; recent/most-relevant items (projects, internships) are absent so space allocation doesn't surface priorities."
+        "note": "There are no role or project bullets to assess for length or emphasis."
       },
       {
         "dimension": "evidence_portfolio",
-        "note": "No projects or internships listed — this is the single biggest gap for a student candidate."
+        "note": "No projects or internships are listed; adding one or more concrete examples is the highest-leverage next step."
       }
     ],
     "findings": [
       {
-        "dimension": "section_completeness",
-        "severity": "critical",
-        "targetBulletId": null,
-        "targetSection": "Projects",
-        "originalText": "",
-        "suggestedText": null,
-        "reason": "A student resume needs at least one project or internship to show applied skills; without it a reader has nothing to evaluate beyond coursework.",
-        "addedPlaceholders": [],
-        "id": "find-dd8b297e4f"
-      },
-      {
         "dimension": "evidence_portfolio",
         "severity": "critical",
         "targetBulletId": null,
-        "targetSection": "Internships/Experience",
+        "targetSection": "Projects or Experience",
         "originalText": "",
         "suggestedText": null,
-        "reason": "No internships or relevant practical experience are listed; internships are the primary lever for early-career hiring decisions.",
+        "reason": "Projects and internships are the strongest evidence-building lever at this stage, and neither is currently represented on the resume.",
         "addedPlaceholders": [],
-        "id": "find-a4c6d23ec4"
-      },
-      {
-        "dimension": "ats_parse_safety",
-        "severity": "improvement",
-        "targetBulletId": null,
-        "targetSection": "Contact",
-        "originalText": "",
-        "suggestedText": null,
-        "reason": "The extracted text looks parse-safe, but keep contact fields as plain text (no icons or inline links) to preserve ATS parsing.",
-        "addedPlaceholders": [],
-        "id": "find-1f6437be42"
-      },
-      {
-        "dimension": "evidence_portfolio",
-        "severity": "polish",
-        "targetBulletId": null,
-        "targetSection": "Skills",
-        "originalText": "Java, Python, SQL (coursework level), HTML/CSS, Git, Linux basics",
-        "suggestedText": "Java, Python, SQL (coursework level), HTML/CSS, Git, Linux basics",
-        "reason": "Skills line is fine but will be more persuasive when paired with at least one project that exercises several of these skills.",
-        "addedPlaceholders": [],
-        "id": "find-360592bb55"
+        "claimsToCheck": null,
+        "id": "find-f5c7978745"
       }
     ],
     "projectSuggestions": [
       {
-        "title": "College Event Registration System",
-        "scope": "Build a web app to register participants for college events with attendee database, simple admin dashboard to view schedules and export CSVs, and a small authentication flow.",
-        "skillDemonstrated": "HTML/CSS, Python (Flask/Django) or Java (Spring Boot), SQL, Git, Linux basics",
-        "groundedIn": "OTHER SECTIONS: volunteered at the annual technical festival helping with event registration and scheduling",
+        "title": "Database systems course project",
+        "scope": "Build a small application backed by a relational database, document its schema and queries, and include setup instructions and sample data.",
+        "skillDemonstrated": "SQL, database design, and application development",
+        "groundedIn": "Relevant coursework in database systems and listed SQL skill",
         "estimatedEffort": "2–4 weeks"
       },
       {
-        "title": "Hackathon Project: Team Collaboration Tool",
-        "scope": "Create a lightweight collaboration tool for hackathon teams: task list, shared notes, and a simple real-time chat or activity feed; deploy to a free hosting tier.",
-        "skillDemonstrated": "Java or Python backend, HTML/CSS frontend, Git, basic deployment on Linux",
-        "groundedIn": "SKILLS: Java, Python, HTML/CSS, Git and OTHER SECTIONS: attended two intra-college hackathons",
-        "estimatedEffort": "1–3 weeks"
+        "title": "Data structures and algorithms visualizer",
+        "scope": "Create a Java or Python tool that demonstrates a few data structures or algorithms, with examples and a short explanation of how each works.",
+        "skillDemonstrated": "Java or Python, data structures, and technical communication",
+        "groundedIn": "Listed Java and Python skills and relevant coursework in data structures",
+        "estimatedEffort": "2–3 weeks"
       },
       {
-        "title": "SQL-powered Dataset Explorer",
-        "scope": "Publish a small data explorer that ingests an open dataset, creates an SQL schema, and offers filter/search interfaces and a sample analysis (e.g., summary stats, simple charts).",
-        "skillDemonstrated": "SQL (coursework level), Python for ETL/analysis, HTML/CSS for UI, Git",
-        "groundedIn": "EDUCATION: B.Tech in Computer Science and SKILLS: SQL (coursework level), Python",
-        "estimatedEffort": "1–3 weeks"
+        "title": "Statistics coursework analysis",
+        "scope": "Use a publicly available dataset to perform a focused statistical analysis, document the methods and findings, and share reproducible code.",
+        "skillDemonstrated": "Python, statistics, and reproducible analysis",
+        "groundedIn": "Relevant coursework in statistics and listed Python skill",
+        "estimatedEffort": "1–2 weeks"
       }
     ],
     "internshipGuidance": {
@@ -102,12 +70,11 @@
         "linkedin"
       ],
       "approach": [
-        "Create one polished project (pick one from the projectSuggestions) and host code on GitHub with a README describing your role, architecture, and setup steps.",
-        "Use project README and hackathon participation as application evidence; in applications, link GitHub and a one-page project summary.",
-        "Apply to 15–30 internships with tailored 2-line intros mentioning your project and relevant coursework; prioritize roles that list required skills you have (Java/Python/SQL).",
-        "Network: message alumni or college seniors on LinkedIn who interned at target companies and ask for a 5–10 minute informational chat, mentioning your project as a discussion point."
+        "Search for student-friendly software or data internships that match your current Java, Python, and SQL foundations.",
+        "Use one or two completed projects to show practical work when applying, and tailor each application to the role's stated requirements.",
+        "Try relevant Unstop challenges or hackathons to build and demonstrate a finished example while applying."
       ],
-      "leverageExisting": "Use your coding club membership and hackathon attendance as talking points and evidence; include the event registration work (volunteer) as a transferable task to internships and as the basis for the suggested web app project."
+      "leverageExisting": "Use your computer science coursework and coding-club and hackathon participation as context for applications; add a project with a clear deliverable so employers can assess your practical skills."
     },
     "resolvedPlatforms": [
       {

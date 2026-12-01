@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume includes contact details, an expected graduation date, relevant coursework, and technical skills. Its biggest gap is the absence of projects or internships; building evidence in either area is the strongest next step.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education, and skills are present, but there is no projects or experience section."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no clear signs of scrambled content."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are few action-led statements to assess; the activities are mostly listed as participation."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The resume is brief, with more detail on activities than on technical work."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed, although coursework and hackathon participation offer starting points."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects or Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Add a projects or experience section with work you have completed; projects and internships are the strongest ways to demonstrate your skills at this stage.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f01132be03"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Activities",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "If you built anything at either hackathon, describe your individual contribution and consider including the work in a projects section.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4f2b72d094"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Database-backed course catalogue",
+        "scope": "Build a small catalogue that stores and retrieves course records using SQL, with a simple Python interface.",
+        "skillDemonstrated": "Database design and querying",
+        "groundedIn": "SQL and Python skills; database systems coursework",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Data structure comparison",
+        "scope": "Implement two data structures in Java and compare their behavior on the same set of operations.",
+        "skillDemonstrated": "Data structures and Java implementation",
+        "groundedIn": "Java skill and data structures coursework",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Search for student software or data internships, including part-time and remote roles.",
+        "Complete and document a course or hackathon project, then include it in applications.",
+        "Tailor applications to the skills requested and ask coding club contacts about opportunities."
+      ],
+      "leverageExisting": "Use your coursework, coding club membership, and hackathon participation to identify relevant opportunities and discuss your developing skills."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "data structures, database systems, operating systems, statistics, discrete mathematics"
+      },
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year.\nAttended two intra-college hackathons.\nVolunteered at the annual technical festival helping with event registration and scheduling.\nClass representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}

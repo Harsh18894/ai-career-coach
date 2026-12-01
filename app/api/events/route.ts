@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { FEEDBACK_ANSWERS, FUNNEL_EVENTS, FUNNEL_PATHS } from '@/lib/analytics-events';
+import { CTA_IDS, FAQ_IDS, FEEDBACK_ANSWERS, FUNNEL_EVENTS, FUNNEL_PATHS, REVIEW_KINDS } from '@/lib/analytics-events';
+import { countEvent } from '@/lib/event-counts';
 import { ERROR_CODES } from '@/lib/errors';
 import { enforceLimits } from '@/lib/rate-limit';
 import { readJsonBody } from '@/lib/request-guard';
@@ -20,6 +21,9 @@ export const maxDuration = 10;
 const BodySchema = z.object({
   event: z.enum(FUNNEL_EVENTS),
   path: z.enum(FUNNEL_PATHS).optional(),
+  cta: z.enum(CTA_IDS).optional(),
+  faq: z.enum(FAQ_IDS).optional(),
+  reviewKind: z.enum(REVIEW_KINDS).optional(),
   turn: z.number().int().min(0).max(500).optional(),
   // Constrained to the taxonomy, so an arbitrary upstream message can never arrive here.
   errorCode: z.enum(ERROR_CODES).optional(),
@@ -66,6 +70,9 @@ export async function POST(request: NextRequest) {
         ...props,
       })
     );
+
+    // Anonymous daily totals, so there is a baseline beyond the logs' short retention.
+    await countEvent(step, props.cta ?? props.faq ?? props.reviewKind ?? props.path);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

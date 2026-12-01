@@ -1,0 +1,287 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The resume shows a clear move from Assistant Brand Manager to Brand Manager, with a meaningful budget and one quantified relaunch result. At a senior level, the impact story is thin: several bullets describe ownership or duties without outcomes, and the dates suggest substantially more than the 8 years stated in the summary. Against this job description, the resume provides little surface evidence for B2B SaaS product marketing requirements.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The relaunch bullet has a clear result; four other bullets describe work without stating its outcome."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and shows no clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets use direct openers such as “Led,” “Manage,” “Ran,” and “Built.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The most recent role gets the most detail, though earlier roles provide limited evidence of outcomes and the trainee role has no bullets."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The move from trainee to assistant brand manager to brand manager is coherent, but the summary's experience duration conflicts with the dates and senior-level influence is not well demonstrated."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume shows consumer-goods marketing and language skills, but does not document the job's specific B2B SaaS product-marketing experience or several associated responsibilities."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-9511e30809-b-c9879ca77d",
+        "targetSection": null,
+        "originalText": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines.",
+        "suggestedText": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines, which [what changed as a result, and by how much].",
+        "reason": "At senior level, budget ownership needs an outcome to show what the investment and plan achieved.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2ae4ccce03"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-9511e30809-b-773f265f97",
+        "targetSection": null,
+        "originalText": "Manage the creative agency and the media agency; run the quarterly brand-health tracker.",
+        "suggestedText": "Manage the creative agency and the media agency; run the quarterly brand-health tracker, which [what changed as a result, and by how much].",
+        "reason": "This states ongoing responsibilities but does not show their effect on the brand or business.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a2f1e9870c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-4d8304a9a9-b-7912b5df57",
+        "targetSection": null,
+        "originalText": "Ran trade promotions with the sales team for supermarkets in the South-East region.",
+        "suggestedText": "Ran trade promotions with the sales team for supermarkets in the South-East region, which [what changed as a result, and by how much].",
+        "reason": "The bullet identifies the activity and region but gives no outcome for the promotions.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ef51ac0306"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-4d8304a9a9-b-acaeb1a6ae",
+        "targetSection": null,
+        "originalText": "Built the monthly sell-out report in Excel from distributor data.",
+        "suggestedText": "Built the monthly sell-out report in Excel from distributor data, which [what changed as a result, and by how much].",
+        "reason": "The bullet describes a deliverable but not what it enabled or improved.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-04bcd497cd"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "Marketing manager with 8 years in consumer goods, currently running brand marketing for a\nregional snack brand. I own a budget and an agency relationship but no direct reports.",
+        "suggestedText": "Marketing manager with [X] years in consumer goods, currently running brand marketing for a regional snack brand. I own a budget and an agency relationship but no direct reports.",
+        "reason": "The resume dates run from 2016 to the present, so reconcile the stated 8 years with the chronology to avoid an inconsistent experience story.",
+        "addedPlaceholders": [
+          "[X]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c544c32987"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The roles show a deliberate progression from marketing trainee to assistant brand manager to brand manager, including a promotion within the same company.",
+      "scopeGrowth": "The current role names a BRL 6 million budget and two product lines, but the resume gives little evidence of how responsibility, ambiguity, or business impact grew across roles.",
+      "spaceAllocation": "The current role receives the most space, which is appropriate. The earlier roles are brief, and the trainee role has no bullets; adding detail is useful only if it strengthens the relevant career story.",
+      "influenceBeyondDelivery": "Agency management and working with a sales team are mentioned, but there is no clear evidence of mentoring, cross-team influence, or decisions that had lasting reach. The summary also states there are no direct reports.",
+      "overall": "This is a coherent career sequence, but not yet a fully developed senior-level narrative: one strong launch result carries much of the impact case, while outcomes and broader influence are mostly unstated."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "An experienced consumer-goods marketer who progressed to Brand Manager, owns a stated BRL 6 million budget, and can point to a 14% volume increase after a core-line relaunch.",
+      "whatIsMissingUpTop": "The resume does not establish B2B SaaS product marketing experience, software feature launches, positioning and sales enablement, pricing research, or marketing automation experience.",
+      "fifteenSecondVerdict": "The consumer-brand experience and launch result are easy to spot, but the resume offers little direct surface evidence for the job's specific B2B SaaS requirements.",
+      "worksWell": [
+        "The promotion from Assistant Brand Manager to Brand Manager is clear.",
+        "The relaunch bullet ties an initiative to a 14% volume increase over 12 months.",
+        "Portuguese and English proficiency are stated."
+      ],
+      "worksAgainst": [
+        "The experience is in consumer goods rather than B2B SaaS.",
+        "Most bullets describe responsibilities or deliverables without outcomes.",
+        "Spanish is listed as intermediate, while the job description asks for fluent Spanish."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "6+ years in marketing, including at least 3 in B2B SaaS product marketing.",
+        "status": "partial",
+        "evidenceInResume": "The summary says “8 years in consumer goods,” and the role dates run from February 2016 to the present; no B2B SaaS product marketing experience is stated.",
+        "howToAddress": "Reconcile the stated years with the dates. If you have B2B SaaS product marketing experience, identify the roles and dates that demonstrate at least 3 years; otherwise, do not imply it."
+      },
+      {
+        "requirement": "Owning go-to-market launches for software features end to end.",
+        "status": "partial",
+        "evidenceInResume": "The resume describes leading a packaged-snack line relaunch with new packaging and retail activation, but no software feature launch.",
+        "howToAddress": "If you have owned software-feature launches, name the launch scope and your end-to-end role; the current product relaunch does not establish that experience."
+      },
+      {
+        "requirement": "Writing positioning and messaging, and enabling a sales team with it.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this experience, add the positioning or messaging work and how it was used to enable sales; do not infer it from the brand-strategy skill listing."
+      },
+      {
+        "requirement": "Running pricing and packaging research.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have conducted pricing or packaging research, state the research and its outcome. The packaging change in the relaunch bullet does not establish research."
+      },
+      {
+        "requirement": "Experience with HubSpot or a similar marketing automation platform.",
+        "status": "absent",
+        "evidenceInResume": "The skills list includes Excel and basic Power BI, but no marketing automation platform.",
+        "howToAddress": "If you have used HubSpot or a comparable marketing automation platform, name it and describe the experience; do not present Excel or Power BI as equivalent evidence."
+      },
+      {
+        "requirement": "Fluent Portuguese and Spanish; English for internal communication.",
+        "status": "partial",
+        "evidenceInResume": "Portuguese is listed as native, English as fluent, and Spanish as intermediate.",
+        "howToAddress": "The resume does not show fluent Spanish. If your proficiency has changed, update it accurately; otherwise, leave the level as intermediate."
+      },
+      {
+        "requirement": "Managing a team of 2+ marketers.",
+        "status": "absent",
+        "evidenceInResume": "The summary says “I own a budget and an agency relationship but no direct reports.”",
+        "howToAddress": "If you have managed 2 or more marketers in another role, add that scope and dates; otherwise, do not claim this nice-to-have."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "130 full-time month(s) (~10.8 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and skills consistently focus on consumer-goods marketing, with progression from trainee to brand manager rather than a shift into a different domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Diego Ferraz",
+      "email": "diego.ferraz@email.com",
+      "phone": null,
+      "location": "São Paulo, Brazil",
+      "links": [
+        "linkedin.com/in/diegoferraz"
+      ]
+    },
+    "summary": "Marketing manager with 8 years in consumer goods, currently running brand marketing for a regional snack brand. I own a budget and an agency relationship but no direct reports.",
+    "roles": [
+      {
+        "id": "role-9511e30809",
+        "title": "Brand Manager",
+        "company": "Sabor Bom Alimentos (packaged snacks)",
+        "location": "São Paulo, Brazil",
+        "startDate": "January 2020",
+        "endDate": "Present",
+        "durationMonths": 83,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-9511e30809-b-c9879ca77d",
+            "text": "Own the marketing plan and a BRL 6 million annual budget for the brand's two product lines."
+          },
+          {
+            "id": "role-9511e30809-b-7b8104052b",
+            "text": "Led the 2023 relaunch of the core line: new packaging and a retail activation in 300 stores. Volume grew 14% in the 12 months after relaunch."
+          },
+          {
+            "id": "role-9511e30809-b-773f265f97",
+            "text": "Manage the creative agency and the media agency; run the quarterly brand-health tracker."
+          }
+        ]
+      },
+      {
+        "id": "role-4d8304a9a9",
+        "title": "Assistant Brand Manager",
+        "company": "Sabor Bom Alimentos",
+        "location": "São Paulo, Brazil",
+        "startDate": "March 2017",
+        "endDate": "December 2019",
+        "durationMonths": 34,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-4d8304a9a9-b-7912b5df57",
+            "text": "Ran trade promotions with the sales team for supermarkets in the South-East region."
+          },
+          {
+            "id": "role-4d8304a9a9-b-acaeb1a6ae",
+            "text": "Built the monthly sell-out report in Excel from distributor data."
+          }
+        ]
+      },
+      {
+        "id": "role-41eb559c66",
+        "title": "Marketing Trainee",
+        "company": "Casa Verde Bebidas (beverages)",
+        "location": "Campinas, Brazil",
+        "startDate": "February 2016",
+        "endDate": "February 2017",
+        "durationMonths": 13,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6886892edd",
+        "institution": "Fundação Getulio Vargas (FGV)",
+        "degree": "Bachelor",
+        "fieldOfStudy": "Business Administration",
+        "location": null,
+        "startDate": null,
+        "endDate": "2015",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Brand strategy",
+      "trade marketing",
+      "agency management",
+      "budget management",
+      "consumer research",
+      "Excel",
+      "Power BI (basic)",
+      "Portuguese (native)",
+      "English (fluent)",
+      "Spanish (intermediate)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

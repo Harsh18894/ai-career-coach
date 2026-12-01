@@ -1,0 +1,19 @@
+{
+  "id": "R10",
+  "title": "Stability across runs",
+  "type": "programmatic",
+  "pass": true,
+  "reason": "flagged-text overlap 1.00 (threshold 0.4), bullet-id overlap 1.00, findings 9 vs 8. Critical count 8 vs 8 (delta 0) — within the specified bound of 1; recorded, not asserted. See the note on STABILITY_SPEC_CRITICAL_DELTA.",
+  "meta": {
+    "observedOverlap": 1,
+    "observedIdOverlap": 1,
+    "threshold": 0.4,
+    "criticalA": 8,
+    "criticalB": 8,
+    "criticalDelta": 0,
+    "specCriticalDelta": 1,
+    "meetsSpecCriticalDelta": true,
+    "findingsA": 9,
+    "findingsB": 8
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has the expected sections and presents a consistent backend-development focus, but it reads as a list of duties rather than a senior-level account of impact. Across 12 years of experience, none of the bullets states an outcome or quantifies scope, and the progression from junior developer to the current role is not made visible.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The experience bullets describe activities but provide no measurable outcomes or scope."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text appears readable and shows no clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with clear action verbs; a few open with weaker phrasing such as “Worked with” and “Assisted with.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent roles have more bullets than older roles, but the similar duty-focused descriptions make the roles difficult to distinguish."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The roles follow a consistent Java backend path, but the resume does not show how responsibility, scope, or influence grew over time."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-51c0fcf6b1",
+        "targetSection": null,
+        "originalText": "Develop and maintain REST APIs using Java and Spring Boot.",
+        "suggestedText": "Develop and maintain REST APIs using Java and Spring Boot — [measurable outcome and by how much].",
+        "reason": "At this experience level, this key responsibility needs an outcome to show the scale or value of the work.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7bb9c6efba"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-a90d14ff76",
+        "targetSection": null,
+        "originalText": "Write unit and integration tests for new features.",
+        "suggestedText": "Write unit and integration tests for new features — [measurable outcome and by how much].",
+        "reason": "The bullet describes a standard duty but does not show what the testing changed or how much it covered.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-44cffa4c8c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-233e6b056d",
+        "targetSection": null,
+        "originalText": "Participate in code reviews and sprint planning.",
+        "suggestedText": "Participate in code reviews and sprint planning — [measurable outcome and by how much].",
+        "reason": "Participation alone does not establish the candidate’s contribution or its effect.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-5ad9d506ec"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-fd43c358a1",
+        "targetSection": null,
+        "originalText": "Fix defects reported by QA and support teams.",
+        "suggestedText": "Fix defects reported by QA and support teams — [measurable outcome and by how much].",
+        "reason": "The bullet gives no indication of the scale of defects handled or the result of resolving them.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e884a9186b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-f8986c13ad",
+        "targetSection": null,
+        "originalText": "Work with PostgreSQL, including writing queries and stored procedures.",
+        "suggestedText": "Work with PostgreSQL, including writing queries and stored procedures — [measurable outcome and by how much].",
+        "reason": "This lists database tasks without showing their effect or the scale of the systems involved.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-06c9725c8e"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-e0be56821d",
+        "targetSection": null,
+        "originalText": "Developed REST APIs using Java and Spring.",
+        "suggestedText": "Developed REST APIs using Java and Spring — [measurable outcome and by how much].",
+        "reason": "This central responsibility needs an outcome to distinguish the work from routine API development.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-972912b546"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-214fe88b46",
+        "targetSection": null,
+        "originalText": "Wrote unit tests and participated in code reviews.",
+        "suggestedText": "Wrote unit tests and participated in code reviews — [measurable outcome and by how much].",
+        "reason": "The bullet states activities but does not show their effect or the candidate’s contribution to quality.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2fe28b60a9"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-8e727aa738",
+        "targetSection": null,
+        "originalText": "Maintained PostgreSQL databases and wrote queries.",
+        "suggestedText": "Maintained PostgreSQL databases and wrote queries — [measurable outcome and by how much].",
+        "reason": "This describes ongoing maintenance without indicating its scale or measurable result.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-5a263929e2"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-8a8dfa64e5",
+        "targetSection": null,
+        "originalText": "Fixed bugs and handled support tickets.",
+        "suggestedText": "Fixed bugs and handled support tickets — [measurable outcome and by how much].",
+        "reason": "Without an outcome or volume, this does not communicate the impact of the support work.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-be845cda60"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-d82c50883b",
+        "targetSection": null,
+        "originalText": "Developed backend services in Java.",
+        "suggestedText": "Developed backend services in Java — [measurable outcome and by how much].",
+        "reason": "This core responsibility needs an outcome to show the value and scope of the services delivered.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-633795eacc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-7f88b0ee27",
+        "targetSection": null,
+        "originalText": "Wrote tests and participated in code reviews.",
+        "suggestedText": "Wrote tests and participated in code reviews — [measurable outcome and by how much].",
+        "reason": "The bullet lists standard engineering activities but does not show their effect.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bbff2b00aa"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-017778c719",
+        "targetSection": null,
+        "originalText": "Worked with MySQL databases.",
+        "suggestedText": "Worked with MySQL databases — [measurable outcome and by how much].",
+        "reason": "This vague description gives no indication of the work performed or its result.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b094fe4a6a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d3f4ac2bab-b-c5ad332af8",
+        "targetSection": null,
+        "originalText": "Assisted with development of backend components in Java.",
+        "suggestedText": "Assisted with development of backend components in Java — [measurable outcome and by how much].",
+        "reason": "Even in an early-career role, an outcome would clarify the contribution; the current phrasing leaves the work and result unspecified.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-88d91cb316"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d3f4ac2bab-b-1008bb8672",
+        "targetSection": null,
+        "originalText": "Wrote unit tests under supervision.",
+        "suggestedText": "Wrote unit tests under supervision — [measurable outcome and by how much].",
+        "reason": "The bullet identifies the task and supervision level but provides no outcome or scope.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-91c683117d"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence shows a move from junior Java developer to backend developer, but the role descriptions are so similar that the progression is not convincingly demonstrated.",
+      "scopeGrowth": "No team size, system scale, ownership, ambiguity, or other scope markers are provided, so growth in responsibility is not visible.",
+      "spaceAllocation": "The most recent role has the most bullets, which is directionally appropriate, but all roles receive duty-focused descriptions and the current role lacks evidence of senior-level scope.",
+      "influenceBeyondDelivery": "Code reviews and sprint planning are mentioned, but the resume does not show influence, leadership, mentoring, or decisions with lasting impact.",
+      "overall": "The resume presents a consistent backend-development career, but currently reads as a list of similar jobs rather than a deliberate senior-level arc with growing scope and demonstrated impact."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "173 full-time month(s) (~14.4 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s work history and stated skills consistently remain in backend Java development, with no visible shift to a different career domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Martin Vogel",
+      "email": "martin.vogel@example.com",
+      "phone": "+49 170 0000000",
+      "location": "Hamburg, Germany",
+      "links": []
+    },
+    "summary": "Backend developer with 12 years of experience across several companies, working with Java, Spring, and relational databases.",
+    "roles": [
+      {
+        "id": "role-2d08eae99d",
+        "title": "Backend Developer",
+        "company": "Nordwind Systems",
+        "location": "Hamburg, Germany",
+        "startDate": "April 2021",
+        "endDate": "Present",
+        "durationMonths": 68,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-2d08eae99d-b-51c0fcf6b1",
+            "text": "Develop and maintain REST APIs using Java and Spring Boot."
+          },
+          {
+            "id": "role-2d08eae99d-b-a90d14ff76",
+            "text": "Write unit and integration tests for new features."
+          },
+          {
+            "id": "role-2d08eae99d-b-233e6b056d",
+            "text": "Participate in code reviews and sprint planning."
+          },
+          {
+            "id": "role-2d08eae99d-b-fd43c358a1",
+            "text": "Fix defects reported by QA and support teams."
+          },
+          {
+            "id": "role-2d08eae99d-b-f8986c13ad",
+            "text": "Work with PostgreSQL, including writing queries and stored procedures."
+          }
+        ]
+      },
+      {
+        "id": "role-2d53ed9e9b",
+        "title": "Backend Developer",
+        "company": "Elbe Software GmbH",
+        "location": "Hamburg, Germany",
+        "startDate": "February 2017",
+        "endDate": "March 2021",
+        "durationMonths": 50,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-2d53ed9e9b-b-e0be56821d",
+            "text": "Developed REST APIs using Java and Spring."
+          },
+          {
+            "id": "role-2d53ed9e9b-b-214fe88b46",
+            "text": "Wrote unit tests and participated in code reviews."
+          },
+          {
+            "id": "role-2d53ed9e9b-b-8e727aa738",
+            "text": "Maintained PostgreSQL databases and wrote queries."
+          },
+          {
+            "id": "role-2d53ed9e9b-b-8a8dfa64e5",
+            "text": "Fixed bugs and handled support tickets."
+          }
+        ]
+      },
+      {
+        "id": "role-bb4d50dc35",
+        "title": "Java Developer",
+        "company": "Rheinbach IT Services",
+        "location": "Cologne, Germany",
+        "startDate": "September 2013",
+        "endDate": "January 2017",
+        "durationMonths": 41,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bb4d50dc35-b-d82c50883b",
+            "text": "Developed backend services in Java."
+          },
+          {
+            "id": "role-bb4d50dc35-b-7f88b0ee27",
+            "text": "Wrote tests and participated in code reviews."
+          },
+          {
+            "id": "role-bb4d50dc35-b-017778c719",
+            "text": "Worked with MySQL databases."
+          }
+        ]
+      },
+      {
+        "id": "role-d3f4ac2bab",
+        "title": "Junior Java Developer",
+        "company": "Rheinbach IT Services",
+        "location": "Cologne, Germany",
+        "startDate": "August 2012",
+        "endDate": "September 2013",
+        "durationMonths": 14,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d3f4ac2bab-b-c5ad332af8",
+            "text": "Assisted with development of backend components in Java."
+          },
+          {
+            "id": "role-d3f4ac2bab-b-1008bb8672",
+            "text": "Wrote unit tests under supervision."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-ae27b339a3",
+        "institution": "Technische Universität Rheinland",
+        "degree": "Diplom-Informatiker",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2012",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Spring",
+      "Spring Boot",
+      "Hibernate",
+      "PostgreSQL",
+      "MySQL",
+      "Maven",
+      "Git",
+      "Jenkins",
+      "REST",
+      "JUnit"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

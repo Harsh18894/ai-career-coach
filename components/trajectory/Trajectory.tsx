@@ -25,10 +25,10 @@ export type Destination = {
   id: string;
   label: string;
   tier: TrajectoryTier;
-  /** The ambition check's own words, shortened. Real copy, not a rating. */
+  /** What this kind of move is, in a sentence. */
   calibration: string;
-  /** One concrete thing from the background this points at. */
-  evidence: string;
+  /** One concrete line under it (on the homepage: the usual timeline). */
+  detail: string;
 };
 
 /* -------------------------------------------------------------------------------------
@@ -108,7 +108,7 @@ export function TrajectoryHero({ destinations }: { destinations: Destination[] }
     <div
       className="relative w-full"
       role="group"
-      aria-label={`A career branching from where you are into ${items.length} directions: ${items.map((d) => d.label).join(', ')}.`}
+      aria-label={`A career branching from where you are into ${items.length} kinds of move: ${items.map((d) => d.label).join(', ')}.`}
     >
       <div className="relative w-full" style={{ aspectRatio: `${VIEW.width} / ${VIEW.height}` }}>
         <svg
@@ -256,13 +256,13 @@ export function TrajectoryHero({ destinations }: { destinations: Destination[] }
               <p className="mt-1.5 text-small leading-relaxed text-ink-muted">{dest.calibration}</p>
               <p className="mt-2 flex gap-2 text-small leading-relaxed text-ink">
                 <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-signal" />
-                <span>{dest.evidence}</span>
+                <span>{dest.detail}</span>
               </p>
             </div>
           );
         })}
       </div>
-      <p className="mt-2 px-1 text-caption text-ink-muted">Hover or tap a direction to see why it is there.</p>
+      <p className="mt-2 px-1 text-caption text-ink-muted">Hover or tap a direction to see what it means.</p>
     </div>
   );
 }

@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have relevant foundations for Revenue Operations, including two years as an SDR, Salesforce, pipeline reporting, and basic SQL. Your 600+ template downloads show initiative, but stronger analytics and formal RevOps experience are still gaps, so this plan builds advanced skills and evidence before targeting full roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced RevOps analytics and CRM operations",
+      "description": "Focus only on skills beyond your current foundations: SQL joins and aggregation, funnel analysis, CRM data quality, and forecasting.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL joins for sales data",
+          "items": [
+            "Practice INNER and LEFT JOINs using sample accounts, contacts, and opportunities tables.",
+            "Write queries that combine opportunity records with account segments and owner data.",
+            "Use SQLBolt or Mode SQL Tutorial lessons on joins, then save three queries with plain-language explanations."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Aggregation and funnel conversion",
+          "items": [
+            "Practice GROUP BY, COUNT, SUM, CASE, and date-based aggregation on sample CRM data.",
+            "Calculate stage-to-stage conversion rates, win rate, and average deal size by segment.",
+            "Check your results against a small hand-calculated sample to catch denominator and stage-definition errors."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "CRM data hygiene and forecasting",
+          "items": [
+            "Review Salesforce Trailhead material on data quality, reports, and opportunity management.",
+            "Document rules for required fields, duplicate handling, stage definitions, and close-date updates.",
+            "Compare a simple pipeline forecast using weighted opportunity value with a stage-based forecast; note assumptions and limitations."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio case study: pipeline visibility and funnel dashboard",
+      "description": "Turn your pipeline-tracking template into an industry-realistic case study that demonstrates how a RevOps associate can improve reporting and team decisions.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the business problem and data model",
+          "items": [
+            "Choose a clear use case, such as inconsistent pipeline reviews or limited visibility into stage conversion.",
+            "Write a one-page brief with the intended users, decisions supported, metric definitions, and assumptions.",
+            "Create a small, clearly labeled synthetic dataset with accounts, opportunities, stages, dates, owners, and amounts."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Prepare and validate the data",
+          "items": [
+            "Define a data dictionary and rules for stage, source, owner, and close-date fields.",
+            "Use SQL joins and aggregation to produce a clean funnel dataset by month and segment.",
+            "Document at least three data-quality checks and show how each could affect reported conversion."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Build the dashboard",
+          "items": [
+            "Create a dashboard in Salesforce, Google Sheets, or Looker Studio showing pipeline by stage, conversion, and deal value.",
+            "Add filters for month, segment, and owner, with metric definitions visible beside the charts.",
+            "Test the dashboard against your SQL results and correct any mismatches."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Show the operational workflow and impact",
+          "items": [
+            "Write a concise weekly pipeline-review workflow with owners, timing, and follow-up actions.",
+            "Create a case study covering the problem, data assumptions, solution, and the decisions the dashboard enables.",
+            "Ask one sales or operations peer to review clarity and revise the case study based on their feedback."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "RevOps interview and on-the-job simulations",
+      "description": "Practice realistic Revenue Operations Associate scenarios under time limits; this phase is simulation only, not additional learning or building.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed funnel-analysis case",
+          "items": [
+            "Complete a 45-minute mock case: diagnose a drop in lead-to-opportunity conversion using a provided funnel table.",
+            "Present likely causes, checks to validate them, and two recommended actions in a 10-minute verbal readout.",
+            "Record yourself and assess whether you clearly state assumptions, calculations, and limitations."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "CRM hygiene and stakeholder scenario",
+          "items": [
+            "Role-play a 30-minute scenario in which sales managers disagree about stage definitions and forecast accuracy.",
+            "Explain a practical approach to identifying inconsistent records and agreeing on shared definitions.",
+            "Practice a concise response to a hiring-manager question about influencing sales teams without formal authority."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted search for Revenue Operations Associate roles",
+      "description": "Apply to relevant full roles in Sweden, emphasizing transferable SDR experience, the portfolio case study, and measurable process improvements.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Position your experience for RevOps",
+          "items": [
+            "Rewrite your CV headline and profile for Revenue Operations Associate roles, keeping SDR results quantified and accurate.",
+            "Add the pipeline dashboard case study as a portfolio link with a short description of the problem, workflow, and metrics.",
+            "Update your LinkedIn profile to highlight Salesforce reporting, SQL, process documentation, and the 600+ template downloads."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Build a focused Sweden-based target list",
+          "items": [
+            "Identify 12-15 Stockholm or Sweden-based B2B SaaS companies with RevOps, Sales Ops, or GTM Operations teams.",
+            "Set alerts on LinkedIn Jobs, The Hub, and company career pages for Revenue Operations Associate, Sales Operations, and GTM Operations roles.",
+            "For each role, map its requirements to one specific CV example or portfolio artifact."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Submit tailored applications and start conversations",
+          "items": [
+            "Submit three tailored applications to relevant full roles through company career pages or the original listing.",
+            "Message three Stockholm-based RevOps professionals or hiring-team members on LinkedIn with a concise, specific question.",
+            "Track role, contact, application date, follow-up date, and response in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Expand the search and follow up",
+          "items": [
+            "Apply to three additional suitable roles found through LinkedIn Jobs, The Hub, or Swedish company career pages.",
+            "Follow up on earlier applications where appropriate and record any recruiter feedback.",
+            "Ask one former colleague or manager for a referral or a short recommendation tied to reporting or process work."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review results and maintain a consistent pipeline",
+          "items": [
+            "Review application and outreach responses; adjust your CV or case-study framing based on recurring feedback.",
+            "Submit three more tailored applications to suitable Revenue Operations Associate or adjacent Sales Operations roles in Sweden.",
+            "Schedule two informational conversations or recruiter follow-ups and set a weekly cadence for continuing the search."
+          ]
+        }
+      ]
+    }
+  ]
+}

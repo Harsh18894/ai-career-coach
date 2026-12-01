@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with entry-level data engineering: your 4-month Data Engineering internship at Quill Analytics and experience with Python, SQL, Airflow, dbt, and Snowflake cover most core skills. The main gap is demonstrating production-style reliability, warehouse optimization, and cloud experience through focused work.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a production-minded data pipeline portfolio project",
+      "description": "Create and document an end-to-end pipeline using Python, dbt, and a cloud warehouse, emphasizing reliability, data quality, and clear operational documentation.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope the pipeline and choose a cloud warehouse",
+          "items": [
+            "Select a public dataset with recurring updates, such as NYC taxi trips or US government data, and define three concrete analytical questions.",
+            "Choose Snowflake or a free-tier AWS/Azure/GCP warehouse; document setup, expected costs, and access controls.",
+            "Create a GitHub repository with a README, architecture sketch, and a small, testable project backlog."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Ingest and stage source data",
+          "items": [
+            "Write a Python ingestion job that retrieves data, validates file structure, and stores raw data without overwriting prior loads.",
+            "Add configuration through environment variables and keep credentials out of source control.",
+            "Create staging tables and record ingestion timestamps and source metadata."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build transformations and analytical models",
+          "items": [
+            "Create dbt staging and intermediate models with consistent naming and documented assumptions.",
+            "Build a dimensional model suited to the project questions and explain key grain and relationship choices.",
+            "Add dbt schema tests for uniqueness, not-null fields, accepted values, and relationships."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Make the pipeline resilient to failures",
+          "items": [
+            "Add retries, useful error messages, and structured logging to the Python ingestion job.",
+            "Make ingestion idempotent and test how the pipeline handles duplicate records and partial input.",
+            "Write a recovery runbook covering common failures, reruns, and data backfills."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Orchestrate, schedule, and observe the workflow",
+          "items": [
+            "Orchestrate ingestion and dbt execution with Airflow, including task dependencies and failure notifications.",
+            "Add freshness checks and a clear success/failure signal for each pipeline run.",
+            "Capture a successful run and a deliberately induced failure to demonstrate monitoring and recovery."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Improve warehouse efficiency and validate results",
+          "items": [
+            "Inspect query plans and identify one measurable Snowflake or PostgreSQL performance improvement.",
+            "Compare query cost or runtime before and after the change, documenting the test conditions.",
+            "Reconcile a sample of transformed records against source data and publish the validation results."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Polish the portfolio and present the project",
+          "items": [
+            "Add a concise architecture diagram, setup instructions, sample outputs, and a limitations section to the README.",
+            "Run the project from a clean environment and fix setup or reproducibility issues.",
+            "Write a two-minute project walkthrough focused on a reliability challenge, your solution, and its impact."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate entry-level data engineering work and interviews",
+      "description": "Practice realistic pipeline debugging, SQL and Python problem solving, and concise explanations of engineering tradeoffs.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL and data modeling practice",
+          "items": [
+            "Complete two timed SQL exercises involving joins, window functions, aggregation, and null handling.",
+            "Model a small business dataset under a 45-minute limit; explain table grain and key tradeoffs aloud.",
+            "Review errors and write down a repeatable approach to clarifying requirements before querying."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Python pipeline debugging simulation",
+          "items": [
+            "Under a 60-minute timer, debug a small ingestion script with malformed inputs, duplicates, and intermittent failures.",
+            "Add focused tests for parsing, validation, and idempotent behavior.",
+            "Explain your debugging sequence and how you would safely recover a failed production run."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Data pipeline design and behavioral mock interviews",
+          "items": [
+            "Complete a 45-minute mock design interview for a batch pipeline, covering ingestion, storage, transformation, orchestration, and monitoring.",
+            "Practice answering questions about data quality, late-arriving records, retries, and backfills.",
+            "Prepare concise STAR examples from the Quill Analytics internship and portfolio project without combining role tenures."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to entry-level data engineering roles in the United States",
+      "description": "Run a focused search for entry-level and new-grad data engineering roles, prioritizing relevant teams and tailoring evidence to each application.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare application materials and target list",
+          "items": [
+            "Update the resume for entry-level data engineer and new-grad postings, with separate bullets for each internship and its exact tenure.",
+            "Feature the portfolio project's architecture, reliability work, and measurable performance result on the resume and GitHub.",
+            "Build a 30-employer target list using LinkedIn Jobs, Indeed, company career pages, and Austin-area technology employers."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Submit tailored applications and seek referrals",
+          "items": [
+            "Submit 6-8 tailored applications to entry-level, associate, or new-grad data engineering roles.",
+            "Contact 4-5 alumni, former colleagues, or local data professionals with concise, specific referral or advice requests.",
+            "Join a relevant US community such as DataTalks.Club or an Austin data engineering meetup and share a short project introduction."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Continue applications and prepare for screens",
+          "items": [
+            "Submit another 6-8 applications, prioritizing roles that mention Python, SQL, dbt, Airflow, or Snowflake.",
+            "Practice a 30-minute recruiter screen and a 45-minute SQL screen using the target roles' job descriptions.",
+            "Track applications, contacts, interview stages, and follow-up dates in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and improve based on market feedback",
+          "items": [
+            "Follow up professionally on outstanding applications and thank any contacts who offered guidance.",
+            "Review response and interview rates; revise the resume headline, project evidence, or role filters based on patterns.",
+            "Submit 6-8 additional targeted applications and schedule another mock interview for the weakest observed interview area."
+          ]
+        }
+      ]
+    }
+  ]
+}

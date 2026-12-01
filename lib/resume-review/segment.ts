@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { getOpenAIClient } from '../ai/client';
+import { modelFor } from '../ai/models';
 import { structuredCompletion, TIMEOUTS } from '../ai/resilience';
 import { ResumeSegmentSchema, type ResumeSegment } from './schemas';
 
@@ -170,13 +171,13 @@ export async function segmentResume(resumeText: string): Promise<ResumeSegment |
   const raw = await structuredCompletion(
     openai,
     {
-      model: 'gpt-5-nano',
+      ...modelFor('segmentResume'),
       // Segmentation is transcription with a handful of small judgement calls, not a task that
       // benefits from extended deliberation. Measured at default effort it spent 7,040
       // reasoning tokens and 55.7s on one resume — nearly its own 60s ceiling, and most of the
       // bill. 'low' keeps the judgement calls (isInternship, isOngoing) without paying for
       // deliberation the task does not need.
-      reasoning_effort: 'low',
+      // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.segmentResume).
       // Same argument as the review call's seed: a resume should parse the same way twice.
       // Segmentation variance is not cosmetic — bullet ids are derived from bullet text, so a
       // different split re-keys every finding and makes two reviews of one resume look

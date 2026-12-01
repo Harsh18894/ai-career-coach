@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Renata has strong education-domain knowledge and self-taught SQL, Python and visualisation skills, but has not yet worked in a dedicated analytics role. The priority is to demonstrate advanced SQL, Power BI and documented analytical work for education stakeholders.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced analytics for education data",
+      "description": "Build on existing foundations rather than revisiting introductory programming or spreadsheets.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL joins and education data",
+          "items": [
+            "Download a recent Department for Education school performance dataset and its documentation; identify the school identifier and suppressed-value markers.",
+            "Practise inner and left joins using performance data and school reference data, checking for duplicate keys and unmatched schools.",
+            "Save three queries and note what each join includes or excludes."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Aggregations and window functions",
+          "items": [
+            "Write SQL queries that group schools by local authority and calculate counts and suitable summary measures.",
+            "Use a window function to rank or compare schools within a local authority, excluding suppressed values.",
+            "Check whether each measure can reasonably be compared across schools and document one limitation."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Power BI modelling",
+          "items": [
+            "Work through Microsoft Learn material on importing and modelling data in Power BI.",
+            "Load the cleaned school data, define relationships and create one DAX measure and two visuals.",
+            "Add a local-authority filter and check that totals and labels match the source data."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Publish an education stakeholder analysis",
+      "description": "Produce a concise public-data analysis in the first month, then develop it into a portfolio-grade example.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Publish a first version",
+          "items": [
+            "Using the prepared DfE data, finish a one-page Power BI dashboard answering a question a school or trust leader could use.",
+            "Publish a dashboard screenshot and short analysis in a public portfolio or repository, citing the data source and date.",
+            "State one practical next step for a leader and flag suppressed values and other key limitations."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Make cleaning reproducible",
+          "items": [
+            "Write a Python or SQL cleaning script covering data types, missing values, suppression markers and duplicate school identifiers.",
+            "Add checks for row counts, join coverage and unexpected values; record the results.",
+            "Update the repository with instructions for reproducing the cleaned dataset."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Deepen the analysis",
+          "items": [
+            "Add a documented SQL query using a window function to compare schools within an appropriate local-authority group.",
+            "Investigate one pattern with a second relevant measure, checking definitions and comparability before interpreting it.",
+            "Record assumptions and avoid presenting associations as evidence of causation."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Improve the dashboard",
+          "items": [
+            "Refine the Power BI model and add a measure or visual that helps a trust leader identify where to investigate further.",
+            "Test filters, totals and suppressed-value handling against the cleaned data.",
+            "Add clear definitions and a limitations note to the dashboard or accompanying page."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Stakeholder-ready portfolio",
+          "items": [
+            "Write a one-page briefing with the question, findings, recommended next steps and caveats.",
+            "Ask an education colleague to review whether the dashboard and recommendation are understandable; record and address one piece of feedback.",
+            "Update the portfolio README with screenshots, source links, methods and instructions for reviewing the work."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate the analyst role",
+      "description": "Practise interviews and time-limited work using education-specific scenarios.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL case",
+          "items": [
+            "Complete a 60-minute exercise joining school and performance tables, aggregating results and using a window function.",
+            "Spend 30 minutes checking the output for duplicate joins and suppressed values.",
+            "Explain the result and its limitations aloud in a five-minute stakeholder briefing."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder simulation",
+          "items": [
+            "Ask a colleague to role-play a trust leader requesting a performance comparison; spend 30 minutes clarifying the question and decision.",
+            "Prepare and deliver a 10-minute walkthrough of the existing dashboard, including a recommendation and uncertainty.",
+            "Practise responding to a request for an unsupported school ranking or causal claim."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Mock interview",
+          "items": [
+            "Run a 45-minute mock interview covering SQL, data quality, dashboard choices and handling sensitive education data.",
+            "Prepare two concise examples connecting assessment tracking and department leadership to analyst stakeholder work, without implying prior professional analyst experience.",
+            "Review feedback and rehearse answers to the two weakest questions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to education analyst roles",
+      "description": "Target full analyst roles that value education knowledge while being explicit about the career transition.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the transition",
+          "items": [
+            "Rewrite the CV to highlight school-wide assessment tracking, leadership and the published portfolio, clearly distinguishing self-directed analytics work.",
+            "Find suitable Education Data Analyst or related analyst vacancies on TES, Civil Service Jobs and local authority careers pages.",
+            "Tailor and submit two applications, matching evidence to each person specification."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Broaden the search",
+          "items": [
+            "Search academy trust careers pages, FE Jobs and jobs.ac.uk for data, performance or education analyst roles.",
+            "Submit two tailored applications with a portfolio link and a short explanation of the move from teaching.",
+            "Contact two relevant analysts or hiring teams on LinkedIn with a specific question about the role or team."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review and follow through",
+          "items": [
+            "Track applications, closing dates and responses; follow up where appropriate.",
+            "Submit two further tailored applications to suitable school, trust, further education or public-sector analyst roles.",
+            "Use vacancy requirements and any feedback to identify the strongest portfolio example and adjust CV wording for the next round."
+          ]
+        }
+      ]
+    }
+  ]
+}

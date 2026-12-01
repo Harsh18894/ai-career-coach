@@ -1,0 +1,216 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid early-stage resume: contact, education with graduation date, two internships, two substantial projects, and a clear skills list are all present. The main gaps are a missing one-line summary and a few weak or vague bullet phrasings that reduce scannability. Fixing those and adding one short result or scope line to each project will make this much stronger for internship and early-graduate applications.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All expected sections for a student are present (Contact, Education with expected graduation, Projects, Skills, and two internships)."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text shows no scrambled lines, interleaved column artifacts, or unusual glyphs — looks safe for ATS parsing."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with verbs, but a few use weak/phrases ('Took part in', 'Fixed') that would scan better with stronger verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent internship (Halcyon) gets three concise bullets and the earlier internship two — overall length allocation is reasonable for a student resume."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two technical projects are present, which is good; both projects would benefit from one-line statements of scope or verification results to strengthen evidence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": "Aspiring software engineer with internship experience in Go and React and hands-on projects in distributed systems and constraint solving; seeking [target role, e.g. summer internship or graduate role] starting [availability month/year].",
+        "reason": "A one-line summary helps recruiters quickly see your target and relevant strengths; without it your resume can feel unfocused to skim readers.",
+        "addedPlaceholders": [
+          "[target role, e.g. summer internship or graduate role]",
+          "[availability month/year]"
+        ],
+        "claimsToCheck": [
+          "aspiring",
+          "internship",
+          "seeking"
+        ],
+        "id": "find-090d56c095"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-1bb5cfb89f-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Participated in on-call shadowing for four weeks.",
+        "reason": "Starts with a stronger verb ('Participated') that reads as more active and professional while staying truthful.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-410410d6f5"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-55748f98c1-b-d4e5e0ea17",
+        "targetSection": null,
+        "originalText": "Fixed accessibility issues flagged by an automated audit.",
+        "suggestedText": "Remediated accessibility issues identified in an automated audit.",
+        "reason": "'Remediated' is a stronger, more specific verb than 'Fixed' and improves first-word impact for skim readers.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-fec1ea1847"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Roles",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Consider expanding the Kestrel internship bullets by one short phrase (e.g., which accessibility issues or which pages) to balance detail across internships and help recruiters compare contributions.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-123ccc56fe"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "phone": "+44 7700 900456",
+      "location": "Birmingham, United Kingdom",
+      "links": [
+        "github.com/example-aisha"
+      ]
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-1bb5cfb89f",
+        "title": "Software Engineering Intern",
+        "company": "Halcyon Payments",
+        "location": "Birmingham, United Kingdom",
+        "startDate": "June 2025",
+        "endDate": "September 2025 (4 months)",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-1bb5cfb89f-b-4b06551686",
+            "text": "Added idempotency-key handling to two internal payment endpoints, in Go."
+          },
+          {
+            "id": "role-1bb5cfb89f-b-91e47f1103",
+            "text": "Wrote integration tests covering the retry path, which had none before."
+          },
+          {
+            "id": "role-1bb5cfb89f-b-71388128ff",
+            "text": "Took part in on-call shadowing for four weeks."
+          }
+        ]
+      },
+      {
+        "id": "role-55748f98c1",
+        "title": "Junior Developer Intern",
+        "company": "Kestrel Web Studio",
+        "location": "remote",
+        "startDate": "July 2024",
+        "endDate": "August 2024 (2 months)",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-55748f98c1-b-28286530de",
+            "text": "Built three marketing pages from designs, in React."
+          },
+          {
+            "id": "role-55748f98c1-b-d4e5e0ea17",
+            "text": "Fixed accessibility issues flagged by an automated audit."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-721da6bc1a",
+        "institution": "University of the West Midlands",
+        "degree": "BSc Computer Science",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "Expected July 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-896bcc0199",
+        "title": "Distributed Key-Value Store",
+        "description": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency.",
+        "bullets": [],
+        "technologies": [
+          "Go",
+          "gRPC"
+        ]
+      },
+      {
+        "id": "proj-1a6de3c478",
+        "title": "Exam Timetable Solver",
+        "description": "Constraint solver assigning exam slots without clashes for a synthetic 4,000-student dataset.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "OR-Tools"
+        ]
+      }
+    ],
+    "skills": [
+      "Go",
+      "Python",
+      "JavaScript",
+      "React",
+      "PostgreSQL",
+      "gRPC",
+      "Docker",
+      "Git",
+      "Linux"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "evidence_portfolio/Projects: originalText was not found in the resume. quoted=<198c/29w#a8306ec7>"
+    }
+  ]
+}

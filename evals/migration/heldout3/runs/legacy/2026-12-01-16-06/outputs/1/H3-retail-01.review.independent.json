@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "This resume has a clear target (retail manager moving into HR) and a strong, relevant recent accomplishment (reducing turnover). However it reads thin for a senior-level candidate and as a career switcher it needs targeted evidence of HR impact and fuller role descriptions. Fixes should focus on adding measurable outcomes, filling missing role detail, and a contact phone.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present but contact lacks a phone number and Experience has roles with no bullets."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "One clear quantified result is present (turnover reduction); other bullets lack outcomes and read as duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean — no interleaved columns, pseudo-tables, or private-use glyphs detected."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets lead with verbs, but some use weak or neutral verbs where stronger leadership wording would better communicate senior scope."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most space is given to the most recent role, but even that is sparse; earlier roles have no bullets, which weakens the story."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a visible intention to move into HR, but the resume does not yet form a coherent senior-level arc showing increasing scope or HR-specific impact."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a666588bfc-b-66f7d8e803",
+        "targetSection": "Experience",
+        "originalText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding.",
+        "suggestedText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding, which [what changed as a result, and by how much].",
+        "reason": "At senior level every major operational responsibility should be tied to an outcome; this bullet lists duties with no measurable result.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d87e4560b6"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Two earlier roles (Assistant Store Manager and Cashier and Shift Leader) have no bullets; for a 6+ year professional these gaps make it impossible to read scope growth or transferable HR experience.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume does not yet tell a coherent senior-level transition story into HR: it shows an HR diploma and some HR-like duties but lacks deliberate evidence (projects, metrics, cross-functional influence, or progressive HR responsibilities).",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A phone number is missing from Contact; recruiters expect at least one reliable phone or mobile contact for scheduling interviews.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-a666588bfc-b-66f7d8e803",
+        "targetSection": "Experience",
+        "originalText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding.",
+        "suggestedText": "Led a store of 35 staff; managed hiring, rosters, disciplinary hearings and onboarding.",
+        "reason": "Stronger past/leadership verbs (Led, Managed) communicate ownership and seniority more clearly than neutral present-tense 'Manage' for an ongoing senior role.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-29911712d9"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "polish",
+        "targetBulletId": "role-a666588bfc-b-077e82564f",
+        "targetSection": "Experience",
+        "originalText": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires.",
+        "suggestedText": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires.",
+        "reason": "This is a strong, quantified result that should be retained and highlighted; consider adding the timeframe and your role in designing the programme if you want to strengthen it further.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-b782b7fb70"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-a666588bfc-b-077e82564f",
+        "targetSection": "Experience",
+        "originalText": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires.",
+        "suggestedText": "Designed and implemented a structured buddy programme that reduced staff turnover from 48% to 31% in a year.",
+        "reason": "Leading with the action you personally took (designed and implemented) clarifies ownership and leadership.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-13debf54c3"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Partial. You moved from cashier to shift leader to assistant manager to store manager, which implies progression, but the lack of role detail for earlier positions and scarce outcomes weakens evidence of increasing responsibility.",
+      "scopeGrowth": "Unclear. Headcount (35) is stated for the current role, and a turnover reduction is quantified, but there's little evidence of increasing strategic scope, budgets, or cross-store influence.",
+      "spaceAllocation": "Skewed toward the most recent role, which is correct, but that role is still under-detailed; earlier roles are left empty and could use at least 1–2 bullets each to show skill development.",
+      "influenceBeyondDelivery": "Weak. The turnover reduction hints at program-level impact, but there is no explicit evidence of mentoring, policy changes, cross-functional projects, or decisions that outlived you.",
+      "overall": "The resume signals a credible intent to move into HR and already contains relevant elements (diploma, onboarding, turnover reduction). To pass a senior-career bar, add measurable HR outcomes, fill gaps in prior roles, and surface artifacts (playbook, reports) that demonstrate HR capability beyond daily retail duties."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "118 full-time month(s) (~9.8 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate's recent full-time experience is in retail store management, but the resume signals a move into human resources (HR generalist/officer) with HR-adjacent responsibilities (hiring, onboarding, disciplinary actions, recruitment, labour relations) and related skills.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Thandiwe Dlamini",
+      "email": "thandi.dlamini@email.com",
+      "phone": null,
+      "location": "Johannesburg, South Africa",
+      "links": []
+    },
+    "summary": "Retail store manager looking to move into HR, starting as an HR generalist or HR officer.",
+    "roles": [
+      {
+        "id": "role-a666588bfc",
+        "title": "Store Manager — FreshMart, Rosebank branch (full-time)",
+        "company": "FreshMart",
+        "location": "Rosebank",
+        "startDate": "April 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a666588bfc-b-66f7d8e803",
+            "text": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding."
+          },
+          {
+            "id": "role-a666588bfc-b-077e82564f",
+            "text": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires."
+          }
+        ]
+      },
+      {
+        "id": "role-30405f98cf",
+        "title": "Assistant Store Manager — FreshMart, Sandton branch (full-time)",
+        "company": "FreshMart",
+        "location": "Sandton",
+        "startDate": "February 2021",
+        "endDate": "March 2023",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-4885cd1d8b",
+        "title": "Cashier and Shift Leader — FreshMart, Sandton branch (part-time, while studying)",
+        "company": "FreshMart",
+        "location": "Sandton",
+        "startDate": "January 2017",
+        "endDate": "January 2021",
+        "durationMonths": 48,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-5b00869a8d",
+        "institution": "UNISA",
+        "degree": "Diploma in Human Resource Management",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "completed 2024 (part-time study)",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-f48e35da5a",
+        "institution": "",
+        "degree": "National Senior Certificate",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2016",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Recruitment",
+      "onboarding",
+      "rostering",
+      "labour relations (CCMA basics)",
+      "conflict resolution",
+      "Excel",
+      "isiZulu",
+      "English",
+      "Afrikaans (basic)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

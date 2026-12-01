@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "segment": {
+    "contact": {
+      "name": "kenji watanabe",
+      "email": "kenji.w@email.com",
+      "phone": null,
+      "location": "osaka japan",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-56cbf2e77b",
+        "title": "backend dev",
+        "company": "Hoshizora Logistics",
+        "location": "(osaka)",
+        "startDate": "2021",
+        "endDate": "now",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-56cbf2e77b-b-b880ecb7d3",
+            "text": "backend dev @ Hoshizora Logistics (osaka) java spring boot, postgres. built the shipment tracking api (about 1.2M requests/day). moved our deploys from manual to github actions, deploy time went from ~2h to 15 min"
+          }
+        ]
+      },
+      {
+        "id": "role-fbc3509672",
+        "title": "junior dev",
+        "company": "same company",
+        "location": "",
+        "startDate": "2020",
+        "endDate": "2021",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-fbc3509672-b-04fd7bc476",
+            "text": "2020-2021 junior dev @ same company, mostly bug fixes + writing tests (junit)"
+          }
+        ]
+      },
+      {
+        "id": "role-ee81281e77",
+        "title": "contract QA tester",
+        "company": "Pixelnori Games",
+        "location": "(remote)",
+        "startDate": "2019",
+        "endDate": "2020",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-ee81281e77-b-122e0bc3be",
+            "text": "2019-2020 contract QA tester, Pixelnori Games (remote) manual testing on mobile games, wrote test cases"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-292f307518",
+        "institution": "Osaka Prefecture University",
+        "degree": "BEng",
+        "fieldOfStudy": "Information Engineering",
+        "location": "",
+        "startDate": "2019",
+        "endDate": "",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "java",
+      "spring",
+      "postgres",
+      "docker",
+      "github actions",
+      "aws basics",
+      "junit",
+      "linux",
+      "japanese native",
+      "english business level (TOEIC 815)"
+    ],
+    "other": [
+      {
+        "heading": "certifications",
+        "content": "AWS Certified Cloud Practitioner (2022)"
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "95 full-time month(s) (~7.9 years) across 3 role(s), excluding 0 internship(s).",
+      "There is no clear domain shift; the roles progress within software development (QA tester -> junior dev -> backend dev) rather than switching to a markedly different field.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

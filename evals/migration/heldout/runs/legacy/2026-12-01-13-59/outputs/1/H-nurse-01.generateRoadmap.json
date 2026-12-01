@@ -1,0 +1,164 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have strong, directly relevant experience (led the e-obs rollout, liaised with IT, clinical audit and Excel skills) so most core informatics evidence is present; you primarily need a short, portfolio-grade project to prove technical skills (SQL/Power BI) and a tight Band 7 application. Plan targets 14 weeks to build demonstrable work and interview readiness.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio project — e-obs data analysis, dashboard & implementation case study",
+      "description": "Build a single, trust-ready case study that turns e-obs and audit data into measurable outcomes (dashboard + written case) that maps directly to Band 7 informatics person-spec criteria.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project scope, objectives and stakeholder access",
+          "items": [
+            "Define 3 clear project questions (e.g., sepsis screening compliance pre/post e-obs; time-to-antibiotics trends; escalation rates).",
+            "List required datasets (e-obs extracts, sepsis audit, roster/shift metadata) and identify data owner(s) at your Trust.",
+            "Email/in-person request to IT/informatics for a de-identified extract or simulated dataset; document data governance steps required.",
+            "Set up working environment: Power BI Desktop (or Tableau trial), Excel with Power Query, and a simple SQLite/Postgres sandbox or cloud SQL trial."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Obtain and inspect data; create a data dictionary",
+          "items": [
+            "Receive or create a de-identified sample extract; save a readme describing fields.",
+            "Perform initial data quality checks in Excel/Power Query: missingness, timestamp formats, duplicate records.",
+            "Produce a short data dictionary and a one-page note on limitations (for interview evidence).",
+            "If access delayed: construct a realistic simulated dataset based on audit notes so the project timeline isn't blocked."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Cleaning and deriving clinical metrics",
+          "items": [
+            "Clean timestamps and create calculated fields (e.g., screening time, time-to-antibiotics, alert flags).",
+            "Implement sepsis-screening logic and create patient-level summary metrics.",
+            "Create baseline KPIs in Excel and validate against audit numbers (document reconciliation).",
+            "Save cleaned dataset to your sandbox for repeatable queries."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "SQL queries to reproduce KPIs",
+          "items": [
+            "Write basic SQL queries (SELECT, JOIN, GROUP BY) to calculate the KPIs and save them as .sql files.",
+            "Use queries to generate weekly/shift-level aggregates that will feed the dashboard.",
+            "Document each query with a 1-line purpose and expected output for auditability.",
+            "If unfamiliar: follow 1–2 short online SQL exercises (HackerRank/Mode SQL tutorial) as warm-up."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Dashboard v1 — layout and core visuals",
+          "items": [
+            "Design dashboard wireframe: KPI cards (compliance, time-to-antibiotics), trends, ward heatmap, pre/post comparison.",
+            "Build dashboard v1 in Power BI using the cleaned dataset and SQL outputs.",
+            "Ensure filters for date range, ward/shift, and patient cohort are present.",
+            "Export screenshots for inclusion in your case study and evidence pack."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Dashboard v2 — drilldowns, narrative and clinical context",
+          "items": [
+            "Add drill-downs and contextual annotations (e.g., annotation for e-obs rollout date; link to training dates).",
+            "Create a short narrative pane on the dashboard explaining clinical relevance and actionables.",
+            "Validate visuals with a clinical colleague (peer check) and capture feedback.",
+            "Begin drafting a 1-page case study summarising aims, methods, outcomes and lessons."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Impact estimation, metrics and alignment to Band 7 person-spec",
+          "items": [
+            "Quantify impact (e.g., % improvement, estimated minutes saved per patient, reduction in escalation) with conservative assumptions and cite sources.",
+            "Map each element of the project to Band 7 essential criteria (e.g., change management, service improvement, analytic skills).",
+            "Write the detailed case study (2–3 pages) and a 10-slide slide deck for interviews.",
+            "Prepare an evidence table listing artifacts (dashboard link, dataset sample, SQL queries, audit reconciliation)."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Peer review, packaging and publishing portfolio",
+          "items": [
+            "Run a practice presentation (10 min demo + 5 min Q&A) with an informatics colleague or supportive manager; record feedback.",
+            "Incorporate feedback and finalise dashboard, case study, slides and a single-page summary for job applications.",
+            "Publish the non-identifiable work to a shareable location (trust OneDrive, GitHub with anonymised sample) and create a short README.",
+            "Prepare a one-page evidence pack that can be uploaded to NHS Jobs or included in applications/interviews."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview & technical practice — NHS Band 7 simulation",
+      "description": "Focused, trust-specific practice: timed technical tasks, panel interview simulations, presentation rehearsals and refinement of STAR examples tied to your project and past e-obs rollout.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed technical task & SQL/Power BI speed test",
+          "items": [
+            "Complete a 60-minute timed SQL exercise (HackerRank/Mode) and a 60-minute rapid Power BI mini-task (create 2 visuals from a provided sample).",
+            "Time-box improvements to the dashboard: practice creating a relevant visual in under 30 minutes.",
+            "Log results and identify two weak points to fix before interview."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Panel-style interview mocks (person-spec focus)",
+          "items": [
+            "Run two full mock interviews (30–45 minutes) with a mix of clinical and IT-focused questions; invite a manager or someone from informatics if possible.",
+            "Refine 6 STAR examples: e-obs rollout, sepsis audit, staff training, handling resistance, data governance.",
+            "Record and iterate on answers, focusing on measurable outcomes and your leadership role."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Presentation rehearsal and stakeholder Q&A",
+          "items": [
+            "Deliver the 10-minute project demo plus 10-minute Q&A to a mixed audience (peer clinician + IT/informatics) and collect written feedback.",
+            "Prepare concise answers for common informatics governance questions (GDPR, data sharing, clinical safety, vendor engagement).",
+            "Finalise interview evidence pack (one-page project summary, copies of slides, sample SQL, reference list)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications and networking — Manchester NHS trusts",
+      "description": "Submit tailored Band 7 Clinical Informatics Specialist/Clinical Systems Analyst applications, follow up with targeted networking across Manchester trusts and the Faculty of Clinical Informatics.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare tailored application materials",
+          "items": [
+            "Tailor your CV and NHS supporting statement to 3–5 Band 7 adverts (use the person spec language).",
+            "Create a concise supporting statement that references your e-obs rollout, audit outcomes and the new portfolio (include link to evidence pack).",
+            "Assemble references (line manager, informatics lead) and ensure they are briefed on your applications."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit applications and proactive outreach",
+          "items": [
+            "Submit applications via NHS Jobs and Trust career pages (target Manchester University NHS FT, Salford Royal, Bolton, Trafford, Stockport), logging each submission.",
+            "Send 2–3 tailored LinkedIn messages to local informatics leads and ICS informatics managers requesting a 15-minute exploratory call; reference your project.",
+            "Post a short, professional summary of your project on LinkedIn (anonymised) and tag Faculty of Clinical Informatics / local contacts to increase visibility."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview scheduling, follow-ups and next moves",
+          "items": [
+            "Prepare for scheduled interviews using your evidence pack; continue one short mock where needed.",
+            "Send polite follow-ups on outstanding applications and thank-you notes after interviews.",
+            "Plan next 6-week actions based on outcomes (e.g., apply to more trusts, enrol in a short PGCert or FCI Foundations if interviews identify formal credential gaps)."
+          ]
+        }
+      ]
+    }
+  ]
+}

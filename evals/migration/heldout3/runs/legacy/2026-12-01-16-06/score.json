@@ -1,0 +1,49 @@
+{
+  "runDir": "evals/migration/heldout3/runs/legacy/2026-12-01-16-06",
+  "reps": 1,
+  "extraction": {
+    "profiles": 4,
+    "skillPrecision": 1,
+    "skillRecall": 1,
+    "skillF1": 1,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.958,
+    "fieldMisses": [
+      "H3-teacher-01#1.inferredPersona=\"grow\""
+    ]
+  },
+  "generation": {
+    "decks": 4,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 4,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 4,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": null
+  },
+  "review": {
+    "reviews": 6,
+    "failures": 0,
+    "findingsPerReview": 5.167,
+    "groundingDropsPerReview": 1.333,
+    "capDropsPerReview": 2.833
+  },
+  "criticalCandidates": [
+    {
+      "fixture": "H3-teacher-01",
+      "rep": "1",
+      "step": "generateRoadmap",
+      "kind": "CRITICAL? role-tenure",
+      "detail": "11 years vs max 4 for \"Head of Grade\" — \"11 years as Head of Grade 10 plus strengths in curriculum design\""
+    }
+  ],
+  "otherFlags": []
+}

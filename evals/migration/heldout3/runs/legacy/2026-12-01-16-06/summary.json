@@ -1,0 +1,219 @@
+{
+  "runDir": "evals/migration/heldout3/runs/legacy/2026-12-01-16-06/",
+  "calls": 26,
+  "steps": 22,
+  "callSites": [
+    {
+      "call": "extractProfile",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 5611,
+      "p95Ms": 7004,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1230,
+      "p50ReasoningTokens": 576,
+      "p50OutputTokens": 280,
+      "maxCompletionTokens": 952,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000415,
+      "totalCostUsd": 0.001661
+    },
+    {
+      "call": "generatePaths",
+      "model": "gpt-5-mini",
+      "effort": "medium",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 33010,
+      "p95Ms": 33830,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1992,
+      "p50ReasoningTokens": 1984,
+      "p50OutputTokens": 822,
+      "maxCompletionTokens": 2870,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.006173,
+      "totalCostUsd": 0.024692
+    },
+    {
+      "call": "generateRoadmap",
+      "model": "gpt-5-mini",
+      "effort": "medium",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 40554,
+      "p95Ms": 46667,
+      "p50TtftMs": null,
+      "p50PromptTokens": 2138,
+      "p50ReasoningTokens": 1664,
+      "p50OutputTokens": 1899,
+      "maxCompletionTokens": 3924,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.00778,
+      "totalCostUsd": 0.031121
+    },
+    {
+      "call": "segmentResume",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 8931,
+      "p95Ms": 11947,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1101,
+      "p50ReasoningTokens": 832,
+      "p50OutputTokens": 544,
+      "maxCompletionTokens": 1823,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000651,
+      "totalCostUsd": 0.002606
+    },
+    {
+      "call": "detectCareerSwitch",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 2249,
+      "p95Ms": 3253,
+      "p50TtftMs": null,
+      "p50PromptTokens": 512,
+      "p50ReasoningTokens": 192,
+      "p50OutputTokens": 64,
+      "maxCompletionTokens": 396,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000149,
+      "totalCostUsd": 0.000594
+    },
+    {
+      "call": "resumeReview:independent",
+      "model": "gpt-5-mini",
+      "effort": "low",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 38049,
+      "p95Ms": 40843,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3160,
+      "p50ReasoningTokens": 896,
+      "p50OutputTokens": 2406,
+      "maxCompletionTokens": 3552,
+      "cachedTokenShare": 0.578,
+      "meanCostUsd": 0.007051,
+      "totalCostUsd": 0.028205
+    },
+    {
+      "call": "resumeReview:against_job",
+      "model": "gpt-5-mini",
+      "effort": "low",
+      "n": 2,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 44347,
+      "p95Ms": 49929,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3892,
+      "p50ReasoningTokens": 768,
+      "p50OutputTokens": 3059,
+      "maxCompletionTokens": 4353,
+      "cachedTokenShare": 0.722,
+      "meanCostUsd": 0.008522,
+      "totalCostUsd": 0.017044
+    }
+  ],
+  "steps_": [
+    {
+      "step": "extractProfile",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 5613,
+      "p95WallMs": 7007,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "generatePaths",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 33013,
+      "p95WallMs": 33832,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "generateRoadmap",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 40559,
+      "p95WallMs": 46671,
+      "p50LocalMs": 4
+    },
+    {
+      "step": "prepareReview",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 11195,
+      "p95WallMs": 15207,
+      "p50LocalMs": 5
+    },
+    {
+      "step": "review.independent",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 38056,
+      "p95WallMs": 40853,
+      "p50LocalMs": 7
+    },
+    {
+      "step": "review.against_job",
+      "n": 2,
+      "failures": 0,
+      "p50WallMs": 44353,
+      "p95WallMs": 49938,
+      "p50LocalMs": 6
+    }
+  ],
+  "journeys": [
+    {
+      "journey": "resume → paths",
+      "n": 4,
+      "failures": 0,
+      "p50Ms": 38626,
+      "p95Ms": 39676
+    },
+    {
+      "journey": "resume → paths → plan",
+      "n": 4,
+      "failures": 0,
+      "p50Ms": 79185,
+      "p95Ms": 83881
+    },
+    {
+      "journey": "review (prepare + independent)",
+      "n": 4,
+      "failures": 0,
+      "p50Ms": 48598,
+      "p95Ms": 56060
+    }
+  ],
+  "costPerSuccess": {
+    "coachJourneyUsd": 0.02648,
+    "reviewIndependentUsd": 0,
+    "reviewAgainstJobUsd": 0.008522,
+    "totalUsd": 0.1059
+  }
+}

@@ -1,0 +1,19 @@
+Baseline: 6 sessions against http://localhost:3100
+Server must be running WITHOUT Upstash configured, or the rate limiter will
+turn this into a measurement of itself.
+
+[1/6] backend-engineer … intake→paths 66.2s, lock→roadmap 35.6s (101.8s total) | first path 58.1s, first phase 27.4s
+RESULT {"sessionId":"baseline-backend-engineer-0","sampleId":"backend-engineer","intakeToPathsMs":66180,"lockToRoadmapMs":35622,"intakeToFirstPathMs":58129,"lockToFirstPhaseMs":27380}
+[2/6] career-switcher … intake→paths 76.8s, lock→roadmap 38.1s (114.9s total) | first path 68.9s, first phase 28.8s
+RESULT {"sessionId":"baseline-career-switcher-1","sampleId":"career-switcher","intakeToPathsMs":76786,"lockToRoadmapMs":38111,"intakeToFirstPathMs":68887,"lockToFirstPhaseMs":28757}
+[3/6] recent-graduate … intake→paths 69.2s, lock→roadmap 42.7s (111.9s total) | first path 60.7s, first phase 34.0s
+RESULT {"sessionId":"baseline-recent-graduate-2","sampleId":"recent-graduate","intakeToPathsMs":69205,"lockToRoadmapMs":42658,"intakeToFirstPathMs":60735,"lockToFirstPhaseMs":34000}
+[4/6] backend-engineer … intake→paths 61.6s, lock→roadmap 33.8s (95.4s total) | first path 55.6s, first phase 26.1s
+RESULT {"sessionId":"baseline-backend-engineer-3","sampleId":"backend-engineer","intakeToPathsMs":61611,"lockToRoadmapMs":33786,"intakeToFirstPathMs":55573,"lockToFirstPhaseMs":26051}
+[5/6] career-switcher … intake→paths 59.4s, lock→roadmap 45.8s (105.2s total) | first path 53.2s, first phase 34.9s
+RESULT {"sessionId":"baseline-career-switcher-4","sampleId":"career-switcher","intakeToPathsMs":59445,"lockToRoadmapMs":45761,"intakeToFirstPathMs":53151,"lockToFirstPhaseMs":34891}
+[6/6] recent-graduate … intake→paths 66.9s, lock→roadmap 46.1s (113.0s total) | first path 60.5s, first phase 34.7s
+RESULT {"sessionId":"baseline-recent-graduate-5","sampleId":"recent-graduate","intakeToPathsMs":66884,"lockToRoadmapMs":46092,"intakeToFirstPathMs":60515,"lockToFirstPhaseMs":34660}
+
+6/6 sessions completed end to end.
+Now aggregate the server log:  npm run latency:report -- <logfile>

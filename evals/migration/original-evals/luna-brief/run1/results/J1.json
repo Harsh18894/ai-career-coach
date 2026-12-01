@@ -1,0 +1,30 @@
+{
+  "id": "J1",
+  "title": "Quick-reply option answerability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or are each genuine, self-contained answers.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_are_genuine_answers": true,
+      "pass": true,
+      "reason": "OPTIONS is null, which is appropriate because the question asks for the candidate’s own specific projects or tasks."
+    },
+    "turn": {
+      "message": "What have you built or worked on with Python, SQL, or C? Name a project or task and briefly describe what you did.",
+      "options": null,
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

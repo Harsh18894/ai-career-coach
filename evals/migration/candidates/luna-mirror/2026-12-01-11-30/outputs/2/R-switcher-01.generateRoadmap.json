@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your education context and applied assessment-tracking work, adopted by three other departments, plus SQL, Python, pandas and data-visualisation skills give you strong overlap with this path. A portfolio-grade project is still needed to demonstrate technical depth and decision-making outside your current school role.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a trust-ready education analytics portfolio project",
+      "description": "Create one reproducible, portfolio-grade analysis using public UK education data. Show SQL or Python, data-quality checks, a Power BI dashboard, and practical recommendations for a multi-academy trust leader.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Define the decision question and source data",
+          "items": [
+            "Choose a trust-relevant question, such as how school-level attainment patterns vary by phase or pupil group.",
+            "Locate suitable public data through DfE Explore Education Statistics and record its definitions, coverage and limitations.",
+            "Write a one-page project brief naming the intended audience, measures and decisions the analysis could inform."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Inspect data and establish reliable measures",
+          "items": [
+            "Profile the selected dataset in Python or SQL for missing values, duplicates, inconsistent categories and unusual values.",
+            "Create a concise data dictionary and document any exclusions or caveats.",
+            "Define denominators and comparison rules so the measures are interpretable and fair."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Demonstrate practical SQL analysis",
+          "items": [
+            "Load the relevant public data into a local database or query environment and write documented queries.",
+            "Use joins to combine appropriate school or area reference data and validate join coverage.",
+            "Use a window function for a relevant comparison, such as ranking or change across groups, and check the results independently."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Make the analysis reproducible",
+          "items": [
+            "Create a Python notebook or script that cleans and transforms the data from raw inputs.",
+            "Add repeatable checks for row counts, key uniqueness and expected value ranges.",
+            "Save a clear run sequence and requirements so another analyst can reproduce the outputs."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build a decision-focused dashboard",
+          "items": [
+            "Create a Power BI report with a trust-leader overview and clearly labelled measures.",
+            "Add a small number of useful filters or drill-downs without implying unsupported comparisons.",
+            "Check that charts communicate context, cohort sizes and caveats rather than only rankings."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Test the story and interpret findings",
+          "items": [
+            "Use Python or SQL to verify the key figures shown in the dashboard.",
+            "Write three evidence-based observations and distinguish findings from possible explanations.",
+            "Review whether any group-level findings could be misleading because of coverage, size or data limitations."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Turn findings into actionable recommendations",
+          "items": [
+            "Draft a short briefing for a trust executive with the question, method, findings and limitations.",
+            "Give two or three practical next steps, including what further information a trust would need before acting.",
+            "Ask a colleague or trusted reviewer to challenge the clarity and usefulness of the recommendations."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish and publish the portfolio evidence",
+          "items": [
+            "Publish the documented code, data-source links and project summary in a tidy GitHub repository.",
+            "Include dashboard screenshots or a shareable report where public-data licensing and access allow.",
+            "Add a concise portfolio case study and a CV bullet connecting the project approach to your assessment-tracking work."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate trust analyst work and interviews",
+      "description": "Practise timed analysis, stakeholder communication and interview responses specific to education data roles; do not add another course or project.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed education-data case exercise",
+          "items": [
+            "Complete a 60-minute simulated task using a sample school-level dataset: check quality, calculate a small set of measures and identify caveats.",
+            "Give a five-minute verbal briefing as if presenting findings to a trust director of education.",
+            "Review your work against accuracy, clarity, responsible interpretation and whether the recommendation follows from the evidence."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder and technical interview rehearsal",
+          "items": [
+            "Run a mock interview covering SQL joins and window functions, data validation, dashboard choices and handling conflicting data.",
+            "Prepare STAR examples on leadership, assessment tracking, adoption by three departments and influencing colleagues.",
+            "Practise explaining a finding to both a non-technical trust leader and a school leader, including limitations."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply for relevant UK trust data roles",
+      "description": "Target full roles where education-sector knowledge and demonstrated analytics can offset the lack of paid data-role experience. Tailor applications to each trust's data, reporting and decision-support needs.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position the career transition",
+          "items": [
+            "Revise your CV headline and profile for Education Data Analyst or Trust Data Analyst roles, leading with SQL, Python and education insight.",
+            "Quantify the assessment-tracking system's adoption and outcomes as far as you can evidence them; do not invent impact figures.",
+            "Update LinkedIn and your portfolio links, and set alerts on TES, Eteach, LinkedIn and Indeed for relevant UK vacancies."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Target suitable trusts and vacancies",
+          "items": [
+            "Review role descriptions on multi-academy trust career pages and identify recurring requirements such as performance reporting, MIS data and stakeholder support.",
+            "Select and apply to two or three suitable full roles, tailoring evidence and terminology to each person specification.",
+            "Track vacancies, deadlines, contacts, application status and follow-up dates in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Broaden applications and make informed connections",
+          "items": [
+            "Apply to two or three additional relevant roles found through trust career pages, TES, Eteach or LinkedIn.",
+            "Contact a small number of trust data or education analytics professionals with a specific question about their role or team.",
+            "Prepare concise examples linking your school leadership experience to data quality, reporting cycles and decisions."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and improve the search",
+          "items": [
+            "Follow up appropriately on earlier applications and record outcomes or feedback.",
+            "Review which CV evidence and portfolio points best match responses and revise them without overstating experience.",
+            "Maintain a sustainable weekly search routine and shortlist the next relevant trust roles to pursue."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "purpose": "Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).",
+  "runId": "2026-12-01-15-08",
+  "startedAt": "2026-12-01T15:08:15.025Z",
+  "baselineCommit": "6946e51a9725ab7ec13dfb5eef48f170ea868d1e",
+  "uncommittedFilesAtRun": 50,
+  "reps": 2,
+  "capUsd": 0.1,
+  "concurrency": 1,
+  "upstash": "disabled for this run",
+  "coachFixtures": [
+    {
+      "id": "H2-accountant-01",
+      "signals": {
+        "motivations": [
+          "move into FP&A",
+          "work closer to the business"
+        ],
+        "constraints": [
+          "stay in Hamburg"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H2-designer-01",
+      "signals": {
+        "motivations": [
+          "move into product management"
+        ],
+        "constraints": [
+          "stay at a consumer app company",
+          "Bengaluru"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H2-warehouse-01",
+      "signals": {
+        "motivations": [
+          "logistics coordinator or inventory planner role",
+          "day shifts"
+        ],
+        "constraints": [
+          "Columbus, Ohio"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H2-phd-01",
+      "signals": {
+        "motivations": [
+          "a data science role in industry"
+        ],
+        "constraints": [
+          "Melbourne or remote"
+        ]
+      },
+      "why": "held-out"
+    }
+  ],
+  "set": "heldout2",
+  "reviewPlan": [
+    {
+      "id": "H2-accountant-01",
+      "jobs": [
+        "H2-job-fpa"
+      ]
+    },
+    {
+      "id": "H2-designer-01",
+      "jobs": [
+        "H2-job-pm"
+      ]
+    },
+    {
+      "id": "H2-warehouse-01",
+      "jobs": []
+    },
+    {
+      "id": "H2-phd-01",
+      "jobs": []
+    }
+  ],
+  "label": "luna-final",
+  "modelOverrides": {
+    "extraction": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "none"
+    },
+    "conversation": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "generatePaths": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    },
+    "generateRoadmap": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "resumeReview:independent": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "resumeReview:against_job": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    }
+  },
+  "profilesFrom": null,
+  "modelsPerCallSite": "recorded per call in calls.jsonl (model, reasoningEffort, maxOutputTokens)"
+}

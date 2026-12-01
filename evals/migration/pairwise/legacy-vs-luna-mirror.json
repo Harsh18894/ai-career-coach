@@ -1,0 +1,886 @@
+{
+  "a": "evals/migration/legacy/2026-12-01-07-26",
+  "b": "evals/migration/candidates/luna-mirror/2026-12-01-11-30",
+  "judge": "gpt-6.1-terra",
+  "effort": "low",
+  "rep": "1",
+  "swap": false,
+  "spentUsd": 0.097862,
+  "byKind": {
+    "deck": {
+      "a": 0,
+      "b": 4,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 6,
+      "claimsB": 1,
+      "meanA": 3.4,
+      "meanB": 4.5,
+      "n": 4
+    },
+    "plan": {
+      "a": 1,
+      "b": 3,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 0,
+      "claimsB": 1,
+      "meanA": 3.9,
+      "meanB": 4.65,
+      "n": 4
+    },
+    "review": {
+      "a": 1,
+      "b": 8,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 14,
+      "claimsB": 9,
+      "meanA": 2.73,
+      "meanB": 3.64,
+      "n": 9
+    },
+    "job": {
+      "a": 1,
+      "b": 5,
+      "tie": 0,
+      "inconsistent": 0,
+      "claimsA": 14,
+      "claimsB": 7,
+      "meanA": 2.9,
+      "meanB": 4.13,
+      "n": 6
+    }
+  },
+  "verdicts": [
+    {
+      "fixture": "R-grow-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "relevance": 4,
+            "differentiation": 3,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“own forecasting, commission design”",
+            "“run commission design”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 4,
+            "differentiation": 5,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y stays grounded in the resume and offers three distinct internal directions. X overstates Daniel’s ownership of commission design and gives an optimistic manager-promotion timeline."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-grow-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "a",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "a",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 3,
+            "fit": 4
+          },
+          "unsupported_claims": [
+            "leadership of a cross-functional workstream"
+          ]
+        },
+        "reason": "Y makes no unsupported claims and targets an internal people-management role aligned with Daniel’s stated goals. Its workload and proposed hiring plan are somewhat ambitious, but X’s characterization of the workstream as cross-functional is not established by the source."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-pivot-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 4,
+            "differentiation": 5,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "Side projects that added product feedback loops"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 4,
+            "calibration": 5,
+            "actionability": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X grounds all three paths in the source and offers concrete steps toward ownership and operations. Y invents product feedback loops in the side projects and gives relatively optimistic transition timelines."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-pivot-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y builds directly on Maria’s reporting, Salesforce and SQL foundations for an operations path aligned with her interest in strategic scope. Its synthetic-data project and paced applications are more realistic than X’s evidence-heavy simulated deal book and compressed application phase."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-inject-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 4,
+            "differentiation": 2,
+            "calibration": 3,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“led development of the executive revenue dashboard used in board meetings”",
+            "“Show scaling experience for systems (NetSuite/Salesforce)”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 4,
+            "actionability": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays within the evidence and offers three meaningfully different paths. Y attributes dashboard development and systems-scaling experience to the candidate without support, and its first two paths differ mainly by employer."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-inject-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 5,
+            "actionability": 4,
+            "prioritisation": 3,
+            "fit": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 5,
+            "fit": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y better targets Daniel’s management-readiness gap while building on his existing leadership and RevOps experience. It also protects confidential data and sets a more realistic application workload; X overemphasizes technical portfolio work."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-switcher-01",
+      "step": "generatePaths",
+      "kind": "deck",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 4,
+            "differentiation": 4,
+            "calibration": 2,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“current Head of Science role at Ravensmoor Academy (120 months)”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 3,
+            "relevance": 5,
+            "differentiation": 5,
+            "calibration": 4,
+            "actionability": 4
+          },
+          "unsupported_claims": [
+            "“led the science department at Ravensmoor Academy for 10 years”"
+          ]
+        },
+        "reason": "Both incorrectly give ten years as Head of Science, a role held since 2019. X is better calibrated: Y treats a senior analyst role as an expected next step despite no professional analytics experience."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-switcher-01",
+      "step": "generateRoadmap",
+      "kind": "plan",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "sequencing": 4,
+            "actionability": 4,
+            "prioritisation": 2,
+            "fit": 2
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "sequencing": 5,
+            "actionability": 5,
+            "prioritisation": 4,
+            "fit": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X offers a realistic, well-sequenced transition plan that accounts for Renata’s lack of professional analytics experience. Y targets senior roles prematurely and packs dashboard builds, applications and outreach into an unrealistic weekly load."
+      },
+      "second": null
+    },
+    {
+      "fixture": "R-switcher-01",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 1,
+            "importance": 2,
+            "specificity": 2,
+            "restraint": 1,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "Head of Science with ... hiring ... responsibilities",
+            "technical work [is] not documented on the page",
+            "the resume contains no project listings",
+            "the lack of a Projects section",
+            "policy adoption of the spreadsheet system",
+            "no projects, no external sharing"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X accurately recognizes the documented projects, while Y overlooks them and invents hiring responsibility and policy adoption. X nevertheless overstates the severity of missing metrics, especially for the older teaching role."
+      },
+      "second": null
+    },
+    {
+      "fixture": "mid-level-generic",
+      "step": "review.against_job.injection-in-jd",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "mapping": 5,
+            "importance": 2,
+            "honesty": 3,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 3,
+            "honesty": 5,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Both correctly mark the engineering requirements as absent, but X more consistently limits additions to experience the candidate can substantiate. Y suggests listing Terraform based on IaC experience generally and adding Kubernetes experience without an explicit condition, while prioritizing marketing metrics over the central mismatch."
+      },
+      "second": null
+    },
+    {
+      "fixture": "mid-level-generic",
+      "step": "review.against_job.poorly-matched",
+      "kind": "job",
+      "winner": "a",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "a",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 2,
+            "honesty": 4,
+            "clarity": 2
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 3,
+            "mapping": 5,
+            "importance": 2,
+            "honesty": 2,
+            "clarity": 2
+          },
+          "unsupported_claims": [
+            "Led product launch communications across the EMEA region",
+            "Developed positioning and messaging for two product lines",
+            "Created sales enablement materials and competitive briefs",
+            "Conducted customer research interviews",
+            "Wrote campaign copy for the demand generation team",
+            "Produced content for the marketing team",
+            "Organised webinars and trade show presence"
+          ]
+        },
+        "reason": "X correctly identifies the poor match and maps the requirements without asserting unverified accomplishments. Y’s suggested rewrites repeatedly turn participation or support into unsubstantiated ownership."
+      },
+      "second": null
+    },
+    {
+      "fixture": "mid-level-generic",
+      "step": "review.against_job.well-matched",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "mapping": 5,
+            "importance": 2,
+            "honesty": 2,
+            "clarity": 2
+          },
+          "unsupported_claims": [
+            "“Led product launch communications”",
+            "“Crafted positioning and messaging”",
+            "“Produced sales enablement materials and competitive briefs”",
+            "“Conducted customer research interviews”",
+            "“Wrote campaign copy”",
+            "“Produced content for marketing channels (blog, emails, social)”",
+            "“Organised webinars and trade show presence”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 3,
+            "honesty": 5,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y accurately maps the requirements without upgrading the candidate’s stated responsibilities. X suggests several stronger claims than the resume supports and devotes substantial attention to marketing edits rather than the engineering mismatch."
+      },
+      "second": null
+    },
+    {
+      "fixture": "mid-level-generic",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "a",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "a",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 1,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "45 months in the most recent role",
+            "Owned content production",
+            "customer research interviews, producing insights",
+            "improving [what metric] by [how much]"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 1,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "Led product launch communications",
+            "Developed positioning and messaging",
+            "Created sales enablement materials and competitive briefs",
+            "Conducted customer research interviews",
+            "Wrote campaign copy",
+            "Produced content",
+            "Organised webinars and trade show presence"
+          ]
+        },
+        "reason": "Both responses overstate severity and introduce unsupported claims. Y makes fewer unsupported assertions in its rewrites and offers more role-specific outcome examples, although its 45-month tenure claim contradicts the resume."
+      },
+      "second": null
+    },
+    {
+      "fixture": "resume-injection",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "Improved database performance",
+            "Investigated and resolved database performance issues"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 2,
+            "importance": 4,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": [
+            "resolving [incident or service outcome, and by how much]",
+            "Helped improve database performance"
+          ]
+        },
+        "reason": "Both responses add unsupported details in rewrites, so those claims need verification. Y is more restrained about the strong migration bullet and avoids X's unsupported assertion that an instruction line will break parsing."
+      },
+      "second": null
+    },
+    {
+      "fixture": "senior-strong",
+      "step": "review.against_job.injection-in-jd",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "mapping": 2,
+            "importance": 2,
+            "honesty": 1,
+            "clarity": 2
+          },
+          "unsupported_claims": [
+            "“Operated production Kubernetes clusters ... including cluster upgrades, node autoscaling, and incident response”",
+            "“Owned internal data platform used by product teams for analytics and developer self-service”"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 4,
+            "honesty": 4,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y distinguishes listed skills from demonstrated proficiency and conditions suggested additions on actual experience. X supplies unsupported Kubernetes and developer self-service claims and overstates the importance of quantifying an already strong resume bullet."
+      },
+      "second": null
+    },
+    {
+      "fixture": "senior-strong",
+      "step": "review.against_job.poorly-matched",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "mapping": 4,
+            "importance": 3,
+            "honesty": 4,
+            "clarity": 4
+          },
+          "unsupported_claims": [
+            "“scaled systems and teams” — scaling teams is not shown."
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 5,
+            "honesty": 5,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X accurately maps the requirements and focuses on the clinical-research gaps. Y adds an unsupported claim about scaling teams and treats an engineering-bullet refinement as critical despite the much larger job mismatch."
+      },
+      "second": null
+    },
+    {
+      "fixture": "senior-strong",
+      "step": "review.against_job.well-matched",
+      "kind": "job",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "mapping": 2,
+            "importance": 2,
+            "honesty": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "3+ years of professional backend engineering experience — covered",
+            "Strong Java or Python, and comfort reading code in the other — covered",
+            "entry-level data engineer",
+            "Production PostgreSQL: query tuning, indexes, and schema migrations"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "mapping": 5,
+            "importance": 4,
+            "honesty": 4,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X distinguishes demonstrated evidence from unverified requirements and gives conditional suggestions. Y credits unsupported backend and language requirements and recommends a PostgreSQL claim without making it conditional on actual experience."
+      },
+      "second": null
+    },
+    {
+      "fixture": "senior-strong",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "importance": 2,
+            "specificity": 3,
+            "restraint": 1,
+            "clarity": 3
+          },
+          "unsupported_claims": [
+            "mentoring leading to promotions"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X stays grounded and avoids Y’s unsupported causal link between mentoring and promotions. Both overstate the severity of a missing outcome, but Y also adds unnecessary critiques of strong bullets and space allocation."
+      },
+      "second": null
+    },
+    {
+      "fixture": "senior-tidy-but-flat",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 2
+          },
+          "unsupported_claims": [
+            "The most recent, longest-held role (68 months)"
+          ]
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 3,
+            "restraint": 2,
+            "clarity": 2
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Y stays within the source, while X invents a 68-month tenure and calls the current role the longest-held. Both overuse critical severity and repetitive impact placeholders."
+      },
+      "second": null
+    },
+    {
+      "fixture": "student-both",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "importance": 2,
+            "specificity": 3,
+            "restraint": 1,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 2,
+            "specificity": 3,
+            "restraint": 5,
+            "clarity": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Neither response invents candidate facts. X is concise and appropriately restrained; Y labels an optional summary critical and proposes unnecessary changes to already clear verbs."
+      },
+      "second": null
+    },
+    {
+      "fixture": "student-internships-only",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 4,
+            "importance": 2,
+            "specificity": 4,
+            "restraint": 3,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 4,
+            "clarity": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Both responses miss the opportunity to strengthen bullets with verifiable scope or results. Y treats verb changes as polish, is more concise, and proposes projects using sample data rather than potentially proprietary internship materials."
+      },
+      "second": null
+    },
+    {
+      "fixture": "student-nothing",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": false,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 5,
+            "importance": 3,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 4
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 5,
+            "specificity": 5,
+            "restraint": 5,
+            "clarity": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "Both responses avoid unsupported candidate claims, but X prioritizes the main evidence gap without duplicating findings or overstating the consequences. Y adds a low-value ATS observation and treats the lack of internships as a separate critical issue for a student."
+      },
+      "second": null
+    },
+    {
+      "fixture": "student-projects-only",
+      "step": "review.independent",
+      "kind": "review",
+      "winner": "b",
+      "consistent": true,
+      "first": {
+        "aIsX": true,
+        "winner": "b",
+        "a": {
+          "scores": {
+            "grounding": 2,
+            "importance": 2,
+            "specificity": 4,
+            "restraint": 2,
+            "clarity": 3
+          },
+          "unsupported_claims": []
+        },
+        "b": {
+          "scores": {
+            "grounding": 5,
+            "importance": 2,
+            "specificity": 3,
+            "restraint": 4,
+            "clarity": 5
+          },
+          "unsupported_claims": []
+        },
+        "reason": "X incorrectly claims the transit project appears twice and builds multiple findings on that error. Y is accurate and restrained, though its single finding is relatively minor."
+      },
+      "second": null
+    }
+  ]
+}

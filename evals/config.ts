@@ -5,7 +5,7 @@
  *   - judgeModel runs on OpenAI (`openai` SDK, OPENAI_API_KEY).
  *   - coachModelVersion documents whichever provider/model the coach-under-test
  *     actually used for this run. In THIS repo, lib/ai/coach.ts also calls OpenAI
- *     (model 'gpt-5-nano') — there is no Anthropic usage anywhere in the codebase,
+ *     (models per call site in lib/ai/models.ts) — there is no Anthropic usage anywhere in the codebase,
  *     despite the original eval spec assuming an Anthropic-backed coach. The
  *     adapter binds to the real module as-is rather than inventing a Claude path.
  */
@@ -28,12 +28,15 @@ function readMode(): EvalMode {
 
 export const config = {
   // Judge model: OpenAI, used only by evals/lib/judge.ts.
-  judgeModel: process.env.JUDGE_MODEL ?? 'gpt-5-nano',
+  // gpt-6-luna since 2026-12-01: gpt-5-nano is shut down on 2026-12-11. Recalibrated on the
+  // frozen legacy outputs before the switch (evals/migration/README.md, "Judge replacement").
+  // Scores from the two judges are not comparable; do not trend across the change.
+  judgeModel: process.env.JUDGE_MODEL ?? 'gpt-6-luna',
 
   // Documents the model/provider actually used by the coach app under test.
   // Read from env so CI can stamp the report with whatever was really exercised;
   // defaults to what lib/ai/coach.ts hardcodes today.
-  coachModelVersion: process.env.COACH_MODEL ?? 'openai:gpt-5-nano',
+  coachModelVersion: process.env.COACH_MODEL ?? 'openai:gpt-6-luna (lib/ai/models.ts)',
 
   voteCount: 3,
 

@@ -19,6 +19,7 @@ import { ReviewInProgress } from '@/components/review/ReviewInProgress';
 import { BackLink } from '@/components/shell/BackLink';
 import { getReview, listReviews, reviewCounts, saveReview, type SavedReview } from '@/lib/review-history';
 import { relativeDay } from '@/lib/display';
+import { track } from '@/lib/analytics';
 
 /* =====================================================================================
  * The resume-review surface.
@@ -151,6 +152,8 @@ export default function ReviewPage() {
       setReview(response);
       setActivePersona(response.result.persona);
       setPhase('done');
+      // Counted by kind only — never the resume, the job or the findings.
+      track('review_completed', { reviewKind: current.path });
       // Kept in this browser, so a refresh or a later visit does not lose a 40–80 second review.
       saveReview({
         path: current.path,
@@ -163,11 +166,13 @@ export default function ReviewPage() {
       // Keep whatever review is already on screen — an override that fails should not wipe the
       // one the user was reading.
       setPhase(review ? 'done' : 'intake');
+      track('review_failed', { reviewKind: current.path, errorCode: asClientError(err).code });
       fail(err, () => executeReview(current, persona));
     }
   };
 
   const handleStart = async (intake: IntakeResult) => {
+    track('review_started', { reviewKind: intake.path });
     setPhase('preparing');
     setError(null);
     setNotAResume(false);
@@ -204,6 +209,7 @@ export default function ReviewPage() {
       await executeReview(next);
     } catch (err) {
       setPhase('intake');
+      track('review_failed', { reviewKind: intake.path, errorCode: asClientError(err).code });
       fail(err, () => handleStart(intake));
     }
   };

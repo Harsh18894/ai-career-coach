@@ -1,0 +1,367 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "Clear, senior-level candidate who has made a logical move from external audit into group reporting and is targeting FP&A. The resume is short and factual but under-uses quantified outcomes and gives too little space to the most recent, relevant work for an applicant at this level. With 3–5 targeted additions (metrics for impact, one extra line showing planning work or stakeholder influence, and a phone/contact), this will read far more senior and fit the FP&A role.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact missing phone and links; Projects and Other sections are empty which is acceptable but phone is expected."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets describe activity; several lack an outcome metric or business result and read like duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean; no scrambled or interleaved fragments observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with strong verbs (Prepare, Cut, Built, Audited, Led); overall verb use is fine."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent, most relevant role is brief (3 bullets). For a 6+ year senior candidate, the most recent role should get more space."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a coherent move from audit to in-house reporting toward FP&A, but the resume lacks explicit planning/budgeting accomplishments and stakeholder-facing evidence to complete the arc."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "Surface coverage is partial: the resume shows years, SAP, Excel and forecasting but lacks explicit budgeting/business-case work and examples of presenting to non-finance managers."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-3684cbfb00-b-3dfd328196",
+        "targetSection": "Experience",
+        "originalText": "Prepare the monthly consolidated IFRS reporting package for 14 subsidiaries.",
+        "suggestedText": "Prepare the monthly consolidated IFRS reporting package for 14 subsidiaries, which [what changed as a result, and by how much].",
+        "reason": "At senior level a duty-only bullet is a red flag; recruiters need the outcome or business impact to assess scope and ownership.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-cdcf8e84dc"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Phone number is absent; recruiters expect a direct phone contact for senior roles and it reduces friction in scheduling interviews.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-3684cbfb00-b-ee8158a709",
+        "targetSection": "Experience",
+        "originalText": "Cut the month-end close from 9 to 6 working days by moving intercompany reconciliations into a shared SAP report and agreeing cut-off dates with the subsidiaries.",
+        "suggestedText": "Cut the month-end close from 9 to 6 working days by moving intercompany reconciliations into a shared SAP report and agreeing cut-off dates with the subsidiaries.",
+        "reason": "This bullet already shows a clear, quantified impact and strong method; keep as-is but consider adding downstream benefits (e.g., earlier reporting to management) if available.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-eed04ce36a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-3684cbfb00-b-f6c93ea115",
+        "targetSection": "Experience",
+        "originalText": "Built the first rolling cash-flow forecast for the treasury team in Excel.",
+        "suggestedText": "Built the first rolling cash-flow forecast for the treasury team in Excel, which [what changed as a result, and by how much].",
+        "reason": "Building a forecasting tool is relevant to FP&A, but its value (accuracy, decision-use, frequency, cash savings or improved treasury actions) must be stated to be persuasive.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f7b66066f1"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-76908a446b-b-97eb01c76a",
+        "targetSection": "Experience",
+        "originalText": "Audited mid-size manufacturing and logistics clients under HGB and IFRS.",
+        "suggestedText": "Audited mid-size manufacturing and logistics clients under HGB and IFRS, [describe result or responsibility scope such as size of engagements, materiality or key findings delivered].",
+        "reason": "Auditing experience is valuable but senior recruiters want scope (engagement size, complexity) or outcome evidence to judge seniority.",
+        "addedPlaceholders": [
+          "[describe result or responsibility scope such as size of engagements, materiality or key findings delivered]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-58fda7c319"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-76908a446b-b-c070b9af72",
+        "targetSection": "Experience",
+        "originalText": "Led fieldwork teams of 2–3 associates on four engagements in 2021–2022.",
+        "suggestedText": "Led fieldwork teams of 2–3 associates on four engagements in 2021–2022, delivering [what outcome was achieved, e.g. audit opinions issued on time / process improvements implemented].",
+        "reason": "Leadership bullets should show influence beyond headcount — what was achieved under that leadership matters to hiring managers.",
+        "addedPlaceholders": [
+          "[what outcome was achieved, e.g. audit opinions issued on time / process improvements implemented]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-734fded04b"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The most recent, relevant role (Group Reporting Specialist) is only three bullets long; senior candidates should expand this to show scope, projects, stakeholder interaction, and planning work.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume implies a move toward FP&A but lacks explicit evidence of budgeting, business-case work, or presenting numbers to non-finance stakeholders that would close the narrative gap.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The job asks for experience building budgets, forecasts or business cases; the resume has forecasting work but should explicitly call out budget ownership, regular forecasting cadence, or business cases if applicable.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-23f8a7e3de"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The job asks for presenting numbers to non-finance managers; there is no evidence of stakeholder presentations or cross-functional communication — add one bullet showing this if present.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-23f8a7e3de"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-3684cbfb00-b-3dfd328196",
+        "targetSection": "Experience",
+        "originalText": "Prepare the monthly consolidated IFRS reporting package for 14 subsidiaries.",
+        "suggestedText": "Prepare the monthly consolidated IFRS reporting package for 14 subsidiaries, which [what changed as a result, and by how much].",
+        "reason": "Consider switching tense for past roles or adding an outcome to make the verb stronger and time-bound; prepare is fine for current role but adding impact amplifies strength.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-abfce183a3"
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "No parsing artifacts seen in extracted text, but ensure the name line uses standard separators (have phone, LinkedIn) to maximize ATS match.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a0d679dd23"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence reads logically: audit (technical grounding) → in-house group reporting (consolidation, process improvement) → move to FP&A. The intent is clear.",
+      "scopeGrowth": "There is some evidence of increased responsibility (leading small teams, owning consolidation) but limited evidence of broader scope (no headcount, budget ownership, or cross-functional projects quantified).",
+      "spaceAllocation": "Insufficient: the most recent and relevant role is short relative to the seniority claimed; add 1–3 bullets describing planning, stakeholder engagement, and measurable impacts.",
+      "influenceBeyondDelivery": "Limited evidence: one process-improvement bullet (shortening close) shows influence, but there's little on mentoring, stakeholder decisions, or cross-team outcomes.",
+      "overall": "A coherent career arc is present but underspecified. Add measurable outcomes and one clear example of planning/business partnering to make the narrative convincing for FP&A."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "Group Reporting Specialist title, \"Cut the month-end close from 9 to 6 working days\" — the efficiency result stands out.",
+      "whatIsMissingUpTop": "Phone contact and a brief line in the summary or top bullets explicitly stating budgeting/planning ownership or presentation to business stakeholders.",
+      "fifteenSecondVerdict": "Candidate has strong technical reporting and audit background with some forecasting experience; needs one clear budgeting/FP&A deliverable and stakeholder-facing example to be an obvious fit.",
+      "worksWell": [
+        "Clear statement of years and domain (audit → reporting)",
+        "Quantified process improvement in month-end close",
+        "Relevant skills listed (IFRS, SAP, Excel, forecasting)"
+      ],
+      "worksAgainst": [
+        "Lack of contact phone reduces recruiter confidence",
+        "Few quantified outcomes overall",
+        "No explicit budgeting/business-case or stakeholder-presentation example"
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "3+ years in finance, controlling, audit or reporting.",
+        "status": "covered",
+        "evidenceInResume": "Six years total noted in SUMMARY and roles: Senior Audit Associate (Sep 2018–Sep 2022) and Group Reporting Specialist (Oct 2022–Present).",
+        "howToAddress": "No change needed."
+      },
+      {
+        "requirement": "Experience building budgets, forecasts or business cases.",
+        "status": "partial",
+        "evidenceInResume": "Built the first rolling cash-flow forecast for the treasury team in Excel.",
+        "howToAddress": "If you have budget ownership or business-case experience, add a bullet like: 'Owned [budget/forecast] for [area], producing [result]' or expand the cash-flow bullet to state how it was used in planning decisions (use placeholder if needed)."
+      },
+      {
+        "requirement": "Strong Excel; SAP or another ERP.",
+        "status": "covered",
+        "evidenceInResume": "Skills list: Excel (advanced), SAP FI/CO; also used SAP in the month-end close bullet.",
+        "howToAddress": "Optionally add brief examples of Excel models or SAP modules used to strengthen match."
+      },
+      {
+        "requirement": "Comfortable presenting numbers to non-finance managers.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Add a bullet showing cross-functional communication or presentations, e.g. 'Present monthly results and forecasts to [operations/treasury/management], enabling [decision].' Use placeholders if you need to add the outcome later."
+      },
+      {
+        "requirement": "Fluent German and English.",
+        "status": "covered",
+        "evidenceInResume": "Skills list: German (native), English (fluent).",
+        "howToAddress": "No change needed."
+      },
+      {
+        "requirement": "Nice to have: Power BI or similar, experience in logistics or shipping.",
+        "status": "partial",
+        "evidenceInResume": "Experience in shipping employer (Nordhafen Shipping) and audited logistics clients; Power BI not listed.",
+        "howToAddress": "If you have Power BI experience, add it to skills; otherwise, highlight shipping/logistics examples (e.g., forecasts or reports used by the shipping business)."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "98 full-time month(s) (~8.2 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s career progression is within finance/accounting (audit to group reporting) with a stated aim to move into FP&A, which is a functionally related domain, not a distinct unrelated field.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Lukas Brandt",
+      "email": "lukas.brandt@email.com",
+      "phone": null,
+      "location": "Hamburg, Germany",
+      "links": []
+    },
+    "summary": "Chartered accountant (Steuerberater candidate) with 6 years in audit and group reporting. Moved from external audit to an in-house reporting role two years ago and now want to move into FP&A, closer to planning and the business.",
+    "roles": [
+      {
+        "id": "role-3684cbfb00",
+        "title": "Group Reporting Specialist",
+        "company": "Nordhafen Shipping GmbH",
+        "location": "Hamburg, Germany",
+        "startDate": "October 2022",
+        "endDate": "Present",
+        "durationMonths": 50,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-3684cbfb00-b-3dfd328196",
+            "text": "Prepare the monthly consolidated IFRS reporting package for 14 subsidiaries."
+          },
+          {
+            "id": "role-3684cbfb00-b-ee8158a709",
+            "text": "Cut the month-end close from 9 to 6 working days by moving intercompany reconciliations into a shared SAP report and agreeing cut-off dates with the subsidiaries."
+          },
+          {
+            "id": "role-3684cbfb00-b-f6c93ea115",
+            "text": "Built the first rolling cash-flow forecast for the treasury team in Excel."
+          }
+        ]
+      },
+      {
+        "id": "role-76908a446b",
+        "title": "Senior Audit Associate",
+        "company": "Elbe & Partner Wirtschaftsprüfung",
+        "location": "Hamburg, Germany",
+        "startDate": "September 2018",
+        "endDate": "September 2022",
+        "durationMonths": 48,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-76908a446b-b-97eb01c76a",
+            "text": "Audited mid-size manufacturing and logistics clients under HGB and IFRS."
+          },
+          {
+            "id": "role-76908a446b-b-c070b9af72",
+            "text": "Led fieldwork teams of 2–3 associates on four engagements in 2021–2022."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-ed33b00be1",
+        "institution": "Universität Hamburg",
+        "degree": "M.Sc. Accounting and Finance",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2018",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-5db1a957a5",
+        "institution": "Universität Hamburg",
+        "degree": "B.Sc. Business Administration",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2016",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "IFRS",
+      "HGB",
+      "consolidation",
+      "SAP FI/CO",
+      "Excel (advanced)",
+      "cash-flow forecasting",
+      "audit",
+      "German (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    }
+  ]
+}

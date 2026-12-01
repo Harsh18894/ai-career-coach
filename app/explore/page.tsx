@@ -4,6 +4,7 @@ import { SessionExperience } from '@/components/SessionExperience';
 export const metadata = {
   title: `Find your direction — ${BRAND.name}`,
   description: BRAND.description,
+  alternates: { canonical: '/explore' },
 };
 
 /** The conversation: intake, questions, and the three paths. See SessionExperience. */

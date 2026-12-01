@@ -1,0 +1,238 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has a coherent academic-to-computational-biology progression and credible evidence of hands-on data work, including a pipeline used by four lab groups. At a senior bar, however, the experience bullets mostly describe responsibilities or credentials without showing what changed as a result; add defensible outcomes where available, especially for the postdoctoral work.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The pipeline's reach is quantified, but most bullets do not state outcomes or the scale and results of the work."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with clear verbs; the publication bullet starts with a credential rather than an action."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role has the most detail, but several bullets could use outcome evidence to make that space more persuasive."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The progression from molecular biology research to computational analysis is visible, though the industry data science transition is stated rather than demonstrated through outcomes."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-4503a78c2a-b-179d4ea6b1",
+        "targetSection": null,
+        "originalText": "Built an R and Python pipeline that processes single-cell RNA-seq data for 4 lab groups; runs on the institute's HPC cluster via Slurm.",
+        "suggestedText": "Built an R and Python pipeline that processes single-cell RNA-seq data for 4 lab groups and runs on the institute's HPC cluster via Slurm, [measurable result, such as change in processing time, data volume, or analysis throughput].",
+        "reason": "The bullet establishes technical scope and users but does not show what improved or how much the pipeline changed the work.",
+        "addedPlaceholders": [
+          "[measurable result, such as change in processing time, data volume, or analysis throughput]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4f9f922d2d"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-07dfa7fa56-b-bb85e971d6",
+        "targetSection": null,
+        "originalText": "Thesis: gene-expression changes in stressed liver cells. Designed and ran wet-lab experiments; taught myself R to analyse the sequencing data.",
+        "suggestedText": "Thesis: gene-expression changes in stressed liver cells. Designed and ran wet-lab experiments and taught myself R to analyse the sequencing data, [key finding or measurable research outcome].",
+        "reason": "This describes substantial research activity and a relevant technical skill, but leaves out the finding or outcome of the work.",
+        "addedPlaceholders": [
+          "[key finding or measurable research outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-3a77727e9e"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-4503a78c2a-b-3c1c378682",
+        "targetSection": null,
+        "originalText": "First author on one paper (Journal of Cell Science, 2024); co-author on two others.",
+        "suggestedText": "Published one first-author paper (Journal of Cell Science, 2024) and co-authored two others; [research finding or contribution and its significance].",
+        "reason": "The publication record is useful evidence, but this bullet does not convey the research contribution or its significance.",
+        "addedPlaceholders": [
+          "[research finding or contribution and its significance]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c6513f145f"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-4503a78c2a-b-480255349d",
+        "targetSection": null,
+        "originalText": "Supervised two honours students' analysis projects.",
+        "suggestedText": "Supervised two honours students' analysis projects, [specific student or project outcome].",
+        "reason": "The supervision count shows mentoring scope, but an outcome would make the contribution and its effect clearer.",
+        "addedPlaceholders": [
+          "[specific student or project outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4ed2c0d582"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-07dfa7fa56-b-512bd63e18",
+        "targetSection": null,
+        "originalText": "Tutored second-year biochemistry (3 semesters).",
+        "suggestedText": "Tutored second-year biochemistry (3 semesters), [teaching outcome or scope].",
+        "reason": "The duration is stated, but the bullet does not show the scale or outcome of the teaching contribution.",
+        "addedPlaceholders": [
+          "[teaching outcome or scope]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-cbbc4b8bfb"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-4503a78c2a-b-3c1c378682",
+        "targetSection": null,
+        "originalText": "First author on one paper (Journal of Cell Science, 2024); co-author on two others.",
+        "suggestedText": "Published one first-author paper (Journal of Cell Science, 2024) and co-authored two others.",
+        "reason": "Leading with an action verb makes the publication contribution easier to scan than leading with a credential fragment.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-8eea62bfc8"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence reads as a deliberate move from molecular biology training into computational analysis, with the postdoctoral role building on skills introduced during the PhD.",
+      "scopeGrowth": "Scope growth is partly visible through building a pipeline for four lab groups and supervising two students, but the resume does not show how responsibility, ambiguity, or impact expanded over time.",
+      "spaceAllocation": "The postdoctoral role receives the most bullets, appropriately, though its strongest evidence is currently a description of the pipeline rather than its results.",
+      "influenceBeyondDelivery": "There is evidence of influence through support for multiple lab groups, student supervision, and co-authored research, but little detail on the effect of that influence.",
+      "overall": "This is more than an unconnected list: the academic research arc toward computational work is clear. The case for senior-level scope and readiness for industry data science is less clear because outcomes and broader influence are not articulated."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "92 full-time month(s) (~7.7 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s research history and computational biology skills are consistent with a data science role focused on biological data, so the resume does not show a clear domain switch.",
+      "Region inferred as Australia from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Australia"
+  },
+  "segment": {
+    "contact": {
+      "name": "Dr. Chloe Tran",
+      "email": "chloe.tran@email.com",
+      "phone": null,
+      "location": "Melbourne, VIC, Australia",
+      "links": [
+        "github.com/chloetran"
+      ]
+    },
+    "summary": "Postdoctoral researcher in computational biology (3 years) after a PhD in molecular biology.\nLeaving academia for a data science role in industry.",
+    "roles": [
+      {
+        "id": "role-4503a78c2a",
+        "title": "Postdoctoral Research Fellow",
+        "company": "Walsh Institute of Medical Research",
+        "location": "Melbourne",
+        "startDate": "February 2023",
+        "endDate": "Present",
+        "durationMonths": 46,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-4503a78c2a-b-179d4ea6b1",
+            "text": "Built an R and Python pipeline that processes single-cell RNA-seq data for 4 lab groups; runs on the institute's HPC cluster via Slurm."
+          },
+          {
+            "id": "role-4503a78c2a-b-3c1c378682",
+            "text": "First author on one paper (Journal of Cell Science, 2024); co-author on two others."
+          },
+          {
+            "id": "role-4503a78c2a-b-480255349d",
+            "text": "Supervised two honours students' analysis projects."
+          }
+        ]
+      },
+      {
+        "id": "role-07dfa7fa56",
+        "title": "PhD Candidate",
+        "company": "University of Melbourne, Department of Biochemistry",
+        "location": null,
+        "startDate": "March 2019",
+        "endDate": "December 2022",
+        "durationMonths": 46,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-07dfa7fa56-b-bb85e971d6",
+            "text": "Thesis: gene-expression changes in stressed liver cells. Designed and ran wet-lab experiments; taught myself R to analyse the sequencing data."
+          },
+          {
+            "id": "role-07dfa7fa56-b-512bd63e18",
+            "text": "Tutored second-year biochemistry (3 semesters)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-d3dacffa9a",
+        "institution": "University of Melbourne",
+        "degree": "PhD",
+        "fieldOfStudy": "Molecular Biology",
+        "location": null,
+        "startDate": null,
+        "endDate": "2023",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-de96f12456",
+        "institution": "Monash University",
+        "degree": "B.Sc. (Hons)",
+        "fieldOfStudy": "Biochemistry",
+        "location": null,
+        "startDate": null,
+        "endDate": "2018",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "R",
+      "tidyverse",
+      "Seurat",
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "statistics",
+      "Slurm/HPC",
+      "Git",
+      "scientific writing",
+      "data visualisation"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

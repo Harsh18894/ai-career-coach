@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Contact details, an ongoing CS degree with an expected graduation date, and relevant skills are present. The main gap is that there are no projects or internships/experience listed; at this stage, these are the strongest ways to show what you can do beyond coursework.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education, and skills are present; no projects or internships/experience section is represented."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role or project bullets to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "There are no roles or project entries whose length or emphasis can be assessed."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed, leaving little evidence of applied skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects/Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Projects and internships are the strongest evidence available at this stage, and neither is currently represented on the resume.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-ce96b6ccd2"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Coursework Database Application",
+        "scope": "Build a small application that stores and retrieves records in a relational database, with a simple interface and documented setup.",
+        "skillDemonstrated": "SQL, database fundamentals, and application development",
+        "groundedIn": "Relevant coursework in database systems and listed SQL skills",
+        "estimatedEffort": "2–4 weeks"
+      },
+      {
+        "title": "Data Structures Implementation and Benchmarks",
+        "scope": "Implement selected data structures in Java or Python, add tests, and compare their performance on clearly described sample inputs.",
+        "skillDemonstrated": "Programming fundamentals, data structures, testing, and basic analysis",
+        "groundedIn": "Relevant coursework in data structures and listed Java and Python skills",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Statistics Data Analysis",
+        "scope": "Choose a public dataset, clean it with Python, and publish a short analysis with visualizations and a clear explanation of the findings.",
+        "skillDemonstrated": "Python, statistics, and communicating analytical work",
+        "groundedIn": "Relevant coursework in statistics and listed Python skills",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "unstop"
+      ],
+      "approach": [
+        "Use the coursework-based projects above to create a concise portfolio before applying, and describe your specific contribution and tools used.",
+        "Search for student-friendly software, data, or QA internships and tailor each application to the listed requirements.",
+        "Use college coding-club and hackathon participation to seek referrals or introductions, and track applications and follow-ups."
+      ],
+      "leverageExisting": "Use the CS degree, coursework in data structures and databases, Java/Python/SQL skills, and coding-club and hackathon participation as starting points; add a completed project so applications can point to concrete work."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "data structures, database systems, operating systems, statistics, discrete mathematics"
+      },
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year. Attended two intra-college hackathons. Volunteered at the annual technical festival helping with event registration and scheduling. Class representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}

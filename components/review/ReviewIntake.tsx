@@ -28,6 +28,11 @@ export type IntakeResult = {
 
 export function ReviewIntake({ onStart, busy }: { onStart: (result: IntakeResult) => void; busy: boolean }) {
   const [path, setPath] = useState<ReviewPath>('independent');
+  // /review?mode=job — the homepage's "check your resume against the job" — opens on the job
+  // comparison. Read after mount (the page is prerendered), so the first paint is the default.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('mode') === 'job') queueMicrotask(() => setPath('against_job'));
+  }, []);
   // Picked up from the coaching intake if the user already supplied a resume there. Read in a
   // lazy initialiser rather than an effect: this component only ever mounts client-side, so
   // there is no server render for a sessionStorage read to disagree with.

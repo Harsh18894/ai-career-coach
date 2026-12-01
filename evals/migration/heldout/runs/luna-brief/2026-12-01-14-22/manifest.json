@@ -1,0 +1,119 @@
+{
+  "purpose": "Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).",
+  "runId": "2026-12-01-14-22",
+  "startedAt": "2026-12-01T14:22:11.275Z",
+  "baselineCommit": "6946e51a9725ab7ec13dfb5eef48f170ea868d1e",
+  "uncommittedFilesAtRun": 48,
+  "reps": 2,
+  "capUsd": 0.1,
+  "concurrency": 1,
+  "upstash": "disabled for this run",
+  "coachFixtures": [
+    {
+      "id": "H-nurse-01",
+      "signals": {
+        "motivations": [
+          "move into clinical informatics",
+          "keep using my clinical knowledge"
+        ],
+        "constraints": [
+          "stay in Manchester",
+          "NHS preferred"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H-marketing-01",
+      "signals": {
+        "motivations": [
+          "move into tech or SaaS",
+          "lead a team"
+        ],
+        "constraints": [
+          "stay in São Paulo or work remotely"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H-messy-01",
+      "signals": {
+        "motivations": [
+          "a more senior role",
+          "platform or devops work"
+        ],
+        "constraints": [
+          "Tokyo or remote"
+        ]
+      },
+      "why": "held-out"
+    },
+    {
+      "id": "H-hospitality-01",
+      "signals": {
+        "motivations": [
+          "a corporate operations or training role",
+          "regular hours"
+        ],
+        "constraints": [
+          "Chicago area",
+          "returning after a career break"
+        ]
+      },
+      "why": "held-out"
+    }
+  ],
+  "set": "heldout",
+  "reviewPlan": [
+    {
+      "id": "H-nurse-01",
+      "jobs": [
+        "H-job-informatics"
+      ]
+    },
+    {
+      "id": "H-marketing-01",
+      "jobs": [
+        "H-job-marketing"
+      ]
+    },
+    {
+      "id": "H-messy-01",
+      "jobs": []
+    },
+    {
+      "id": "H-hospitality-01",
+      "jobs": []
+    }
+  ],
+  "label": "luna-brief",
+  "modelOverrides": {
+    "extraction": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "none"
+    },
+    "conversation": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "generatePaths": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    },
+    "generateRoadmap": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "resumeReview:independent": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "resumeReview:against_job": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    }
+  },
+  "profilesFrom": null,
+  "modelsPerCallSite": "recorded per call in calls.jsonl (model, reasoningEffort, maxOutputTokens)"
+}

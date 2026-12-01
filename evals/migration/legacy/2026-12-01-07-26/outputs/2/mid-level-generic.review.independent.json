@@ -1,0 +1,287 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume shows a relevant 4 years in product marketing and includes the expected sections (Contact, Experience, Education, Skills). However, most role bullets are duty statements with no measurable outcomes and many open with weak verbs — at a mid-level this will read junior and cost interviews. The document otherwise parses cleanly as extracted text; focus next on adding quantified impact and stronger verbs, and then tailor bullets to a target job.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All expected sections for a 2–6 year candidate are present: Contact, Experience, Education, Skills."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets describe responsibilities without outcomes; mid-level roles require result-focused, quantified bullets."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean: no interleaved column fragments, pseudo-tables, or private-use glyphs were observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Many bullets open with weak or passive starters ('Responsible for', 'Worked on', 'Helped', 'Involved', 'Assisted'), which reduces scannability and perceived ownership."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Space is concentrated on the most recent role (5 bullets) and the earlier role (3 bullets); however, short, unquantified bullets fail to signal true scope or progression."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Responsible for product launch communications across the EMEA region, which [what changed as a result and by how much].",
+        "reason": "This bullet states a responsibility but gives no outcome or scale; mid-level roles need a measurable result (reach, adoption, revenue, pipeline, awareness) to demonstrate impact.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Worked on positioning and messaging for two product lines, resulting in [what changed as a result and by how much].",
+        "reason": "Number of product lines is given but there is no outcome (adoption, win-rate, conversion, sales enablement effectiveness); add a result to show impact.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": "Helped with sales enablement materials and competitive briefs, which [what changed for sales or deals and by how much].",
+        "reason": "This is a supporting duty; without a result (reduced sales cycle, improved win rate, number of reps trained) it doesn't prove mid-level impact.",
+        "addedPlaceholders": [
+          "[what changed for sales or deals and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7a41fb62b"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-d49c1dfc5b-b-aa3a0ee92a",
+        "targetSection": null,
+        "originalText": "Involved in customer research interviews.",
+        "suggestedText": "Conducted customer research interviews to gather insights for product and messaging.",
+        "reason": "Starts with a weak phrase; lead with an active, specific verb to show direct ownership (conducted, led, ran) while preserving the stated activity.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-702f3fb188"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-d49c1dfc5b-b-4ecd9e5320",
+        "targetSection": null,
+        "originalText": "Assisted the demand generation team with campaign copy.",
+        "suggestedText": "Wrote campaign copy for demand generation in support of campaigns.",
+        "reason": "'Assisted' understates contribution; use a clear active verb that shows what you actually did (wrote, edited, crafted).",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-df5e7fc750"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-09d815047e-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Supported the marketing team with content production, producing [number or scope] that [what changed as a result].",
+        "reason": "Vague support language; quantify volume, channels, or impact to show the scale of contribution.",
+        "addedPlaceholders": [
+          "[number or scope]",
+          "[what changed as a result]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-82f75ad78c"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Bullets are short and duty-focused; reallocating space to 2–3 outcome-focused bullets per role (recent roles) will better signal progression and scope.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, including [frequency or scope].",
+        "reason": "Verb is OK but adding scope (frequency, audience size, tools) improves signal about ownership and workload.",
+        "addedPlaceholders": [
+          "[frequency or scope]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ea009c5d88"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-09d815047e-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Organised webinars and trade show presence, including [your specific contributions or scale].",
+        "reason": "'Helped organise' is weak and ambiguous; use 'organised' or 'coordinated' and add scope to show ownership.",
+        "addedPlaceholders": [
+          "[your specific contributions or scale]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-17fbf2041a"
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Contact line is a single pipe-separated string in the extracted text; while parse-safe now, consider also adding a plain LinkedIn URL so ATS and recruiters can click through.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-1f6437be42"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "67 full-time month(s) (~5.6 years) across 2 role(s), excluding 0 internship(s).",
+      "No career switch; all roles are in product marketing/marketing within B2B software.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Marchetti",
+      "email": "sofia.marchetti@example.com",
+      "phone": "+39 320 000 0000",
+      "location": "Milan, Italy",
+      "links": []
+    },
+    "summary": "Product marketing professional with 4 years of experience in B2B software.",
+    "roles": [
+      {
+        "id": "role-d49c1dfc5b",
+        "title": "Product Marketing Manager",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "March 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d49c1dfc5b-b-b6ea56edda",
+            "text": "Responsible for product launch communications across the EMEA region."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-2d435f7127",
+            "text": "Worked on positioning and messaging for two product lines."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-51924f6173",
+            "text": "Helped with sales enablement materials and competitive briefs."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-aa3a0ee92a",
+            "text": "Involved in customer research interviews."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-4ecd9e5320",
+            "text": "Assisted the demand generation team with campaign copy."
+          }
+        ]
+      },
+      {
+        "id": "role-09d815047e",
+        "title": "Marketing Associate",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "June 2021",
+        "endDate": "March 2023",
+        "durationMonths": 22,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-09d815047e-b-9ed3267f51",
+            "text": "Supported the marketing team with content production."
+          },
+          {
+            "id": "role-09d815047e-b-290db9cacc",
+            "text": "Managed the company blog and social media calendar."
+          },
+          {
+            "id": "role-09d815047e-b-7abdf57396",
+            "text": "Helped organise webinars and trade show presence."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-acc14be82a",
+        "institution": "Università Commerciale di Lombardia",
+        "degree": "MSc Marketing Management",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "2021",
+        "endDate": "",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-9e939a4d69",
+        "institution": "Università di Milano Nord",
+        "degree": "BA Economics",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "2019",
+        "endDate": "",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Product marketing",
+      "positioning",
+      "messaging",
+      "content",
+      "HubSpot",
+      "Salesforce",
+      "Google Analytics",
+      "Italian (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

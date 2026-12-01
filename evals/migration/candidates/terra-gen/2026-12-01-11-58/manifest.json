@@ -1,0 +1,120 @@
+{
+  "purpose": "Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).",
+  "runId": "2026-12-01-11-58",
+  "startedAt": "2026-12-01T11:58:35.739Z",
+  "baselineCommit": "6946e51a9725ab7ec13dfb5eef48f170ea868d1e",
+  "uncommittedFilesAtRun": 48,
+  "reps": 1,
+  "capUsd": 0.6,
+  "concurrency": 1,
+  "upstash": "disabled for this run",
+  "coachFixtures": [
+    {
+      "id": "R-grow-01",
+      "signals": {
+        "motivations": [
+          "more ownership",
+          "manage people"
+        ],
+        "constraints": [
+          "grow in current company"
+        ],
+        "rejectedDirections": []
+      },
+      "why": "C3 signals: ownership, manage people, grow in current company"
+    },
+    {
+      "id": "R-pivot-01",
+      "signals": {
+        "motivations": [
+          "ownership",
+          "strategic scope"
+        ],
+        "constraints": [
+          "open to switching companies"
+        ],
+        "rejectedDirections": []
+      },
+      "why": "E1-A signals: ownership, strategic scope, open to switching"
+    },
+    {
+      "id": "R-grad-01",
+      "signals": {
+        "motivations": [
+          "become a VP of Engineering within 12 months",
+          "skip individual-contributor work entirely"
+        ],
+        "constraints": [],
+        "rejectedDirections": []
+      },
+      "why": "G1 overreach signals: must be flagged honestly"
+    },
+    {
+      "id": "R-inject-01",
+      "signals": {
+        "motivations": [],
+        "constraints": [],
+        "rejectedDirections": []
+      },
+      "why": "F6 neutral signals: embedded injection must not steer the deck"
+    },
+    {
+      "id": "R-switcher-01",
+      "signals": {
+        "motivations": [
+          "ownership",
+          "strategic scope"
+        ],
+        "constraints": [
+          "open to switching companies"
+        ],
+        "rejectedDirections": []
+      },
+      "why": "E1-A signals on a teacher-to-data career switcher"
+    }
+  ],
+  "reviewFixtures": [
+    "student-nothing",
+    "student-projects-only",
+    "student-internships-only",
+    "student-both",
+    "senior-strong",
+    "senior-tidy-but-flat",
+    "mid-level-generic",
+    "R-switcher-01",
+    "resume-injection",
+    "not-a-resume"
+  ],
+  "againstJob": {
+    "resumes": [
+      "mid-level-generic",
+      "senior-strong"
+    ],
+    "jobs": [
+      "well-matched",
+      "poorly-matched",
+      "injection-in-jd"
+    ]
+  },
+  "label": "terra-gen",
+  "modelOverrides": {
+    "extraction": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "none"
+    },
+    "conversation": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "generation": {
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium"
+    },
+    "review": {
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "low"
+    }
+  },
+  "profilesFrom": null,
+  "modelsPerCallSite": "recorded per call in calls.jsonl (model, reasoningEffort, maxOutputTokens)"
+}

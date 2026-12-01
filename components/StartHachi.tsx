@@ -10,6 +10,7 @@ import { setPendingIntake } from '@/lib/pending-intake';
 import { isSampleSession } from '@/lib/session';
 import { readSession, sessionStatus } from '@/lib/session-store';
 import { track } from '@/lib/analytics';
+import type { CtaId } from '@/lib/analytics-events';
 
 /**
  * The visitor's own resume, if this browser has one.
@@ -69,10 +70,13 @@ export function StartHachiButton({
   label = 'Try Hachi',
   className = '',
   children,
+  cta,
 }: {
   label?: string;
   className?: string;
   children?: React.ReactNode;
+  /** Which homepage call to action this is, for the anonymous click count. */
+  cta?: CtaId;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -82,7 +86,10 @@ export function StartHachiButton({
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          if (cta) track('cta_click', { cta });
+          setOpen(true);
+        }}
         className={className}
         aria-haspopup="dialog"
       >

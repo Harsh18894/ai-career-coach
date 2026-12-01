@@ -1,0 +1,244 @@
+{
+  "runDir": "evals/migration/legacy/2026-12-01-07-26",
+  "calls": 95,
+  "steps": 79,
+  "callSites": [
+    {
+      "call": "extractProfile",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 11,
+      "failures": 1,
+      "errorCodes": [
+        "UPSTREAM_ERROR"
+      ],
+      "truncations": 0,
+      "p50Ms": 5346,
+      "p95Ms": 6220,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1393,
+      "p50ReasoningTokens": 640,
+      "p50OutputTokens": 258,
+      "maxCompletionTokens": 1183,
+      "cachedTokenShare": 0.263,
+      "meanCostUsd": 0.00039,
+      "totalCostUsd": 0.004293
+    },
+    {
+      "call": "generatePaths",
+      "model": "gpt-5-mini",
+      "effort": "medium",
+      "n": 12,
+      "failures": 3,
+      "errorCodes": [
+        "UPSTREAM_TIMEOUT"
+      ],
+      "truncations": 0,
+      "p50Ms": 37848,
+      "p95Ms": 40789,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1923,
+      "p50ReasoningTokens": 1856,
+      "p50OutputTokens": 862,
+      "maxCompletionTokens": 3027,
+      "cachedTokenShare": 0.103,
+      "meanCostUsd": 0.004376,
+      "totalCostUsd": 0.052516
+    },
+    {
+      "call": "generateRoadmap",
+      "model": "gpt-5-mini",
+      "effort": "medium",
+      "n": 10,
+      "failures": 1,
+      "errorCodes": [
+        "UPSTREAM_TIMEOUT"
+      ],
+      "truncations": 0,
+      "p50Ms": 50438,
+      "p95Ms": 59534,
+      "p50TtftMs": null,
+      "p50PromptTokens": 2011,
+      "p50ReasoningTokens": 1664,
+      "p50OutputTokens": 1933,
+      "maxCompletionTokens": 3960,
+      "cachedTokenShare": 0.106,
+      "meanCostUsd": 0.00687,
+      "totalCostUsd": 0.068698
+    },
+    {
+      "call": "segmentResume",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 20,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 8640,
+      "p95Ms": 13491,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1147,
+      "p50ReasoningTokens": 1088,
+      "p50OutputTokens": 552,
+      "maxCompletionTokens": 2676,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000709,
+      "totalCostUsd": 0.014182
+    },
+    {
+      "call": "resumeReview:independent",
+      "model": "gpt-5-mini",
+      "effort": "low",
+      "n": 18,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 2,
+      "p50Ms": 48159,
+      "p95Ms": 76321,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3359,
+      "p50ReasoningTokens": 1088,
+      "p50OutputTokens": 1735,
+      "maxCompletionTokens": 5504,
+      "cachedTokenShare": 0.498,
+      "meanCostUsd": 0.007363,
+      "totalCostUsd": 0.132536
+    },
+    {
+      "call": "resumeReview:independent:repair",
+      "model": "gpt-5-mini",
+      "effort": "low",
+      "n": 2,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 32683,
+      "p95Ms": 33730,
+      "p50TtftMs": null,
+      "p50PromptTokens": 2656,
+      "p50ReasoningTokens": 704,
+      "p50OutputTokens": 1049,
+      "maxCompletionTokens": 2425,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.005203,
+      "totalCostUsd": 0.010406
+    },
+    {
+      "call": "detectCareerSwitch",
+      "model": "gpt-5-nano",
+      "effort": "low",
+      "n": 10,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 2285,
+      "p95Ms": 3604,
+      "p50TtftMs": null,
+      "p50PromptTokens": 620,
+      "p50ReasoningTokens": 192,
+      "p50OutputTokens": 56,
+      "maxCompletionTokens": 509,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000147,
+      "totalCostUsd": 0.001474
+    },
+    {
+      "call": "resumeReview:against_job",
+      "model": "gpt-5-mini",
+      "effort": "low",
+      "n": 12,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 49542,
+      "p95Ms": 60324,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3663,
+      "p50ReasoningTokens": 896,
+      "p50OutputTokens": 2561,
+      "maxCompletionTokens": 4222,
+      "cachedTokenShare": 0.684,
+      "meanCostUsd": 0.007293,
+      "totalCostUsd": 0.08752
+    }
+  ],
+  "steps_": [
+    {
+      "step": "extractProfile",
+      "n": 10,
+      "failures": 0,
+      "p50WallMs": 5386,
+      "p95WallMs": 37755,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "generatePaths",
+      "n": 10,
+      "failures": 1,
+      "p50WallMs": 38007,
+      "p95WallMs": 78645,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "generateRoadmap",
+      "n": 9,
+      "failures": 0,
+      "p50WallMs": 51008,
+      "p95WallMs": 110760,
+      "p50LocalMs": 4
+    },
+    {
+      "step": "prepareReview",
+      "n": 20,
+      "failures": 0,
+      "p50WallMs": 10569,
+      "p95WallMs": 16296,
+      "p50LocalMs": 4
+    },
+    {
+      "step": "review.independent",
+      "n": 18,
+      "failures": 0,
+      "p50WallMs": 48166,
+      "p95WallMs": 109015,
+      "p50LocalMs": 8
+    },
+    {
+      "step": "review.against_job",
+      "n": 12,
+      "failures": 0,
+      "p50WallMs": 49548,
+      "p95WallMs": 60339,
+      "p50LocalMs": 7
+    }
+  ],
+  "journeys": [
+    {
+      "journey": "resume → paths",
+      "n": 9,
+      "failures": 1,
+      "p50Ms": 43686,
+      "p95Ms": 84868
+    },
+    {
+      "journey": "resume → paths → plan",
+      "n": 9,
+      "failures": 1,
+      "p50Ms": 97770,
+      "p95Ms": 153999
+    },
+    {
+      "journey": "review (prepare + independent)",
+      "n": 18,
+      "failures": 0,
+      "p50Ms": 58612,
+      "p95Ms": 118212
+    }
+  ],
+  "costPerSuccess": {
+    "coachJourneyUsd": 0.016117,
+    "reviewIndependentUsd": 0.007725,
+    "reviewAgainstJobUsd": 0.007293,
+    "totalUsd": 0.3716
+  }
+}

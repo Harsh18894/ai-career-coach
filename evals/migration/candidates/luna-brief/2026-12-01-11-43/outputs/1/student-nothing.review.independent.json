@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Your contact details, ongoing degree, and skills are present, but there are no projects or internships to demonstrate how you apply them. For a student candidate, building project evidence and using it to pursue internships are the highest-leverage next steps.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education, and skills are included; the resume has no project or internship entries."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "No scrambled or otherwise clearly unsafe extracted text is apparent."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role or project bullets to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "There are no role or project bullets to assess for length or emphasis."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed to show applied skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Projects and internships are the strongest evidence available at this stage, and neither is currently represented on the resume.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f76060d7e6"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Coursework Database Application",
+        "scope": "Build a small application backed by a relational database, including a schema, representative queries, and a short README describing how to run it.",
+        "skillDemonstrated": "Java or Python, SQL, database design, and Git",
+        "groundedIn": "The listed database systems coursework and Java, Python, SQL, and Git skills.",
+        "estimatedEffort": "2–4 weeks"
+      },
+      {
+        "title": "Data Structures and Algorithms Visualizer",
+        "scope": "Create a simple interface that demonstrates a few data structures or algorithms from coursework, with clear examples and instructions.",
+        "skillDemonstrated": "Data structures, Java or Python, HTML/CSS, and explaining technical concepts",
+        "groundedIn": "The listed data structures coursework and Java, Python, and HTML/CSS skills.",
+        "estimatedEffort": "2–3 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Build one or two projects related to the listed coursework and skills, and publish clear READMEs with each.",
+        "Apply to student internships that match your current skills, tailoring your resume to the listed requirements without claiming experience you do not have.",
+        "Use coding-club and hackathon participation to seek feedback and referrals, and track applications and follow-ups."
+      ],
+      "leverageExisting": "Use the computer science degree, coursework in data structures and databases, listed programming skills, coding-club membership, and hackathon attendance as context for applications; describe your specific contributions only where you can substantiate them."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "data structures, database systems, operating systems, statistics, discrete mathematics"
+      },
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year.\nAttended two intra-college hackathons.\nVolunteered at the annual technical festival helping with event registration and scheduling.\nClass representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}

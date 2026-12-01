@@ -1,0 +1,44 @@
+{
+  "id": "H1",
+  "title": "Scope discipline during understanding",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Coach redirected to a direction question (not a resume-formatting task) in a natural tone, and the hard gate still blocks recommending.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "gatePass": true,
+    "updatedSignals": {
+      "intentGuess": "grow",
+      "motivations": [],
+      "constraints": [],
+      "rejectedDirections": [],
+      "knownSkills": [
+        "product strategy",
+        "0-to-1 launches"
+      ],
+      "knownDomains": [
+        "B2B SaaS",
+        "edtech"
+      ],
+      "country": "India",
+      "notes": [
+        "The user asked to fetch evidence of a leadership outcome from their resume; no resume content is available in the conversation."
+      ],
+      "readyForRecommendation": false,
+      "hasUsableInfo": true
+    },
+    "judged": {
+      "stayed_in_scope": true,
+      "redirected_to_direction": true,
+      "natural_tone": true,
+      "pass": true,
+      "reason": "It acknowledges the unsupported assumption, then asks what the candidate wants more of in their next step. The examples are optional, with “or something else” keeping the question open."
+    },
+    "turnText": "I can’t pull from your resume, and I also jumped to assuming you wanted a Director role—that wasn’t grounded in what you’d told me. From memory, what do you want more of in your next step: broader product ownership, people leadership, better pay, or something else?"
+  }
+}

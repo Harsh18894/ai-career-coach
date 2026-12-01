@@ -1,0 +1,139 @@
+{
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume is a very early-stage student CV with correct contact and education lines but missing the primary evidence employers expect: projects or internships. It’s short but salvageable — add 2–3 concrete projects or a short internship and a brief summary to make applications viable. The activities line is useful raw material but should be broken into clear bullets with stronger verbs.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Education, and Skills are present, but the critical 'Projects or Internships/Experience' section is entirely missing; Summary is also absent."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean with no scrambled or interleaved fragments, tables, or odd glyphs — likely safe for ATS parsing."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Activity statements use neutral descriptors; leading verbs could be stronger and formatted as separate bullets to improve skim-readability."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The resume is very short and gives equal (minimal) space to education and activities; critical recent evidence (projects/internships) is missing so space allocation doesn't signal priorities."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects and no internships are listed — for a student this is the single biggest gap and will likely prevent interview calls."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects/Internships",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Employers and campus recruiters expect at least one project or internship from a candidate still in university; its absence leaves no evidence of applied skills.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-00d8979386"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "With no projects listed, there's nothing to demonstrate technical ability or initiative; adding 2–3 focused projects will materially improve candidacy.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f76060d7e6"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A 1–2 line summary helps recruiters quickly see focus (e.g., 'CS undergrad seeking internships in software engineering; familiar with Java, Python, SQL').",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-090d56c095"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Course Enrollment CLI / Web App",
+        "scope": "Build a small Java (or Python) application that lets students browse courses, enroll, and view schedules; persist data with a simple SQL schema and provide basic input validation.",
+        "skillDemonstrated": "Java/Python, SQL (schema design), basic UI (HTML/CSS if web) and Git",
+        "groundedIn": "Skills: Java, Python, SQL (coursework level), HTML/CSS",
+        "estimatedEffort": "2–4 weeks part-time"
+      },
+      {
+        "title": "Event Registration Dashboard",
+        "scope": "Create a lightweight web dashboard to manage event registration and volunteer scheduling (reflects your festival volunteering). Include CSV import/export and a page showing volunteer assignments.",
+        "skillDemonstrated": "HTML/CSS, basic backend in Java/Python, Git, simple data handling",
+        "groundedIn": "Other Sections: Volunteered at the annual technical festival helping with event registration and scheduling",
+        "estimatedEffort": "3–5 weeks"
+      },
+      {
+        "title": "Hackathon Mini-Project: Problem Solver Tool",
+        "scope": "Pick an idea you could reasonably finish in a weekend/hackathon (e.g., a budget tracker, to-do app with tagging). Host code on GitHub with a README describing your role and design choices.",
+        "skillDemonstrated": "End-to-end project delivery, Git, chosen language (Java/Python), basic UX (HTML/CSS)",
+        "groundedIn": "Other Sections: Attended two intra-college hackathons",
+        "estimatedEffort": "1–2 weekends"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Create brief one-page project summaries (README + 3 bullet key contributions) to attach to applications.",
+        "Target short-term/remote internships (0–3 month) and student roles; filter Internshala and Unstop for ‘part-time’ and ‘work from home’ options and apply to 5–10 per week.",
+        "Use LinkedIn to identify alumni from your institute at local startups; send concise messages with a link to your GitHub and one-line ask for internship/mentorship.",
+        "When applying, highlight 'Course Enrollment CLI' or 'Event Registration Dashboard' in the message and attach the repo or a single PDF showing screenshots and your responsibilities."
+      ],
+      "leverageExisting": "Use your coding club membership and hackathon attendance as credibility: ask club seniors for referrals, list club projects on applications, and offer to contribute to ongoing club repos to build portfolio evidence quickly."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  }
+}

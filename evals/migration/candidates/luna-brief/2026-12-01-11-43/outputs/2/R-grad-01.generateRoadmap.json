@@ -1,0 +1,170 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with entry-level API backend work: your Node.js, Express, and PostgreSQL skills map directly to the role, and your capstone included owning a booking and payments API. The main gap is demonstrating production-minded testing, security, and deployment in a polished portfolio project.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Make the booking and payments API portfolio-grade",
+      "description": "Extend your capstone into a realistic backend service that demonstrates reliable API behavior, secure access, integration and end-to-end testing, deployment, and operational visibility.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Audit and define the service",
+          "items": [
+            "Document the current booking and payments API, data model, and known limitations.",
+            "Choose a focused scope: booking lifecycle, payment status, and cancellation behavior.",
+            "Write acceptance criteria and an API contract for the core endpoints.",
+            "Create a GitHub project board with milestones and a concise project README outline."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Harden API contracts and validation",
+          "items": [
+            "Add request and response validation for booking and payment endpoints.",
+            "Standardize error responses, status codes, and pagination or filtering where relevant.",
+            "Add OpenAPI documentation for the core API.",
+            "Test malformed inputs, missing resources, and invalid state transitions."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build reliable data behavior",
+          "items": [
+            "Review PostgreSQL schema constraints, indexes, and migration workflow.",
+            "Use transactions for operations that update booking and payment state together.",
+            "Prevent duplicate requests or bookings with appropriate constraints and idempotency behavior.",
+            "Add integration tests against a dedicated test database."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Add practical authentication and authorization",
+          "items": [
+            "Implement or refine authentication using a maintained library and secure password handling if credentials are stored.",
+            "Add role- or ownership-based authorization so users cannot access other users' bookings.",
+            "Store secrets in environment configuration rather than source control.",
+            "Test unauthenticated, unauthorized, and authorized access cases."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Apply payment-security patterns",
+          "items": [
+            "Keep card data out of the application; use a payment provider's hosted or tokenized flow, such as Stripe test mode.",
+            "Verify webhook signatures and handle repeated webhook delivery safely.",
+            "Represent payment states explicitly and avoid logging sensitive payment data.",
+            "Add tests for success, failure, duplicate events, and invalid webhook signatures."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Build end-to-end confidence",
+          "items": [
+            "Add end-to-end tests for booking creation, payment confirmation, cancellation, and authorization boundaries.",
+            "Use Jest with Supertest or an equivalent HTTP test setup.",
+            "Run tests and linting in GitHub Actions on pull requests.",
+            "Fix flaky tests and document how to run the test suite locally."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Deploy and make the service observable",
+          "items": [
+            "Deploy the API and managed PostgreSQL database using a practical hosting option such as Render, Fly.io, or AWS.",
+            "Add structured logs, request IDs, and a health-check endpoint without exposing secrets.",
+            "Configure basic error reporting and uptime monitoring.",
+            "Finish the README with architecture, setup, API examples, test instructions, deployment notes, and known tradeoffs."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate entry-level API backend work and interviews",
+      "description": "Practice realistic backend tasks and interview formats using the completed project; this phase is for timed analysis, explanation, and simulation, not additional project building or coursework.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed API design and code review",
+          "items": [
+            "Complete a 60-minute mock API-design exercise for a reservation service, covering endpoints, data model, errors, and authorization.",
+            "Review a deliberately imperfect Express handler and explain validation, security, and maintainability improvements.",
+            "Rehearse a five-minute walkthrough of your API contract and key design decisions.",
+            "Record answers to common behavioral prompts about feedback, debugging, and collaboration."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Simulated on-call debugging",
+          "items": [
+            "Run a 60-minute mock incident: diagnose a failing payment webhook using logs, request IDs, and state transitions.",
+            "Practice tracing a slow PostgreSQL endpoint and explain how you would inspect queries and indexes.",
+            "Complete a timed debugging exercise involving duplicate requests or inconsistent booking state.",
+            "Write a short incident update for a hypothetical teammate or stakeholder."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Backend interview loops",
+          "items": [
+            "Complete two timed coding exercises in Python or JavaScript focused on data structures, API-oriented logic, and edge cases.",
+            "Do a 45-minute mock technical interview explaining one project tradeoff and one production failure scenario.",
+            "Practice a concise system-design discussion for a small booking API, appropriate to junior scope.",
+            "Review missed questions and prepare clear, evidence-based explanations from your project."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target U.S. entry-level backend roles",
+      "description": "Apply consistently to junior and new-graduate backend/API openings while tailoring your project evidence and using U.S.-relevant job boards, company career pages, and professional networks.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare application materials and launch a focused search",
+          "items": [
+            "Update your résumé to emphasize the API capstone, Node.js, Express, PostgreSQL, testing, authentication, and deployment outcomes.",
+            "Add the deployed project, GitHub repository, and a concise architecture summary to your portfolio or LinkedIn profile.",
+            "Set alerts on LinkedIn, Indeed, and Built In Austin for junior backend, API, and new-grad software engineer roles.",
+            "Apply to 5 well-matched U.S. openings and track role, referral contact, and follow-up date."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Build a steady application and referral pipeline",
+          "items": [
+            "Apply to 6-8 relevant roles through company career pages and targeted job-board listings.",
+            "Contact 3 alumni, former internship colleagues, or Austin-area engineers with brief, specific referral requests.",
+            "Tailor résumé bullets to each posting's API, database, testing, or cloud requirements without overstating experience.",
+            "Practice a 30-second introduction connecting your internships and booking-and-payments API work."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Expand targets and convert screens",
+          "items": [
+            "Apply to 6-8 additional junior, associate, and new-graduate backend roles across the United States, including remote roles where eligible.",
+            "Check YC Work at a Startup and Wellfound for early-stage companies with clearly scoped junior API roles.",
+            "Prepare role-specific examples for recruiter screens covering project ownership, tradeoffs, and what you learned from internships.",
+            "Follow up politely on prior applications and update your tracker with interview outcomes."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review results and sustain the pipeline",
+          "items": [
+            "Apply to 6-8 newly identified roles and prioritize openings whose requirements match your demonstrated stack.",
+            "Ask a trusted engineer or Austin-area professional community contact to review your résumé and project presentation.",
+            "Use screen and interview feedback to refine your résumé, project walkthrough, and practice focus.",
+            "Continue targeted outreach through alumni and former colleagues, and schedule follow-ups for active applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

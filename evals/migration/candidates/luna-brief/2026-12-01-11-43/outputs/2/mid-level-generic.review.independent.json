@@ -1,0 +1,266 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The expected sections are present, but the experience bullets mostly describe duties and provide no quantified outcomes, which is a significant gap at this experience level. Several bullets also open with weak or passive phrasing. This reads as a general resume; tailor it to a specific role using the review-against-a-job path.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, education, and skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "None of the experience bullets state a measurable outcome."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets begin with passive or filler phrasing such as “Responsible for,” “Worked on,” and “Helped with.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The experience section gives the recent role more space, but both roles remain duty-focused; tailor the emphasis to the target role."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Responsible for product launch communications across the EMEA region, which [what changed as a result, and by how much].",
+        "reason": "Without an outcome, this describes responsibility rather than the impact of the launch communications.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Worked on positioning and messaging for two product lines, which [what changed as a result, and by how much].",
+        "reason": "The number of product lines gives scope, but the bullet does not show what the work achieved.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": "Helped with sales enablement materials and competitive briefs, which [what changed as a result, and by how much].",
+        "reason": "The bullet names materials but does not show how they affected sales or another measurable outcome.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7a41fb62b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-aa3a0ee92a",
+        "targetSection": null,
+        "originalText": "Involved in customer research interviews.",
+        "suggestedText": "Involved in customer research interviews, which [what changed as a result, and by how much].",
+        "reason": "This states participation but gives no evidence of the research's outcome or impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-aa78bb58a7"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-4ecd9e5320",
+        "targetSection": null,
+        "originalText": "Assisted the demand generation team with campaign copy.",
+        "suggestedText": "Assisted the demand generation team with campaign copy, which [what changed as a result, and by how much].",
+        "reason": "The bullet describes support provided without showing the campaign's measurable result.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bf2f11a3a3"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Supported the marketing team with content production, which [what changed as a result, and by how much].",
+        "reason": "This states a duty but does not communicate the content's output or impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-82f75ad78c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, which [what changed as a result, and by how much].",
+        "reason": "The bullet names an ongoing responsibility but provides no measurable result from managing these channels.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f39d223ef5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Helped organise webinars and trade show presence, which [what changed as a result, and by how much].",
+        "reason": "This describes event support without showing the resulting reach, engagement, or another measurable outcome.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2d4343a254"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and stated skills remain consistently within marketing, progressing from a marketing associate role to product marketing.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Marchetti",
+      "email": "sofia.marchetti@example.com",
+      "phone": "+39 320 000 0000",
+      "location": "Milan, Italy",
+      "links": []
+    },
+    "summary": "Product marketing professional with 4 years of experience in B2B software.",
+    "roles": [
+      {
+        "id": "role-d49c1dfc5b",
+        "title": "Product Marketing Manager",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "March 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d49c1dfc5b-b-b6ea56edda",
+            "text": "Responsible for product launch communications across the EMEA region."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-2d435f7127",
+            "text": "Worked on positioning and messaging for two product lines."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-51924f6173",
+            "text": "Helped with sales enablement materials and competitive briefs."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-aa3a0ee92a",
+            "text": "Involved in customer research interviews."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-4ecd9e5320",
+            "text": "Assisted the demand generation team with campaign copy."
+          }
+        ]
+      },
+      {
+        "id": "role-09d815047e",
+        "title": "Marketing Associate",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "June 2021",
+        "endDate": "March 2023",
+        "durationMonths": 21,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-09d815047e-b-9ed3267f51",
+            "text": "Supported the marketing team with content production."
+          },
+          {
+            "id": "role-09d815047e-b-290db9cacc",
+            "text": "Managed the company blog and social media calendar."
+          },
+          {
+            "id": "role-09d815047e-b-7abdf57396",
+            "text": "Helped organise webinars and trade show presence."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3c497d67ec",
+        "institution": "Università Commerciale di Lombardia",
+        "degree": "MSc",
+        "fieldOfStudy": "Marketing Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "2021",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-b6cbfb044a",
+        "institution": "Università di Milano Nord",
+        "degree": "BA",
+        "fieldOfStudy": "Economics",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Product marketing",
+      "positioning",
+      "messaging",
+      "content",
+      "HubSpot",
+      "Salesforce",
+      "Google Analytics",
+      "Italian (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

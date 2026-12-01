@@ -7,6 +7,7 @@ export const metadata = {
   title: 'What happens to your resume | Hachi',
   description:
     'Plainly: what is sent to OpenAI, what is stored and for how long, what stays in your browser, and how to clear it.',
+  alternates: { canonical: '/privacy' },
 };
 
 /* =====================================================================================

@@ -1,0 +1,340 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "Clear, honest career-switch story: a decade of classroom leadership plus self-study projects in SQL/Python. The resume shows relevant training and tangible projects, but most role bullets (including senior Head of Science responsibilities) lack measurable outcomes, which at a senior level reads as missing evidence. Fixing quantified impact and tightening a few action verbs will make the switch case much stronger.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education sections are present as expected for this senior persona."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets describe responsibilities; few state outcomes or metrics — for a senior candidate this is the largest gap."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean — no interleaved column fragments, pseudo-tables, or private-use glyphs visible."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Many bullets start with strong verbs (Teach, Lead, Redesigned). A few items use weaker, nominal phrasing and should be recast to lead with verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most space is correctly given to the recent Head of Science role; Projects are present but could use slightly more detail to match the new-domain emphasis."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a coherent thread: senior teaching + department leadership + self-taught analytics projects. However, lack of quantified impacts in senior role weakens the case that responsibility translated into measurable influence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a0e58e63c6-b-156bcdf3f2",
+        "targetSection": null,
+        "originalText": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts.",
+        "suggestedText": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts, which [what changed as a result, e.g. improvement in pass rates / student feedback scores, and by how much].",
+        "reason": "A senior-role bullet that lists duties without any outcome reads as incomplete; interviewers expect measurable impact from a decade of teaching and syllabus design.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. improvement in pass rates / student feedback scores, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-3a7e5defc4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a0e58e63c6-b-8ba8fcfe36",
+        "targetSection": null,
+        "originalText": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 Newly Qualified teachers each year.",
+        "suggestedText": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 Newly Qualified teachers each year, resulting in [what changed as a result, e.g. reductions in costs / improvements in lesson observation ratings / retention rates and by how much].",
+        "reason": "This describes significant scope (team + budget) but gives no outcome; senior roles must show the effect of that scope.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. reductions in costs / improvements in lesson observation ratings / retention rates and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-498341525f"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a0e58e63c6-b-9b70b5745f",
+        "targetSection": null,
+        "originalText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments.",
+        "suggestedText": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments, which [what changed as a result, e.g. reduced administrative time / improved reporting accuracy / sped up progress identification and by how much].",
+        "reason": "This is a clear project with adoption by other departments — include the measurable benefit to prove impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. reduced administrative time / improved reporting accuracy / sped up progress identification and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ce0574306d"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a0e58e63c6-b-bf9baa4b61",
+        "targetSection": null,
+        "originalText": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students.",
+        "suggestedText": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students, leading to [what changed as a result, e.g. number of students achieving X / projects completed / progression into further study and by how much].",
+        "reason": "Volunteer technical teaching is relevant to a data-career switch; add concrete outcomes (participation, projects, or progression) to make it credible and compelling.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. number of students achieving X / projects completed / progression into further study and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2f0a9fbdf1"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-80afef214b-b-2aaf72a770",
+        "targetSection": null,
+        "originalText": "First-year qualified teacher role; standard classroom teaching load across Key Stage 3 and 4.",
+        "suggestedText": "Delivered a standard classroom teaching load across Key Stage 3 and 4 as a first-year qualified teacher, including [specific responsibility or achievement, e.g. classroom management approach / curriculum contribution].",
+        "reason": "This line is nominal and passive; lead with a verb and, if possible, a small concrete contribution to avoid filler wording.",
+        "addedPlaceholders": [
+          "[specific responsibility or achievement, e.g. classroom management approach / curriculum contribution]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ad68c603fe"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "proj-d8a0200428-b-2e746ee491",
+        "targetSection": null,
+        "originalText": "Built a project analyzing 5 years of anonymized department exam results to identify which intervention strategies correlated with the largest grade improvements — SQL for the queries, Python for the analysis, a small dashboard for the write-up.",
+        "suggestedText": "Built a project analyzing 5 years of anonymized department exam results to identify which intervention strategies correlated with the largest grade improvements — SQL for the queries, Python for the analysis, a small dashboard for the write-up; found that [what changed, e.g. intervention X associated with Y change in grades].",
+        "reason": "Project description is strong on methods but missing the analytical outcome; include a concise finding to show data skills produced real insight.",
+        "addedPlaceholders": [
+          "[what changed, e.g. intervention X associated with Y change in grades]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-27dafc8ecc"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "PROJECTS",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Projects support the career switch but are short on detail (deliverables, link to write-ups, or screenshots). Expand one project to show methodology and findings so Projects match the weight of the Experience section.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-379a446362"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "polish",
+        "targetBulletId": "proj-6a46a602f5-b-7c99257fe8",
+        "targetSection": null,
+        "originalText": "Built a second project scraping and cleaning public exam-board results data to compare GCSE science outcomes across schools in the region, published as a write-up with charts.",
+        "suggestedText": "Built a second project scraping and cleaning public exam-board results data to compare GCSE science outcomes across schools in the region, published as a write-up with charts, which demonstrated [key insight or reach, e.g. top finding or views/downloads].",
+        "reason": "Add the core insight or evidence of dissemination to show the project's value beyond technical execution.",
+        "addedPlaceholders": [
+          "[key insight or reach, e.g. top finding or views/downloads]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c934e2364a"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "SUMMARY",
+        "originalText": "Secondary school science teacher with 10 years in the classroom, now building toward a move\ninto data analytics. Spent the last year teaching myself SQL and Python outside of work and\nshipping small data projects, and I'm ready to make this a full-time switch.",
+        "suggestedText": "Secondary school science teacher with 10 years in the classroom, now building toward a move into data analytics. Spent the last year teaching myself SQL and Python outside of work and shipping small data projects, including [one-line highlight of strongest project], and I'm ready to make this a full-time switch.",
+        "reason": "Summary is honest but could highlight the strongest project/result to immediately connect prior experience to the target role.",
+        "addedPlaceholders": [
+          "[one-line highlight of strongest project]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-56c9219927"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The career path reads as a clear shift: long-term classroom practice -> department leadership -> self-directed analytics projects. That arc supports a transition to data work.",
+      "scopeGrowth": "Scope growth is visible (from classroom to Head of Science managing a 6-person team and ~£40k equipment budget). However, the resume fails to translate that scope into measurable outcomes.",
+      "spaceAllocation": "Most space is allocated to the senior Head of Science role, which is correct. Projects are present but underspecified relative to the stated switch goal.",
+      "influenceBeyondDelivery": "There are hints of influence (school-wide adoption of the tracking system, mentoring, department budget ownership) but lacking metrics, it's unclear how durable or wide-reaching that influence was.",
+      "overall": "Good structural foundation for a career switch; add quantified results from both leadership and project work to make the narrative persuasive rather than merely plausible."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "158 full-time month(s) (~13.2 years) across 2 role(s), excluding 0 internship(s).",
+      "Yes — after a decade as a science/chemistry teacher, the candidate has pursued self-directed data analytics training (SQL, Python) and completed related projects and a certificate, indicating a domain shift from education to data analytics.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Renata Okafor",
+      "email": "renata.okafor@email.com",
+      "phone": "+44 7700 900123",
+      "location": "Leeds, United Kingdom",
+      "links": []
+    },
+    "summary": "Secondary school science teacher with 10 years in the classroom, now building toward a move into data analytics. Spent the last year teaching myself SQL and Python outside of work and shipping small data projects, and I'm ready to make this a full-time switch.",
+    "roles": [
+      {
+        "id": "role-a0e58e63c6",
+        "title": "Head of Science / Chemistry Teacher",
+        "company": "Ravensmoor Academy",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2014",
+        "endDate": "Present",
+        "durationMonths": 147,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a0e58e63c6-b-156bcdf3f2",
+            "text": "Teach chemistry and combined science to students aged 11-18, including exam-board syllabus design for GCSE and A-Level cohorts."
+          },
+          {
+            "id": "role-a0e58e63c6-b-8ba8fcfe36",
+            "text": "Lead a department of 6 teachers as Head of Science since 2019: timetabling, budget for lab equipment (~£40,000/year), and mentoring 2 Newly Qualified teachers each year."
+          },
+          {
+            "id": "role-a0e58e63c6-b-9b70b5745f",
+            "text": "Redesigned the department's assessment tracking from paper gradebooks to a shared spreadsheet system, adopted school-wide by 3 other departments."
+          },
+          {
+            "id": "role-a0e58e63c6-b-bf9baa4b61",
+            "text": "Run the school's after-hours coding club (voluntary, unpaid) for the last 18 months, teaching Python basics to interested students."
+          }
+        ]
+      },
+      {
+        "id": "role-80afef214b",
+        "title": "Chemistry Teacher (NQT)",
+        "company": "Marlow Grange School",
+        "location": "Leeds, United Kingdom",
+        "startDate": "September 2013",
+        "endDate": "July 2014",
+        "durationMonths": 11,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-80afef214b-b-2aaf72a770",
+            "text": "First-year qualified teacher role; standard classroom teaching load across Key Stage 3 and 4."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-bd0c8cb8e4",
+        "institution": "University of Leeds",
+        "degree": "PGCE Secondary Science",
+        "fieldOfStudy": "Secondary Science",
+        "location": "Leeds, United Kingdom",
+        "startDate": "",
+        "endDate": "2013",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-a44be7e1d3",
+        "institution": "University of Sheffield",
+        "degree": "BSc (Hons) Chemistry",
+        "fieldOfStudy": "Chemistry",
+        "location": "Sheffield, United Kingdom",
+        "startDate": "",
+        "endDate": "2012",
+        "isOngoing": false
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-aa1293ef53",
+        "title": "Online data analytics certificate",
+        "description": "Completed an online data analytics certificate covering SQL, Python (pandas), and data visualization, self-funded, alongside full-time teaching.",
+        "bullets": [
+          {
+            "id": "proj-aa1293ef53-b-2a8a2402d5",
+            "text": "Completed an online data analytics certificate covering SQL, Python (pandas), and data visualization, self-funded, alongside full-time teaching."
+          }
+        ],
+        "technologies": [
+          "SQL",
+          "Python (pandas)",
+          "data visualization"
+        ]
+      },
+      {
+        "id": "proj-d8a0200428",
+        "title": "Department exam results analysis",
+        "description": null,
+        "bullets": [
+          {
+            "id": "proj-d8a0200428-b-2e746ee491",
+            "text": "Built a project analyzing 5 years of anonymized department exam results to identify which intervention strategies correlated with the largest grade improvements — SQL for the queries, Python for the analysis, a small dashboard for the write-up."
+          }
+        ],
+        "technologies": [
+          "SQL",
+          "Python",
+          "dashboard"
+        ]
+      },
+      {
+        "id": "proj-6a46a602f5",
+        "title": "Exam-board results data scraping",
+        "description": null,
+        "bullets": [
+          {
+            "id": "proj-6a46a602f5-b-7c99257fe8",
+            "text": "Built a second project scraping and cleaning public exam-board results data to compare GCSE science outcomes across schools in the region, published as a write-up with charts."
+          }
+        ],
+        "technologies": [
+          "web scraping",
+          "data cleaning"
+        ]
+      }
+    ],
+    "skills": [
+      "SQL (intermediate, self-taught)",
+      "Python (pandas, matplotlib)",
+      "Excel (advanced)",
+      "Google Sheets",
+      "data visualization",
+      "curriculum design",
+      "budget management",
+      "team leadership",
+      "public speaking"
+    ],
+    "other": [
+      {
+        "heading": "NOTES",
+        "content": "No professional experience in a data or software role. All technical work above was done outside of and in addition to full-time teaching duties."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/CONTACT: originalText was not found in the resume. quoted=<127c/19w#30dba8cd>"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    }
+  ]
+}

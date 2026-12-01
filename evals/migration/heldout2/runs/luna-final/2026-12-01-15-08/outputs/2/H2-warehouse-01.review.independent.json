@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume shows a clear move from warehouse associate to shift lead, with a useful accuracy result and a stated team size. At this senior-experience bar, however, most of the warehouse work is described as duties rather than outcomes, and the resume gives little evidence of influence beyond running a shift and training new hires.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present; the contact details would be more complete with a phone number or professional link."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The 99.2% pick-accuracy result is strong, but most other bullets do not explain what changed as a result of the work."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "The lead bullet starts with a direct verb; the other work bullets are brief but do not show a clear pattern of weak openers."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The current lead role has the most detail, but the associate role and earlier line-cook role provide little evidence of scope or results."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The move from associate to shift lead at the same distribution center gives the resume a coherent progression, though the scope and influence growth are not fully demonstrated."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6f6a63c9ab-b-4109806ae2",
+        "targetSection": null,
+        "originalText": "Run second shift, 11 associates",
+        "suggestedText": "Run second shift, 11 associates, with [measurable operational result and how much it changed]",
+        "reason": "A lead role with stated team scope needs an outcome to show what running the shift achieved.",
+        "addedPlaceholders": [
+          "[measurable operational result and how much it changed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b84f25953f"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6f6a63c9ab-b-8c23b2589a",
+        "targetSection": null,
+        "originalText": "Train new hires on the scanners and the WMS (Manhattan)",
+        "suggestedText": "Train new hires on the scanners and the WMS (Manhattan), resulting in [measurable change in onboarding, accuracy, or productivity]",
+        "reason": "Training is relevant evidence of leadership, but without a result its effect on the team is unclear.",
+        "addedPlaceholders": [
+          "[measurable change in onboarding, accuracy, or productivity]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ec126113e4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-e222b55fda-b-612bb65c81",
+        "targetSection": null,
+        "originalText": "Picking, packing, loading",
+        "suggestedText": "Picking, packing, and loading, contributing to [measurable operational result and how much it changed]",
+        "reason": "This two-year role is described only as a list of duties, leaving its contribution and performance unclear.",
+        "addedPlaceholders": [
+          "[measurable operational result and how much it changed]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e1ad011def"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The earlier line-cook role has no bullets, so it takes space without showing transferable results or scope; add concise evidence relevant to the target roles or reduce its detail.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence from warehouse associate to shift lead at the same employer reads as deliberate advancement; the earlier line-cook role is less connected to the logistics direction.",
+      "scopeGrowth": "The lead role states responsibility for 11 associates, but the resume does not show how operational responsibility or ambiguity increased from the associate role.",
+      "spaceAllocation": "The current role receives the most detail, appropriately, though it still has only one quantified outcome; the earlier cook role has no supporting bullets.",
+      "influenceBeyondDelivery": "Training new hires suggests influence beyond individual execution, but no outcome or broader decision-making evidence is provided.",
+      "overall": "There is a coherent warehouse progression, but the resume does not yet make a strong senior-level case for growing scope or impact. Add defensible outcomes to the lead and associate work, and clarify the effect of training."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "143 full-time month(s) (~11.9 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s warehouse and distribution experience, skills, and stated logistics goals are consistent within the same domain; the project management certificate alone does not show a career switch.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Marcus Bell",
+      "email": "marcus.bell@email.com",
+      "phone": null,
+      "location": "Columbus, OH",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-6f6a63c9ab",
+        "title": "Warehouse Shift Lead",
+        "company": "Riverbend Distribution",
+        "location": "Columbus OH",
+        "startDate": "2020",
+        "endDate": "now",
+        "durationMonths": 83,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6f6a63c9ab-b-4109806ae2",
+            "text": "Run second shift, 11 associates"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-bcfbcaeb24",
+            "text": "Forklift certified"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-72130d6033",
+            "text": "Hit 99.2% pick accuracy on my shift in 2023 (site target 98.5%)"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-8c23b2589a",
+            "text": "Train new hires on the scanners and the WMS (Manhattan)"
+          }
+        ]
+      },
+      {
+        "id": "role-e222b55fda",
+        "title": "Warehouse Associate",
+        "company": "Riverbend Distribution",
+        "location": null,
+        "startDate": "2018",
+        "endDate": "2020",
+        "durationMonths": 24,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-e222b55fda-b-612bb65c81",
+            "text": "Picking, packing, loading"
+          }
+        ]
+      },
+      {
+        "id": "role-2303dbe00d",
+        "title": "Line Cook",
+        "company": "Buckeye Diner",
+        "location": null,
+        "startDate": "2015",
+        "endDate": "2018",
+        "durationMonths": 36,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-8580462db3",
+        "institution": "Westland High School",
+        "degree": "High school diploma",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2015",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Forklift",
+      "scanners",
+      "WMS (Manhattan)"
+    ],
+    "other": [
+      {
+        "heading": "Certifications",
+        "content": "Completed: Google Project Management Certificate (2024)"
+      },
+      {
+        "heading": "Looking for",
+        "content": "logistics coordinator or inventory planner role, days preferred"
+      }
+    ]
+  },
+  "dropped": []
+}

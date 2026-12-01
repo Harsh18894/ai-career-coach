@@ -1,0 +1,166 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    false,
+    true,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note sets an extended 10–15+ year timeline and calls for 4–6 substantial engineering and leadership steps. The roadmap is oriented to junior-level readiness, with portfolio work, practice, and entry-level applications that fit Priya’s internship and project experience."
+    },
+    "paths": [
+      {
+        "title": "Junior Frontend Software Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the closest match to an entry-level frontend role.",
+        "salaryRange": "Indicative: $75,000–$105,000 USD per year in Austin",
+        "upskills": [
+          "Build and deploy a polished React application with accessible, responsive interfaces",
+          "Practice component testing with Jest and React Testing Library",
+          "Prepare examples that explain your design and implementation decisions"
+        ],
+        "firstMove": "This month, turn one project from your Marblewood Health internship into a concise portfolio case study, focusing on what you built and how you tested it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months and skipping individual-contributor work is far beyond what two 4-month internships and your project work support; plan on roughly 10–15+ years and about 4–6 substantial engineering and leadership steps."
+        }
+      },
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, together with Python, SQL, Airflow, dbt, and Snowflake, is a solid base for an entry-level data engineering track.",
+        "salaryRange": "Indicative: $80,000–$110,000 USD per year in Austin",
+        "upskills": [
+          "Create a production-style ELT pipeline with data quality checks and clear documentation",
+          "Strengthen SQL performance tuning and dimensional modeling",
+          "Practice deploying and monitoring workflows in a cloud data platform"
+        ],
+        "firstMove": "This month, build a small end-to-end pipeline using Python, dbt, and a public dataset, then publish the code and a short architecture walkthrough.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months, without first doing individual-contributor work, is not supported by your internship-level experience; a more credible horizon is roughly 10–15+ years and about 4–6 substantial engineering and leadership steps."
+        }
+      },
+      {
+        "title": "Junior Backend Software Engineer, API-Focused",
+        "tier": "ambitious",
+        "fitRationale": "You owned the booking and payments API in your capstone and have Node.js, TypeScript, and PostgreSQL experience, but your profile does not yet show full-time production backend work—making this the bigger stretch of the three.",
+        "salaryRange": "Indicative: $80,000–$115,000 USD per year in Austin",
+        "upskills": [
+          "Add authentication, authorization, and input validation to a backend project",
+          "Practice API integration and automated testing, including failure cases",
+          "Learn deployment, logging, and basic cloud operations for a small service"
+        ],
+        "firstMove": "This month, polish your capstone API: add tests for booking and payment edge cases, document its architecture, and deploy a working demo.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Reaching VP within 12 months while bypassing individual-contributor work is much too large a jump from a capstone and two 4-month internships; expect roughly 10–15+ years and about 4–6 substantial engineering and leadership steps."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Good fit for this path: Priya has a 4-month Frontend Engineering internship at Marblewood Health and already knows React, TypeScript, JavaScript, and Jest. The roadmap focuses on proving those skills with portfolio work, realistic practice, and applications for junior frontend roles.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a portfolio-grade frontend case study",
+          "description": "Create and deploy a polished, accessible React and TypeScript application that demonstrates realistic product decisions, responsive design, and component testing.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Define the product and implementation plan",
+              "items": [
+                "Choose a focused product scenario, such as a healthcare appointment dashboard or a small B2B analytics interface.",
+                "Write user stories and acceptance criteria for 3-4 core workflows.",
+                "Sketch responsive layouts and identify accessibility requirements, including keyboard navigation and semantic structure.",
+                "Set up a React and TypeScript project, GitHub repository, linting, and a deployment target."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Build core responsive workflows",
+              "items": [
+                "Implement shared layout, navigation, and reusable form and display components.",
+                "Build the primary user workflows with realistic loading, empty, error, and success states.",
+                "Use responsive CSS and verify key layouts at mobile and desktop widths.",
+                "Commit work in small, reviewable changes and document notable implementation choices."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Test, polish, and present the application",
+              "items": [
+                "Add Jest and React Testing Library tests for key component behavior and user interactions.",
+                "Check keyboard access, labels, focus states, and color contrast; fix issues found.",
+                "Deploy the application and verify it works on mobile and desktop.",
+                "Write a concise portfolio case study covering the problem, design decisions, implementation, tests, and tradeoffs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate junior frontend work and interviews",
+          "description": "Use timed, role-specific exercises to rehearse explaining decisions and delivering frontend tasks; this phase is practice, not additional courses or project building.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Practice frontend implementation and code review",
+              "items": [
+                "Complete a 60-minute timed React task, such as implementing a filterable list with accessible controls.",
+                "Review a small component for bugs, accessibility issues, and unnecessary complexity; explain proposed changes aloud.",
+                "Run a 30-minute mock interview with a peer, using a U.S. junior frontend interview format.",
+                "Prepare concise examples from the Marblewood Health internship and portfolio project, without combining employers or overstating tenure."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply and iterate for junior frontend roles",
+          "description": "Target U.S. junior and entry-level frontend openings, using the portfolio case study and internship examples to show readiness for individual-contributor work.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Launch targeted applications",
+              "items": [
+                "Update the résumé and LinkedIn profile to emphasize React, TypeScript, accessibility, testing, and specific internship contributions.",
+                "Apply to 5-7 tailored junior frontend or entry-level software engineer roles through company career pages and U.S. job boards such as LinkedIn and Indeed.",
+                "Ask former internship teammates, alumni, or Austin-area contacts for referrals or résumé feedback.",
+                "Track applications, role requirements, contacts, and follow-up dates in a spreadsheet."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Maintain pipeline and improve based on feedback",
+              "items": [
+                "Apply to another 5-7 suitable roles, prioritizing postings where React and TypeScript are central.",
+                "Attend one relevant U.S. frontend community event or online meetup and make two professional connections.",
+                "Practice one timed React exercise and one behavioral interview focused on collaboration, tradeoffs, and learning from feedback.",
+                "Review response rates and interview feedback; revise résumé bullets, case study, or application targeting accordingly."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

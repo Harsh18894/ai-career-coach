@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student portfolio: clear education, three relevant projects, and an appropriate skills list. The resume is missing small polish items (verb strength, a duplicated project line) and could be stronger by converting projects into demonstrable deliverables and pursuing at least one internship. Fixing the few parsing noise and tightening verbs will make this resume interview-ready for internships or entry roles.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Required sections (Contact, Education with graduation date, Projects, Skills) are present; no critical section is missing for this persona."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "There is duplicated project text (same project description repeated under an id), which can confuse ATS and looks like extraction noise."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Some project bullets start with nouns or descriptions rather than strong verbs (e.g., Campus Marketplace, Recipe Tagger); lead bullets with verbs to improve skim reading."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Project space is appropriate, but the Transit Delay Predictor has duplicated content that inflates length; overall allocation favors projects (good) but remove noise."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "You have three relevant projects (Transit Delay Predictor, Campus Marketplace, Recipe Tagger) but no listed internships — projects are good leverage but an internship would strengthen hireability."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "ats_parse_safety",
+        "severity": "improvement",
+        "targetBulletId": "proj-e4bfe03b03-b-329422eaa8",
+        "targetSection": null,
+        "originalText": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two years of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted baseline against a simple moving average. Wrote the evaluation harness and a short write-up explaining where the model fails.",
+        "suggestedText": null,
+        "reason": "This exact description appears twice in the extracted text (once as the project header and once again under the id), which looks like duplication from extraction and can confuse ATS parsing; remove the duplicate entry.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-8cb6626975"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "proj-fcc66a738e-b-a1893d0b54",
+        "targetSection": null,
+        "originalText": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image upload, and search. Deployed and used by roughly 60 students over one semester.",
+        "suggestedText": "Built a full-stack listing site for second-hand textbooks within the college; handled auth, image upload, and search; deployed and used by roughly 60 students over one semester.",
+        "reason": "Starting with a strong verb ('Built') improves scannability and places emphasis on your contribution rather than a project noun.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9c08401969"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "ROLES",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "No internships or formal work roles are listed; adding at least one internship will materially strengthen early-career applications by converting project evidence into applied-context experience.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-0db9dc2407"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "proj-42ea7d8b22-b-109da2a72e",
+        "targetSection": null,
+        "originalText": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "suggestedText": "Built a multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "reason": "Lead with an active verb to make the accomplishment immediately clear to a skim reader.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-d683400173"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Live Transit Demo and Dashboard",
+        "scope": "Extend Transit Delay Predictor into a small web demo showing predicted vs. actual arrival times on a map, with an upload button for new GPS pings and a dashboard of model errors.",
+        "skillDemonstrated": "end-to-end ML (data cleaning, model inference), web deployment, visualization (map plotting), evaluation reporting",
+        "groundedIn": "Transit Delay Predictor (cleaned GPS data, evaluation harness) and skills Python, pandas, scikit-learn",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Marketplace: Search Ranking & Analytics",
+        "scope": "Add search ranking and basic recommendation (e.g., term-weighted search, simple popularity ranking), instrument product pages for usage analytics, and produce a short report showing adoption patterns over the semester.",
+        "skillDemonstrated": "backend APIs, search tuning, analytics, SQL schema changes, deployment improvements",
+        "groundedIn": "Campus Marketplace (auth, image upload, search) and skills React, Node.js, PostgreSQL",
+        "estimatedEffort": "2–4 weeks"
+      },
+      {
+        "title": "Recipe Tagger Demo & Dataset Card",
+        "scope": "Turn the Recipe Tagger into a hosted demo where users paste ingredients and receive tags; publish a short 'dataset card' and evaluation metrics (precision/recall per label) in the repo.",
+        "skillDemonstrated": "model serving, multi-label evaluation, documentation for reproducibility",
+        "groundedIn": "Recipe Tagger coursework project and skills Python, scikit-learn",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Target short-term roles that match your project stack (data/ML internships, full-stack student roles) and apply to 10–15 listings per week on Internshala and Unstop for India-focused openings, and LinkedIn for wider networking.",
+        "For each application, include a brief cover note linking to 1–2 focused project demos (Transit Delay Predictor demo or Campus Marketplace) and call out your specific contribution.",
+        "Use college placement channels and professors running the ML reading group as referral sources; ask faculty to introduce you to past internship host contacts."
+      ],
+      "leverageExisting": "Mention Transit Delay Predictor and Campus Marketplace prominently in internship applications, linking to the repo/demo and describing your exact contributions (data cleaning, feature engineering, model comparison; auth/image upload, search) to show applied experience."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 90000 33333",
+      "location": "Pune, India",
+      "links": [
+        "github.com/example-meera"
+      ]
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-822a1b9233",
+        "institution": "Deccan Institute of Science",
+        "degree": "B.Sc. Computer Science",
+        "fieldOfStudy": "Computer Science",
+        "location": "Pune, India",
+        "startDate": "",
+        "endDate": "Expected June 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-e4bfe03b03",
+        "title": "Transit Delay Predictor",
+        "description": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two years of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted baseline against a simple moving average. Wrote the evaluation harness and a short write-up explaining where the model fails.",
+        "bullets": [
+          {
+            "id": "proj-e4bfe03b03-b-329422eaa8",
+            "text": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two years of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted baseline against a simple moving average. Wrote the evaluation harness and a short write-up explaining where the model fails."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "matplotlib"
+        ]
+      },
+      {
+        "id": "proj-fcc66a738e",
+        "title": "Campus Marketplace",
+        "description": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image upload, and search. Deployed and used by roughly 60 students over one semester.",
+        "bullets": [
+          {
+            "id": "proj-fcc66a738e-b-a1893d0b54",
+            "text": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image upload, and search. Deployed and used by roughly 60 students over one semester."
+          }
+        ],
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "proj-42ea7d8b22",
+        "title": "Recipe Tagger (coursework)",
+        "description": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "bullets": [
+          {
+            "id": "proj-42ea7d8b22-b-109da2a72e",
+            "text": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "scikit-learn"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "pandas",
+      "scikit-learn",
+      "Git",
+      "Docker (basic)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Runs a small reading group on applied ML papers within the department."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "signal_to_length/proj-e4bfe03b03-b-329422eaa8: originalText is not present in the referenced bullet. quoted=<334c/49w#ab74224f> bullet=<309c/46w#406a0cb5>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/proj-e4bfe03b03-b-329422eaa8: originalText is not present in the referenced bullet. quoted=<54c/5w#609b4e5e> bullet=<309c/46w#406a0cb5>"
+    }
+  ]
+}

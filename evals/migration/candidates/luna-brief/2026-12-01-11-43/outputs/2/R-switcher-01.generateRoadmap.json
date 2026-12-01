@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your SQL, Python, pandas and data-visualisation skills, plus exam-results analysis and assessment tracking adopted by other departments, give you strong overlap with this path. The main gap is proving those skills through polished, reproducible portfolio work, since you have not held a professional analytics role.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an education performance analytics portfolio",
+      "description": "Create two portfolio-grade projects using education or UK public datasets. Make the analysis reproducible, strengthen SQL, and present findings as practical recommendations for school leaders.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope an exam-results analysis",
+          "items": [
+            "Define a school-leader question, such as how attainment and progress vary by subject, cohort or disadvantage group.",
+            "Choose a suitable public dataset, such as UK Department for Education school performance data, and document its source, limitations and intended audience.",
+            "Set up a GitHub repository with a README, data dictionary and clear project objectives."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Clean and model the data",
+          "items": [
+            "Profile missing values, duplicates, inconsistent categories and unusual results in Python with pandas.",
+            "Create a repeatable cleaning workflow and record decisions that could affect interpretation.",
+            "Design a compact relational schema and load the analysis-ready data into SQLite or PostgreSQL."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Strengthen SQL analysis",
+          "items": [
+            "Write queries using joins, CTEs, aggregation and window functions to compare cohorts and subjects.",
+            "Check query results against a small set of independently calculated pandas summaries.",
+            "Review query plans or indexes for one slow query and document the change."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Find and test performance patterns",
+          "items": [
+            "Analyse attainment and progress differences across relevant groups without implying causation.",
+            "Check whether apparent patterns hold across cohorts or subjects and note small-sample limitations.",
+            "Write three evidence-backed findings, each linked to a query or reproducible analysis step."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Communicate findings visually",
+          "items": [
+            "Build a concise set of charts in matplotlib or a clear dashboard-style report in Excel.",
+            "Use accessible labels, comparisons and annotations so a non-technical school leader can interpret the results.",
+            "Draft a one-page executive summary with practical actions and caveats."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Publish the first project",
+          "items": [
+            "Make the workflow reproducible from the repository instructions and verify it from a clean environment.",
+            "Ask one educator and one analytically minded peer to review clarity, assumptions and usefulness.",
+            "Revise the README and summary, then publish the project on GitHub and link it from your CV or LinkedIn profile."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Scope a second, complementary project",
+          "items": [
+            "Choose a UK public dataset relevant to education performance, such as attendance or school-level characteristics from DfE publications.",
+            "Frame a distinct question about trends or variation that complements the exam-results project.",
+            "Define the measures, comparison groups and limitations before analysing the data."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Analyse, validate and publish the second project",
+          "items": [
+            "Clean and analyse the dataset using a documented Python workflow and SQL where the data structure suits it.",
+            "Validate key totals and comparisons, and state limitations such as aggregation or missing data.",
+            "Publish a short visual report with a clear recommendation or implication for an education stakeholder."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate analyst work and interviews",
+      "description": "Practise the timed analysis, stakeholder communication and interview formats commonly used for education performance analyst roles. This phase is rehearsal, not additional course-taking or portfolio building.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL case practice",
+          "items": [
+            "Complete a 45-minute SQL exercise using joins, grouping and window functions on a school-performance-style dataset.",
+            "Explain the assumptions and validation checks behind your answer aloud in five minutes.",
+            "Review errors and retry the hardest query without consulting your notes."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder briefing simulation",
+          "items": [
+            "Give a 10-minute briefing on one portfolio finding as if presenting to a headteacher or trust leader.",
+            "Practise answering questions about data quality, uncertainty, fairness and what decision the analysis supports.",
+            "Revise the verbal explanation to distinguish observed association from causation."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "End-to-end analyst case",
+          "items": [
+            "Complete a 60-minute simulated task: inspect a small education dataset, identify a useful finding and prepare one visual.",
+            "Write a brief recommendation with caveats and a proposed follow-up analysis.",
+            "Ask a peer to score clarity, analytical reasoning and stakeholder relevance against a simple rubric."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Interview and competency rehearsal",
+          "items": [
+            "Practise explaining both portfolio projects in concise STAR-style examples, including your individual contribution and impact.",
+            "Rehearse answers on prioritisation, communicating uncertainty and handling a stakeholder request that the data cannot support.",
+            "Run a 30-minute mock interview with a peer and note two improvements to make before applications."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target UK education performance analyst roles",
+      "description": "Apply to relevant full roles across schools, academy trusts, local authorities, education organisations and the public sector. Position your education leadership as domain expertise and your published projects as evidence of analytical delivery.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Prepare a focused application package",
+          "items": [
+            "Tailor a two-page UK CV to education performance analyst and education data analyst roles, translating assessment-tracking work into measurable analytical outcomes.",
+            "Add both project links and a concise portfolio summary to your CV and LinkedIn profile.",
+            "Set alerts and review relevant roles on Civil Service Jobs, local council careers pages, TES Jobs, LinkedIn and school or academy trust career sites."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Apply and build targeted conversations",
+          "items": [
+            "Submit three well-matched applications, tailoring evidence to each person specification rather than sending generic applications.",
+            "Contact two Leeds or wider UK education-data professionals or recruiters with a short message sharing your portfolio and target role.",
+            "Track applications, requirements and follow-ups in a spreadsheet; schedule weekly time to continue applying and refine materials based on responses."
+          ]
+        }
+      ]
+    }
+  ]
+}

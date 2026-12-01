@@ -1,0 +1,303 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume shows a clear, realistic career path from line cook to warehouse shift lead and contains one strong quantified accomplishment (99.2% pick accuracy). However, at a senior (6+ year) bar it reads like a list of duties rather than a story of impact and influence. Missing a summary and measurable outcomes for most recent responsibilities make it hard to evaluate scope and leadership.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present but Summary is missing and phone is absent from Contact."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Only one bullet contains a measurable outcome; most bullets are duties with no result stated — at senior level this is a critical gap."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text appears clean and not scrambled; no parsing artifacts observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets use weak noun-like phrases (e.g. 'Forklift certified', 'Picking, packing, loading') instead of strong lead verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent, most senior role has few bullets and limited context; earlier roles (Line Cook) have no bullets — the resume underweights senior responsibilities."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a visible role progression, but the arc lacks evidence of growing scope, leadership outcomes, or cross-team influence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-3c7000ae62-b-4109806ae2",
+        "targetSection": "Experience",
+        "originalText": "Run second shift, 11 associates",
+        "suggestedText": "Run second shift overseeing 11 associates, [what changed as a result, and by how much — e.g., productivity, safety incidents, on-time shipments]",
+        "reason": "This reads as a duty with headcount but no outcome; senior roles must show measurable impact from their leadership.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much — e.g., productivity, safety incidents, on-time shipments]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-4063be0a22"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-3c7000ae62-b-8c23b2589a",
+        "targetSection": "Experience",
+        "originalText": "Train new hires on the scanners and the WMS (Manhattan)",
+        "suggestedText": "Train new hires on the scanners and the WMS (Manhattan), [what outcome resulted from training — e.g., reduced onboarding time, error rate, or first-week productivity]",
+        "reason": "Training is a leadership activity; without an outcome it looks like a task rather than evidence of influence or process improvement.",
+        "addedPlaceholders": [
+          "[what outcome resulted from training — e.g., reduced onboarding time, error rate, or first-week productivity]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2554920ce5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-e222b55fda-b-612bb65c81",
+        "targetSection": "Experience",
+        "originalText": "Picking, packing, loading",
+        "suggestedText": "Performed picking, packing, and loading tasks, [what changed or what scale — e.g., processed X orders per shift, reduced errors by Y%]",
+        "reason": "One-line list of tasks gives no sense of scale or outcome; at senior level even prior hands-on roles should show measurable scope or results.",
+        "addedPlaceholders": [
+          "[what changed or what scale — e.g., processed X orders per shift, reduced errors by Y%]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e1ad011def"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A short Summary (2–3 lines) is expected at this seniority to state specialization and impact; its absence leaves the resume without a guiding headline.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-090d56c095"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-3c7000ae62-b-bcfbcaeb24",
+        "targetSection": "Experience",
+        "originalText": "Forklift certified",
+        "suggestedText": "Certified for forklift operation (electric counterbalance/stand-up), [optionally: list impact or usage frequency if relevant]",
+        "reason": "Starts with a noun-phrase and offers no context; rephrasing as a credential with optional impact clarifies relevance.",
+        "addedPlaceholders": [
+          "[optionally: list impact or usage frequency if relevant]"
+        ],
+        "claimsToCheck": [
+          "operation",
+          "electric",
+          "counterbalance"
+        ],
+        "id": "find-022cbf1728"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The senior-most role has only four short bullets and previous roles are terse; expand recent role with context on scope, regular metrics, and cross-functional work to signal seniority.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The role sequence suggests progression, but missing measurable leadership outcomes (beyond headcount and one metric) weakens the narrative of growing impact and decision-making.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-3c7000ae62-b-72130d6033",
+        "targetSection": "Experience",
+        "originalText": "Hit 99.2% pick accuracy on my shift in 2023 (site target 98.5%)",
+        "suggestedText": "Hit 99.2% pick accuracy on my shift in 2023 (site target 98.5%)",
+        "reason": "This is a strong quantified bullet; consider leading with the outcome verb 'Achieved' or 'Maintained' to strengthen scannability.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-424f71fbd4"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "polish",
+        "targetBulletId": "role-3c7000ae62-b-4109806ae2",
+        "targetSection": "Experience",
+        "originalText": "Run second shift, 11 associates",
+        "suggestedText": "Run second shift overseeing 11 associates",
+        "reason": "Minor wording polish improves flow; still needs an outcome to demonstrate leadership impact.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-bcd75ee44c"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear chronological progression from line cook to associate to shift lead, showing internal promotion and growing responsibility.",
+      "scopeGrowth": "Some growth is visible (headcount and shift ownership), but the resume lacks consistent metrics (e.g., volume handled, P&L/blast radius, process ownership) that prove larger scope.",
+      "spaceAllocation": "The most recent role is under-documented for a senior candidate; earlier roles are very short or empty, which understates total experience.",
+      "influenceBeyondDelivery": "Little evidence of influence beyond direct delivery—no examples of process changes, cross-team projects, mentoring outcomes, or policy decisions that outlived the candidate.",
+      "overall": "The career arc exists but is weakened by a shortage of quantified outcomes and examples of broader impact; expanding bullets in the current role to show measurable improvements and influence will make the narrative coherent and senior-level."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "132 full-time month(s) (~11.0 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate's most recent and majority of full-time experience is in warehousing/logistics (2018–Present), with an earlier line cook role (2015–2018) not constituting a sustained switch; the current and dominant domain remains logistics rather than a new field.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Marcus Bell",
+      "email": "marcus.bell@email.com",
+      "phone": null,
+      "location": "Columbus, OH",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-3c7000ae62",
+        "title": "Warehouse Shift Lead",
+        "company": "Riverbend Distribution",
+        "location": "Columbus OH",
+        "startDate": "2020",
+        "endDate": "Present",
+        "durationMonths": 72,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-3c7000ae62-b-4109806ae2",
+            "text": "Run second shift, 11 associates"
+          },
+          {
+            "id": "role-3c7000ae62-b-bcfbcaeb24",
+            "text": "Forklift certified"
+          },
+          {
+            "id": "role-3c7000ae62-b-72130d6033",
+            "text": "Hit 99.2% pick accuracy on my shift in 2023 (site target 98.5%)"
+          },
+          {
+            "id": "role-3c7000ae62-b-8c23b2589a",
+            "text": "Train new hires on the scanners and the WMS (Manhattan)"
+          }
+        ]
+      },
+      {
+        "id": "role-e222b55fda",
+        "title": "Warehouse Associate",
+        "company": "Riverbend Distribution",
+        "location": "Columbus OH",
+        "startDate": "2018",
+        "endDate": "2020",
+        "durationMonths": 24,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-e222b55fda-b-612bb65c81",
+            "text": "Picking, packing, loading"
+          }
+        ]
+      },
+      {
+        "id": "role-2303dbe00d",
+        "title": "Line Cook",
+        "company": "Buckeye Diner",
+        "location": "Columbus OH",
+        "startDate": "2015",
+        "endDate": "2018",
+        "durationMonths": 36,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-8580462db3",
+        "institution": "Westland High School",
+        "degree": "High school diploma",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2015",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-bacef309f0",
+        "institution": "Google",
+        "degree": "Certificate",
+        "fieldOfStudy": "Project Management",
+        "location": "",
+        "startDate": "",
+        "endDate": "2024",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Forklift",
+      "WMS (Manhattan)",
+      "Google Project Management Certificate",
+      "Logistics coordination",
+      "Inventory planning",
+      "Picking",
+      "Packing",
+      "Loading"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Contact: originalText was not found in the resume. quoted=<107c/16w#d4484954>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Education: originalText was not found in the resume. quoted=<53c/9w#5beed451>"
+    },
+    {
+      "kind": "finding",
+      "reason": "unsupported-claim",
+      "detail": "action_verb_strength/role-e222b55fda-b-612bb65c81: suggestedText asserts 6 terms absent from the resume, with no placeholder."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    }
+  ]
+}

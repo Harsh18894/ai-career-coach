@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Good — your 50 months in group reporting plus senior audit experience give you strong overlap (consolidation, cash‑flow forecasting, advanced Excel, SAP FI/CO, IFRS/HGB). You mainly need proven driver‑based modeling, business‑partnering evidence and a repeatable dashboard/SQL story to close the gap to FP&A roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio-grade FP&A case: driver-based forecast & variance analysis for a Nordhafen division",
+      "description": "Build a 12-month driver-based forecast, linked cash-flow and KPI dashboard, plus a 1–2 page case study and short walkthrough to show on CV/LinkedIn.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project scoping & data gathering",
+          "items": [
+            "Select 1 Nordhafen division (or closest business unit) and define scope (P&L, volumes, drivers).",
+            "Export historical P&L and volumes (12–36 months) from SAP FI/CO or recreate from reports into a clean CSV.",
+            "Create project folder, versioning (OneDrive/Git) and a short success criteria checklist (accuracy, driver logic, 1-page exec summary)."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data clean-up & baseline analysis",
+          "items": [
+            "Reconcile reported numbers to a single historical table (monthly), flag outliers and one-offs.",
+            "Calculate key historical metrics: revenue growth, margin trends, seasonality, working capital days.",
+            "Create a 'checks' sheet with reconciliation formulas and dashboards for quick QA."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Identify and quantify core drivers",
+          "items": [
+            "Map revenue and cost line items to operational drivers (e.g., TEU volumes, freight rate per unit, fuel, headcount).",
+            "Build driver lookup tables and assumptions sheet with rationale and sources.",
+            "Define scenario assumptions (base / upside / downside) and key sensitivities to test."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Build forecast skeleton in Excel",
+          "items": [
+            "Create a monthly P&L model with linked driver inputs, using structured tables and named ranges.",
+            "Implement formula standards (no hard-coded numbers in formulas) and reconciliation to historical totals.",
+            "Add a 'version control' tab and automated sanity checks (sum checks, margin bounds)."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Scenarios and sensitivity analysis",
+          "items": [
+            "Add scenario toggles (dropdown or buttons) and build upside/downside worksheets.",
+            "Create sensitivity tables and a tornado chart (top 6 drivers) to show key levers.",
+            "Run 3 realistic scenarios and save outputs for executive summary."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Cash flow, working capital & KPIs",
+          "items": [
+            "Link forecast to a cash-flow statement: operating cash, working capital schedule, CAPEX assumptions.",
+            "Build key FP&A KPIs: EBITDA, FCF, OCFO, DSO/DPO, margin per unit.",
+            "Create a one-page KPI dashboard in Excel for quick executive view."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Variance analysis and narrative",
+          "items": [
+            "Produce driver-based variance analysis comparing forecast vs last 12 months actuals (waterfall or bridge).",
+            "Write concise driver narratives (2–3 bullets per major variance) that explain root causes and recommended actions.",
+            "Prepare 6–8 talking points you would present to a commercial/ops stakeholder."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish deliverables & publish case study",
+          "items": [
+            "Convert model highlights into a 1–2 page PDF case study and a one-slide executive summary.",
+            "Record a 5–7 minute walkthrough video or narrated slide (for LinkedIn/GitHub).",
+            "Add a CV bullet and LinkedIn post linking to the case; prepare a short portfolio link and GitHub/Share link."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulated FP&A tests, business-partnering role-plays & technical prep",
+      "description": "Timed modeling, stakeholder presentation drills, Power Query/Power BI mini exercise and technical interview simulations to convert the project into interview-ready evidence.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed Excel modeling case",
+          "items": [
+            "Do a 60–90 minute timed Excel modeling task that rebuilds the core driver-to-P&L flow from your project.",
+            "Time yourself, enforce clean model standards (checks, naming), and correct errors in a second run.",
+            "Log shortcuts and modeling improvements (pivot, tables, INDEX/MATCH, structured references)."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Business-partnering presentation role-play",
+          "items": [
+            "Run a 30–45 minute role-play: present the 1-page exec summary to a peer/mentor acting as CFO/Head of Ops (handle tough Qs).",
+            "Practice behaviour and influence stories in STAR format showing stakeholder impact (use audit→reporting examples).",
+            "Record and review language delivery in German and English; refine phrasing for clarity and business impact."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Technical interview & mini Power BI/SQL test",
+          "items": [
+            "Run a 45-minute technical Q&A covering forecasting approach, accounting impacts (IFRS vs HGB) and KPI choice.",
+            "Complete a 60-minute mini Power Query / Power BI exercise: import CSV, build basic measures and a 1-page dashboard (use your project data).",
+            "Practice short answers to common FP&A test prompts (explain variance, propose corrective actions, modelling trade-offs)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications, outreach and interview conversion (Hamburg market)",
+      "description": "Apply to roles, reach out to recruiters and hiring managers, run interviews and prepare offer/negotiation materials with Germany-specific channels and salary context.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Target list, CV/LinkedIn tailoring and initial applications",
+          "items": [
+            "Prepare 3 tailored CV bullets per target role (FP&A Analyst / Senior FP&A) referencing your case study and measurable impact.",
+            "Publish the case study on LinkedIn and add portfolio link to CV.",
+            "Apply to 8–12 relevant roles via LinkedIn Jobs, StepStone, eFinancialCareers, company career pages (examples: Hapag‑Lloyd, HHLA, Kuehne+Nagel, Beiersdorf, Aurubis, MAN Energy)."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Recruiter outreach & interview scheduling",
+          "items": [
+            "Message specialised recruiters in Hamburg (Michael Page, Hays, Robert Walters) with a 2-line pitch + portfolio link; use XING and LinkedIn for targeted outreach.",
+            "Prepare short email templates for follow-ups and informational calls with hiring managers.",
+            "Begin first-round interviews; iterate based on feedback (update case study or talking points)."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview conversion, negotiation prep & next steps",
+          "items": [
+            "Run final interview prep: mock interviews focusing on commercial impact and stakeholder examples; rehearse salary ask within €65,000–€85,000 range and benefits norms in Germany.",
+            "Collect references, prepare a 30/60/90 day onboarding plan to share if asked, and negotiate offers using German best-practices (employment contract review, notice periods).",
+            "If offers are pending/absent, continue targeted applications and schedule more mock interviews; log learnings for next cycle."
+          ]
+        }
+      ]
+    }
+  ]
+}

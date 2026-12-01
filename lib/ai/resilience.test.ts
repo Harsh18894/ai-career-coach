@@ -212,6 +212,31 @@ describe('structuredCompletion', () => {
     expect(repairMessages[2].content).toContain('count');
   });
 
+  it('re-asks one effort step lower, not "fix this", when the model returned nothing at all', async () => {
+    // A reasoning runaway: the whole output budget spent thinking, no visible tokens.
+    const create = vi
+      .fn()
+      .mockResolvedValueOnce(completionWith(''))
+      .mockResolvedValueOnce(completionWith('{"answer":"yes","count":7}'));
+
+    const result = await structuredCompletion(mockClient(create), { ...PARAMS, reasoning_effort: 'medium' }, { call: 'test', schema: Schema });
+
+    expect(result).toEqual({ answer: 'yes', count: 7 });
+    const second = create.mock.calls[1][0];
+    expect(second.reasoning_effort).toBe('low');
+    expect(second.messages).toEqual(PARAMS.messages); // the original question, no empty "answer" to repair
+  });
+
+  it('never steps effort below low (the gpt-5 models reject none)', async () => {
+    const create = vi
+      .fn()
+      .mockResolvedValueOnce(completionWith(''))
+      .mockResolvedValueOnce(completionWith('{"answer":"yes","count":7}'));
+
+    await structuredCompletion(mockClient(create), { ...PARAMS, reasoning_effort: 'low' }, { call: 'test', schema: Schema });
+    expect(create.mock.calls[1][0].reasoning_effort).toBe('low');
+  });
+
   it('throws INVALID_OUTPUT after the repair also fails, without looping', async () => {
     const create = vi.fn().mockResolvedValue(completionWith('{"answer":"yes"}'));
 

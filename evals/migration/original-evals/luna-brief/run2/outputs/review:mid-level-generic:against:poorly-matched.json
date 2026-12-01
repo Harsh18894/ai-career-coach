@@ -1,0 +1,239 @@
+{
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The expected Contact, Experience, Education, and Skills sections are present, but the experience bullets describe duties without quantified outcomes, which is a significant gap at this career stage. For this specific role, the resume currently surfaces product marketing rather than the stated clinical research requirements; a role-tailored version should include relevant evidence only if Sofia has it. Use the review-against-a-job path to guide that tailoring, and do not add unsupported qualifications.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, Education, and Skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "None of the experience bullets states an outcome or how much it changed."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled bullets, pseudo-tables, unusual glyphs, or unrecognisable headings."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets open with low-ownership phrasing such as “Responsible for,” “Worked on,” and “Helped with.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The more recent role receives more bullets than the prior role, but both roles rely on brief, duty-focused statements."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume does not mention the job description’s clinical monitoring, regulatory, site-management, travel, or driving requirements."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Delivered product launch communications across the EMEA region, resulting in [what changed and by how much].",
+        "reason": "This describes responsibility but gives no outcome, so add a result you can substantiate and quantify.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Contributed to positioning and messaging for two product lines, resulting in [what changed and by how much].",
+        "reason": "The bullet names work performed but does not show what changed as a result.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": "Supported sales enablement materials and competitive briefs, with [what changed as a result and by how much].",
+        "reason": "This is framed as a task rather than an outcome; add a defensible result if one can be measured.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7a41fb62b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-aa3a0ee92a",
+        "targetSection": null,
+        "originalText": "Involved in customer research interviews.",
+        "suggestedText": "Contributed to customer research interviews, with [what changed as a result and by how much].",
+        "reason": "The bullet does not explain what the interviews informed or what measurable outcome followed.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-aa78bb58a7"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-4ecd9e5320",
+        "targetSection": null,
+        "originalText": "Assisted the demand generation team with campaign copy.",
+        "suggestedText": "Supported the demand generation team with campaign copy, with [what changed as a result and by how much].",
+        "reason": "The bullet states a contribution but gives no evidence of its result.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bf2f11a3a3"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Supported the marketing team with content production, resulting in [what changed and by how much].",
+        "reason": "This describes a duty without showing its outcome or scale.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-82f75ad78c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, resulting in [what changed and by how much].",
+        "reason": "The bullet shows responsibility but does not quantify what improved or what the work achieved.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f39d223ef5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Supported webinar organisation and trade show presence, with [what changed as a result and by how much].",
+        "reason": "The bullet lists activities but provides no outcome or measurable scale.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2d4343a254"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "This general product-marketing resume does not surface the stated clinical-research requirements; use the review-against-a-job path to tailor it with relevant evidence only if you can substantiate that experience.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-23f8a7e3de"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": {
+      "whatLandsFirst": "A product marketing professional with four years of experience, currently a Product Marketing Manager, with product launches, positioning, and messaging in the experience section.",
+      "whatIsMissingUpTop": "There is no evidence near the top of clinical monitoring, clinical-trial experience, life-sciences education, or the role’s other stated requirements.",
+      "fifteenSecondVerdict": "The resume’s visible experience is in B2B product marketing, while the job description asks for senior clinical research monitoring experience. The supplied resume does not show the stated requirements.",
+      "worksWell": [
+        "The current Product Marketing Manager role is prominent.",
+        "The expected core resume sections are present."
+      ],
+      "worksAgainst": [
+        "The experience bullets describe responsibilities without quantified outcomes.",
+        "The resume does not mention clinical monitoring, ICH-GCP, monitoring reports, site escalations, oncology, or electronic data capture systems.",
+        "The resume does not state willingness to travel or a valid driving licence."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "5+ years of clinical monitoring experience within a CRO or pharmaceutical sponsor.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this experience, add the relevant role, setting, duration, and monitoring scope; do not infer it from product marketing experience."
+      },
+      {
+        "requirement": "Degree in life sciences, nursing, or a related discipline.",
+        "status": "absent",
+        "evidenceInResume": "MSc in Marketing Management and BA in Economics.",
+        "howToAddress": "If you hold another relevant degree, list it accurately; the degrees shown are in marketing and economics."
+      },
+      {
+        "requirement": "Detailed working knowledge of ICH-GCP guidelines and applicable regulatory frameworks.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this knowledge, state the guidelines or frameworks and how you have used them; otherwise do not add the claim."
+      },
+      {
+        "requirement": "Experience authoring monitoring visit reports and managing site escalations.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have done this work, add specific, accurate evidence of report authorship and site escalation responsibilities."
+      },
+      {
+        "requirement": "Willingness to travel to investigator sites up to 60% of the time.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If accurate, state your willingness to travel at the level specified."
+      },
+      {
+        "requirement": "Valid driving licence.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you hold a valid driving licence, state that explicitly."
+      },
+      {
+        "requirement": "Oncology therapeutic area experience.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have oncology experience, identify it and describe your relevant scope; do not add it without evidence."
+      },
+      {
+        "requirement": "Experience with electronic data capture systems such as Medidata Rave.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have used an electronic data capture system, name it and describe your experience accurately."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and skills consistently remain within marketing, progressing from marketing associate to product marketing manager.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "Clear clinical senior with concrete ownership of an e-obs rollout and a measurable sepsis-audit impact — good raw material for a move into clinical informatics. The resume lacks phone contact, explicit informatics projects, and several bullets (including coordinating the ward) do not state outcomes; at a senior, career-switcher bar those gaps are likely to block interview calls. Fix the missing outcomes and add one short informatics project to make the transition credible.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact line lacks phone and links; Projects section is empty despite career switch target."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several senior-level bullets state duties not outcomes; at this experience level missing outcomes are critical."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean: no interleaved fragments, pseudo-tables, or unusual glyphs observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Some bullets begin with noun phrases rather than a leading strong verb, which slows skim readers."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role correctly receives the most space; overall length is compact and appropriate."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a plausible thread toward informatics (e-obs lead) but no explicit projects or artifacts demonstrating informatics skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-dbc0680e64-b-788e776811",
+        "targetSection": "Experience",
+        "originalText": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants.",
+        "suggestedText": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants. — [what changed as a result, and by how much]",
+        "reason": "As a Band 6 senior this bullet reads as a duty; you need a concrete outcome (efficiency, safety metric, patient flow, reduced incidents, etc.) to demonstrate impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a6f221920a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-dbc0680e64-b-5e3bf4f02c",
+        "targetSection": "Experience",
+        "originalText": "Mentor student nurses; practice assessor for 4 students a year.",
+        "suggestedText": "Mentor student nurses; practice assessor for 4 students a year. — [what improved as a result of mentoring, e.g. pass rates, feedback score, retention]",
+        "reason": "Mentoring is a visible leadership signal at senior level but here it's a duty with no outcome; quantify or state the result to show influence beyond completing tasks.",
+        "addedPlaceholders": [
+          "[what improved as a result of mentoring, e.g. pass rates, feedback score, retention]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7b6113f9c4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-7d2a3ff323-b-4d40c075b1",
+        "targetSection": "Experience",
+        "originalText": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation.",
+        "suggestedText": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation. — [what changed as a result of your care, e.g. complication rate, length of stay, patient satisfaction]",
+        "reason": "As a senior applicant every clinical delivery bullet should show a measurable outcome or scope to evidence seniority and impact.",
+        "addedPlaceholders": [
+          "[what changed as a result of your care, e.g. complication rate, length of stay, patient satisfaction]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-53cdda4136"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-7d2a3ff323-b-ce5bc5fbe5",
+        "targetSection": "Experience",
+        "originalText": "Ward link nurse for infection prevention.",
+        "suggestedText": "Ward link nurse for infection prevention. — [what changed as a result, e.g. audit scores improved, infection rates fell, compliance rose by X%]",
+        "reason": "A link nurse role implies measurable influence; without a result it looks like a title rather than impact, which is risky for a senior resume.",
+        "addedPlaceholders": [
+          "[what changed as a result, e.g. audit scores improved, infection rates fell, compliance rose by X%]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-848bd67b1b"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": "name: Amara Mensah-Boateng | email: amara.mb@email.com | phone: [phone number] | location: Manchester, United Kingdom | links: [LinkedIn or portfolio URL]",
+        "reason": "Recruiters expect a phone number and at least one professional link for a senior candidate; missing phone reduces reachability and perceived completeness.",
+        "addedPlaceholders": [
+          "[phone number]",
+          "[LinkedIn or portfolio URL]"
+        ],
+        "claimsToCheck": [
+          "name",
+          "phone",
+          "location"
+        ],
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-dbc0680e64-b-0d807ee5df",
+        "targetSection": "Experience",
+        "originalText": "Clinical lead for the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team.",
+        "suggestedText": "Clinical lead for the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team. — [what changed after rollout, e.g. time saved, error reduction, uptake rate]",
+        "reason": "This strong contribution begins with a noun phrase rather than a verb; keep the content but add an outcome to strengthen the opener and enable skimmers to see impact quickly.",
+        "addedPlaceholders": [
+          "[what changed after rollout, e.g. time saved, error reduction, uptake rate]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-0137a92ea2"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "There is a clear clinical progression from Band 5 to Band 6 with increasing responsibility; the e-obs lead is the obvious pivot toward informatics.",
+      "scopeGrowth": "Scope growth is visible in team leadership (6 nurses + HCAs) and ward coordination; however those bullets lack outcomes that would prove the blast radius of your decisions.",
+      "spaceAllocation": "Most recent and senior role correctly get the most space; older role is appropriately smaller.",
+      "influenceBeyondDelivery": "Evidence of influence exists (e-obs lead, sepsis audit) but is sparse; mentoring and link-nurse roles suggest influence but lack results or examples that outlived you.",
+      "overall": "The resume hints at a deliberate move into clinical informatics but falls short of making that story credible: add quantified outcomes for leadership bullets and include 1–2 concrete informatics artifacts or projects."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "110 full-time month(s) (~9.2 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate shifts from frontline clinical nursing roles to responsibilities centered on e-obs implementation and a stated move into clinical informatics, indicating a domain change from nursing to healthcare informatics.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Amara Mensah-Boateng",
+      "email": "amara.mb@email.com",
+      "phone": null,
+      "location": "Manchester, United Kingdom",
+      "links": []
+    },
+    "summary": "PROFILE\nRegistered Nurse (adult) with 7 years on acute medical wards, the last 3 as a Band 6 Senior Staff\nNurse. Clinical lead for our ward's switch to electronic observations, and the person the ward\ncalls when the system misbehaves. Looking to move into clinical informatics.",
+    "roles": [
+      {
+        "id": "role-dbc0680e64",
+        "title": "Senior Staff Nurse (Band 6), Acute Medical Unit",
+        "company": "Northfield General Hospital, NHS Foundation Trust",
+        "location": "Manchester",
+        "startDate": "April 2021",
+        "endDate": "Present",
+        "durationMonths": 68,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-dbc0680e64-b-788e776811",
+            "text": "Coordinate a 28-bed ward on shift, leading a team of 6 nurses and 3 healthcare assistants."
+          },
+          {
+            "id": "role-dbc0680e64-b-0d807ee5df",
+            "text": "Clinical lead for the ward's rollout of electronic observations (e-obs): trained 40 staff, wrote the ward's quick-reference guide, and logged go-live issues with the IT team."
+          },
+          {
+            "id": "role-dbc0680e64-b-c8638ef623",
+            "text": "Audited sepsis-screening compliance monthly for 12 months; compliance rose from 71% to 89% after the e-obs prompts were adjusted following my audit findings."
+          },
+          {
+            "id": "role-dbc0680e64-b-5e3bf4f02c",
+            "text": "Mentor student nurses; practice assessor for 4 students a year."
+          }
+        ]
+      },
+      {
+        "id": "role-7d2a3ff323",
+        "title": "Staff Nurse (Band 5), Respiratory Ward",
+        "company": "Northfield General Hospital, NHS Foundation Trust",
+        "location": "Manchester",
+        "startDate": "September 2017",
+        "endDate": "March 2021",
+        "durationMonths": 42,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-7d2a3ff323-b-4d40c075b1",
+            "text": "Delivered care for patients with COPD and pneumonia, including non-invasive ventilation."
+          },
+          {
+            "id": "role-7d2a3ff323-b-ce5bc5fbe5",
+            "text": "Ward link nurse for infection prevention."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-c6cabd3d8c",
+        "institution": "University of Salford",
+        "degree": "BSc (Hons)",
+        "fieldOfStudy": "Adult Nursing",
+        "location": "",
+        "startDate": "",
+        "endDate": "2017",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-8913b6612b",
+        "institution": "NMC",
+        "degree": "registration",
+        "fieldOfStudy": "active",
+        "location": "",
+        "startDate": "",
+        "endDate": "",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Acute care",
+      "NIV",
+      "sepsis screening",
+      "clinical audit",
+      "staff training",
+      "e-obs (System C CareFlow)",
+      "Excel",
+      "rostering"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "fabricated-number",
+      "detail": "narrative_coherence/PROJECTS: suggestedText introduces number(s) absent from the original and not in a placeholder: 1, 2"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

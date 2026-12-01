@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your statistics, Python, pandas, scikit-learn, and health-research experience give you strong overlap with this path, so the main gap is proving industry-ready delivery rather than learning data science fundamentals. Your 46-month postdoctoral role includes single-cell analysis, but does not yet demonstrate production pipelines or deployment.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an industry-ready health data science portfolio project",
+      "description": "Create a reproducible, decision-oriented project using a public non-omics health dataset. Demonstrate SQL, sound evaluation, a maintainable pipeline, and a simple cloud deployment.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a decision-oriented health problem and dataset",
+          "items": [
+            "Compare Australian Institute of Health and Welfare and Australian Bureau of Statistics public datasets; select one with a clear health-service or population-health decision.",
+            "Write a one-page project brief defining the stakeholder, decision, target outcome, and limitations.",
+            "Create a GitHub repository with a README, environment file, and project structure."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data access, SQL, and reproducibility",
+          "items": [
+            "Load the dataset into DuckDB or PostgreSQL and practise joins, aggregations, and window functions on project questions.",
+            "Document data provenance, licensing, privacy considerations, and any changes made to the source data.",
+            "Set up a repeatable Python environment and a script or notebook that retrieves and validates the data."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Exploratory analysis and stakeholder framing",
+          "items": [
+            "Use pandas to assess missingness, distributions, subgroup differences, and potential data leakage.",
+            "Create three decision-relevant visualisations with clear labels and accessible colour choices.",
+            "Record the most important data-quality caveats and revise the project brief to reflect them."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Build a credible baseline",
+          "items": [
+            "Define a suitable train, validation, and test strategy, including a time- or group-aware split if appropriate.",
+            "Establish a simple baseline model and document why its metric matches the decision context.",
+            "Compare the baseline with one scikit-learn model using a small, controlled set of features."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Evaluate models responsibly",
+          "items": [
+            "Report appropriate metrics, uncertainty, and threshold trade-offs rather than relying on accuracy alone.",
+            "Check performance across relevant demographic or service subgroups where the data permits.",
+            "Write a short limitations note covering confounding, representativeness, and risks of acting on predictions."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Turn analysis into a maintainable pipeline",
+          "items": [
+            "Refactor data preparation and modelling into small, reusable Python functions or modules.",
+            "Add input validation and a small set of unit tests for critical transformations.",
+            "Add logging and a configuration file so the analysis can be rerun without editing code."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Deploy a small demonstration",
+          "items": [
+            "Expose a low-risk project output through a Streamlit app or a simple FastAPI endpoint.",
+            "Deploy the demonstration using an accessible cloud option such as AWS, Azure, or Google Cloud free-tier resources where available.",
+            "Document setup, deployment, and responsible-use constraints; do not present a prototype as a clinical tool."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish the portfolio and communicate the recommendation",
+          "items": [
+            "Create a concise executive summary stating the decision, evidence, recommended action, and key caveats.",
+            "Finish the README with reproducibility instructions, architecture, results, and links to the demonstration.",
+            "Ask one research or data-science colleague to review clarity, then make a final improvement based on their feedback."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise health data science interviews and simulated delivery",
+      "description": "Use timed, role-specific exercises to demonstrate analytical judgement, stakeholder communication, and practical delivery without adding new courses or portfolio-building work.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL and analytical case practice",
+          "items": [
+            "Complete two 30-minute SQL exercises involving joins, aggregation, and window functions on a health-service scenario.",
+            "Work through a 45-minute case on declining appointment attendance; clarify the decision, identify data needs, and propose evaluation measures.",
+            "Review errors and prepare concise explanations of assumptions and trade-offs."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Model evaluation and stakeholder communication",
+          "items": [
+            "Complete a 45-minute mock case comparing candidate models for a health or life-sciences decision, including metric and threshold choices.",
+            "Give a five-minute verbal explanation of subgroup performance, limitations, and recommended next steps to a non-technical stakeholder.",
+            "Practise answering questions about bias, privacy, data quality, and when not to deploy a model."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Simulated on-the-job delivery and behavioural interviews",
+          "items": [
+            "Run a 60-minute exercise: inspect a small unfamiliar dataset, identify a data issue, and outline a safe analysis plan.",
+            "Practise a mock interview using STAR examples from research collaboration, independent analysis, and student supervision.",
+            "Record one practice response and refine it to clearly state the action and measurable result without overstating research impact."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Australian health and life sciences data science roles",
+      "description": "Apply selectively to relevant full-time roles in Melbourne or remote across Australia, tailoring evidence to health, research, and commercial data teams.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the research background for industry",
+          "items": [
+            "Revise your CV to foreground Python, statistics, stakeholder-relevant outcomes, and reproducible analysis rather than academic methods alone.",
+            "Update LinkedIn and your portfolio links; describe the non-omics project as a decision-oriented industry case study.",
+            "Identify 10 suitable Melbourne or Australia-wide remote roles through LinkedIn, SEEK, EthicalJobs, and employer career pages."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit tailored applications and build relevant connections",
+          "items": [
+            "Submit three to four tailored applications for Data Scientist or Health Data Scientist roles at health, biotech, medical research, or analytics organisations.",
+            "Prioritise employers such as health services, health-tech and biotech companies, and Australian medical research organisations; verify role location and remote arrangements.",
+            "Contact two relevant Melbourne data or health analytics professionals with a concise, specific request for an informational conversation."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up, refine, and continue the search",
+          "items": [
+            "Submit three to four additional targeted applications and adapt each cover letter to the advertised decision context.",
+            "Follow up on earlier applications where appropriate and track role, contact, stage, and next action in a simple spreadsheet.",
+            "Review any recruiter or interview feedback and update one CV section or project explanation to address the clearest recurring gap."
+          ]
+        }
+      ]
+    }
+  ]
+}

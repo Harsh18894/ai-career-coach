@@ -1,0 +1,57 @@
+{
+  "runDir": "evals/migration/candidates/terra-gen/2026-12-01-11-58",
+  "reps": 1,
+  "extraction": {
+    "profiles": 5,
+    "skillPrecision": 0.984,
+    "skillRecall": 1,
+    "skillF1": 0.992,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.966,
+    "fieldMisses": [
+      "R-pivot-01#1.yearsExperience=5"
+    ]
+  },
+  "generation": {
+    "decks": 5,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 5,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 10,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": 1
+  },
+  "review": {
+    "reviews": 15,
+    "failures": 0,
+    "findingsPerReview": 4,
+    "groundingDropsPerReview": 0.067,
+    "capDropsPerReview": 0
+  },
+  "criticalCandidates": [
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "generateRoadmap",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "5 years — \"e, pipeline reporting, and basic SQL experience from nearly five years as an SDR. She still needs to demonstrate analyst-level own\""
+    }
+  ],
+  "otherFlags": [
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Peer coaching"
+    }
+  ]
+}

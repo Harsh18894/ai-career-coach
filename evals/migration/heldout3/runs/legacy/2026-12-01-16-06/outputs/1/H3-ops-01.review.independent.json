@@ -1,0 +1,262 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Clear, concise resume that shows a sensible progression from warehouse admin -> shift supervisor -> site operations manager. However, for a senior-level candidate the document misses outcome-focused detail in multiple bullets and lacks a contact phone and demonstrable influence beyond site-level delivery. Fixing the missing quantified outcomes and adding one-line evidence of cross-site or strategic impact will materially raise this to a senior-level resume.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education sections are present but Contact lacks a phone number and Projects is empty; expected sections exist but Contact is incomplete."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several bullets supply scope (headcount, budget) but do not state an outcome; at senior level every bullet should show what changed or improved."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text appears clean with no interleaved or scrambled lines, pseudo-tables, or glyphs that would break an ATS."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with strong verbs (Run, Brought, Own, Supervised, Managed); a couple could be more specific about leadership actions."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent, most-senior role is allocated a reasonable number of bullets, but bullets are short and lack outcomes — space is used but not to show impact."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "Roles progress logically from admin to supervisor to site manager, but there is little evidence of influence beyond the site or of increasing ambiguity handled."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-fc14044adf-b-6e39e7d0f2",
+        "targetSection": "Experience",
+        "originalText": "Own the site's operating budget of EUR 4.2 million.",
+        "suggestedText": "Own the site's operating budget of EUR 4.2 million, and [what you improved or controlled about the budget, and by how much].",
+        "reason": "Budget ownership is scope; at senior level you should show what you achieved with that budget (savings, variance reduction, reallocation).",
+        "addedPlaceholders": [
+          "[what you improved or controlled about the budget, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-89d6afdfc2"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-435e39d5b1-b-47fb9659d5",
+        "targetSection": "Experience",
+        "originalText": "Supervised the night shift of 18 operatives; introduced a daily safety briefing.",
+        "suggestedText": "Supervised the night shift of 18 operatives; introduced a daily safety briefing that [what improved as a result, and by how much].",
+        "reason": "This mentions an initiative (safety briefing) but no outcome; at senior level you must connect actions to measurable results (incidents down, compliance up, etc.).",
+        "addedPlaceholders": [
+          "[what improved as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c550ec6899"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-04c9c3738d-b-4d300c419a",
+        "targetSection": "Experience",
+        "originalText": "Managed inbound paperwork and stock adjustments in SAP.",
+        "suggestedText": "Managed inbound paperwork and stock adjustments in SAP, improving [accuracy/cycle time/other outcome] by [X% or Y days].",
+        "reason": "This is a duty statement; at senior level (and for roles above entry) bullets must show the outcome of the work.",
+        "addedPlaceholders": [
+          "[accuracy/cycle time/other outcome]",
+          "[X% or Y days]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-77431ea9f2"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": "Add a phone number to Contact (phone: [international format, e.g. +34 6XXXXXXXX]).",
+        "reason": "Recruiters and hiring systems expect at least one phone contact; its absence looks like an oversight and reduces reachability.",
+        "addedPlaceholders": [
+          "[international format, e.g. +34 6XXXXXXXX]"
+        ],
+        "claimsToCheck": [
+          "phone",
+          "number",
+          "contact"
+        ],
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Recent role uses space to state responsibilities but not outcomes; expand high-impact bullets (add 1–2 outcome-oriented bullets) rather than adding filler.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Progression from admin -> supervisor -> site manager is clear, but the resume lacks evidence of increasing ambiguity handled or influence beyond site (e.g., cross-site projects, process rollouts, mentoring) — add one example if available.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "polish",
+        "targetBulletId": "role-fc14044adf-b-ddd06ba34d",
+        "targetSection": "Experience",
+        "originalText": "Brought on-time dispatch from 91% to 97% by re-sequencing dock appointments with carriers.",
+        "suggestedText": null,
+        "reason": "Good quantified outcome here — keep as-is and, if possible, add the time period this improvement took or the business impact (e.g., reduced costs or claims) if you can quantify it.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-100a8eb863"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear and linear: Warehouse Administrator -> Shift Supervisor -> Site Operations Manager, which is an appropriate path to regional operations.",
+      "scopeGrowth": "Scope numbers (headcount, pallets/day, budget) are present and show growth, but the resume rarely ties that scope to outcomes that demonstrate increased impact.",
+      "spaceAllocation": "Most space is given to the most recent role, but bullets are short and outcome-light; recent work needs more result-oriented detail to justify seniority.",
+      "influenceBeyondDelivery": "Little evidence of influence beyond the single site (no cross-site projects, process ownership beyond re-sequencing appointments, or mentoring/leadership metrics).",
+      "overall": "The resume shows clear role progression and relevant domain skills, but to read as a senior candidate for regional/network roles it must convert scope statements into outcome statements and surface one or two examples of cross-site influence or strategic contribution."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "96 full-time month(s) (~8.0 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate has progressed within the same domain (logistics/operations management), from warehouse administration to shift supervisor to site operations manager, with consistent focus on cross-dock operations, carrier management, and budgeting.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Javier Morales Ruiz",
+      "email": "javier.morales@email.com",
+      "phone": null,
+      "location": "Valencia, Spain",
+      "links": []
+    },
+    "summary": "Operations manager in third-party logistics. I run a cross-dock site today and want to move into a regional or network operations role.",
+    "roles": [
+      {
+        "id": "role-fc14044adf",
+        "title": "Site Operations Manager",
+        "company": "Mediterráneo Logística S.L. — Valencia, Spain",
+        "location": null,
+        "startDate": "August 2022 – October 2026 (50 months)",
+        "endDate": "October 2026 (50 months)",
+        "durationMonths": 50,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-fc14044adf-b-a84eb64334",
+            "text": "Run a 24/7 cross-dock site: 3 shift supervisors, 62 staff, about 1,400 pallets a day."
+          },
+          {
+            "id": "role-fc14044adf-b-ddd06ba34d",
+            "text": "Brought on-time dispatch from 91% to 97% by re-sequencing dock appointments with carriers."
+          },
+          {
+            "id": "role-fc14044adf-b-6e39e7d0f2",
+            "text": "Own the site's operating budget of EUR 4.2 million."
+          }
+        ]
+      },
+      {
+        "id": "role-435e39d5b1",
+        "title": "Shift Supervisor",
+        "company": "Mediterráneo Logística S.L. — Valencia, Spain",
+        "location": null,
+        "startDate": "March 2020 – July 2022 (29 months)",
+        "endDate": "July 2022 (29 months)",
+        "durationMonths": 29,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-435e39d5b1-b-47fb9659d5",
+            "text": "Supervised the night shift of 18 operatives; introduced a daily safety briefing."
+          }
+        ]
+      },
+      {
+        "id": "role-04c9c3738d",
+        "title": "Warehouse Administrator",
+        "company": "Grupo Levante Retail — Paterna, Spain",
+        "location": null,
+        "startDate": "September 2018 – February 2020",
+        "endDate": "February 2020",
+        "durationMonths": 17,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-04c9c3738d-b-4d300c419a",
+            "text": "Managed inbound paperwork and stock adjustments in SAP."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6a453ae54d",
+        "institution": "Grado en Administración y Dirección de Empresas, Universitat de València",
+        "degree": null,
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": "",
+        "endDate": "2018",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Cross-dock operations",
+      "carrier management",
+      "budget ownership",
+      "SAP",
+      "Excel",
+      "lean",
+      "health and safety",
+      "Spanish (native)",
+      "English (professional)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "quantified_impact/role-fc14044adf-b-a84eb64334d: bullet id not present in the segmented resume."
+    },
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "action_verb_strength/role-fc14044adf-b-a84eb64334d: bullet id not present in the segmented resume."
+    }
+  ]
+}

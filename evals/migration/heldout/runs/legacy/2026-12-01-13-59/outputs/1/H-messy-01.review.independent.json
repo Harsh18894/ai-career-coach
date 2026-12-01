@@ -1,0 +1,164 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume is incomplete for a mid-level candidate: Experience entries exist but contain no bullets or accomplishments, the contact line lacks a phone number and links, and there are no measurable outcomes anywhere. Fixing the Experience bullets to show ownership and quantified impact and adding a usable contact phone/link are highest priority next steps.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All expected sections (Contact, Experience, Education, Skills) are present, but Contact lacks a phone and Experience contains no bullets for any role."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "There are no outcome-focused bullets or metrics; every role entry shows no bullets, so impact is absent."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is plain and contains no obvious parsing-unfriendly artifacts, but placeholders like '(no bullets)' and '(absent)' should be replaced with real content."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "No action-led bullets are present to evaluate; the resume currently offers no verb-led statements to skim."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Three roles are listed but none have supporting bullets; recent, most-relevant work gets no space, which signals either no substantive contribution or incomplete resume."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Every role listed has no bullets; for a mid-level candidate, missing role detail makes it impossible to evaluate ownership, scope, or impact and will likely block interviews.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-d0e4b0e779"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.45,
+    "signals": [
+      "71 full-time month(s) (~5.9 years) across 3 role(s), excluding 0 internship(s).",
+      "2 of 3 role(s) had no determinable length, so the total above is a lower bound and this classification is uncertain.",
+      "All roles and listed skills are in software development/engineering (backend, junior dev, QA tester within tech), with no clear shift to a different domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "kenji watanabe",
+      "email": "kenji.w@email.com",
+      "phone": null,
+      "location": "osaka japan",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-eb2ec78819",
+        "title": "backend dev",
+        "company": "Hoshizora Logistics",
+        "location": "(osaka)",
+        "startDate": "2021-now",
+        "endDate": "Present",
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-044f326cfd",
+        "title": "junior dev",
+        "company": "same company",
+        "location": null,
+        "startDate": "2020-2021",
+        "endDate": null,
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-836d438caa",
+        "title": "contract QA tester",
+        "company": "Pixelnori Games",
+        "location": "remote",
+        "startDate": "2019-2020",
+        "endDate": null,
+        "durationMonths": null,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6aa1f6d0eb",
+        "institution": "Osaka Prefecture University",
+        "degree": "BEng",
+        "fieldOfStudy": "Information Engineering",
+        "location": "Osaka",
+        "startDate": "2019",
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "java",
+      "spring",
+      "postgres",
+      "docker",
+      "github actions",
+      "aws basics",
+      "junit",
+      "linux"
+    ],
+    "other": [
+      {
+        "heading": "certifications",
+        "content": "AWS Certified Cloud Practitioner (2022)"
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Contact: originalText was not found in the resume. quoted=<105c/16w#ef7f1ff6>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "quantified_impact/Experience: originalText was not found in the resume. quoted=<12c/2w#b7f5580b>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "action_verb_strength/Experience: originalText was not found in the resume. quoted=<55c/8w#6a6b8621>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "signal_to_length/Experience: originalText was not found in the resume. quoted=<231c/37w#2d713122>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/Experience: originalText was not found in the resume. quoted=<12c/2w#b7f5580b>"
+    }
+  ]
+}

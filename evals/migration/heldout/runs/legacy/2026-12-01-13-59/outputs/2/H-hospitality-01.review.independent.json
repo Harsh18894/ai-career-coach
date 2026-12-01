@@ -1,0 +1,215 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume has clear recent experience at a single employer and one strong quantified result, but it reads like a list of duties rather than a senior candidate story. Several front-of-house bullets lack outcomes and the contact line is missing a phone — both are fixable but important at this level. The candidate should add measurable impact to most bullets and make the transition narrative to corporate operations/training explicit.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact section is missing a phone number; expected sections (Contact, Experience, Education) are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Only one bullet (table turn time) contains a measurable outcome; other senior-role bullets lack results and read as duties."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text contains no signs of interleaved-column scraping, pseudo-tables, or glyph artifacts — appears parse-safe."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets lead with strong verbs (Supervised, Built, Cut, Handled); no systemic weak openers found."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role has appropriate space, but the prior Server role has no bullets and the resume lacks projects or links to work samples."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The transition from restaurant operations to corporate operations/training is stated but not supported by explicit evidence of cross-restaurant influence, training outcomes, or mentorship."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-8c3c532143-b-acd8d0265d",
+        "targetSection": null,
+        "originalText": "Supervised a front-of-house team of up to 14 servers and hosts per shift.",
+        "suggestedText": "Supervised a front-of-house team of up to 14 servers and hosts per shift, which [what changed as a result, and by how much]",
+        "reason": "At senior level, supervision bullets must show impact (retention, service scores, productivity); currently this reads as a duty.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b35497d9a3"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-8c3c532143-b-373410c417",
+        "targetSection": null,
+        "originalText": "Built the new-hire training checklist now used across the group's 4 restaurants.",
+        "suggestedText": "Built the new-hire training checklist now used across the group's 4 restaurants, which [what changed as a result, and by how much]",
+        "reason": "This shows scope but no outcome; senior-level training work should state a measurable result (onboarding time, error rates, performance).",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d5f419c27a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-8c3c532143-b-3420dfdee0",
+        "targetSection": null,
+        "originalText": "Handled scheduling for 22 staff in 7shifts and closed out nightly sales reports in Toast POS.",
+        "suggestedText": "Handled scheduling for 22 staff in 7shifts and closed out nightly sales reports in Toast POS, improving [what changed as a result, and by how much]",
+        "reason": "Scheduling and reporting are important responsibilities; without outcomes (labor cost, coverage, reporting accuracy) they read as tasks, not impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d87ef36b51"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A missing phone number is a common recruiter filter; include a reachable phone to avoid dropping out of initial screens.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The resume shows a clear employer and a promotion from Server to Supervisor, but progression beyond the single employer is not illustrated (no evidence of increasing organizational influence beyond the restaurant).",
+      "scopeGrowth": "Scope is implied (14-person shifts; checklist used across 4 restaurants) but the resume lacks measurable evidence of growing blast radius such as improvements rolled out across locations, budget or P&L responsibility, or measurable team outcomes.",
+      "spaceAllocation": "Most space is given to the most recent role, which is appropriate; however one older role has no bullets and there are no projects or links to demonstrate additional ownership.",
+      "influenceBeyondDelivery": "There are hints of influence (training checklist adopted across the group), but without outcomes or examples of mentoring, cross-site leadership, or programmatic results this influence is weakly supported.",
+      "overall": "The candidate has the raw material for a senior narrative (team supervision, cross-restaurant checklist, a clear quantified improvement) but must add measurable outcomes to supervisory and training bullets and tighten the summary to explicitly connect that experience to corporate operations/training roles."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "85 full-time month(s) (~7.1 years) across 2 role(s), excluding 0 internship(s).",
+      "All shown roles are in restaurant/hospitality operations with a focus on supervision and training; there is no explicit shift to a different professional domain in the data, and the career break does not demonstrate a new field or domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Novak",
+      "email": "sofia.novak@email.com",
+      "phone": null,
+      "location": "Chicago, IL",
+      "links": []
+    },
+    "summary": "Hospitality supervisor returning to work after a one-year career break (family care, 2023–2024). Interested in moving from restaurant operations into a corporate operations or training role.",
+    "roles": [
+      {
+        "id": "role-8c3c532143",
+        "title": "Front-of-House Supervisor",
+        "company": "Lakeshore Hospitality Group — The Grain Room (180-seat restaurant), Chicago, IL",
+        "location": "Chicago, IL",
+        "startDate": "June 2018",
+        "endDate": "May 2023",
+        "durationMonths": 59,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-8c3c532143-b-acd8d0265d",
+            "text": "Supervised a front-of-house team of up to 14 servers and hosts per shift."
+          },
+          {
+            "id": "role-8c3c532143-b-373410c417",
+            "text": "Built the new-hire training checklist now used across the group's 4 restaurants."
+          },
+          {
+            "id": "role-8c3c532143-b-3026498674",
+            "text": "Cut average table turn time from 74 to 61 minutes by redesigning the host stand's seating flow."
+          },
+          {
+            "id": "role-8c3c532143-b-3420dfdee0",
+            "text": "Handled scheduling for 22 staff in 7shifts and closed out nightly sales reports in Toast POS."
+          }
+        ]
+      },
+      {
+        "id": "role-638f910f2d",
+        "title": "Server",
+        "company": "Lakeshore Hospitality Group — The Grain Room, Chicago, IL",
+        "location": "Chicago, IL",
+        "startDate": "March 2016",
+        "endDate": "May 2018",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-8252630da1",
+        "institution": "Harold Washington College",
+        "degree": "Associate of Applied Science",
+        "fieldOfStudy": "Hospitality Management",
+        "location": null,
+        "startDate": "2016",
+        "endDate": "2016",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-b268208254",
+        "institution": "Unspecified",
+        "degree": "ServSafe Manager certification (expired 2023)",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "expired 2023",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Team supervision",
+      "staff training",
+      "scheduling (7shifts)",
+      "Toast POS",
+      "customer service",
+      "conflict resolution",
+      "Spanish (conversational)"
+    ],
+    "other": [
+      {
+        "heading": "CAREER BREAK",
+        "content": "June 2023 – June 2024 — full-time family care."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "signal_to_length/Experience: originalText was not found in the resume. quoted=<12c/2w#b7f5580b>"
+    },
+    {
+      "kind": "finding",
+      "reason": "unsupported-claim",
+      "detail": "narrative_coherence/SUMMARY: suggestedText asserts 5 terms absent from the resume, with no placeholder."
+    }
+  ]
+}

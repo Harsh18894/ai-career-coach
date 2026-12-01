@@ -1,4 +1,5 @@
 import { getOpenAIClient } from '../ai/client';
+import { modelFor } from '../ai/models';
 import { structuredCompletion, TIMEOUTS } from '../ai/resilience';
 import { completeItems, isFieldComplete, streamStructured } from '../ai/structured-stream';
 import { updateTelemetryContext } from '../telemetry';
@@ -110,12 +111,12 @@ function buildReviewCall(input: PreparedReviewInput) {
   };
 
   const params = {
-    model: 'gpt-5-mini',
+    ...modelFor(`resumeReview:${path}`),
     // The rubric in the system prompt already carries the reasoning this task needs — which
     // dimensions apply, how severity escalates, what counts as fabrication. At default
     // effort this call timed out twice at 60s without returning a token. The structure is
     // supplied; the model's job is to apply it, not to rediscover it.
-    reasoning_effort: 'low' as const,
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION['resumeReview:*']).
     // A fixed seed is a product decision before it is an eval one: a candidate who re-runs a
     // review on an unchanged resume should not be told something different the second time,
     // and "the tool contradicted itself" destroys trust faster than any single weak finding.

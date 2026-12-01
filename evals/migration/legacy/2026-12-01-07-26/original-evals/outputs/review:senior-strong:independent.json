@@ -1,0 +1,133 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Solid senior-level data-platform resume with clear, measurable wins at the most recent employer. The sequence of roles shows a believable progression from individual contributor to platform owner and leader. A few specific bullets lack outcome framing and the summary is generic; fixing those will make the senior narrative airtight.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education sections are present; Projects empty but not required for this persona."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets include strong metrics; at least one role-level bullet lacks any outcome and reads as a duty."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean—no scrambled or interleaved fragments, special glyphs, or pseudo-tables observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets open with strong verbs; a few use weak or purely descriptive verbs that could be tightened."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent, senior role receives the most space and measurable results—good priority signaling."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "Roles form a coherent arc from implementer to platform owner and leader with evidence of mentoring and cross-team influence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, which [what changed as a result, and by how much]",
+        "reason": "At senior level this reads as a duty; you need an outcome (adoption impact, improvements in MTTR, pages reduced, or adoption rate) or it will be penalized as unquantified work.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-3300d136ee-b-0c7af4f1a0",
+        "targetSection": null,
+        "originalText": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend.",
+        "suggestedText": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend.",
+        "reason": "Strong metric; consider adding the baseline cost or percent of budget freed if available to make the dollar figure more context-rich.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-1d4bc56630"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Education",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Education shows 'BASc in Computer Engineering, University of Toronto (? – 2014)' — the unclear start/date marker should be fixed or removed; ambiguous dates can trigger recruiter questions or ATS flags.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-1cf3f70d4a"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "SUMMARY",
+        "originalText": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing\nthe pipelines to owning the platform three teams depend on.",
+        "suggestedText": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing the pipelines to owning the platform three teams depend on.",
+        "reason": "Summary communicates arc but is generic; add a single quantified highlight (e.g., % cost reduction or scale handled) to immediately reinforce senior impact to a skim reader.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-cecfa36695"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-3300d136ee-b-f720003a3b",
+        "targetSection": null,
+        "originalText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
+        "suggestedText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
+        "reason": "Verb is acceptable, but consider stronger phrasing that highlights scope of mentorship (e.g., 'Sponsor' or 'Led development plans for') if you can support it—currently fine but marginally generic.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a5137b8f99"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "polish",
+        "targetBulletId": "role-bb963789e6-b-845be8075e",
+        "targetSection": null,
+        "originalText": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2.",
+        "suggestedText": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2.",
+        "reason": "Good metric; if you have space consider noting the tech used or the team size to increase signal about seniority of implementation.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-c3027c751f"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear progression from Data Engineer → Senior Data Engineer → Staff Engineer → Principal Engineer at the same company, showing increasing scope and responsibility.",
+      "scopeGrowth": "Scope growth is visible: ownership of platform used by multiple product teams and analysts, migration and cost savings, plus leadership like chairing an architecture review board and mentoring. Team size and budgetary scope are occasionally explicit (40+ analysts, $310k saved) but could be made more consistent across bullets.",
+      "spaceAllocation": "Most space and strongest metrics are given to the current Principal Engineer role, which is correct. Older roles are concise but include impactful, quantified outcomes.",
+      "influenceBeyondDelivery": "There is clear evidence of influence beyond individual delivery (architecture review board chair, company-wide design doc adoption, mentoring with promotions).",
+      "overall": "The resume tells a coherent senior-level story with measurable impact. Fix the one unquantified senior-basis bullet, clarify the education date, and tighten the summary to present an immediately compelling headline."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "146 full-time month(s) (~12.2 years) across 4 role(s), excluding 0 internship(s).",
+      "No clear career switch; all roles are in data engineering/data platform leadership within healthcare and financial services, showing domain consistency.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  }
+}

@@ -30,6 +30,15 @@ export const FUNNEL_EVENTS = [
   'client_error',
   'rate_limited',
   'budget_exceeded',
+  // The homepage: which action was taken where, and whether the sample demo or the questions
+  // were used. Counted by a fixed id each — never with anything typed.
+  'cta_click',
+  'demo_interacted',
+  'faq_expanded',
+  // The resume review's own funnel: started, and how it ended.
+  'review_started',
+  'review_completed',
+  'review_failed',
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
@@ -53,8 +62,22 @@ export type FeedbackAnswer = (typeof FEEDBACK_ANSWERS)[number];
  * hostname — there is no free-text field, because a free-text field is where resume content
  * eventually ends up.
  */
+/** Where a homepage call to action sits, and what it starts. */
+export const CTA_IDS = ['hero_paths', 'hero_review', 'hero_job_match', 'demo_paths', 'final_paths', 'final_review'] as const;
+export type CtaId = (typeof CTA_IDS)[number];
+
+/** The homepage questions, by a fixed id. */
+export const FAQ_IDS = ['free', 'resume_needed', 'how_paths', 'job_match', 'invent', 'data', 'guarantee'] as const;
+export type FaqId = (typeof FAQ_IDS)[number];
+
+export const REVIEW_KINDS = ['independent', 'against_job'] as const;
+export type ReviewKind = (typeof REVIEW_KINDS)[number];
+
 export type FunnelProps = {
   path?: FunnelPath;
+  cta?: CtaId;
+  faq?: FaqId;
+  reviewKind?: ReviewKind;
   /** 1-based turn number, for drop-off across the conversation. */
   turn?: number;
   /** Taxonomy code from lib/errors.ts. Never a message, never an upstream string. */

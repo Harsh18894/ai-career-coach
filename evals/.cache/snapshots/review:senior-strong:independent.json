@@ -3,31 +3,31 @@
     "persona": "senior",
     "careerSwitcher": false,
     "path": "independent",
-    "overallRead": "This resume mostly does what a senior engineering-leader resume must: clear progression from individual contributor to platform owner, measurable outcomes on several high-impact projects, and leadership signals (chairing a board, mentoring). It needs one critical fix: at least one bullet that reads like a duty (no outcome). A couple of small clarity/polish items would raise the level to fully senior-ready.",
+    "overallRead": "This is a strong senior resume with a clear progression from data engineering to platform ownership and organizational influence. Most bullets show concrete outcomes; the design-doc bullet is the main exception and would be stronger with evidence of what changed after adoption.",
     "dimensionNotes": [
       {
         "dimension": "section_completeness",
-        "note": "Contact, Experience, and Education sections are present as expected for this persona."
+        "note": "Contact, Experience, and Education are present."
       },
       {
         "dimension": "quantified_impact",
-        "note": "Most bullets include measurable outcomes, but at least one senior-role bullet states an activity without an outcome and should be quantified."
+        "note": "Nearly every bullet gives a measurable result; one does not show the impact of the adopted design standard."
       },
       {
         "dimension": "ats_parse_safety",
-        "note": "Extracted text is clean with no scrambled or interleaved lines that indicate parsing problems."
+        "note": "The extracted text is readable and shows no evident parsing artifacts."
       },
       {
         "dimension": "action_verb_strength",
-        "note": "Bullets generally begin with strong verbs; tense is mixed but not harmful. A minor tense-consistency polish would help."
+        "note": "Bullets generally lead with clear, specific verbs."
       },
       {
         "dimension": "signal_to_length",
-        "note": "Recent senior roles receive appropriate space and detail; earlier roles are compact but proportional to recency."
+        "note": "The most recent role gets the most space, with concise bullets and meaningful detail in earlier roles."
       },
       {
         "dimension": "narrative_coherence",
-        "note": "The role sequence reads as a deliberate progression from Data Engineer to Principal Engineer with growing scope and cross-team influence."
+        "note": "The role sequence presents a clear progression in responsibility within data engineering and platform leadership."
       }
     ],
     "findings": [
@@ -37,46 +37,24 @@
         "targetBulletId": "role-75d93d3108-b-d268361ad6",
         "targetSection": null,
         "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
-        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, adopted by [N] teams and resulting in [X%] fewer observability gaps or incidents.",
-        "reason": "At senior level, a bullet that describes creating a standard needs a measurable outcome (adoption, impact) to prove influence and ROI.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, [measurable outcome of adoption].",
+        "reason": "At this level, show what changed after the standard was adopted so the bullet demonstrates its organizational impact rather than adoption alone.",
         "addedPlaceholders": [
-          "[N]",
-          "[X%]"
+          "[measurable outcome of adoption]"
         ],
+        "claimsToCheck": null,
         "id": "find-214dfc9067"
-      },
-      {
-        "dimension": "action_verb_strength",
-        "severity": "polish",
-        "targetBulletId": "role-1780869eda-b-f720003a3b",
-        "targetSection": null,
-        "originalText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
-        "suggestedText": "Mentored 4 senior engineers; 2 have since been promoted to staff level.",
-        "reason": "Using past tense keeps verb forms consistent across a role described in past accomplishments and improves scannability.",
-        "addedPlaceholders": [],
-        "id": "find-cd1aaf19bc"
-      },
-      {
-        "dimension": "signal_to_length",
-        "severity": "polish",
-        "targetBulletId": "role-010ca4427f-b-ca5d80c038",
-        "targetSection": null,
-        "originalText": "Reduced reconciliation breaks 43% by adding row-level lineage tracking.",
-        "suggestedText": "Reduced reconciliation breaks 43% by adding row-level lineage tracking.",
-        "reason": "This bullet is strong; consider adding the business impact (time or cost saved) if available to reinforce the achievement.",
-        "addedPlaceholders": [],
-        "id": "find-08449718b5"
       }
     ],
     "projectSuggestions": null,
     "internshipGuidance": null,
     "resolvedPlatforms": null,
     "narrativeAssessment": {
-      "progression": "Clear. The candidate advances logically from Data Engineer to Senior to Staff to Principal at the same company, showing increasing ownership.",
-      "scopeGrowth": "Visible. Scope expands from building ETL and specific pipelines to owning the platform for multiple product teams and chairing an architecture review board.",
-      "spaceAllocation": "Appropriate. The most recent and highest-impact role has the most bullets and metrics; older roles are concise but include outcomes.",
-      "influenceBeyondDelivery": "Evident. Mentoring, chairing the architecture review board, and authoring a company standard demonstrate influence beyond individual execution.",
-      "overall": "Strong narrative with one notable hole: at least one senior-level bullet reads as activity-only and needs a concrete outcome or adoption metric to support the leadership claim."
+      "progression": "The sequence is a deliberate arc: Data Engineer to Senior Data Engineer, then Staff Engineer and Principal Engineer, with sustained focus on data platforms.",
+      "scopeGrowth": "Scope growth is visible, from building a risk data mart and regulatory pipelines to owning a platform used by three product teams and more than 40 analysts.",
+      "spaceAllocation": "The current Principal Engineer role receives the most space, while earlier roles are concise and retain concrete outcomes.",
+      "influenceBeyondDelivery": "The resume shows influence beyond individual delivery through mentoring, a company-standard design doc, an architecture review board, and a multi-year platform plan.",
+      "overall": "The resume reads as a coherent senior-level progression with increasing platform ownership and organizational influence; adding a measurable result to the design-standard bullet would make the evidence more complete."
     },
     "recruiterScan": null,
     "requirementCoverage": null
@@ -85,8 +63,8 @@
     "persona": "senior",
     "confidence": 0.95,
     "signals": [
-      "144 full-time month(s) (~12.0 years) across 4 role(s), excluding 0 internship(s).",
-      "No career switch; all roles are within data engineering and data platform domains (health analytics and financial services), with progression in data platform leadership.",
+      "149 full-time month(s) (~12.4 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s career is consistently in data engineering and data platform work, with increasing seniority rather than a shift into a different domain.",
       "Region inferred as Canada from contact/education/role location."
     ],
     "careerSwitcher": false,

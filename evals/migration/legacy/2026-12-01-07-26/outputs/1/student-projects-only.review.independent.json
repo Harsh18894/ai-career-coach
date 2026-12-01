@@ -1,0 +1,249 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a solid student resume: contact, ongoing education with graduation date, three projects, and a concise skills list are present. The projects show relevant technical work, but the document would benefit from clearer, stronger action verbs, removal of duplicated text, and explicit internship-seeking signals. Add an optional one-line summary and target at least one internship to strengthen early-career credibility.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All required sections for this persona are present (Contact, Education with date, Projects, Skills); Summary is absent but not mandatory."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Project descriptions appear duplicated (each project duplicated with an id block), which can confuse parsers and make the resume look noisy."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several project bullets begin with nouns or product descriptions rather than strong action verbs (e.g., 'Full-stack listing site...'), reducing scannability."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Space allocation is reasonable for a student resume, but Transit Delay Predictor could use one focused, non-duplicated, slightly more outcome-oriented bullet to signal priority."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Three relevant projects are present (Transit Delay Predictor, Campus Marketplace, Recipe Tagger) but there are no internships; use projects to convert into internship opportunities."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "ats_parse_safety",
+        "severity": "improvement",
+        "targetBulletId": "proj-e4bfe03b03-b-329422eaa8",
+        "targetSection": null,
+        "originalText": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails.",
+        "suggestedText": null,
+        "reason": "This project text appears twice in the extracted resume; duplicated blocks can confuse ATS and make your resume look unpolished.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-0797f8ce23"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": "proj-e4bfe03b03-b-329422eaa8",
+        "targetSection": null,
+        "originalText": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails.",
+        "suggestedText": null,
+        "reason": "This is your most substantive project; condense any duplicates into one focused entry and, if possible, add one brief line about model performance or a concrete takeaway to signal priority.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-129cfd8795"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "No internships are listed; at this stage internships are the primary next step to convert project work into professional experience and increase interview chances.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f76060d7e6"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Consider adding a one-line summary or objective under contact to state the role you are seeking and focus the resume for reviewers.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Transit Delay Dashboard & Model Monitoring",
+        "scope": "Create a lightweight dashboard that visualizes predicted vs actual bus arrival delays and adds simple monitoring (daily MAE trend, fail-case sampling). Deploy the model and dashboard to a free cloud tier so recruiters can view results.",
+        "skillDemonstrated": "end-to-end ML pipeline, evaluation monitoring, data visualization, deployment",
+        "groundedIn": "Transit Delay Predictor (cleaned GPS data, evaluation harness)",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Campus Marketplace: Analytics and Search Improvements",
+        "scope": "Extend the existing Campus Marketplace by adding basic analytics (listings per category, monthly active users) and improving search with fuzzy matching and image thumbnails; include short README and deployment link.",
+        "skillDemonstrated": "full-stack development, user-facing features, basic product thinking",
+        "groundedIn": "Campus Marketplace (auth, image upload, search; used by ~60 students)",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "wellfound"
+      ],
+      "approach": [
+        "Convert one project (preferably Transit Delay Predictor or Campus Marketplace) into a short portfolio page with link and README; include a brief 'My role' section and any performance numbers or usage stats.",
+        "Apply to 10 targeted internships per week on Internshala and LinkedIn, prioritizing data/ML and backend roles that list 'intern' or 'student' in the title; tailor the first line of your message to mention the project most relevant to the role.",
+        "Use Wellfound to target startup internships where project portfolio matters more than formal experience; include the deployment link and a one-line summary of impact in each application."
+      ],
+      "leverageExisting": "Highlight Transit Delay Predictor for data/ML roles (data cleaning, feature engineering, evaluation harness) and Campus Marketplace for full-stack/backend roles (auth, image upload, search, deployed and used by ~60 students)."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "wellfound",
+        "name": "Wellfound (formerly AngelList Talent)",
+        "url": "https://wellfound.com",
+        "notes": "Global, startup-focused. Startups are often more willing to weigh a strong project portfolio over formal credentials, which suits candidates with projects but no internships."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 90000 33333",
+      "location": "Pune, India",
+      "links": [
+        "github.com/example-meera"
+      ]
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-822a1b9233",
+        "institution": "Deccan Institute of Science",
+        "degree": "B.Sc. Computer Science",
+        "fieldOfStudy": "Computer Science",
+        "location": "",
+        "startDate": "",
+        "endDate": "Expected June 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-e4bfe03b03",
+        "title": "Transit Delay Predictor",
+        "description": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails.",
+        "bullets": [
+          {
+            "id": "proj-e4bfe03b03-b-329422eaa8",
+            "text": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "matplotlib"
+        ]
+      },
+      {
+        "id": "proj-fcc66a738e",
+        "title": "Campus Marketplace",
+        "description": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image\nupload, and search. Deployed and used by roughly 60 students over one semester.",
+        "bullets": [
+          {
+            "id": "proj-fcc66a738e-b-a1893d0b54",
+            "text": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image\nupload, and search. Deployed and used by roughly 60 students over one semester."
+          }
+        ],
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "proj-42ea7d8b22",
+        "title": "Recipe Tagger (coursework)",
+        "description": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "bullets": [
+          {
+            "id": "proj-42ea7d8b22-b-109da2a72e",
+            "text": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "scikit-learn"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "pandas",
+      "scikit-learn",
+      "Git",
+      "Docker (basic)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Runs a small reading group on applied ML papers within the department."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "action_verb_strength/proj-fcc66a738e-b-a1893d0b54: originalText is not present in the referenced bullet. quoted=<204c/27w#6a9d1294> bullet=<169c/25w#ff9a25e1>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "action_verb_strength/proj-42ea7d8b22-b-109da2a72e: originalText is not present in the referenced bullet. quoted=<128c/14w#b2dadb12> bullet=<93c/12w#1dad3f89>"
+    }
+  ]
+}

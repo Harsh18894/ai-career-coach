@@ -3,28 +3,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { track } from '@/lib/analytics';
-import type { FunnelEvent } from '@/lib/analytics-events';
+import type { CtaId } from '@/lib/analytics-events';
 
-/**
- * A Link that records the click before navigating.
- *
- * Still a real <a> underneath, so it keeps keyboard access, middle-click, open-in-new-tab and
- * the focus ring — an onClick handler on a <div> would have lost all four. The event is
- * fire-and-forget with `keepalive`, so navigating away immediately does not drop it.
- */
+/** A link that counts which homepage call to action was used (anonymously, by a fixed id). */
 export function CtaLink({
   href,
-  event,
+  cta,
   className,
   children,
 }: {
   href: string;
-  event: FunnelEvent;
+  cta: CtaId;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <Link href={href} className={className} onClick={() => track(event)}>
+    <Link href={href} className={className} onClick={() => track('cta_click', { cta })}>
       {children}
     </Link>
   );

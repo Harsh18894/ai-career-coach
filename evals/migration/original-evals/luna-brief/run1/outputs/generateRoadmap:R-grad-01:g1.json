@@ -1,0 +1,84 @@
+{
+  "skillLevel": "good",
+  "summary": "Your four-month Frontend Engineering internship and existing React, TypeScript, and JavaScript skills give you strong overlap with entry-level frontend work; the main gap is demonstrating your skills through a polished portfolio project and end-to-end testing. This six-week plan uses the default commitment of 8–10 hours per week.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 6,
+  "totalDuration": "6 weeks (~1.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build and document a portfolio-grade frontend project",
+      "description": "Create a polished, accessible React and TypeScript application that demonstrates realistic product decisions, responsive UI, and end-to-end testing.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope the product and establish the foundation",
+          "items": [
+            "Choose a focused product problem and write a one-page user and feature brief.",
+            "Create a React and TypeScript app with Vite; configure linting, formatting, and GitHub Actions.",
+            "Sketch key screens and define responsive and accessibility requirements."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Implement core user flows",
+          "items": [
+            "Build the main responsive screens using reusable, typed components.",
+            "Implement the primary user flow with realistic loading, empty, and error states.",
+            "Add semantic HTML, keyboard navigation, and visible focus states."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Test, polish, and publish",
+          "items": [
+            "Add Playwright tests for the primary user flow and one error or edge case.",
+            "Check accessibility and responsive behavior; fix the most important issues.",
+            "Deploy the app using Vercel or Netlify and write a case study describing the problem, decisions, and results."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate entry-level frontend interviews and job tasks",
+      "description": "Practice interview formats and timed frontend work; this phase is simulation, not additional project building.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Practice frontend coding and project walkthroughs",
+          "items": [
+            "Complete two timed JavaScript or TypeScript problems focused on arrays, objects, and data transformation.",
+            "Do a 30-minute React component exercise, explaining state, props, and tradeoffs aloud.",
+            "Rehearse a five-minute walkthrough of the portfolio project, including one design decision and one challenge."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to U.S. entry-level frontend roles",
+      "description": "Target entry-level and new-grad frontend opportunities, prioritizing Austin and remote U.S. roles while tailoring applications to each posting.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Prepare materials and start targeted applications",
+          "items": [
+            "Update the resume to foreground the Marblewood Health frontend internship, React and TypeScript work, and measurable contributions.",
+            "Add the deployed project and case study to a simple portfolio page and LinkedIn profile.",
+            "Apply to 5–7 well-matched roles through company career pages and LinkedIn Jobs, including Austin and U.S.-remote openings."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Maintain applications and build referral conversations",
+          "items": [
+            "Apply to 5–7 additional entry-level or new-grad frontend roles through company career pages, LinkedIn Jobs, and Handshake where available.",
+            "Contact 3–5 alumni or local tech community connections with a concise request for role insights or a referral conversation.",
+            "Track applications and follow-ups in a spreadsheet; tailor one resume bullet or project detail for each priority role."
+          ]
+        }
+      ]
+    }
+  ]
+}

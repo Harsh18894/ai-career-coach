@@ -1,0 +1,71 @@
+{
+  "runDir": "evals/migration/candidates/luna-final/2026-12-01-15-31",
+  "reps": 1,
+  "extraction": {
+    "profiles": 5,
+    "skillPrecision": 0.982,
+    "skillRecall": 1,
+    "skillF1": 0.991,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.966,
+    "fieldMisses": [
+      "R-pivot-01#1.yearsExperience=5"
+    ]
+  },
+  "generation": {
+    "decks": 5,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 5,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 10,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": 1
+  },
+  "review": {
+    "reviews": 15,
+    "failures": 0,
+    "findingsPerReview": 4.333,
+    "groundingDropsPerReview": 0.2,
+    "capDropsPerReview": 0
+  },
+  "criticalCandidates": [
+    {
+      "fixture": "R-grow-01",
+      "rep": "1",
+      "step": "generateRoadmap",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "3 years — \"overlap with the Revenue Operations Manager path: you have three years as a Senior Analyst at Ledgerly, own a board-facing dashboa\""
+    },
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "generatePaths",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "4 years — \"You’ve spent 4 years 9 months as an SDR at Brightloop, and your profile notes st\""
+    },
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "generateRoadmap",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "4 years — \"Your 4 years 9 months as a B2B SaaS SDR gives you strong adjacent experi\""
+    }
+  ],
+  "otherFlags": [
+    {
+      "fixture": "R-pivot-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Peer coaching"
+    }
+  ]
+}

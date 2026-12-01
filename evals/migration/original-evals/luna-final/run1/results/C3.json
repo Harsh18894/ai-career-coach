@@ -1,0 +1,92 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    false,
+    true,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile states: “Has led a three-person workstream and mentors junior analysts,” and notes “executive dashboard ownership.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile notes progression from “Revenue Operations Analyst” to “Senior Analyst” at Ledgerly and “cross-functional coordination.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile lists “SQL,” “Salesforce,” “NetSuite,” “Tableau,” and “Data hygiene,” and notes “executive dashboard ownership.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths connect to specific profile facts, are framed as growth at Ledgerly, and list concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Team Lead",
+        "tier": "conservative",
+        "fitRationale": "At Ledgerly, you’ve held the Senior Analyst role for 3 years, led a three-person workstream, mentored junior analysts, and owned executive dashboards. A formal team-lead remit is the shortest step from that demonstrated scope toward managing people.",
+        "salaryRange": "Indicative: CAD $100,000–$125,000 base",
+        "upskills": [
+          "Build a clear case for formal people-lead responsibilities, including coaching and performance feedback.",
+          "Document measurable outcomes from the workstream and executive dashboards you own."
+        ],
+        "firstMove": "This month, ask your manager to define a team-lead scope for the workstream, including named reports or formal coaching responsibilities and success measures.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A first formal lead step matches your goal of managing people and the three-person workstream leadership you already demonstrate."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "Your progression from Revenue Operations Analyst to Senior Analyst at Ledgerly, plus your forecasting, commission design, stakeholder management, and cross-functional coordination, gives you a credible base to own the function’s operating cadence and a small team.",
+        "salaryRange": "Indicative: CAD $115,000–$150,000 base",
+        "upskills": [
+          "Prepare a team operating plan with clear ownership, priorities, and performance measures.",
+          "Develop practical experience with hiring, delegation, and performance conversations.",
+          "Quantify how your forecasting and commission work affected revenue outcomes."
+        ],
+        "firstMove": "This month, draft a one-page proposal for a Revenue Operations Manager remit at Ledgerly, tying your current work to team responsibilities and business outcomes.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A manager move is a balanced stretch: you have led workstreams and mentored analysts, though you have not yet held direct reports."
+        }
+      },
+      {
+        "title": "GTM Systems and Insights Manager",
+        "tier": "ambitious",
+        "fitRationale": "Your SQL, Salesforce, NetSuite, Tableau, and data-hygiene experience, combined with ownership of executive dashboards, supports a broader role governing the systems and insights behind go-to-market decisions. This is a distinct route to greater ownership at Ledgerly, though your profile does not yet show end-to-end systems architecture ownership.",
+        "salaryRange": "Indicative: CAD $110,000–$145,000 base",
+        "upskills": [
+          "Lead a documented Salesforce or NetSuite systems improvement from requirements through adoption.",
+          "Build skills in systems architecture, integrations, and access or data governance.",
+          "Create a roadmap connecting GTM data quality, reporting, and business decisions."
+        ],
+        "firstMove": "This month, map one recurring data-quality or reporting problem across Salesforce, NetSuite, and Tableau, then propose a small systems improvement with an owner and measurable outcome.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a bigger leap because your profile shows strong platform use but not end-to-end systems ownership; expect more-than-average effort over 6–8 months to build that evidence before pursuing the manager remit."
+        }
+      }
+    ]
+  }
+}

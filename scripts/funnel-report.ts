@@ -207,7 +207,11 @@ async function main(): Promise<void> {
   const unplaced = FUNNEL_EVENTS.filter(
     (e) =>
       !STEPS.includes(e) &&
-      !['session_feedback', 'client_error', 'rate_limited', 'budget_exceeded', 'home_view', 'plan_item_done'].includes(e)
+      ![
+        'session_feedback', 'client_error', 'rate_limited', 'budget_exceeded', 'home_view', 'plan_item_done',
+        // Homepage and review events: counted daily by lib/event-counts.ts (scripts/event-counts.ts).
+        'cta_click', 'demo_interacted', 'faq_expanded', 'review_started', 'review_completed', 'review_failed',
+      ].includes(e)
   );
 
   process.stdout.write(`${render(report)}\n`);

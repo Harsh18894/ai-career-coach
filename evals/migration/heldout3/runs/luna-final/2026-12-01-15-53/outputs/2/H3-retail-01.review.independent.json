@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has a relevant HR qualification and one strong, quantified result: reducing staff turnover. But for a candidate with substantial experience, the two earlier roles have no accomplishments, and the current role is mostly described as responsibilities, leaving the career story and scope under-evidenced.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The turnover reduction is persuasive, but the other described experience is duty-focused rather than outcome-focused."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "The current-role bullets start with direct verbs; the main issue is limited outcome evidence, not weak openers."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The two earlier roles have no bullets, so the resume gives little evidence for most of the candidate's work history."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The progression within one employer and the HR diploma support a transition story, but the earlier roles lack detail to show how responsibility grew."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-e943381eda-b-66f7d8e803",
+        "targetSection": null,
+        "originalText": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding.",
+        "suggestedText": "Managed a store of 35 staff, handling hiring, rosters, disciplinary hearings and onboarding, with [measurable outcome and by how much].",
+        "reason": "At this experience level, a list of responsibilities without an outcome leaves the scale and effect of the work unclear.",
+        "addedPlaceholders": [
+          "[measurable outcome and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c3bf024ffa"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The Assistant Store Manager and Cashier and Shift Leader roles have no bullets, so most of the experience history provides no evidence of contributions or progression.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence shows advancement from cashier and shift leader to assistant store manager and store manager at the same employer, but the two earlier roles have no supporting detail.",
+      "scopeGrowth": "The current role gives one scope indicator—managing a store of 35 staff—but the resume does not show how scope or autonomy increased across roles.",
+      "spaceAllocation": "The current role gets the only accomplishment detail; the earlier roles are listed without bullets, leaving the work history thin for a candidate with several years of experience.",
+      "influenceBeyondDelivery": "The buddy programme and turnover result show a people-focused contribution, but there is little evidence of broader influence or decisions that lasted beyond that initiative.",
+      "overall": "There is a plausible arc from store operations into people management, reinforced by the HR diploma, but the resume does not yet make that progression sufficiently visible across the full work history."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "118 full-time month(s) (~9.8 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s retail management history and stated HR goal and skills are consistent with HR responsibilities already performed within retail, rather than a clear shift into a different domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Thandiwe Dlamini",
+      "email": "thandi.dlamini@email.com",
+      "phone": null,
+      "location": "Johannesburg, South Africa",
+      "links": []
+    },
+    "summary": "Retail store manager looking to move into HR, starting as an HR generalist or HR officer.",
+    "roles": [
+      {
+        "id": "role-e943381eda",
+        "title": "Store Manager",
+        "company": "FreshMart, Rosebank branch",
+        "location": null,
+        "startDate": "April 2023",
+        "endDate": "Present",
+        "durationMonths": 44,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-e943381eda-b-66f7d8e803",
+            "text": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding."
+          },
+          {
+            "id": "role-e943381eda-b-077e82564f",
+            "text": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires."
+          }
+        ]
+      },
+      {
+        "id": "role-679b9f702f",
+        "title": "Assistant Store Manager",
+        "company": "FreshMart, Sandton branch",
+        "location": null,
+        "startDate": "February 2021",
+        "endDate": "March 2023",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-c5904b9b6e",
+        "title": "Cashier and Shift Leader",
+        "company": "FreshMart, Sandton branch",
+        "location": null,
+        "startDate": "January 2017",
+        "endDate": "January 2021",
+        "durationMonths": 48,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6f0eccf37e",
+        "institution": "UNISA",
+        "degree": "Diploma",
+        "fieldOfStudy": "Human Resource Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "completed 2024",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-bab2ff1e8d",
+        "institution": "Unspecified",
+        "degree": "National Senior Certificate",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "2016",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Recruitment",
+      "onboarding",
+      "rostering",
+      "labour relations (CCMA basics)",
+      "conflict resolution",
+      "Excel",
+      "isiZulu",
+      "English",
+      "Afrikaans (basic)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

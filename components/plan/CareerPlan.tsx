@@ -47,7 +47,7 @@ import { readingScrollTarget } from '@/lib/reading-scroll';
  *     the same idea with real arrays: what you have, what is missing, where it leads.
  * ====================================================================================== */
 
-const PHASE_KIND: Record<RoadmapPhase['type'], { label: string; youWillHave: string }> = {
+export const PHASE_KIND: Record<RoadmapPhase['type'], { label: string; youWillHave: string }> = {
   course: { label: 'Learn', youWillHave: 'The foundations covered' },
   project: { label: 'Build', youWillHave: 'Something you can show' },
   practice: { label: 'Practise', youWillHave: 'Reps under real conditions' },

@@ -1,0 +1,178 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The recent performance bullet gives a clear, quantified result, and the informal leadership detail supports the tech-lead direction. However, most of the experience section describes responsibilities without showing outcomes, which weakens the case at the mid-level bar. Tailor this general resume to a specific role using the review-against-a-job path.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, Education, and Skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "One recent bullet quantifies an outcome; the other experience bullets do not state results."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "The bullets begin with direct verbs: Own, Cut, and Built."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The most recent role is concise and prominent; tailor the resume to the specific role you are pursuing."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6c365148e0-b-865dfdc15f",
+        "targetSection": null,
+        "originalText": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025.",
+        "suggestedText": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025, resulting in [what changed and by how much].",
+        "reason": "The bullet establishes ownership and leadership but gives no outcome, so add a defensible result and its scale if one is available.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-477ef5d69a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-83a645d151-b-e57e07137b",
+        "targetSection": null,
+        "originalText": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients.",
+        "suggestedText": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients, resulting in [what changed and by how much].",
+        "reason": "The bullet names delivered work but does not explain its outcome or impact.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e4a3af5998"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A general-purpose resume is less effective than one tailored to a specific role; use the review-against-a-job path to identify which experience and evidence to emphasize.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "59 full-time month(s) (~4.9 years) across 2 role(s), excluding 1 internship(s).",
+      "The candidate’s roles have consistently been in frontend engineering, with a change in employer and increasing responsibility rather than a shift to a different career domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Kasia Wróblewska",
+      "email": "kasia.w@email.com",
+      "phone": null,
+      "location": "Kraków, Poland",
+      "links": [
+        "github.com/kasiaw"
+      ]
+    },
+    "summary": "Frontend engineer. Want to grow toward a tech-lead role.",
+    "roles": [
+      {
+        "id": "role-6c365148e0",
+        "title": "Frontend Engineer",
+        "company": "Tatrapay (payments)",
+        "location": "Kraków",
+        "startDate": "June 2023",
+        "endDate": "Present",
+        "durationMonths": 42,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6c365148e0-b-865dfdc15f",
+            "text": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025."
+          },
+          {
+            "id": "role-6c365148e0-b-801a16932b",
+            "text": "Cut dashboard load time from 4.1s to 1.6s by splitting bundles and caching queries."
+          }
+        ]
+      },
+      {
+        "id": "role-83a645d151",
+        "title": "Junior Frontend Developer",
+        "company": "Softwerk Agency",
+        "location": "Kraków",
+        "startDate": "January 2022",
+        "endDate": "May 2023",
+        "durationMonths": 17,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-83a645d151-b-e57e07137b",
+            "text": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients."
+          }
+        ]
+      },
+      {
+        "id": "role-a8b7e2eae5",
+        "title": "Frontend Intern",
+        "company": "Softwerk Agency",
+        "location": "Kraków",
+        "startDate": "May 2021",
+        "endDate": "December 2021",
+        "durationMonths": 8,
+        "isInternship": true,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-95f2cc8e85",
+        "institution": "AGH University of Kraków",
+        "degree": "BSc",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "2022",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "GraphQL",
+      "Jest",
+      "Cypress",
+      "CSS",
+      "web performance",
+      "Polish (native)",
+      "English (C1)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

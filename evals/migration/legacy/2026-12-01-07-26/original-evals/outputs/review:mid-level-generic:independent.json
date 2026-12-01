@@ -1,0 +1,123 @@
+{
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume shows steady product-marketing experience but reads junior for a mid-level (2–6 yr) candidate because most bullets are duties without outcomes and many open with weak verbs. Sections are present and the document parses cleanly, but the two most recent roles need stronger verbs, concrete scope, and quantified impact. Next step: add measurable outcomes for each bullet and tailor the resume to target roles.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All expected sections (Contact, Experience, Education, Skills) are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets describe activities, not outcomes — a critical gap for a mid-level product marketing candidate."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text contains no obvious parsing artifacts (no interleaved columns, pseudo-tables, or private-use glyphs)."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Many bullets start with weak/openers (Responsible, Worked on, Helped, Involved, Assisted) which reduce perceived ownership."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role (Product Marketing Manager) has only 5 short bullets and lacks depth compared with expectations for a current role of ~2 years; older role is brief as well."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-12e787636e-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Led product launch communications across the EMEA region, resulting in [what changed and by how much].",
+        "reason": "Describing responsibility without the outcome leaves hiring managers unable to judge impact; quantify what changed and how success was measured.",
+        "addedPlaceholders": [
+          "[what changed and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-1010f02b50"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-12e787636e-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Developed positioning and messaging for two product lines, which [what changed as a result and by how much].",
+        "reason": "'Worked on' is a weak opener; a stronger verb signals ownership and should be paired with a concrete result.",
+        "addedPlaceholders": [
+          "[what changed as a result and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b3bb59c689"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-412e54355a-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Produced content for the marketing team, including [content types], achieving [result or performance metric].",
+        "reason": "'Supported' reads like a junior contributorship; specify what you produced and the impact.",
+        "addedPlaceholders": [
+          "[content types]",
+          "[result or performance metric]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a47f7c3fc1"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-412e54355a-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, increasing [metric] by [X%] or achieving [result].",
+        "reason": "Management is good to state, but without performance metrics it doesn't show business value.",
+        "addedPlaceholders": [
+          "[metric]",
+          "[X%]",
+          "[result]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-1bb911d56f"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-412e54355a-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Organised webinars and trade show presence, generating [leads/engagement metric] and contributing to [sales or pipeline outcome].",
+        "reason": "Event work should be tied to lead generation or pipeline impact to show commercial value.",
+        "addedPlaceholders": [
+          "[leads/engagement metric]",
+          "[sales or pipeline outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f6b6ff9492"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "Both roles are in product marketing within B2B software, showing domain consistency rather than a pivot to an unrelated field.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

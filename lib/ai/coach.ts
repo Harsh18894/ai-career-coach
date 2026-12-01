@@ -6,6 +6,7 @@ import { TIER_TIMELINE } from './tiers';
 import { structuredCompletion, resilientStream, TIMEOUTS } from './resilience';
 import { drainStructured, streamStructured } from './structured-stream';
 import { getOpenAIClient } from './client';
+import { modelFor } from './models';
 
 export const MENTOR_SYSTEM_PROMPT = `Your name is Hachi. You are a sharp, experienced career mentor and career advisor — direct, warm, and economical with words.
 You speak like a senior operator who has seen thousands of careers, not like a chatbot or a recruiter. 
@@ -24,6 +25,7 @@ translate it into a full natural-language phrase first.
 3. Sound like you actually noticed what they said, not like you are filling a slot.
 
 4. Never assert seniority, job titles, tenure, or "years in the field" that the candidate's actual profile does not support.
+When you say how long they held a role, use that role's "tenure" exactly as written — never round it up, and never add different roles or employers together under one title.
 Match your framing to where they really are in their career.
 If they are a student or new grad, do not treat them like they're already in a field — they are exploring and figuring it out.
 
@@ -38,6 +40,26 @@ Ask one natural, open question instead — if you genuinely need to offer option
  * ===================================================================================== */
 
 export type ExperienceBand = 'fresh' | 'early' | 'building' | 'experienced' | 'senior';
+
+/** "4 years 2 months" from 50. Computed here so no model has to turn months into words: given
+ * `durationMonths: 50`, models wrote "five years" (measured on gpt-6-luna, held-out set 2). */
+export function tenureLabel(months: number): string {
+  const m = Math.max(0, Math.round(months));
+  const years = Math.floor(m / 12);
+  const rest = m % 12;
+  const part = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  if (years === 0) return part(rest, 'month');
+  return rest === 0 ? part(years, 'year') : `${part(years, 'year')} ${part(rest, 'month')}`;
+}
+
+/** The profile as the prompts see it: each role with a known duration also carries its tenure in
+ * words, which the prompts tell the model to use verbatim. The stored profile is unchanged. */
+export function profileForPrompt(profile: Profile, indent = 2): string {
+  const roleHistory = profile.roleHistory.map((role) =>
+    typeof role.durationMonths === 'number' ? { ...role, tenure: tenureLabel(role.durationMonths) } : role
+  );
+  return JSON.stringify({ ...profile, roleHistory }, null, indent || undefined);
+}
 
 export function deriveExperienceBand(
   yearsExperience: number,
@@ -186,7 +208,7 @@ ${resumeText}
   // `bailIf` handles the model's legitimate "this isn't a resume" answer, which arrives as
   // valid JSON reporting hasSufficientInfo: false — an outcome, not a failure.
   const extracted = await structuredCompletion(openai, {
-    model: 'gpt-5-nano',
+    ...modelFor('extractProfile'),
     // B3 step 1. These calls emit structured data judged by schema conformance, not prose a
     // person reads, and the baseline measured them spending 8-10 reasoning tokens for every
     // visible token they produced (extractProfile 4,288:541, analyzeSignals 2,304:226). That is
@@ -196,7 +218,7 @@ ${resumeText}
     // feeds canRecommend(), the programmatic gate on the whole recommendation flow. Degrading it
     // does not look like a latency change, it looks like the coach recommending too early or
     // refusing to recommend at all. Watched via C3/E1/H1 and the gate behaviour in the sessions.
-    reasoning_effort: 'low',
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.extractProfile).
     messages: [
       { role: 'system', content: 'You are a career profile parser. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -262,8 +284,8 @@ Output a single JSON object with EXACTLY these fields (no extra fields, no nesti
 If a required array has no items to report, output an empty array rather than omitting the field.`;
 
   return structuredCompletion(openai, {
-    model: 'gpt-5-mini',
-    reasoning_effort: 'low', // B3 step 2 — see the note on streamChatTurn.
+    ...modelFor('buildProfileFromAnswers'),
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.buildProfileFromAnswers).
     messages: [
       { role: 'system', content: 'You are a career profile builder. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -320,8 +342,8 @@ Output a single JSON object with EXACTLY these fields:
 - "offTopic": boolean, as described above.`;
 
   return structuredCompletion(openai, {
-    model: 'gpt-5-mini',
-    reasoning_effort: 'low', // B3 step 2 — see the note on streamChatTurn.
+    ...modelFor('nextGuidedProfileQuestion'),
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.nextGuidedProfileQuestion).
     messages: [
       { role: 'system', content: MENTOR_SYSTEM_PROMPT },
       { role: 'user', content: prompt }
@@ -359,7 +381,7 @@ export async function generatePaths(
   const prompt = `You are a sharp career mentor. Generate exactly 3 personalized career path recommendations for this candidate.
 
 Candidate's parsed profile:
-${JSON.stringify(profile, null, 2)}
+${profileForPrompt(profile)}
 
 Signals accumulated during the conversation so far:
 ${JSON.stringify(signals, null, 2)}
@@ -393,7 +415,7 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
    If the candidate is a student/recent graduate with no professional track record (journey stage "fresh"), use these EXACT SAME three timeline bands — do NOT compress them just because a student might study more hours per week than a working professional. Breaking into the industry with no track record is inherently harder, which offsets any extra weekly hours available; the extra time should buy deeper preparation, not a shorter timeline.`;
 
   const pathsParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
-    model: 'gpt-5-mini',
+    ...modelFor('generatePaths'),
     // B3 step 3 — MEDIUM, deliberately not low.
     //
     // This is the output the whole product is judged on. A path deck has to cite a real fact
@@ -406,7 +428,7 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
     // reasoning tokens against 1,007 visible, a ratio of 2.0 — against 8-10x on the extraction
     // calls. There is far less to reclaim here and far more to lose, so the step down is one
     // notch rather than two.
-    reasoning_effort: 'medium',
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generatePaths).
     messages: [
       { role: 'system', content: `${MENTOR_SYSTEM_PROMPT} Output exactly 3 career paths in a JSON array inside a "paths" key matching the requested schema.` },
       { role: 'user', content: prompt }
@@ -478,7 +500,7 @@ function buildBaseSystemInstruction(
   return `${MENTOR_SYSTEM_PROMPT}
 
 Candidate profile context (raw data for YOUR reasoning only — never quote keys/values/formatting back; always translate to plain speech):
-${profile ? JSON.stringify(profile) : 'No resume uploaded yet — you are building understanding purely from the conversation.'}
+${profile ? profileForPrompt(profile, 0) : 'No resume uploaded yet — you are building understanding purely from the conversation.'}
 
 Current conversation signals:
 ${JSON.stringify(signals)}
@@ -627,7 +649,7 @@ Write the final closing: honestly name the pattern across their rejections in yo
   ];
 
   const stream = await resilientStream(openai, {
-    model: 'gpt-5-mini',
+    ...modelFor('streamChatTurn'),
     // B3 step 2: conversational turns. Moderate risk — this is prose a person reads, not a
     // schema, so the failure mode is blander or less well-grounded writing rather than an
     // invalid object. Watched via B1 (opener grounding) and H1 (scope discipline).
@@ -636,7 +658,7 @@ Write the final closing: honestly name the pattern across their rejections in yo
     // gates and injection resistance live in the system instruction as instructions, not as
     // deliberation. What low effort removes is silent pre-writing — which on the baseline was
     // 7.1s of the 7.9s a streamed reply took to reach its first visible token.
-    reasoning_effort: 'low',
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.streamChatTurn).
     messages,
     stream: true,
   }, 'streamChatTurn');
@@ -700,8 +722,8 @@ Output a single JSON object with EXACTLY these fields:
   ];
 
   return structuredCompletion(openai, {
-    model: 'gpt-5-mini',
-    reasoning_effort: 'low', // B3 step 2 — see the note on streamChatTurn.
+    ...modelFor('generateUnderstandingTurn'),
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateUnderstandingTurn).
     messages,
   }, { call: 'generateUnderstandingTurn', schema: AdaptiveQuestionSchema });
 }
@@ -723,7 +745,7 @@ export async function generateOpeningMessage(profile: Profile): Promise<Adaptive
   const name = profile.name?.trim();
 
   const prompt = `Analyze the candidate's career profile:
-${JSON.stringify(profile, null, 2)}
+${profileForPrompt(profile)}
 
 Journey context for THIS candidate:
 ${journeyGuidance(band)}
@@ -752,8 +774,8 @@ Output a single JSON object with EXACTLY these fields:
 - "allowMultiple": boolean as described above (still required even when "options" is null — just set it false).`;
 
   return structuredCompletion(openai, {
-    model: 'gpt-5-mini',
-    reasoning_effort: 'low', // B3 step 2 — see the note on streamChatTurn.
+    ...modelFor('generateOpeningMessage'),
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateOpeningMessage).
     messages: [
       { role: 'system', content: MENTOR_SYSTEM_PROMPT },
       { role: 'user', content: prompt }
@@ -816,10 +838,10 @@ Preserve existing signals unless the user has directly changed their mind or con
     // gpt-5-nano (not -mini): this is a structured-extraction-into-a-fixed-schema task, the
     // same class of work extractProfile already does on nano — and it's the highest-frequency
     // call in the app (every chat turn), so model choice matters most here cost-wise.
-    model: 'gpt-5-nano',
+    ...modelFor('analyzeSignals'),
     // B3 step 1 — see the note on extractProfile. This one feeds the recommendation gate, so a
     // regression here shows up as wrong gate behaviour rather than as worse prose.
-    reasoning_effort: 'low',
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.analyzeSignals).
     messages: [
       { role: 'system', content: 'You are a career signals extractor. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -858,7 +880,8 @@ export async function generateRoadmap(
   const prompt = `You are a sharp career mentor building a concrete, week-by-week execution roadmap for a candidate who just locked in a target career path.
 
 Candidate profile:
-${JSON.stringify(profile, null, 2)}
+${profileForPrompt(profile)}
+When you say how long the candidate held a role, use that role's "tenure" exactly as written — never round it up, and never add different roles or employers together under one title.
 
 Conversation signals (motivations, constraints, rejected directions):
 ${JSON.stringify(signals, null, 2)}
@@ -898,14 +921,14 @@ Output a single JSON object with EXACTLY these fields:
 - "phases": array of objects, each with "type", "title", "description", and "weeks" (array of { "week", "focus", "items" }).`;
 
   const roadmapParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
-    model: 'gpt-5-mini',
+    ...modelFor('generateRoadmap'),
     // B3 step 3 — MEDIUM, deliberately not low. Same reasoning as generatePaths.
     //
     // This call site had the LOWEST reasoning-to-output ratio in the baseline (1,152 reasoning
     // against 1,807 visible, ~1.0): almost everything it spends is on the answer itself. There
     // is very little deliberation here to remove, which is the strongest argument for not
     // reaching for 'low' — the cost would be paid in roadmap quality without buying much time.
-    reasoning_effort: 'medium',
+    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateRoadmap).
     messages: [
       { role: 'system', content: 'You are a career roadmap planner. Output JSON matching the requested schema exactly.' },
       { role: 'user', content: prompt }

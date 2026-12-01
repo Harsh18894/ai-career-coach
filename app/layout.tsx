@@ -5,6 +5,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/shell/SiteHeader';
 import { SiteFooter } from '@/components/shell/SiteFooter';
 import { BRAND } from '@/lib/brand';
+import { SITE_URL } from '@/lib/site';
 import { BOTID_PROTECTED_ROUTES } from '@/lib/protected-routes';
 
 /* The three faces, and what each one means (see the token block in app/globals.css):
@@ -38,6 +39,7 @@ const yoursFace = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${BRAND.name} — ${BRAND.titleTagline}`,
   description: BRAND.description,
   applicationName: BRAND.name,

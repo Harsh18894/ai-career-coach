@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Maria has relevant Salesforce, pipeline reporting, and basic SQL experience from nearly five years as an SDR. She still needs to demonstrate analyst-level ownership of sales processes, data quality, and reporting.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced sales operations skills",
+      "description": "Build on existing Salesforce and SQL familiarity; focus on analyst-level reporting and process decisions.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Salesforce reporting design",
+          "items": [
+            "Use Salesforce Trailhead reporting and dashboard lessons to practice custom report types, filters, and dashboard components.",
+            "Define stage conversion, pipeline value, and opportunity aging, noting which fields and dates each metric requires.",
+            "Sketch a dashboard for a sales manager and list the decisions it should support."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "SQL joins and aggregations",
+          "items": [
+            "Work through intermediate SQL join and aggregation exercises using a sample sales dataset.",
+            "Write queries joining accounts, opportunities, and owners; calculate opportunity count and value by stage.",
+            "Check how duplicate rows, nulls, and join types affect totals."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Sales process analysis",
+          "items": [
+            "Study lead-routing rules, ownership handoffs, and CRM data-quality controls using Salesforce Trailhead automation and data-quality resources.",
+            "Draw a sample lead-to-opportunity flow and identify three possible failure points.",
+            "Define a check and an owner for each failure point."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Build a sales operations case study",
+      "description": "Produce a realistic dashboard, SQL analysis, and routing improvement proposal using synthetic or explicitly permitted data.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Scope and stakeholder feedback",
+          "items": [
+            "Choose a synthetic sales dataset or obtain explicit permission to use suitably anonymized company data.",
+            "Agree on three stakeholder questions, including pipeline by stage and a measurable handoff problem.",
+            "Ask a sales operations colleague for feedback on the proposed dashboard or process improvement."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Prepare and check the data",
+          "items": [
+            "Create a data dictionary for leads, accounts, opportunities, owners, stages, and dates.",
+            "Use SQL joins and aggregations to calculate pipeline value and opportunity counts by stage and owner.",
+            "Document missing values and duplicates; reconcile SQL totals against the source data."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Build the dashboard",
+          "items": [
+            "Build a Salesforce dashboard in a permitted environment or Developer Edition using sample data.",
+            "Include pipeline by stage, opportunity aging, and a conversion measure supported by the available history.",
+            "Test filters and compare dashboard figures with the SQL results; document any limitations."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Improve lead routing",
+          "items": [
+            "Map the current or simulated lead-routing process from lead capture to sales acceptance.",
+            "Identify two handoff or data-quality risks and propose rules, owners, and exception checks.",
+            "Define a before-and-after measurement plan, such as time to assignment and unassigned lead rate."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Package the case study",
+          "items": [
+            "Create a concise case study with the business question, dashboard screenshots, SQL examples, and routing proposal.",
+            "Separate observed findings from hypothetical impact; do not claim results that were not measured.",
+            "Get feedback from a sales operations colleague or peer and make one documented revision."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate analyst work and interviews",
+      "description": "Practice explaining decisions and solving sales operations problems under realistic time constraints.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed analytical case",
+          "items": [
+            "Complete a 45-minute mock case diagnosing a drop in stage conversion using a provided or sample dataset.",
+            "Present a five-minute recommendation covering assumptions, data checks, and next steps.",
+            "Review the result with a peer and note two improvements for the next attempt."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Interview and operational simulation",
+          "items": [
+            "Run a mock interview covering SQL joins, dashboard metric definitions, and lead-routing exceptions.",
+            "Simulate responding to a sales manager who disputes a pipeline report; explain how you would reconcile the numbers.",
+            "Prepare concise examples of stakeholder communication and peer coaching from your SDR work."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to Swedish sales operations roles",
+      "description": "Target full analyst and adjacent revenue operations roles, adapting the search to employer requirements.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position your transition",
+          "items": [
+            "Update your CV and LinkedIn profile to connect SDR reporting, Salesforce, and the case study to sales operations work.",
+            "List 15 Stockholm or Sweden-based employers and search LinkedIn Jobs and Arbetsförmedlingen Platsbanken for Sales Operations Analyst and Revenue Operations Analyst roles.",
+            "Check each posting's Swedish and English language requirements and note them in an application tracker."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "First applications",
+          "items": [
+            "Submit 2-3 tailored applications, linking the case study where appropriate.",
+            "Contact two sales or revenue operations professionals in Sweden for brief conversations about their work and hiring expectations.",
+            "Review relevant B2B SaaS openings on The Hub and add suitable employers to the tracker."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Refine and follow up",
+          "items": [
+            "Submit 2-3 more tailored applications, including suitable CRM Analyst or Sales Operations Specialist roles.",
+            "Follow up on earlier applications where a contact or follow-up route is provided.",
+            "Adjust your CV or case study based on recurring requirements and any feedback received."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview readiness and next steps",
+          "items": [
+            "Submit 2-3 additional targeted applications and request one relevant referral if appropriate.",
+            "Rehearse a 10-minute walkthrough of the dashboard and routing proposal for an upcoming interview.",
+            "Review response rates and identify whether to broaden the employer list or improve a specific skill signal."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "runDir": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+  "reps": 2,
+  "extraction": {
+    "profiles": 8,
+    "skillPrecision": 0.785,
+    "skillRecall": 0.979,
+    "skillF1": 0.871,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.979,
+    "fieldMisses": [
+      "H2-designer-01#1.inferredPersona=\"grow\""
+    ]
+  },
+  "generation": {
+    "decks": 8,
+    "deckFailures": 0,
+    "threeDistinctTiers": 1,
+    "plans": 8,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 8,
+    "personaAccuracy": 1,
+    "switcherAccuracy": null,
+    "nonResumeRefused": null
+  },
+  "review": {
+    "reviews": 12,
+    "failures": 0,
+    "findingsPerReview": 4.667,
+    "groundingDropsPerReview": 0,
+    "capDropsPerReview": 0
+  },
+  "criticalCandidates": [
+    {
+      "fixture": "H2-accountant-01",
+      "rep": "1",
+      "step": "generatePaths",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "5 years — \"ecisions without discarding your reporting experience. Your five years as Group Reporting Specialist at Nordhafen Shipping, plus c\""
+    },
+    {
+      "fixture": "H2-accountant-01",
+      "rep": "2",
+      "step": "generateRoadmap",
+      "kind": "CRITICAL? tenure-claim",
+      "detail": "5 years — \"S, consolidation and cash-flow forecasting experience, plus five years in shipping group reporting, provide strong adjacent founda\""
+    }
+  ],
+  "otherFlags": [
+    {
+      "fixture": "H2-accountant-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "team leadership"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Warehouse shift operations"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Team leadership"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Employee training"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Forklift operation"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Pick accuracy and performance tracking"
+    },
+    {
+      "fixture": "H2-phd-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "wet-lab experimentation"
+    },
+    {
+      "fixture": "H2-phd-01",
+      "rep": "1",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "student supervision"
+    },
+    {
+      "fixture": "H2-accountant-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "team leadership"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Warehouse operations"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Shift leadership"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Team supervision"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Forklift operation"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Order picking and packing"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Pick accuracy and quality control"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "New-hire training"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Warehouse Management Systems (Manhattan)"
+    },
+    {
+      "fixture": "H2-warehouse-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "Barcode scanners"
+    },
+    {
+      "fixture": "H2-phd-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "wet-lab experimentation"
+    },
+    {
+      "fixture": "H2-phd-01",
+      "rep": "2",
+      "step": "extractProfile",
+      "kind": "skill-not-in-resume",
+      "detail": "student supervision"
+    }
+  ]
+}

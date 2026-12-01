@@ -1,0 +1,90 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with the Entry-Level Frontend Engineer path: your four-month Frontend Engineering internship at Marblewood Health and existing React, TypeScript, and Jest skills cover much of the core stack. The main gap is demonstrating those skills through a polished, tested portfolio project and interview practice.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 6,
+  "totalDuration": "6 weeks (~1.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a portfolio-grade React application",
+      "description": "Create a polished, responsive, accessible frontend project that demonstrates real product thinking, API integration, and testing.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope the product and establish the foundation",
+          "items": [
+            "Choose a focused product concept and define 2-3 user flows, such as searching, filtering, and viewing details.",
+            "Write a one-page project brief with target users, success criteria, and a small feature scope.",
+            "Set up a React and TypeScript app, GitHub repository, linting, and a deployment preview.",
+            "Sketch mobile and desktop layouts and identify key accessibility requirements."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Build responsive, accessible core screens",
+          "items": [
+            "Implement the main screens and reusable components with semantic HTML and responsive CSS.",
+            "Add keyboard navigation, visible focus states, form labels, and appropriate ARIA only where needed.",
+            "Create loading, empty, and error states rather than only the happy path.",
+            "Deploy a working preview with Vercel or Netlify and review it on mobile and desktop."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Integrate data and prove quality",
+          "items": [
+            "Connect a public API or a small mock service and implement search, filtering, or pagination.",
+            "Add component tests with Jest and React Testing Library for key interactions and states.",
+            "Add one end-to-end Playwright test for a primary user flow.",
+            "Document architectural choices, testing strategy, screenshots, and your specific contribution in the README."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Frontend interview and job-simulation practice",
+      "description": "Rehearse the interview formats and practical tasks commonly used for entry-level frontend roles; this phase focuses on performance, not additional courses or project building.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Simulate frontend interviews and on-the-job tasks",
+          "items": [
+            "Complete two 45-minute timed JavaScript or TypeScript exercises covering arrays, objects, async behavior, and debugging.",
+            "Run a 45-minute React mock interview: explain state, props, effects, rendering, and API-loading states using your project.",
+            "Complete a 60-minute simulated UI task from a prompt, then explain responsive and accessibility decisions aloud.",
+            "Practice a 30-minute code review of your project, identifying one bug, one test gap, and one maintainability improvement."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply and iterate for U.S. entry-level frontend roles",
+      "description": "Use the deployed project and internship evidence to pursue targeted U.S. roles, track outcomes, and refine materials based on feedback.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Prepare materials and start targeted applications",
+          "items": [
+            "Turn the project into a concise portfolio case study with screenshots, live link, technical choices, and measurable results where available.",
+            "Update your resume to foreground the Marblewood Health frontend internship, React and TypeScript work, and specific contributions.",
+            "Apply to 6-8 well-matched entry-level frontend or junior React roles through company career pages and LinkedIn Jobs.",
+            "Ask two former internship colleagues, alumni, or Austin-area contacts for feedback or referrals."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Expand outreach and improve from responses",
+          "items": [
+            "Apply to 6-8 additional relevant roles, including U.S. remote and Austin opportunities, using tailored resume bullets.",
+            "Share the portfolio case study with relevant contacts or communities such as Austin Women in Tech and local university alumni networks.",
+            "Follow up on prior applications and maintain a tracker for role, date, contact, and next step.",
+            "Review recruiter or interview feedback, then make one targeted improvement to your resume, portfolio, or interview answers."
+          ]
+        }
+      ]
+    }
+  ]
+}

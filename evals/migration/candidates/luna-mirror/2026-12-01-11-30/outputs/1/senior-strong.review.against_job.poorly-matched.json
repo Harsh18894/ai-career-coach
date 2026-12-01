@@ -1,0 +1,258 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "This is a strong senior engineering resume: it shows a clear progression from data engineering to platform ownership and technical leadership, with quantified outcomes throughout. Against this specific Senior Clinical Research Associate posting, however, the resume does not show the stated clinical-trial experience or core clinical-research requirements; its evidence is concentrated in data-platform engineering.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Impact is quantified consistently, including platform cost, runtime, incidents, mentoring outcomes, and earlier-role delivery results."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally open with specific, active verbs; the recent role also makes ownership clear."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent and senior roles receive the most space, and the concise bullets make that space useful."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The sequence tells a coherent progression from hands-on data engineering to platform ownership and organizational influence."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume does not show the clinical monitoring, regulatory, or site-management evidence stated in the posting; its engineering experience does not directly surface-match those requirements."
+      }
+    ],
+    "findings": [],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence is deliberate: data engineering work at Ashgrove develops into senior responsibility, followed by infrastructure leadership and then principal-level data-platform ownership at Marlowe.",
+      "scopeGrowth": "Scope growth is visible in the move from a risk data mart and regulatory reporting to a platform used by three product teams and more than 40 analysts, with quantified reliability, cost, and performance outcomes.",
+      "spaceAllocation": "The most recent role has the most detail, followed by the prior staff role; older roles are concise and retain concrete results.",
+      "influenceBeyondDelivery": "The resume shows influence beyond individual execution through mentoring, a company-standard observability design, an architecture review board, and a multi-year deprecation plan.",
+      "overall": "This reads as a coherent senior data-platform leadership story rather than a list of jobs. The main limitation is specific to this posting: the story and evidence are in data engineering, not clinical research."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "An engineering leader with 11 years of data-platform experience, followed by strong quantified results in platform modernization, cost, performance, and reliability.",
+      "whatIsMissingUpTop": "There is no clinical research or clinical monitoring experience, oncology experience, or indication of the clinical and regulatory requirements emphasized in the posting.",
+      "fifteenSecondVerdict": "The resume quickly establishes senior data-platform leadership, but does not surface evidence for the clinical-research requirements in this job description.",
+      "worksWell": [
+        "Clear seniority and progression into platform ownership.",
+        "Recent accomplishments are specific and quantified.",
+        "Evidence of mentoring and organization-level technical influence."
+      ],
+      "worksAgainst": [
+        "The experience shown is data-platform engineering rather than clinical trial monitoring.",
+        "The resume does not mention the clinical monitoring, ICH-GCP, site-reporting, escalation, travel, or driving-licence requirements."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "5+ years of clinical monitoring experience within a CRO or pharmaceutical sponsor.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "The resume does not mention clinical monitoring or work within a CRO or pharmaceutical sponsor. If you have this experience, add the relevant roles and duration; do not imply it from data-platform work."
+      },
+      {
+        "requirement": "Degree in life sciences, nursing, or a related discipline.",
+        "status": "absent",
+        "evidenceInResume": "BASc in Computer Engineering, University of Toronto (? – 2014)",
+        "howToAddress": "The listed degree is in Computer Engineering, not one of the stated fields. If you hold another relevant degree, include it; otherwise, the resume does not show this requirement."
+      },
+      {
+        "requirement": "Detailed working knowledge of ICH-GCP guidelines and applicable regulatory frameworks.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "ICH-GCP and applicable clinical regulatory frameworks are not mentioned. If you have direct knowledge or experience, state it accurately and show where you applied it."
+      },
+      {
+        "requirement": "Experience authoring monitoring visit reports and managing site escalations.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Monitoring visit reports and site escalations are not mentioned. If you have done this work, add specific examples and outcomes."
+      },
+      {
+        "requirement": "Willingness to travel to investigator sites up to 60% of the time.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "The resume does not state travel availability. If accurate, add a brief statement indicating willingness to travel up to the stated amount."
+      },
+      {
+        "requirement": "Valid driving licence.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "A driving licence is not mentioned. If you hold a valid licence, state that explicitly."
+      },
+      {
+        "requirement": "Oncology therapeutic area experience.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Oncology experience is not mentioned. If you have it, identify the relevant therapeutic-area work; do not infer it from the health analytics employer."
+      },
+      {
+        "requirement": "Experience with electronic data capture systems such as Medidata Rave.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "No electronic data capture system is listed. If you have experience with Medidata Rave or another EDC system, name the system and describe your use."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "148 full-time month(s) (~12.3 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate's roles consistently focus on data engineering and data platforms, with progression in seniority rather than a shift into a different domain.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Rebecca Osei-Tutu",
+      "email": "rebecca.oseitutu@example.com",
+      "phone": "+1 647 555 0142",
+      "location": "Toronto, Canada",
+      "links": []
+    },
+    "summary": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing the pipelines to owning the platform three teams depend on.",
+    "roles": [
+      {
+        "id": "role-1780869eda",
+        "title": "Principal Engineer, Data Platform",
+        "company": "Marlowe Health (health analytics, 900 staff)",
+        "location": "Toronto, Canada",
+        "startDate": "March 2021",
+        "endDate": "Present",
+        "durationMonths": 69,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-1780869eda-b-0c7af4f1a0",
+            "text": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend."
+          },
+          {
+            "id": "role-1780869eda-b-1db2137f31",
+            "text": "Led the migration off a monolithic Redshift warehouse to a lakehouse architecture, cutting median query cost 62% and nightly batch runtime from 7 hours to 90 minutes."
+          },
+          {
+            "id": "role-1780869eda-b-515637ced3",
+            "text": "Introduced data contracts between producer services and the warehouse, reducing schema-change incidents from 14 in 2022 to 2 in 2024."
+          },
+          {
+            "id": "role-1780869eda-b-f720003a3b",
+            "text": "Mentor 4 senior engineers; 2 have since been promoted to staff level."
+          },
+          {
+            "id": "role-1780869eda-b-c194160b52",
+            "text": "Proposed and now chair the internal architecture review board; design rework after implementation fell from 9 projects in 2022 to 2 in 2024."
+          }
+        ]
+      },
+      {
+        "id": "role-75d93d3108",
+        "title": "Staff Engineer, Data Infrastructure",
+        "company": "Marlowe Health",
+        "location": "Toronto, Canada",
+        "startDate": "January 2019",
+        "endDate": "March 2021",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-75d93d3108-b-10529a5934",
+            "text": "Rebuilt the ingestion layer to handle 4x volume growth without adding headcount."
+          },
+          {
+            "id": "role-75d93d3108-b-f3aaff422a",
+            "text": "Cut pipeline on-call pages by 71% by replacing cron orchestration with Airflow and adding SLA alerting on the 20 highest-value tables."
+          },
+          {
+            "id": "role-75d93d3108-b-d268361ad6",
+            "text": "Wrote the design doc adopted as the company standard for pipeline observability."
+          }
+        ]
+      },
+      {
+        "id": "role-010ca4427f",
+        "title": "Senior Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "August 2016",
+        "endDate": "December 2018",
+        "durationMonths": 28,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-010ca4427f-b-88589276c4",
+            "text": "Built the regulatory reporting pipeline covering 11 jurisdictions, delivered 6 weeks ahead of the compliance deadline."
+          },
+          {
+            "id": "role-010ca4427f-b-ca5d80c038",
+            "text": "Reduced reconciliation breaks 43% by adding row-level lineage tracking."
+          }
+        ]
+      },
+      {
+        "id": "role-bb963789e6",
+        "title": "Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "July 2014",
+        "endDate": "August 2016",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bb963789e6-b-845be8075e",
+            "text": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-594280fd1d",
+        "institution": "University of Toronto",
+        "degree": "BASc",
+        "fieldOfStudy": "Computer Engineering",
+        "location": null,
+        "startDate": null,
+        "endDate": "2014",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Python",
+      "Scala",
+      "SQL",
+      "Spark",
+      "Airflow",
+      "dbt",
+      "Kafka",
+      "AWS",
+      "Terraform",
+      "data modelling",
+      "technical leadership",
+      "mentoring"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

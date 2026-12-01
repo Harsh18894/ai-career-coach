@@ -1,0 +1,300 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "against_job",
+    "overallRead": "Clear, tightly focused teacher-to-L&D pivot with relevant skills (curriculum/rubric design, Google Classroom, basic Storyline). The resume is concise but under-sells impact: most bullets are activity statements without measurable outcomes and there is no projects portfolio to demonstrate e-learning work. With 3–6 targeted fixes (add measurable outcomes, a projects or products section, and a complete contact line) this will read as a credible instructional-design candidate.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact line is missing phone; Projects section is empty despite career switch to L&D."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several experience bullets state responsibilities or counts but do not state outcomes (what changed as a result). At senior/career-switcher level missing outcomes is critical."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean and parsable; no scrambled or interleaved lines were observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with usable verbs but some read as nouns/roles (e.g., 'Head of Grade 10 since...') — strengthen to active verbs where possible."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most space is on the single recent role (good), but no dedicated Projects/portfolio area to surface applied e-learning work for the new field."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "There is a plausible pivot from classroom teaching to L&D (curriculum and PD experience); the narrative needs explicit evidence of instructional-design practice (adult learning, Storyline builds, measurable learning outcomes)."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "Surface coverage is partial: some keywords are present (Articulate Storyline, curriculum design, facilitation) but evidence of 3+ years designing learning experiences, measured outcomes, and SME collaboration is thin or absent."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a4466ef5c3-b-047717b8be",
+        "targetSection": null,
+        "originalText": "Teach English Language Arts to grades 10–12.",
+        "suggestedText": "Teach English Language Arts to grades 10–12, resulting in [what changed as a result, and by how much]",
+        "reason": "This is a duty statement with no outcome — at senior level you must show impact (student performance, engagement, curriculum adoption, pass rates, etc.).",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7ac4a69bf4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a4466ef5c3-b-4632544753",
+        "targetSection": null,
+        "originalText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications.",
+        "suggestedText": "Led Grade 10 (since September 2022), coordinating 9 homeroom teachers and parent communications to deliver [what improved as a result, and by how much]",
+        "reason": "This is framed as a role/coordination duty; it needs an outcome (improved metrics, reduced escalations, increased engagement) to show leadership impact.",
+        "addedPlaceholders": [
+          "[what improved as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-24f0601891"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a4466ef5c3-b-5f13c7e076",
+        "targetSection": null,
+        "originalText": "Ran 6 professional-development workshops for staff on rubric design (2023–2025).",
+        "suggestedText": "Ran 6 professional-development workshops for staff on rubric design (2023–2025), resulting in [what changed as a result, and by how much]",
+        "reason": "Number of workshops is activity-level; senior resumes need outcomes (e.g., improvements in rubric quality, assessment consistency, or teacher confidence) not just counts.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e0454995f5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-a4466ef5c3-b-8ad509a35f",
+        "targetSection": null,
+        "originalText": "Designed the school's blended-learning unit on persuasive writing in Google Classroom, now reused by 5 teachers.",
+        "suggestedText": "Designed the school's blended-learning unit on persuasive writing in Google Classroom, now reused by 5 teachers; [add learning outcome or adoption impact, e.g. student performance or teacher feedback if available]",
+        "reason": "This already contains an adoption metric (reused by 5 teachers) — add a learning outcome (student gains or teacher satisfaction) to strengthen the instructional-design claim.",
+        "addedPlaceholders": [
+          "[add learning outcome or adoption impact, e.g. student performance or teacher feedback if available]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-556431acaf"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "SKILLS",
+        "originalText": "Articulate Storyline (basic)",
+        "suggestedText": "Articulate Storyline (basic) — add evidence: e.g., 'built [N] hours/modules in Storyline' or 'published [X] Rise/Storyline courses to an LMS'.",
+        "reason": "The job requires building e-learning in Storyline/Rise; listing 'basic' is honest but insufficient — add concrete artifacts or hours to demonstrate capability.",
+        "addedPlaceholders": [
+          "[N]",
+          "[X]"
+        ],
+        "claimsToCheck": [
+          "evidence",
+          "built",
+          "hours",
+          "modules",
+          "rise",
+          "lms'"
+        ],
+        "id": "find-51581b7da5"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-a4466ef5c3-b-4632544753",
+        "targetSection": null,
+        "originalText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications.",
+        "suggestedText": "Lead Grade 10 since September 2022: coordinate 9 homeroom teachers and manage the grade's parent communications, [add outcome]",
+        "reason": "Opening with a verb ('Lead' rather than 'Head of') reads stronger and matches resume scannability norms.",
+        "addedPlaceholders": [
+          "[add outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-5d5a7d2dca"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "There is a clear pivot: long classroom experience → leadership (Head of Grade) → curriculum and staff training work; that supports a move into L&D but lacks explicit instructional-design artifacts.",
+      "scopeGrowth": "Role shows increased scope (coordination of 9 teachers; running PD), but scope is described as duty rather than measured change — growth is visible but not quantified.",
+      "spaceAllocation": "Recent and most relevant experience (2015–Present role) gets all the space, which is correct; however, Projects are missing to showcase transferable L&D work.",
+      "influenceBeyondDelivery": "Evidence of influence exists (a reused unit; PD workshops; coordinating grade-level communications) but lacks measured, lasting outcomes to prove cross-team impact.",
+      "overall": "The sequence reads as a deliberate move toward instructional design, but the resume must add measurable outcomes and project artifacts to make the narrative convincing to hiring managers in corporate L&D."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "Head of Grade 10 / English Teacher; skills line with 'Articulate Storyline (basic)' and 'Curriculum design'.",
+      "whatIsMissingUpTop": "Contact phone and a direct portfolio/LinkedIn link; a short line showing 'e-learning modules built' or measurable impact in summary.",
+      "fifteenSecondVerdict": "Experienced teacher with curriculum and facilitation strengths who is learning Storyline — likely a mid-level L&D candidate but missing concrete e-learning artifacts and measured outcomes.",
+      "worksWell": [
+        "Clear teaching tenure (2015–Present) showing stability.",
+        "Relevant keywords: curriculum design, rubric design, Google Classroom, Articulate Storyline.",
+        "Adoption metric for blended unit (reused by 5 teachers)."
+      ],
+      "worksAgainst": [
+        "Few measurable learning outcomes or impact metrics.",
+        "No projects/portfolio samples or LMS publishing evidence.",
+        "Contact line incomplete (no phone) and no external link for portfolio/LinkedIn."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "3+ years designing learning experiences (education, training or L&D).",
+        "status": "partial",
+        "evidenceInResume": "Long teaching tenure (2015–Present) and notes on designing a blended unit and running PD workshops, but no explicit 'design' timeline or projects mapped to instructional-design process.",
+        "howToAddress": "Add explicit phrasing such as 'designed curriculum/units' with dates and outcomes, or list instructional-design projects with scope and measurable results to show 3+ years of intentional design work."
+      },
+      {
+        "requirement": "Building e-learning in Articulate Storyline or Rise.",
+        "status": "partial",
+        "evidenceInResume": "Skills: 'Articulate Storyline (basic)' and a certificate listed; no project or published Storyline/Rise course examples.",
+        "howToAddress": "Add one or two Storyline/Rise artifacts in Projects (title, link if possible, learners reached, measurable outcome) or state 'published [X] modules to LMS' with a placeholder if needed."
+      },
+      {
+        "requirement": "Applying adult-learning principles and measuring learning outcomes.",
+        "status": "absent",
+        "evidenceInResume": "PD workshops and curriculum design imply adult learning exposure but there are no explicit references to adult-learning frameworks or measured outcomes.",
+        "howToAddress": "Explicitly state design approaches used (e.g., ADDIE, backwards design, adult-learning principles) and add a measured outcome for at least one activity (e.g., pre/post scores, teacher adoption rates, satisfaction survey results)."
+      },
+      {
+        "requirement": "Working with subject-matter experts to turn technical content into courses.",
+        "status": "absent",
+        "evidenceInResume": "No bullets mention SME collaboration or converting technical content; current work appears classroom-focused.",
+        "howToAddress": "If applicable, add a bullet describing collaboration with other departments/SMEs (e.g., science teachers, IT) and the deliverable; if not, create a placeholder project that demonstrates working with a SME to convert content into a learning product."
+      },
+      {
+        "requirement": "An LMS administration background is an asset.",
+        "status": "unclear",
+        "evidenceInResume": "Google Classroom is listed (experience with LMS-like system) but no explicit LMS administration or platform names beyond that.",
+        "howToAddress": "Clarify Google Classroom responsibilities (e.g., 'managed course setup, enrollment, grade export in Google Classroom for [N] classes') or list any other LMS administered; add measurable administrative tasks if present."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "135 full-time month(s) (~11.3 years) across 1 role(s), excluding 0 internship(s).",
+      "The resume shows a shift from high-school English teaching to learning and development / instructional design, evidenced by L&D-related skills, tools (rubric design, Google Classroom, Articulate Storyline), and a certification path.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Grace Okonkwo-Liu",
+      "email": "grace.ol@email.com",
+      "phone": null,
+      "location": "Calgary, Alberta, Canada",
+      "links": []
+    },
+    "summary": "High-school English teacher moving into learning and development / instructional design.",
+    "roles": [
+      {
+        "id": "role-a4466ef5c3",
+        "title": "Head of Grade 10 / English Teacher",
+        "company": "Bow River High School",
+        "location": "Calgary, AB",
+        "startDate": "September 2015",
+        "endDate": "Present (11 years)",
+        "durationMonths": 135,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a4466ef5c3-b-047717b8be",
+            "text": "Teach English Language Arts to grades 10–12."
+          },
+          {
+            "id": "role-a4466ef5c3-b-4632544753",
+            "text": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications."
+          },
+          {
+            "id": "role-a4466ef5c3-b-8ad509a35f",
+            "text": "Designed the school's blended-learning unit on persuasive writing in Google Classroom, now reused by 5 teachers."
+          },
+          {
+            "id": "role-a4466ef5c3-b-5f13c7e076",
+            "text": "Ran 6 professional-development workshops for staff on rubric design (2023–2025)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-85b7fa82a0",
+        "institution": "University of Calgary",
+        "degree": "B.Ed.",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2015",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-7dcc81806b",
+        "institution": "University of Alberta",
+        "degree": "B.A. English",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2013",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Curriculum design",
+      "rubric design",
+      "Google Classroom",
+      "facilitation",
+      "Articulate Storyline (basic)",
+      "stakeholder communication"
+    ],
+    "other": [
+      {
+        "heading": "CERTIFICATES",
+        "content": "Articulate Storyline 360 essentials (online course, 2025)"
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Contact: originalText was not found in the resume. quoted=<122c/17w#4f51e1f2>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "signal_to_length/PROJECTS: originalText was not found in the resume. quoted=<6c/1w#552e4230>"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

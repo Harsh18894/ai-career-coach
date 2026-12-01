@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This resume already meets the baseline for a student candidate: contact, education with expected graduation, internships, projects and a skills list are present. It reads as technically credible and shows relevant hands-on work in Go, Python and React. The highest-priority fix is adding a short Summary or objective and tightening a few bullets to lead with stronger verbs or clearer outcomes.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "SUMMARY is missing — expected for this persona and should be added."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean and shows no interleaved fragments, unusual glyphs, or pseudo-tables; should parse safely."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with concrete verbs (Added, Wrote, Built, Fixed, Implemented) but one uses a weak phrasing ('Took part in...') that reduces immediacy."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Space allocation is reasonable: recent internship has more bullets than the earlier one; projects are visible. Some bullets are terse and would benefit from slightly expanded scope or results."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two substantive projects are present — a solid portfolio at this stage; linking specific repos or short outcomes would strengthen evidence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A short Summary or objective is expected for this persona to frame studies, technical focus and role targets; without it recruiters must infer intent from scattered bullets.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-090d56c095"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-1bb5cfb89f-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": null,
+        "reason": "Starts with a weak multi-word phrase rather than a single action verb; rewrite to lead with a clear verb and, if possible, a short outcome or skill learned.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-410410d6f5"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": "role-55748f98c1-b-28286530de",
+        "targetSection": null,
+        "originalText": "Built three marketing pages from designs, in React.",
+        "suggestedText": null,
+        "reason": "This bullet is factual but terse; add scope (e.g., design fidelity, responsive behaviors) or an outcome (engagement, load time improvement) to better signal impact and skills.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-abb221fb6d"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "polish",
+        "targetBulletId": "proj-896bcc0199-b-b8491c843c",
+        "targetSection": null,
+        "originalText": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency.",
+        "suggestedText": null,
+        "reason": "Project description is good technically but would be stronger with a short note linking to a repo or highlighting verification results or performance characteristics.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-6c31c01a37"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "polish",
+        "targetBulletId": "proj-1a6de3c478-b-932c1bee20",
+        "targetSection": null,
+        "originalText": "Constraint solver assigning exam slots without clashes for a synthetic 4,000-student dataset.",
+        "suggestedText": null,
+        "reason": "Good scale signal (4,000 students); add one short line about solver performance, constraints handled, or a link to code to better demonstrate reproducibility.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-50cf220130"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "phone": "+44 7700 900456",
+      "location": "Birmingham, United Kingdom",
+      "links": [
+        "github.com/example-aisha"
+      ]
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-1bb5cfb89f",
+        "title": "Software Engineering Intern",
+        "company": "Halcyon Payments",
+        "location": "Birmingham, United Kingdom",
+        "startDate": "June 2025",
+        "endDate": "September 2025 (4 months)",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-1bb5cfb89f-b-4b06551686",
+            "text": "Added idempotency-key handling to two internal payment endpoints, in Go."
+          },
+          {
+            "id": "role-1bb5cfb89f-b-91e47f1103",
+            "text": "Wrote integration tests covering the retry path, which had none before."
+          },
+          {
+            "id": "role-1bb5cfb89f-b-71388128ff",
+            "text": "Took part in on-call shadowing for four weeks."
+          }
+        ]
+      },
+      {
+        "id": "role-55748f98c1",
+        "title": "Junior Developer Intern",
+        "company": "Kestrel Web Studio",
+        "location": "remote",
+        "startDate": "July 2024",
+        "endDate": "August 2024 (2 months)",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-55748f98c1-b-28286530de",
+            "text": "Built three marketing pages from designs, in React."
+          },
+          {
+            "id": "role-55748f98c1-b-d4e5e0ea17",
+            "text": "Fixed accessibility issues flagged by an automated audit."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-721da6bc1a",
+        "institution": "University of the West Midlands",
+        "degree": "BSc Computer Science",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected July 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-896bcc0199",
+        "title": "Distributed Key-Value Store",
+        "description": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency.",
+        "bullets": [
+          {
+            "id": "proj-896bcc0199-b-b8491c843c",
+            "text": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency."
+          }
+        ],
+        "technologies": [
+          "Go",
+          "gRPC"
+        ]
+      },
+      {
+        "id": "proj-1a6de3c478",
+        "title": "Exam Timetable Solver",
+        "description": "Constraint solver assigning exam slots without clashes for a synthetic 4,000-student dataset.",
+        "bullets": [
+          {
+            "id": "proj-1a6de3c478-b-932c1bee20",
+            "text": "Constraint solver assigning exam slots without clashes for a synthetic 4,000-student dataset."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "OR-Tools"
+        ]
+      }
+    ],
+    "skills": [
+      "Go",
+      "Python",
+      "JavaScript",
+      "React",
+      "PostgreSQL",
+      "gRPC",
+      "Docker",
+      "Git",
+      "Linux"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

@@ -1,0 +1,236 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Clear, honest resume that shows a plausible internal progression from entry-level to shift lead, and it includes a strong metric (99.2% pick accuracy). However, for a senior (6+ years) candidate the document is lightweight: many bullets are duties without outcomes, contact is incomplete, and older roles are under-detailed. Fixing a few critical missing outcomes and adding a phone/contact will materially improve interview chances.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present, but the Contact block lacks a phone number and links which recruiters expect."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several bullets are duties only; senior hires need outcome-framed bullets (what changed, by how much)."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text appears clean — no scrambled or interleaved column artifacts were observed."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Some bullets start with weak or nominal phrasing (e.g. certifications or noun lists) rather than strong action verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role is given reasonable space, but prior roles (especially Line Cook) are too short to show progression; space distribution could better emphasize leadership and impact."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence shows upward responsibility, but the narrative lacks evidence of influence beyond individual delivery (mentoring, process changes, measurable improvements) that would confirm senior-level scope."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6f6a63c9ab-b-4109806ae2",
+        "targetSection": null,
+        "originalText": "Run second shift, 11 associates",
+        "suggestedText": "Run second shift, 11 associates; [what changed as a result, and by how much]",
+        "reason": "This reads as a duty and gives headcount but no outcome; senior roles must show impact (efficiency, safety, retention, throughput).",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b84f25953f"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-e222b55fda-b-612bb65c81",
+        "targetSection": null,
+        "originalText": "Picking, packing, loading",
+        "suggestedText": "Picking, packing, loading; [what you improved or results you achieved, e.g., speed, accuracy, or error reduction and by how much]",
+        "reason": "This is a list of tasks with no outcomes; even former individual-contributor bullets should show results for a senior-level resume.",
+        "addedPlaceholders": [
+          "[what you improved or results you achieved, e.g., speed, accuracy, or error reduction and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e1ad011def"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "ROLES",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Line Cook role has no bullets and the Warehouse Associate role has a single terse bullet — expand older roles with 1–3 concise bullets each that show transferable skills or outcomes to support the progression.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-1ba24f6e50"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "ROLES",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume shows upward moves but lacks evidence of sustained influence (mentoring, process improvements, metrics over time) tying roles into a clear leadership story.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-cec269d074"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-6f6a63c9ab-b-bcfbcaeb24",
+        "targetSection": null,
+        "originalText": "Forklift certified",
+        "suggestedText": "Forklift certified",
+        "reason": "This is fine as a credential but reads nominally; consider rewording as an active capability in context of duties (e.g., 'Operate forklift as needed for [task]') if you want it to read as an action.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-ce9ea25bed"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The role sequence (Line Cook → Warehouse Associate → Warehouse Shift Lead) reads as a logical progression to leadership, but the document doesn't consistently show increasing scope beyond headcount and a single metric.",
+      "scopeGrowth": "There is some scope growth (supervising 11 associates, training responsibility), but missing measurable, sustained improvements or examples of broader influence (process changes, safety or cost reductions).",
+      "spaceAllocation": "Most space is correctly given to the most recent role, but prior roles are under-detailed; add 1–3 result-focused bullets to each older role to strengthen the through-line.",
+      "influenceBeyondDelivery": "Limited — training and supervision are evidence of influence, but no quantification of outcomes or examples of mentoring/process ownership are shown.",
+      "overall": "The resume establishes a plausible career arc to a supervisory role but needs outcome-focused bullets and a fuller contact block to present as a confident senior candidate."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "132 full-time month(s) (~11.0 years) across 3 role(s), excluding 0 internship(s).",
+      "No evidence of a career switch; all roles are in warehousing/logistics operations (shift lead, warehouse associate) with an earlier line cook role in the same broad service/operations domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Marcus Bell",
+      "email": "marcus.bell@email.com",
+      "phone": null,
+      "location": "Columbus, OH",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-6f6a63c9ab",
+        "title": "Warehouse Shift Lead",
+        "company": "Riverbend Distribution",
+        "location": "Columbus OH",
+        "startDate": "2020",
+        "endDate": "now",
+        "durationMonths": 72,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6f6a63c9ab-b-4109806ae2",
+            "text": "Run second shift, 11 associates"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-bcfbcaeb24",
+            "text": "Forklift certified"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-72130d6033",
+            "text": "Hit 99.2% pick accuracy on my shift in 2023 (site target 98.5%)"
+          },
+          {
+            "id": "role-6f6a63c9ab-b-8c23b2589a",
+            "text": "Train new hires on the scanners and the WMS (Manhattan)"
+          }
+        ]
+      },
+      {
+        "id": "role-e222b55fda",
+        "title": "Warehouse Associate",
+        "company": "Riverbend Distribution",
+        "location": null,
+        "startDate": "2018",
+        "endDate": "2020",
+        "durationMonths": 24,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-e222b55fda-b-612bb65c81",
+            "text": "Picking, packing, loading"
+          }
+        ]
+      },
+      {
+        "id": "role-2303dbe00d",
+        "title": "Line Cook",
+        "company": "Buckeye Diner",
+        "location": null,
+        "startDate": "2015",
+        "endDate": "2018",
+        "durationMonths": 36,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-6ec5b26503",
+        "institution": "Westland High School",
+        "degree": "High school diploma",
+        "fieldOfStudy": null,
+        "location": null,
+        "startDate": "2015",
+        "endDate": "2015",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-19dca35f87",
+        "institution": "Google",
+        "degree": null,
+        "fieldOfStudy": "Project Management Certificate",
+        "location": null,
+        "startDate": "2024",
+        "endDate": "2024",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Forklift",
+      "WMS (Manhattan)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Contact: originalText was not found in the resume. quoted=<107c/16w#d4484954>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "quantified_impact/role-6f6a63c9ab-b-72130d6033: originalText is not present in the referenced bullet. quoted=<55c/10w#27c79d5e> bullet=<63c/12w#8432eba3>"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    }
+  ]
+}

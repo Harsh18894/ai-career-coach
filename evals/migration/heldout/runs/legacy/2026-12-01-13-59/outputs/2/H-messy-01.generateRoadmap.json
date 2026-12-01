@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Kenji has strong adjacent foundation (Docker, GitHub Actions, Linux, AWS basics and backend experience) but lacks concrete IaC, managed compute (EKS/ECS) and observability ownership — so he is 'basic' for a Platform Engineer and needs targeted advanced learning plus a portfolio project to prove ownership.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced cloud + IaC + observability (skip basics)",
+      "description": "Focused, hands-on advanced modules: deepen AWS networking/IAM, learn Terraform modules and state management, and get EKS/ECS + observability practical labs (Prometheus/Grafana).",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS networking, VPC & IAM deep-dive",
+          "items": [
+            "Read AWS docs: VPC primitives (subnets, route tables, IGW, NAT, Security Groups) and IAM best practices (roles, instance profiles, policies).",
+            "Do an AWS Skill Builder lab: create a multi-AZ VPC with public/private subnets and test connectivity.",
+            "Practice: create scoped IAM role and policy for EKS/ECS nodes and attach least-privilege S3/ECR access."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Managed compute: EKS/ECS fundamentals & quick cluster",
+          "items": [
+            "Follow eksworkshop.io quickstart or AWS ECS Fargate tutorial: create a minimal cluster and deploy a sample container.",
+            "Configure ALB/Service discovery and validate traffic to the app; test scaling a worker node / Fargate task.",
+            "Document learnings: note trade-offs EKS vs ECS for your stack (Spring Boot/Postgres)."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Terraform: modules, state management, and patterns",
+          "items": [
+            "Complete HashiCorp Learn path: Provision infrastructure on AWS with Terraform; implement S3 backend + DynamoDB locking.",
+            "Author two small reusable modules: vpc/ networking and eks/cluster skeleton; validate with plan/apply.",
+            "Read about Terraform module versioning and remote state patterns; record a short checklist for team reuse."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Observability: metrics, dashboards, basic SLOs",
+          "items": [
+            "Install Prometheus + Grafana on a local k8s or small EKS cluster; scrape app metrics (instrument Spring Boot with Micrometer).",
+            "Create a Grafana dashboard with 3 key charts (error rate, latency p50/p95, CPU/memory); configure Alertmanager rules.",
+            "Write a short SLI/SLO proposal for your app (target latency and error-rate SLO) and an alerting policy."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio-grade: Terraform + EKS (or ECS) + CI + Observability",
+      "description": "Build and publish a single repo demonstrating end-to-end platform ownership: IaC modules, deploy pipeline, monitoring, security notes and runbook. This is the piece that proves you can own platform work.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Project kickoff & repo skeleton",
+          "items": [
+            "Create 'platform-playground' repo: scaffold folders (infra/, k8s/helm/, app/, ci/), choose sample app (Spring Boot minimal API).",
+            "Dockerize the app with production-friendly Dockerfile; add health/readiness endpoints and basic metrics (Micrometer).",
+            "Draft architecture diagram and a 1-page README that states goals, success criteria, and measurable SLOs."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Terraform VPC & networking module",
+          "items": [
+            "Implement Terraform module to provision VPC, public/private subnets, NAT/IGW, and security groups.",
+            "Configure remote state in S3 with DynamoDB locking; run terraform fmt, init, plan, apply in a sandbox account.",
+            "Write usage docs for the module and include terraform variable examples for prod/staging."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "EKS/ECS cluster module + IAM",
+          "items": [
+            "Create Terraform module to provision EKS cluster (managed node groups or Fargate) and required IAM roles.",
+            "Ensure kubeconfig access is scripted; add nodegroup autoscaling policy and basic RBAC configuration.",
+            "Document cluster cost considerations and least-privilege IAM decisions."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Deploy app via CI: ECR, pipeline, and Kubernetes manifests/Helm",
+          "items": [
+            "Write Helm chart or k8s manifests for the app; include liveness/readiness and resource requests/limits.",
+            "Create GitHub Actions pipeline: build image → push to ECR → terraform apply infra changes → deploy via kubectl/helm.",
+            "Add pipeline step to run container image security scan (e.g., Trivy) and fail build on critical vulnerabilities."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Observability & secrets management",
+          "items": [
+            "Install Prometheus operator + Grafana on the cluster and add scraping config for app metrics and node metrics.",
+            "Create Grafana dashboard and export as JSON; add simple alert rules and test Alertmanager alerts to Slack/Email.",
+            "Integrate secrets: use AWS Secrets Manager or SSM Parameter Store for DB credentials and reference them in k8s (sealed/secrets)."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Hardening, runbook and public-ready docs",
+          "items": [
+            "Add network policies, pod security policies / PSP alternatives, and IAM role least-privilege notes.",
+            "Run a small load test (hey/ab) to validate autoscaling; capture metrics and SLO attainment.",
+            "Finish repo README: architecture, deployment steps, rollback procedure, cost estimate, and a one-page runbook for on-call."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulated on-the-job practice & interview rehearsals",
+      "description": "Mock platform interviews, incident simulations, and concise presentation of your project to prepare for hiring conversations and prove operational thinking.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "System-design & architecture presentation",
+          "items": [
+            "Prepare a 10–15 minute presentation of your project architecture and trade-offs (record a video or present to a peer).",
+            "60-minute system-design mock: design a multi-tenant platform for internal services (focus on networking, auth, cost).",
+            "Solicit feedback from one engineer in a Japan-focused community (AWS User Group Osaka, DevOps Slack, or LinkedIn)."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Incident troubleshooting & behavioral practice",
+          "items": [
+            "Timed incident drill: simulate failing deployments (broken migration, image pull error) and perform remediation steps; write a 1-page postmortem.",
+            "Run two 45–60 minute mock interviews: one technical (infra/k8s/Terraform) and one behavioral (ownership, platform trade-offs).",
+            "Practice Japanese-friendly explanations of technical decisions (prepare 3 short Japanese sentences that explain the project to non-engineers)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Portfolio polish, targeted outreach & applications (Japan market)",
+      "description": "Finalize public portfolio and apply: focus on Tokyo/remote roles via Japan-specific channels, network in local communities, and prepare negotiation/rate messaging for ¥6.5M–¥9M expectations.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Portfolio polish + localize materials",
+          "items": [
+            "Publish repo and a short case-study article in Japanese on Zenn or Qiita describing architecture, SLOs, and operational lessons.",
+            "Prepare 1-page Japanese and English summaries (resume bullets) highlighting Terraform, EKS/ECS, CI, and monitoring ownership.",
+            "Create a short demo video (3–5 minutes) showing app deploy and Grafana dashboard to link in applications."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Apply, network, and follow-ups",
+          "items": [
+            "Apply to 6–10 relevant platform/devops IC roles across Wantedly, Green, LinkedIn, Forkwell, and (for senior roles) BizReach; tailor applications with project links.",
+            "Message recruiters and hiring managers on LinkedIn with a concise Japanese message + project link; ask for 15-min intro calls.",
+            "Join/attend one meetup or online AWS User Group Osaka / Cloud Native Tokyo event; follow-up with new contacts and schedule interviews."
+          ]
+        }
+      ]
+    }
+  ]
+}

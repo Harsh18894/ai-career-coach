@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "segment": {
+    "contact": {
+      "name": "Meera Kulkarni",
+      "email": "meera.kulkarni@example.com",
+      "phone": "+91 90000 33333",
+      "location": "Pune, India",
+      "links": [
+        "github.com/example-meera"
+      ]
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-822a1b9233",
+        "institution": "Deccan Institute of Science",
+        "degree": "B.Sc. Computer Science",
+        "fieldOfStudy": "Computer Science",
+        "location": "",
+        "startDate": "",
+        "endDate": "Expected June 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-e4bfe03b03",
+        "title": "Transit Delay Predictor",
+        "description": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails.",
+        "bullets": [
+          {
+            "id": "proj-e4bfe03b03-b-329422eaa8",
+            "text": "Built a model predicting bus arrival delays from a public city transit dataset. Cleaned two\nyears of GPS ping data, engineered route-and-hour features, and compared a gradient-boosted\nbaseline against a simple moving average. Wrote the evaluation harness and a short write-up\nexplaining where the model fails."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "pandas",
+          "scikit-learn",
+          "matplotlib"
+        ]
+      },
+      {
+        "id": "proj-fcc66a738e",
+        "title": "Campus Marketplace",
+        "description": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image\nupload, and search. Deployed and used by roughly 60 students over one semester.",
+        "bullets": [
+          {
+            "id": "proj-fcc66a738e-b-a1893d0b54",
+            "text": "Full-stack listing site for second-hand textbooks within the college. Handled auth, image\nupload, and search. Deployed and used by roughly 60 students over one semester."
+          }
+        ],
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "id": "proj-42ea7d8b22",
+        "title": "Recipe Tagger (coursework)",
+        "description": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists.",
+        "bullets": [
+          {
+            "id": "proj-42ea7d8b22-b-109da2a72e",
+            "text": "Multi-label classifier tagging recipes by cuisine and dietary category from ingredient lists."
+          }
+        ],
+        "technologies": [
+          "Python",
+          "scikit-learn"
+        ]
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "React",
+      "Node.js",
+      "pandas",
+      "scikit-learn",
+      "Git",
+      "Docker (basic)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Runs a small reading group on applied ML papers within the department."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  }
+}

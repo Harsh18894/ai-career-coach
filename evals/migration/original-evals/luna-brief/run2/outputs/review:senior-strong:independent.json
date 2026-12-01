@@ -1,0 +1,73 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a strong senior resume: the progression from data engineering to platform ownership is clear, and the recent roles show measurable technical, operational, and financial impact. The main opportunity is to quantify the result of the pipeline observability standard so that every role bullet contributes evidence of impact.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets state concrete outcomes; one Staff Engineer bullet describes adoption but gives no measurable result."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no interleaved fragments, pseudo-tables, or other parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally lead with direct, specific verbs."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The most recent role receives the most space, with progressively fewer bullets in earlier roles."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence reads as a coherent progression from building data systems to setting platform direction."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, [measurable result, and by how much].",
+        "reason": "At this senior level, the adoption claim needs a measurable outcome to show the scale or effect of this work.",
+        "addedPlaceholders": [
+          "[measurable result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence moves deliberately from Data Engineer to Senior Data Engineer, Staff Engineer, and Principal Engineer, with a consistent data-platform thread.",
+      "scopeGrowth": "Scope growth is visible in the shift from individual pipeline delivery to supporting multiple product teams and analysts, setting a multi-year platform plan, and establishing architecture review.",
+      "spaceAllocation": "The most recent and most senior role has the most space; earlier roles are progressively condensed.",
+      "influenceBeyondDelivery": "The resume shows influence beyond individual delivery through mentoring with promotions, a company-standard design document, and chairing an architecture review board.",
+      "overall": "This reads as a coherent senior engineering arc rather than a list of jobs, with measurable evidence of increasing ownership and influence."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "150 full-time month(s) (~12.5 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s work has consistently focused on data engineering and data platform infrastructure, with progression in title and seniority rather than a domain shift.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  }
+}

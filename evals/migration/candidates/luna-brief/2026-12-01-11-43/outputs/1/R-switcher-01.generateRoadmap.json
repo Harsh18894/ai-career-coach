@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your education leadership and assessment-tracking experience, including an improvement adopted by three other departments, give you strong domain overlap; your SQL, Python, and two projects provide a foundation to build on. The main gap is demonstrating polished, reproducible analysis and reporting tools in a portfolio rather than gaining more foundational training.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an education-sector analytics case study",
+      "description": "Create a portfolio-ready analysis using public UK education data. Show sound SQL, clear visual reporting, reproducible work, and practical recommendations while being explicit about limitations.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a focused question and scope",
+          "items": [
+            "Review your existing projects and select a distinct question relevant to school leaders, such as how attainment patterns vary by subject or pupil group.",
+            "Explore DfE Explore Education Statistics and identify a suitable public dataset and its documentation.",
+            "Write a one-page project brief covering the audience, decision the analysis could inform, measures, and likely limitations."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Acquire and understand the data",
+          "items": [
+            "Download the selected dataset and record its source, date, definitions, and any relevant caveats.",
+            "Inspect table structure, field types, missingness, and category values using SQL or pandas.",
+            "Create a data dictionary for the fields used in the analysis."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Prepare a reliable analysis dataset",
+          "items": [
+            "Use SQL joins to combine relevant tables, checking join keys and row counts before and after each join.",
+            "Handle missing values and inconsistent categories with documented, defensible rules.",
+            "Add validation checks for duplicate records, unexpected values, and key totals."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Apply stronger SQL analysis",
+          "items": [
+            "Use CTEs and conditional aggregation to calculate the measures needed to answer your question.",
+            "Use a window function for a meaningful comparison, such as ranking or change over time where the data supports it.",
+            "Save readable queries and test results against a small manual sample."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Explore patterns and limitations",
+          "items": [
+            "Use pandas to summarize distributions and compare appropriate school, subject, or pupil-group segments.",
+            "Check for small-group effects, missing data, and confounding factors before interpreting differences.",
+            "Write down two findings, one alternative explanation, and what the data cannot establish."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Design a stakeholder-friendly report",
+          "items": [
+            "Build a concise Power BI report with a clear overview and one or two focused drill-downs.",
+            "Choose chart types and labels that make comparisons interpretable without implying causation.",
+            "Add source, definitions, and limitations in the report or accompanying notes."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Turn analysis into useful recommendations",
+          "items": [
+            "Draft two practical recommendations for a school or education stakeholder, each linked to evidence and caveats.",
+            "Ask one education colleague to review the report for relevance and one analytically minded peer to check clarity.",
+            "Revise the report based on feedback and note any changes to the analysis."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Make the work reproducible and portfolio-ready",
+          "items": [
+            "Organize the repository with a README, project question, data source, setup steps, and reproducible SQL or Python files.",
+            "Include a concise case study explaining methods, findings, recommendations, and limitations.",
+            "Remove any personal or confidential school data; use only public or safely anonymized material."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate Education Data Analyst work and interviews",
+      "description": "Practise realistic timed tasks and stakeholder communication without adding another course or expanding the portfolio project.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL case",
+          "items": [
+            "Complete a 45-minute practice task involving joins, aggregation, and a window function on an education-style dataset.",
+            "Explain your assumptions and validate your output before presenting the result.",
+            "Review errors and record three SQL patterns to improve."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Reporting task simulation",
+          "items": [
+            "In 60 minutes, turn a small provided dataset into a one-page Power BI or spreadsheet report.",
+            "Write a short insight summary for a non-technical school leader, including one limitation.",
+            "Check whether every visual has a clear title, units, source, and appropriate comparison."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Stakeholder and competency interview practice",
+          "items": [
+            "Run a mock interview covering why you are moving into analytics and how your school leadership experience transfers.",
+            "Practise explaining one portfolio finding in three minutes, including uncertainty and recommended next steps.",
+            "Prepare STAR examples for influencing colleagues, improving assessment tracking, and handling competing priorities."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target UK education analytics roles",
+      "description": "Apply for relevant full roles, tailoring evidence to each employer's requirements and using your education-sector experience as a differentiator.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare targeted application materials",
+          "items": [
+            "Update your CV for Education Data Analyst roles, leading with measurable assessment-tracking improvements and cross-department adoption.",
+            "Add the case study and repository link to your CV and LinkedIn profile.",
+            "Identify 8-10 suitable roles using Civil Service Jobs, NHS Jobs where education analytics is relevant, university vacancies, and UK job boards such as Indeed or LinkedIn."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit tailored applications",
+          "items": [
+            "Apply to 3-4 well-matched roles in local authorities, universities, education organisations, and school groups.",
+            "Tailor each application to its listed tools and duties, connecting SQL, reporting, data quality, and stakeholder communication to evidence from your work.",
+            "Use the TES jobs site and employer career pages to check for education-specific analyst openings in Leeds and across the UK."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and sustain the search",
+          "items": [
+            "Submit 3-4 additional tailored applications and track role, requirements, date, and follow-up.",
+            "Request an informational conversation with one UK education data professional or relevant local-government analytics contact.",
+            "Review any screening or interview feedback and adjust your CV, case-study explanation, and target-role criteria."
+          ]
+        }
+      ]
+    }
+  ]
+}

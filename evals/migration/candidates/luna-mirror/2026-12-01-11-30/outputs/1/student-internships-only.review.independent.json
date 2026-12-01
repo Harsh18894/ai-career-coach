@@ -1,0 +1,185 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has the expected core sections and two relevant internships, which provide useful early-career evidence. The main opportunity is to add a project that extends the data operations or pricing analysis work, and to replace a couple of passive or support-oriented bullet openers with more direct verbs.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education with an expected graduation date, internship experience, and skills are present."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no scrambled content or other clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets are clear, though a couple lead with less direct phrasing."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent internship has three concise bullets and the earlier internship has two; the allocation is reasonable."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships provide relevant evidence; a project would add another way to demonstrate applied skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A project extending the internship work would give you another concrete example of applying your skills beyond assigned duties.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f76060d7e6"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-648daf4dd1-b-df8dc1e6c5",
+        "targetSection": null,
+        "originalText": "Supported the pricing team with spreadsheet analysis of promotional performance.",
+        "suggestedText": "Analyzed promotional performance using spreadsheets for the pricing team.",
+        "reason": "Leading with the analysis makes your direct contribution clearer than leading with a support statement.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-68af28a46d"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-648daf4dd1-b-8f8690e349",
+        "targetSection": null,
+        "originalText": "Sat in on supplier negotiation calls and wrote up the notes.",
+        "suggestedText": "Documented notes from supplier negotiation calls.",
+        "reason": "A direct verb gives the reader a clearer view of the work you performed.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f6cde368d4"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Shipment Data Reconciliation Pipeline",
+        "scope": "Build a small reproducible workflow that cleans and reconciles sample shipment records from multiple sources, then document the steps and validation checks.",
+        "skillDemonstrated": "SQL, Python, data cleaning, and process documentation",
+        "groundedIn": "The Data Operations Intern experience cleaning and reconciling shipment tracking data across three warehouse systems, plus the listed SQL and Python skills.",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Promotional Performance Analysis",
+        "scope": "Analyze a public or self-created sample retail dataset, compare promotional performance across categories or periods, and present the findings in a concise Power BI dashboard.",
+        "skillDemonstrated": "Excel, Power BI, spreadsheet analysis, and business communication",
+        "groundedIn": "The Business Analyst Intern experience analyzing promotional performance and the listed advanced Excel and Power BI skills.",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Daniel Ferreira",
+      "email": "daniel.ferreira@example.com",
+      "phone": "+351 900 000 000",
+      "location": "Lisbon, Portugal",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-d6a772d357",
+        "title": "Data Operations Intern",
+        "company": "Vela Logistics",
+        "location": "Lisbon, Portugal",
+        "startDate": "June 2025",
+        "endDate": "September 2025",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-d6a772d357-b-1a1316c43b",
+            "text": "Cleaned and reconciled shipment tracking data across three warehouse systems."
+          },
+          {
+            "id": "role-d6a772d357-b-6c7f566b14",
+            "text": "Wrote SQL queries used by the operations team for their weekly exception report."
+          },
+          {
+            "id": "role-d6a772d357-b-a744ba1e8c",
+            "text": "Documented the reconciliation process so the next intern could run it unaided."
+          }
+        ]
+      },
+      {
+        "id": "role-648daf4dd1",
+        "title": "Business Analyst Intern",
+        "company": "Corvo Retail Group",
+        "location": "Lisbon, Portugal",
+        "startDate": "July 2024",
+        "endDate": "August 2024",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-648daf4dd1-b-df8dc1e6c5",
+            "text": "Supported the pricing team with spreadsheet analysis of promotional performance."
+          },
+          {
+            "id": "role-648daf4dd1-b-8f8690e349",
+            "text": "Sat in on supplier negotiation calls and wrote up the notes."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3e36d11272",
+        "institution": "Instituto Superior do Tejo",
+        "degree": "Licenciatura",
+        "fieldOfStudy": "Information Systems",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "SQL",
+      "Excel (advanced)",
+      "Power BI",
+      "Python (basic)",
+      "Portuguese (native)",
+      "English (fluent)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Treasurer of the student business society."
+      }
+    ]
+  },
+  "dropped": []
+}

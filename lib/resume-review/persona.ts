@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { getOpenAIClient } from '../ai/client';
+import { modelFor } from '../ai/models';
 import { structuredCompletion } from '../ai/resilience';
 import { REVIEW_PERSONAS, type ReviewPersona, type ResumeSegment } from './schemas';
 import type { PersonaClassification } from './persona-types';
@@ -315,12 +316,12 @@ Output a single JSON object with exactly:
   return structuredCompletion(
     openai,
     {
-      model: 'gpt-5-nano',
+      ...modelFor('detectCareerSwitch'),
       // B3 step 1: the last of the gpt-5-nano classification calls. A boolean plus one sentence
       // of justification, judged by R7's classification accuracy — the same "structured data,
       // not prose" shape as extractProfile and analyzeSignals. Segmentation and the review call
       // were already low from the resume-review phase.
-      reasoning_effort: 'low',
+      // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.detectCareerSwitch).
       messages: [
         { role: 'system', content: 'You are a career-history analyst. Output JSON matching the requested schema.' },
         { role: 'user', content: prompt },

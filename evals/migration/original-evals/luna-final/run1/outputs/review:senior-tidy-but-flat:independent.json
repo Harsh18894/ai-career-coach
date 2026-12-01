@@ -1,0 +1,239 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has the expected core sections and a clear backend-development focus, but at 12 years of experience it reads mainly as a list of recurring duties. The biggest gap is evidence of outcomes and a visible progression in scope; the role sequence does not yet make the seniority claim persuasive.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "The experience bullets describe responsibilities but provide no measurable outcomes."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no apparent parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with clear verbs; the main issue is that they describe duties rather than results."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The roles are concise and the recent roles receive more space, though the bullets remain generic."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The roles show continuity in Java backend development, but do not establish growing scope or a distinct senior-level arc."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-51c0fcf6b1",
+        "targetSection": null,
+        "originalText": "Develop and maintain REST APIs using Java and Spring Boot.",
+        "suggestedText": "Develop and maintain REST APIs using Java and Spring Boot, resulting in [what changed, and by how much].",
+        "reason": "At this experience level, the API work needs an outcome to show its scope and value rather than only its responsibility.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7bb9c6efba"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-a90d14ff76",
+        "targetSection": null,
+        "originalText": "Write unit and integration tests for new features.",
+        "suggestedText": "Write unit and integration tests for new features, resulting in [what changed, and by how much].",
+        "reason": "The bullet gives no evidence of what the testing changed or the scale of its contribution.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-44cffa4c8c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-233e6b056d",
+        "targetSection": null,
+        "originalText": "Participate in code reviews and sprint planning.",
+        "suggestedText": "Participate in code reviews and sprint planning, resulting in [what changed, and by how much].",
+        "reason": "Participation alone does not show the level of influence or outcome expected in a senior-level resume.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-5ad9d506ec"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-fd43c358a1",
+        "targetSection": null,
+        "originalText": "Fix defects reported by QA and support teams.",
+        "suggestedText": "Fix defects reported by QA and support teams, resulting in [what changed, and by how much].",
+        "reason": "The bullet does not indicate the volume, significance, or outcome of the defect work.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e884a9186b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d08eae99d-b-f8986c13ad",
+        "targetSection": null,
+        "originalText": "Work with PostgreSQL, including writing queries and stored procedures.",
+        "suggestedText": "Work with PostgreSQL, including writing queries and stored procedures, resulting in [what changed, and by how much].",
+        "reason": "This describes database work without showing its impact or scale.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-06c9725c8e"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-e0be56821d",
+        "targetSection": null,
+        "originalText": "Developed REST APIs using Java and Spring.",
+        "suggestedText": "Developed REST APIs using Java and Spring, resulting in [what changed, and by how much].",
+        "reason": "The bullet does not show what changed because of the API work or the scale of its impact.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-972912b546"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-214fe88b46",
+        "targetSection": null,
+        "originalText": "Wrote unit tests and participated in code reviews.",
+        "suggestedText": "Wrote unit tests and participated in code reviews, resulting in [what changed, and by how much].",
+        "reason": "This combines two responsibilities but gives no outcome or evidence of their value.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2fe28b60a9"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-8e727aa738",
+        "targetSection": null,
+        "originalText": "Maintained PostgreSQL databases and wrote queries.",
+        "suggestedText": "Maintained PostgreSQL databases and wrote queries, resulting in [what changed, and by how much].",
+        "reason": "The bullet states ongoing duties without describing a measurable result.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-5a263929e2"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-2d53ed9e9b-b-8a8dfa64e5",
+        "targetSection": null,
+        "originalText": "Fixed bugs and handled support tickets.",
+        "suggestedText": "Fixed bugs and handled support tickets, resulting in [what changed, and by how much].",
+        "reason": "The bullet does not show the volume or outcome of the support and bug-fixing work.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-be845cda60"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-d82c50883b",
+        "targetSection": null,
+        "originalText": "Developed backend services in Java.",
+        "suggestedText": "Developed backend services in Java, resulting in [what changed, and by how much].",
+        "reason": "The bullet gives no result or scale to distinguish this work from a basic duty description.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-633795eacc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-7f88b0ee27",
+        "targetSection": null,
+        "originalText": "Wrote tests and participated in code reviews.",
+        "suggestedText": "Wrote tests and participated in code reviews, resulting in [what changed, and by how much].",
+        "reason": "This bullet names activities but does not establish their outcome or contribution.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bbff2b00aa"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-bb4d50dc35-b-017778c719",
+        "targetSection": null,
+        "originalText": "Worked with MySQL databases.",
+        "suggestedText": "Worked with MySQL databases, resulting in [what changed, and by how much].",
+        "reason": "This is too broad to communicate the scope or impact of the database work.",
+        "addedPlaceholders": [
+          "[what changed, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-b094fe4a6a"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The roles repeat similar backend duties across more than a decade, so the experience section needs evidence of increasing scope, ownership, or complexity to read as a senior-level progression.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The chronology shows a move from junior Java developer to backend developer, followed by two backend roles, but the descriptions do not make the progression beyond title changes visible.",
+      "scopeGrowth": "No team size, system scale, ownership, or increase in ambiguity is stated, so scope growth cannot be assessed from the resume.",
+      "spaceAllocation": "The most recent role has the most bullets, and earlier roles become shorter; the allocation is broadly appropriate, but the recent role still lacks concrete evidence of senior-level outcomes.",
+      "influenceBeyondDelivery": "Code reviews and sprint planning are mentioned, but no specific influence, mentoring, cross-team leverage, or lasting technical decisions are evidenced.",
+      "overall": "The resume establishes a consistent Java backend career, but currently reads as a list of similar jobs rather than a deliberate senior-level arc. Add defensible outcomes and evidence of growing ownership to connect the roles."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "173 full-time month(s) (~14.4 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s work history and skills consistently show a backend Java software development career, with no visible shift to another domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

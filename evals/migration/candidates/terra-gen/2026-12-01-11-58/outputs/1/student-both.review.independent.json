@@ -1,0 +1,178 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a strong student resume: two internships and two substantive projects provide clear evidence of software engineering skills. Update the education status, since the expected graduation date has passed.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "All expected sections are present, including a graduation date, but the education status needs updating."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text shows no obvious parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets lead with specific action verbs; the on-call bullet could be more direct."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The internships are concise, with more space given to the most recent role."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "Two internships and two technically specific projects provide a solid evidence base."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-9e8cb406e2-b-71388128ff",
+        "targetSection": null,
+        "originalText": "Took part in on-call shadowing for four weeks.",
+        "suggestedText": "Shadowed on-call duties for four weeks.",
+        "reason": "Leading with the specific activity makes the bullet quicker to scan.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-366616edc1"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as United Kingdom from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "United Kingdom"
+  },
+  "segment": {
+    "contact": {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "phone": "+44 7700 900456",
+      "location": "Birmingham, United Kingdom",
+      "links": [
+        "github.com/example-aisha"
+      ]
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-9e8cb406e2",
+        "title": "Software Engineering Intern",
+        "company": "Halcyon Payments",
+        "location": "Birmingham, United Kingdom",
+        "startDate": "June 2025",
+        "endDate": "September 2025",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-9e8cb406e2-b-4b06551686",
+            "text": "Added idempotency-key handling to two internal payment endpoints, in Go."
+          },
+          {
+            "id": "role-9e8cb406e2-b-91e47f1103",
+            "text": "Wrote integration tests covering the retry path, which had none before."
+          },
+          {
+            "id": "role-9e8cb406e2-b-71388128ff",
+            "text": "Took part in on-call shadowing for four weeks."
+          }
+        ]
+      },
+      {
+        "id": "role-e432a75848",
+        "title": "Junior Developer Intern",
+        "company": "Kestrel Web Studio",
+        "location": "remote",
+        "startDate": "July 2024",
+        "endDate": "August 2024",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-e432a75848-b-28286530de",
+            "text": "Built three marketing pages from designs, in React."
+          },
+          {
+            "id": "role-e432a75848-b-d4e5e0ea17",
+            "text": "Fixed accessibility issues flagged by an automated audit."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-d01dfc99e9",
+        "institution": "University of the West Midlands",
+        "degree": "BSc",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected July 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj-896bcc0199",
+        "title": "Distributed Key-Value Store",
+        "description": "Implemented a Raft-based key-value store from the paper, with leader election and log replication. Wrote a test harness that kills nodes at random to verify consistency.",
+        "bullets": [],
+        "technologies": [
+          "Go",
+          "gRPC"
+        ]
+      },
+      {
+        "id": "proj-1a6de3c478",
+        "title": "Exam Timetable Solver",
+        "description": "Constraint solver assigning exam slots without clashes for a synthetic 4,000-student dataset.",
+        "bullets": [],
+        "technologies": [
+          "Python",
+          "OR-Tools"
+        ]
+      }
+    ],
+    "skills": [
+      "Go",
+      "Python",
+      "JavaScript",
+      "React",
+      "PostgreSQL",
+      "gRPC",
+      "Docker",
+      "Git",
+      "Linux"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "distributed systems, databases, software engineering, cryptography"
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Education: originalText was not found in the resume. quoted=<81c/14w#fbfbdf66>"
+    }
+  ]
+}

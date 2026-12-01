@@ -1,0 +1,157 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have substantive overlap: self-taught SQL/Python, data visualisation and domain knowledge in education plus leadership as Head of Science. The main gap is proving industry-grade impact (polished portfolio, BI deployment, and interview-ready SQL/case work).",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio projects (GitHub + deployed dashboards)",
+      "description": "Polish two industry-grade, education-focused projects (one live this month: student-attainment analysis) with clean code, READMEs, SQL case studies, and deployed dashboards (Power BI or Tableau Public).",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Publish first polished project (student-attainment) — immediate 'first move'.",
+          "items": [
+            "Finalize dataset and cleaning notebook (Python or SQL) — include data provenance and assumptions",
+            "Write a clear README + 2-page case study PDF answering business question, stakeholders, decisions",
+            "Push code to GitHub, add license and requirements.txt, pin repository on profile",
+            "Update LinkedIn headline and CV with project link and 1-line impact statement"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Create interview-ready SQL case study from project 1.",
+          "items": [
+            "Extract 3-5 core SQL queries used for the analysis and add them as a SQL script file with comments",
+            "Write two interview-style SQL prompts (with sample tables) derived from your data and provide optimal answers",
+            "Add a short 'How I built this' section in README explaining data model and key metrics"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build and deploy a BI dashboard for project 1.",
+          "items": [
+            "Create a Power BI or Tableau Public dashboard with 4-6 interactive views tied to stakeholder questions",
+            "Publish to PowerBI Service or Tableau Public and embed links in README/case study",
+            "Document KPIs and user interactions (one-paragraph on expected stakeholder decisions)"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Define second project (EdTech/local-authority problem) and source data.",
+          "items": [
+            "Choose project theme (e.g., attendance & intervention impact, resource allocation, cohort progression) aligned to EdTech/local authority needs",
+            "Locate UK public datasets (DfE open data, Office for National Statistics, or anonymised school datasets) or prepare a realistic synthetic dataset",
+            "Write concise project brief: business question, stakeholders, success metrics, and deliverables"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Data cleaning and exploratory analysis for project 2.",
+          "items": [
+            "Perform EDA in a Jupyter notebook: missingness, cohort splits, baseline visualisations",
+            "Create summary tables and initial charts for key metrics (attendance rates, attainment by subgroup, intervention lift)",
+            "Log cleaning steps and decisions to README and a CHANGELOG section"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Design SQL analytics layer and create SQL interview prompts from project 2.",
+          "items": [
+            "Write modular SQL transformations (CTEs or views) that produce the analysis-ready tables",
+            "Prepare two SQL interview questions based on these transformations (e.g., cohort retention, window functions) and include answers",
+            "Add short notes on performance/indices and how you'd operationalise these queries"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Dashboard and slide case studies for project 2; create concise slide pack for both projects.",
+          "items": [
+            "Build a Power BI/Tableau dashboard for project 2 and publish it publicly",
+            "Create three concise case-study slides per project (Problem, Analysis & KPIs, Impact & Recommendation) formatted for interview share",
+            "Prepare 30–60s verbal pitches for each project to use in interviews"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish, QA, and centralise portfolio assets.",
+          "items": [
+            "Run final quality checks: reproducibility, README clarity, and ensure notebooks can run end-to-end",
+            "Link dashboards, slide PDFs, SQL scripts, and notebooks in a single GitHub repo index or portfolio site (GitHub Pages)",
+            "Create short 'how to run' instructions and an assets checklist for interview demos"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview & applied-skill practice",
+      "description": "Simulated, timed tasks and stakeholder-facing rehearsals focused on SQL, dashboard walkthroughs, case storytelling and leadership/behavioural questions for a Senior Data Analyst in EdTech/local authority.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL and technical drills.",
+          "items": [
+            "Do 2–3 timed SQL problems (Mode Analytics SQL lessons, HackerRank/LeetCode SQL) under 30–45 minutes each",
+            "Record yourself explaining each solution step-by-step (for later review)",
+            "Revisit and optimise one slow query from your projects (document before/after)"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Project case presentation practice.",
+          "items": [
+            "Run two mock stakeholder presentations (15 minutes each) of your projects — focus on decision impact and metrics",
+            "Gather feedback from a peer/mentor or record and self-review: clarity, ask-response loops, and next-step recommendations",
+            "Refine slides and 1-page exec summary after feedback"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Behavioural and product-thinking interview drills.",
+          "items": [
+            "Prepare STAR stories for leadership, managing trade-offs, and driving impact (5–7 examples)",
+            "Do 1–2 full mock interviews with an analytics focus (use Pramp/Glassdoor community or a trusted colleague)",
+            "Practice whiteboard-style problem solving: prioritising metrics, defining success, and recommending actions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications & network outreach",
+      "description": "Apply to Senior Data Analyst roles in EdTech and local authorities across UK channels, leverage Leeds local network, and handle interview logistics and negotiation.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "CV, LinkedIn and application materials tailored to EdTech/local authority.",
+          "items": [
+            "Rewrite CV bullets to prioritise measurable impact (e.g., % improvement, cohort lift, budget ROI) and add GitHub/dashboard links",
+            "Update LinkedIn About and Experience with short project highlights and attach slide PDFs",
+            "Prepare three cover-letter templates: local authority, EdTech vendor, school trust analytics team"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Active applications and targeted outreach.",
+          "items": [
+            "Apply to 8–12 targeted roles across LinkedIn, Indeed, CivilServiceJobs, Leeds City Council careers and EdTech firms (e.g., Firefly, Tribal, IRIS, SIMS/Capita-adjacent teams)",
+            "Send tailored outreach messages to 15 contacts: Leeds data community meetups, university alumni, and recruiters specialising in analytics/education",
+            "Submit your portfolio link in application forms and track all applications in a spreadsheet"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview sprint, follow-ups and offer preparation.",
+          "items": [
+            "Continue applying and schedule interviews; do a 30–45 minute mock the day before any real interview",
+            "Prepare salary expectation (guidance: £45k–£65k) and a short value pitch tying education leadership + analytics outcomes to role needs",
+            "Send follow-up notes after interviews, iterate materials based on interviewer feedback, and negotiate/accept offers when appropriate"
+          ]
+        }
+      ]
+    }
+  ]
+}

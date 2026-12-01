@@ -8,7 +8,7 @@ function getJudgeClient(): OpenAI {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     throw new Error(
-      '[judge] OPENAI_API_KEY is not set. The judge (gpt-5-nano via the openai SDK) requires it. ' +
+      '[judge] OPENAI_API_KEY is not set. The judge (OpenAI, config.judgeModel) requires it. ' +
         'Set it in your environment or .env.local before running judged evals.'
     );
   }

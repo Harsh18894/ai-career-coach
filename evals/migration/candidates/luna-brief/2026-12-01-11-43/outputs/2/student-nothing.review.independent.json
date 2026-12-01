@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume has clear contact details, relevant coursework, and a skills section, but it currently provides no project or internship evidence. For a student, adding one or more concrete projects is the strongest immediate way to show how these skills are used; internship applications can build on that evidence.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education, and skills are present; there is no Projects or Experience section."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted content shows no scrambled text or other clear parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role or project bullets to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "There are no role or project entries whose length or emphasis can be assessed."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed, leaving coursework and activities as the main evidence beyond skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects and Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Projects or internships/experience are expected at this stage, and neither section is present to show applied skills.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a48ec35a30"
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects and Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Without a project or internship, the resume offers little evidence of applying the listed technical skills beyond coursework.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f3b217afae"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Coursework database application",
+        "scope": "Build a small application around a practical database use case; document the schema, SQL queries, and core Java or Python code.",
+        "skillDemonstrated": "SQL, database design, and programming",
+        "groundedIn": "The listed database systems coursework and Java, Python, and SQL skills.",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Data structures and algorithms visualizer",
+        "scope": "Create a simple interface that demonstrates selected data structures or algorithms, with a short explanation of how each works.",
+        "skillDemonstrated": "Data structures, programming, and HTML/CSS",
+        "groundedIn": "The listed data structures coursework and Java, Python, and HTML/CSS skills.",
+        "estimatedEffort": "2–3 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "unstop",
+        "linkedin"
+      ],
+      "approach": [
+        "Build and document a small project first so applications can point to concrete work.",
+        "Search for student-friendly software or data internships and tailor each application to the stated requirements.",
+        "Use hackathons and coding-club participation to find peers, mentors, and internship leads."
+      ],
+      "leverageExisting": "Use the coding-club membership and attendance at two intra-college hackathons as starting points for relevant conversations and applications; add a project that demonstrates the listed programming and coursework skills."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "Relevant coursework",
+        "content": "data structures, database systems, operating systems, statistics, discrete mathematics"
+      },
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year.\nAttended two intra-college hackathons.\nVolunteered at the annual technical festival helping with event registration and scheduling.\nClass representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}

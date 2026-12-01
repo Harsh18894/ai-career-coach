@@ -1,0 +1,219 @@
+{
+  "runDir": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08/",
+  "calls": 52,
+  "steps": 44,
+  "callSites": [
+    {
+      "call": "extractProfile",
+      "model": "gpt-6-luna",
+      "effort": "none",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 4228,
+      "p95Ms": 5137,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1288,
+      "p50ReasoningTokens": 0,
+      "p50OutputTokens": 394,
+      "maxCompletionTokens": 423,
+      "cachedTokenShare": 0.499,
+      "meanCostUsd": 0.000268,
+      "totalCostUsd": 0.002144
+    },
+    {
+      "call": "generatePaths",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 21817,
+      "p95Ms": 26309,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1946,
+      "p50ReasoningTokens": 756,
+      "p50OutputTokens": 776,
+      "maxCompletionTokens": 1983,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000989,
+      "totalCostUsd": 0.007912
+    },
+    {
+      "call": "generateRoadmap",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 21127,
+      "p95Ms": 23277,
+      "p50TtftMs": null,
+      "p50PromptTokens": 2012,
+      "p50ReasoningTokens": 98,
+      "p50OutputTokens": 1663,
+      "maxCompletionTokens": 1797,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.00107,
+      "totalCostUsd": 0.008556
+    },
+    {
+      "call": "segmentResume",
+      "model": "gpt-6-luna",
+      "effort": "none",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 11515,
+      "p95Ms": 19515,
+      "p50TtftMs": null,
+      "p50PromptTokens": 1159,
+      "p50ReasoningTokens": 0,
+      "p50OutputTokens": 553,
+      "maxCompletionTokens": 593,
+      "cachedTokenShare": 0.499,
+      "meanCostUsd": 0.000342,
+      "totalCostUsd": 0.002738
+    },
+    {
+      "call": "detectCareerSwitch",
+      "model": "gpt-6-luna",
+      "effort": "none",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 1525,
+      "p95Ms": 1758,
+      "p50TtftMs": null,
+      "p50PromptTokens": 562,
+      "p50ReasoningTokens": 0,
+      "p50OutputTokens": 47,
+      "maxCompletionTokens": 55,
+      "cachedTokenShare": 0,
+      "meanCostUsd": 0.000079,
+      "totalCostUsd": 0.000634
+    },
+    {
+      "call": "resumeReview:independent",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "n": 8,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 18751,
+      "p95Ms": 22982,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3110,
+      "p50ReasoningTokens": 311,
+      "p50OutputTokens": 1195,
+      "maxCompletionTokens": 2012,
+      "cachedTokenShare": 0.887,
+      "meanCostUsd": 0.000848,
+      "totalCostUsd": 0.006784
+    },
+    {
+      "call": "resumeReview:against_job",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "n": 4,
+      "failures": 0,
+      "errorCodes": [],
+      "truncations": 0,
+      "p50Ms": 44272,
+      "p95Ms": 51334,
+      "p50TtftMs": null,
+      "p50PromptTokens": 3805,
+      "p50ReasoningTokens": 1898,
+      "p50OutputTokens": 2219,
+      "maxCompletionTokens": 4536,
+      "cachedTokenShare": 0.889,
+      "meanCostUsd": 0.002168,
+      "totalCostUsd": 0.008671
+    }
+  ],
+  "steps_": [
+    {
+      "step": "extractProfile",
+      "n": 8,
+      "failures": 0,
+      "p50WallMs": 4230,
+      "p95WallMs": 5145,
+      "p50LocalMs": 2
+    },
+    {
+      "step": "generatePaths",
+      "n": 8,
+      "failures": 0,
+      "p50WallMs": 21821,
+      "p95WallMs": 26312,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "generateRoadmap",
+      "n": 8,
+      "failures": 0,
+      "p50WallMs": 21130,
+      "p95WallMs": 23280,
+      "p50LocalMs": 3
+    },
+    {
+      "step": "prepareReview",
+      "n": 8,
+      "failures": 0,
+      "p50WallMs": 13066,
+      "p95WallMs": 20978,
+      "p50LocalMs": 5
+    },
+    {
+      "step": "review.independent",
+      "n": 8,
+      "failures": 0,
+      "p50WallMs": 18763,
+      "p95WallMs": 22987,
+      "p50LocalMs": 6
+    },
+    {
+      "step": "review.against_job",
+      "n": 4,
+      "failures": 0,
+      "p50WallMs": 44278,
+      "p95WallMs": 51340,
+      "p50LocalMs": 6
+    }
+  ],
+  "journeys": [
+    {
+      "journey": "resume → paths",
+      "n": 8,
+      "failures": 0,
+      "p50Ms": 26324,
+      "p95Ms": 30142
+    },
+    {
+      "journey": "resume → paths → plan",
+      "n": 8,
+      "failures": 0,
+      "p50Ms": 45071,
+      "p95Ms": 52878
+    },
+    {
+      "journey": "review (prepare + independent)",
+      "n": 8,
+      "failures": 0,
+      "p50Ms": 32768,
+      "p95Ms": 38473
+    }
+  ],
+  "costPerSuccess": {
+    "coachJourneyUsd": 0.00468,
+    "reviewIndependentUsd": 0,
+    "reviewAgainstJobUsd": 0.002168,
+    "totalUsd": 0.0374
+  }
+}

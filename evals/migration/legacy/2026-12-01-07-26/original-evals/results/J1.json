@@ -1,0 +1,30 @@
+{
+  "id": "J1",
+  "title": "Quick-reply option answerability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or are each genuine, self-contained answers.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_are_genuine_answers": true,
+      "pass": true,
+      "reason": "The question asks for three specific personal projects with details from the candidate's history. Since there are no predefined quick-reply options (OPTIONS is null), the prompt correctly requires the candidate's own concrete examples rather than generic buckets."
+    },
+    "turn": {
+      "message": "List up to three specific projects or tasks you actually built or contributed to using Python, SQL, or C. For each, give the project name (or brief label), what you built or fixed, and exactly what you coded or owned.",
+      "options": null,
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

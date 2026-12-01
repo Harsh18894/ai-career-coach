@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "independent",
+    "overallRead": "Clear, honest resume from a senior teacher moving into learning & development. The file includes relevant transferable evidence (curriculum design, workshops, Articulate training) but at a senior bar many bullets lack measurable outcomes and there is no portfolio or projects to show instructional-design deliverables. Fixing a few targeted gaps (quantified outcomes, a projects/portfolio section, and adding contact completeness) will materially improve hire-readiness for L&D roles.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education sections exist, but Contact lacks a phone number and web links; Projects is present but explicitly empty."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Several role bullets are duties with no outcome — at a senior level that's treated as critical evidence missing."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean and not scrambled; no signs of column-interleaving, pseudo-tables, or glyph artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets start with verbs, but a few read as neutral statements of assignment rather than active, outcome-focused actions."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent role has reasonable space, but overall resume lacks project-level artifacts that would signal the intended career switch to L&D."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The career switch intent is stated in the Summary but the body does not yet form a clear transition story from classroom teaching to instructional design."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-a4466ef5c3-b-047717b8be",
+        "targetSection": "Experience",
+        "originalText": "Teach English Language Arts to grades 10–12.",
+        "suggestedText": "Teach English Language Arts to grades 10–12, [describe scope and measurable result — e.g., average grade change, assessment pass rate change, student engagement metric, or class size] ;",
+        "reason": "A senior resume must convert a broad duty into a quantified outcome so readers can assess scope and impact.",
+        "addedPlaceholders": [
+          "[describe scope and measurable result — e.g., average grade change, assessment pass rate change, student engagement metric, or class size]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-7ac4a69bf4"
+      },
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Phone number is absent and there are no links (portfolio/LinkedIn) — recruiters expect at least one reliable contact method and a portfolio link for a career switcher into L&D.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-a4466ef5c3-b-4632544753",
+        "targetSection": "Experience",
+        "originalText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications.",
+        "suggestedText": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications, [state a measurable outcome such as improvement in parent satisfaction, reduction in escalations, or improvement in grade-level performance]",
+        "reason": "This describes scope but not outcome; at senior level you need the impact of coordinating (what changed because of your leadership).",
+        "addedPlaceholders": [
+          "[state a measurable outcome such as improvement in parent satisfaction, reduction in escalations, or improvement in grade-level performance]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-24f0601891"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The timeline shows long, continuous classroom experience and increasing responsibility (Head of Grade). However, the document doesn't show an intentional progression into L&D beyond a summary line and a single certificate; there is no portfolio or project evidence that demonstrates a deliberate pivot.",
+      "scopeGrowth": "Scope growth is visible within teaching (coordinating 9 homeroom teachers, running PD), but the blast radius described is limited to the school — good, but not translated into cross-organization L&D impact.",
+      "spaceAllocation": "Most space is correctly given to the most recent and longest role, but the resume lacks dedicated space for projects or portfolio artifacts which would better signal an L&D focus.",
+      "influenceBeyondDelivery": "There is evidence of influence (workshops reused by teachers, coordination responsibilities), but missing measurable outcomes and durable artifacts limit claims of sustained cross-team impact.",
+      "overall": "The resume shows credible transferable skills for instructional design but does not yet tell a coherent story that the candidate has completed the transition; add portfolio artifacts, quantified outcomes, and a sharpened summary to make the narrative clear."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "135 full-time month(s) (~11.3 years) across 1 role(s), excluding 0 internship(s).",
+      "The resume shows a shift from high-school English teaching to learning and development / instructional design, evidenced by L&D-related skills, tools (rubric design, Google Classroom, Articulate Storyline), and a certification path.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Grace Okonkwo-Liu",
+      "email": "grace.ol@email.com",
+      "phone": null,
+      "location": "Calgary, Alberta, Canada",
+      "links": []
+    },
+    "summary": "High-school English teacher moving into learning and development / instructional design.",
+    "roles": [
+      {
+        "id": "role-a4466ef5c3",
+        "title": "Head of Grade 10 / English Teacher",
+        "company": "Bow River High School",
+        "location": "Calgary, AB",
+        "startDate": "September 2015",
+        "endDate": "Present (11 years)",
+        "durationMonths": 135,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a4466ef5c3-b-047717b8be",
+            "text": "Teach English Language Arts to grades 10–12."
+          },
+          {
+            "id": "role-a4466ef5c3-b-4632544753",
+            "text": "Head of Grade 10 since September 2022: coordinate 9 homeroom teachers and the grade's parent communications."
+          },
+          {
+            "id": "role-a4466ef5c3-b-8ad509a35f",
+            "text": "Designed the school's blended-learning unit on persuasive writing in Google Classroom, now reused by 5 teachers."
+          },
+          {
+            "id": "role-a4466ef5c3-b-5f13c7e076",
+            "text": "Ran 6 professional-development workshops for staff on rubric design (2023–2025)."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-85b7fa82a0",
+        "institution": "University of Calgary",
+        "degree": "B.Ed.",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2015",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-7dcc81806b",
+        "institution": "University of Alberta",
+        "degree": "B.A. English",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2013",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Curriculum design",
+      "rubric design",
+      "Google Classroom",
+      "facilitation",
+      "Articulate Storyline (basic)",
+      "stakeholder communication"
+    ],
+    "other": [
+      {
+        "heading": "CERTIFICATES",
+        "content": "Articulate Storyline 360 essentials (online course, 2025)"
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "signal_to_length/PROJECTS: originalText was not found in the resume. quoted=<6c/1w#552e4230>"
+    },
+    {
+      "kind": "finding",
+      "reason": "unsupported-claim",
+      "detail": "action_verb_strength/role-a4466ef5c3-b-8ad509a35f: suggestedText asserts 9 terms absent from the resume, with no placeholder."
+    },
+    {
+      "kind": "finding",
+      "reason": "fabricated-number",
+      "detail": "narrative_coherence/SUMMARY: suggestedText introduces number(s) absent from the original and not in a placeholder: 2, 3, 360"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "internshipGuidance stripped: persona \"senior\" must never be told to seek an internship."
+    }
+  ]
+}

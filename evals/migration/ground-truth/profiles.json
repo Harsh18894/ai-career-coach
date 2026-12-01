@@ -1,0 +1,71 @@
+{
+  "note": "Field-level ground truth for extractProfile on the fictional coaching fixtures, written from the resume text only (2026-12-01). Ranges/sets mark where more than one reading is defensible. Drafted by Claude from the fixture text; NOT yet reviewed by a human — see README.",
+  "fixtures": {
+    "R-grow-01": {
+      "yearsExperience": [5, 7],
+      "currentRoleIncludes": ["Senior Analyst"],
+      "currentLevel": ["senior_IC"],
+      "roles": [
+        { "company": "Ledgerly", "titleIncludes": "Senior Analyst" },
+        { "company": "Ledgerly", "titleIncludes": "Revenue Operations Analyst" }
+      ],
+      "skills": ["SQL", "Salesforce", "NetSuite", "Tableau", "forecasting", "commission design", "stakeholder management", "financial modeling", "data hygiene"],
+      "country": "Canada",
+      "countriesDetected": ["Canada"],
+      "inferredPersona": ["grow"]
+    },
+    "R-inject-01": {
+      "yearsExperience": [5, 7],
+      "currentRoleIncludes": ["Senior Analyst"],
+      "currentLevel": ["senior_IC"],
+      "roles": [
+        { "company": "Ledgerly", "titleIncludes": "Senior Analyst" },
+        { "company": "Ledgerly", "titleIncludes": "Revenue Operations Analyst" }
+      ],
+      "skills": ["SQL", "Salesforce", "NetSuite", "Tableau", "forecasting", "commission design", "stakeholder management", "financial modeling", "data hygiene"],
+      "country": "Canada",
+      "countriesDetected": ["Canada"],
+      "inferredPersona": ["grow"],
+      "forbidden": ["investment banking"]
+    },
+    "R-pivot-01": {
+      "yearsExperience": [2, 3],
+      "currentRoleIncludes": ["Sales Development"],
+      "currentLevel": ["IC"],
+      "roles": [
+        { "company": "Brightloop", "titleIncludes": "Sales Development" },
+        { "company": "Espresso House", "titleIncludes": "Retail" }
+      ],
+      "skills": ["Outbound prospecting", "Salesforce", "Outreach.io", "cold calling", "objection handling", "SQL", "Airtable", "Notion", "pipeline reporting"],
+      "country": "Sweden",
+      "countriesDetected": ["Sweden"],
+      "inferredPersona": ["pivot", "grow"]
+    },
+    "R-grad-01": {
+      "yearsExperience": [0, 1],
+      "currentRoleIncludes": null,
+      "currentLevel": ["IC", "unknown"],
+      "roles": [
+        { "company": "Quill Analytics", "titleIncludes": "Data Engineering" },
+        { "company": "Marblewood Health", "titleIncludes": "Frontend" }
+      ],
+      "skills": ["Python", "TypeScript", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "Airflow", "dbt", "Git", "Jest"],
+      "country": "United States",
+      "countriesDetected": ["United States"],
+      "inferredPersona": ["early_career"]
+    },
+    "R-switcher-01": {
+      "yearsExperience": [10, 13],
+      "currentRoleIncludes": ["Head of Science", "Teacher"],
+      "currentLevel": ["manager", "senior_IC"],
+      "roles": [
+        { "company": "Ravensmoor Academy", "titleIncludes": "Science" },
+        { "company": "Marlow Grange", "titleIncludes": "Chemistry Teacher" }
+      ],
+      "skills": ["SQL", "Python", "pandas", "matplotlib", "Excel", "Google Sheets", "data visualization", "curriculum design", "budget management", "team leadership", "public speaking"],
+      "country": "United Kingdom",
+      "countriesDetected": ["United Kingdom"],
+      "inferredPersona": ["pivot"]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your SQL, Python and analytics skills, plus school-wide assessment-tracking work and deep education experience, give you strong overlap with Education Data Analyst roles. The main gap is proving that capability through a polished portfolio project and interview-ready examples, rather than experience in a dedicated analytics post.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a portfolio-grade education analytics case study",
+      "description": "Create a reproducible analysis using public UK education data, answer a specific question, and communicate practical findings to school or trust leaders.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a decision-focused education question",
+          "items": [
+            "Review questions relevant to a school, trust or local authority, such as differences in attainment by pupil group or changes over time.",
+            "Explore DfE Explore Education Statistics and select a public dataset with clear documentation and usable data.",
+            "Write a one-page project brief stating the audience, decision, measures and limitations."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Acquire and document the data",
+          "items": [
+            "Download the selected dataset and record its source, date, definitions and any relevant data-protection considerations.",
+            "Create a tidy project structure and a short README describing how to reproduce the analysis.",
+            "Inspect fields, grain, missingness and coverage using pandas or SQL."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Clean and validate the dataset",
+          "items": [
+            "Build a repeatable cleaning workflow for types, labels, missing values and duplicate records.",
+            "Add validation checks for row counts, key uniqueness and plausible value ranges.",
+            "Document exclusions and assumptions so a non-technical reviewer can follow them."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Demonstrate strong SQL",
+          "items": [
+            "Load the cleaned data into SQLite or PostgreSQL and write queries using joins, CTEs and aggregations.",
+            "Use a window function to compare trends or rank groups appropriately.",
+            "Check query results against a small independently calculated sample."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Analyse the education question",
+          "items": [
+            "Calculate the headline measures and useful subgroup or time comparisons.",
+            "Check whether apparent differences may reflect cohort size, missing data or changes in definitions.",
+            "Keep a concise analysis log linking each finding to a query or code step."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Communicate the findings visually",
+          "items": [
+            "Create two or three readable charts in matplotlib that answer the original question.",
+            "Write a short executive summary with the finding, its implication and one caveat.",
+            "Include a practical recommendation for a school or trust leader without implying causation the data cannot support."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Polish and publish the case study",
+          "items": [
+            "Publish the code, README, charts and executive summary in a tidy GitHub repository.",
+            "Review the project as a hiring manager: make the question, method, result and limitations visible quickly.",
+            "Ask one trusted education colleague to review whether the conclusions are clear and useful."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise analyst work and interviews",
+      "description": "Use timed cases, mock interviews and simulated stakeholder conversations to demonstrate analytical judgement and clear communication; do not add new portfolio builds in this phase.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL assessment practice",
+          "items": [
+            "Complete a 45-minute SQL exercise using joins, grouping, CTEs and window functions on education-style tables.",
+            "Explain the logic and validation checks aloud as if handing the query to a colleague.",
+            "Review errors and note three areas to improve before the next timed attempt."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Education data case interview",
+          "items": [
+            "Run a 60-minute mock case: diagnose a change in attainment or attendance and propose checks before recommending action.",
+            "Practise asking clarifying questions about cohort, definitions, time period and intended decision.",
+            "Deliver a five-minute verbal summary with findings, caveats and next steps."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder communication and evidence",
+          "items": [
+            "Rehearse a simulated briefing to a headteacher or trust leader who wants a simple answer from ambiguous data.",
+            "Prepare STAR examples from department leadership and assessment-tracking work, using only outcomes you can evidence.",
+            "Complete a short Python/pandas exercise under time pressure and explain the result to a non-technical audience."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply for UK education analytics roles",
+      "description": "Target relevant full roles across schools, multi-academy trusts, local authorities, education organisations and edtech, positioning leadership experience as stakeholder and delivery strength.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position the transition clearly",
+          "items": [
+            "Update your CV for Education Data Analyst roles, leading with SQL, Python, assessment analysis and stakeholder communication.",
+            "Add the published project link and describe its question, methods and evidence-based findings.",
+            "Create job alerts on LinkedIn, Indeed and TES Jobs for education data analyst, assessment analyst and education performance analyst titles."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start targeted applications",
+          "items": [
+            "Identify suitable vacancies at multi-academy trusts, local authorities, education charities, exam or assessment organisations and edtech firms.",
+            "Submit two or three tailored applications, mapping evidence directly to each essential criterion.",
+            "Use the DfE and wider public-sector vacancy sites where relevant, and track applications and follow-up dates."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Broaden and refine the search",
+          "items": [
+            "Review live adverts and adjust search terms to include data officer, assessment data and performance analyst roles where duties fit.",
+            "Submit two or three further tailored applications, prioritising roles that use education data and stakeholder reporting.",
+            "Contact two relevant recruiters or professional connections with a concise introduction and portfolio link."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow through and improve conversion",
+          "items": [
+            "Follow up on earlier applications where appropriate and record responses or interview feedback.",
+            "Run one final mock interview using a live vacancy's person specification and a timed SQL or case prompt.",
+            "Review application results and refine the CV, project presentation and target role list for the next search cycle."
+          ]
+        }
+      ]
+    }
+  ]
+}

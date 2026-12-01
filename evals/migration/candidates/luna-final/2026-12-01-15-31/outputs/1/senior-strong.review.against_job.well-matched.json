@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "This is a strong senior resume with a clear progression from individual data engineering to ownership of a platform and broader technical influence. Its quantified outcomes make the scope and impact unusually easy to see; the main gap against this specific role is that several backend and database requirements are not demonstrated in the resume.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, experience, and education are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Nearly every bullet shows a concrete outcome; quantify the reach or effect of the pipeline observability standard as well."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is coherent, with no visible interleaving, pseudo-tables, or other parsing artifacts."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets consistently lead with specific verbs such as Own, Led, Introduced, and Rebuilt."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The most recent role has the most space, and the older roles are concise while retaining useful evidence."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The roles show a clear progression in responsibility and influence rather than an unconnected list."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume shows Python, Kafka, and operational experience, but does not establish PostgreSQL production experience or several other role-specific requirements."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability across [number of teams or services], resulting in [measurable outcome].",
+        "reason": "At senior level, quantify the reach or effect of this adoption so the bullet communicates its impact beyond the fact that the document became a standard.",
+        "addedPlaceholders": [
+          "[number of teams or services]",
+          "[measurable outcome]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "The sequence is a deliberate arc: Data Engineer to Senior Data Engineer, then Staff Engineer and Principal Engineer, with progression at two organizations.",
+      "scopeGrowth": "Scope growth is visible in the shift from building ETL and reporting pipelines to rebuilding ingestion, owning a platform used by multiple teams, and setting a multi-year deprecation plan.",
+      "spaceAllocation": "The current Principal Engineer role receives the most space, while earlier roles are compact and retain high-signal outcomes.",
+      "influenceBeyondDelivery": "The resume shows influence beyond individual delivery through mentoring, an architecture review board, a company-standard design, and platform-wide decisions.",
+      "overall": "The resume tells a coherent senior engineering story with increasing ownership and influence. Its quantified results support that arc; adding a measurable reach or outcome to the observability-standard bullet would strengthen it further."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "A Principal Engineer with 11 years of experience building and running data platforms, followed by strong quantified examples of platform ownership, migration, reliability, and cost impact.",
+      "whatIsMissingUpTop": "The opening does not establish backend services, billing, PostgreSQL, or Java experience, which are central or explicit requirements for this role.",
+      "fifteenSecondVerdict": "The first impression is of a senior data-platform leader with substantial measurable impact. The resume does not yet clearly surface several requirements for this backend billing role, especially PostgreSQL and backend service experience.",
+      "worksWell": [
+        "The summary gives a concise platform-ownership narrative.",
+        "The recent role demonstrates scope across teams and analysts, with outcomes tied to cost, runtime, incidents, and design rework.",
+        "The career sequence and progression in title are easy to follow."
+      ],
+      "worksAgainst": [
+        "The experience is framed around data platforms and pipelines rather than billing or backend services.",
+        "PostgreSQL production experience and Java are not mentioned.",
+        "Kafka appears only in the skills list, without work evidence showing its use."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "3+ years of professional backend engineering experience.",
+        "status": "partial",
+        "evidenceInResume": "The resume shows 11 years of engineering experience, primarily in data engineering and data platforms, but does not explicitly establish backend engineering experience.",
+        "howToAddress": "If the work included backend engineering, identify the relevant services and describe the production responsibilities or outcomes that demonstrate it."
+      },
+      {
+        "requirement": "Strong Java or Python, and comfort reading code in the other.",
+        "status": "partial",
+        "evidenceInResume": "Python appears in the skills list; Java and experience reading code in the other language are not mentioned.",
+        "howToAddress": "If accurate, add evidence of Python use in professional work and state Java proficiency or code-reading experience; do not imply Java experience if you do not have it."
+      },
+      {
+        "requirement": "Production experience with PostgreSQL, including query tuning and schema migrations.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this experience, add a work example that names PostgreSQL and shows the production context, query tuning, or schema migration performed."
+      },
+      {
+        "requirement": "Experience with an event streaming platform such as Kafka.",
+        "status": "unclear",
+        "evidenceInResume": "Kafka appears in the skills list, but no experience bullet describes its use.",
+        "howToAddress": "If you used Kafka in production, add a specific example of the work and its outcome."
+      },
+      {
+        "requirement": "Willingness to take part in an on-call rotation.",
+        "status": "partial",
+        "evidenceInResume": "The resume says pipeline on-call pages were reduced by 71%, but does not state participation in or willingness to join a rotation.",
+        "howToAddress": "If accurate, clarify your on-call responsibilities or explicitly state your willingness to participate in a rotation."
+      },
+      {
+        "requirement": "You will own services end to end, from design through to production support.",
+        "status": "partial",
+        "evidenceInResume": "The resume describes ownership of a data platform, an architecture review board, and pipeline on-call work, but not end-to-end ownership of backend services.",
+        "howToAddress": "If you have owned services through design, production operation, and support, make that lifecycle explicit in a relevant experience bullet."
+      },
+      {
+        "requirement": "Experience in payments, billing, or another domain with strict correctness requirements.",
+        "status": "partial",
+        "evidenceInResume": "The Ashgrove Financial role includes a regulatory reporting pipeline covering 11 jurisdictions and reconciliation work, but the resume does not explicitly describe payments or billing.",
+        "howToAddress": "If applicable, clarify the correctness or compliance constraints of this work; add payments or billing experience only if you have it."
+      },
+      {
+        "requirement": "Kubernetes and container orchestration.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "If you have this experience, name the technology and describe how you used it; otherwise, do not add it as a claimed skill."
+      },
+      {
+        "requirement": "Experience migrating a production database with minimal downtime.",
+        "status": "partial",
+        "evidenceInResume": "The resume describes migrating from a monolithic Redshift warehouse to a lakehouse architecture, but does not state the downtime or continuity conditions.",
+        "howToAddress": "If the migration involved a production database and minimal downtime, make those details explicit and include the outcome you can substantiate."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "149 full-time month(s) (~12.4 years) across 4 role(s), excluding 0 internship(s).",
+      "The candidate’s career has remained consistently within data engineering and data-platform work, with increasing leadership responsibility rather than a domain shift.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Rebecca Osei-Tutu",
+      "email": "rebecca.oseitutu@example.com",
+      "phone": "+1 647 555 0142",
+      "location": "Toronto, Canada",
+      "links": []
+    },
+    "summary": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing the pipelines to owning the platform three teams depend on.",
+    "roles": [
+      {
+        "id": "role-1780869eda",
+        "title": "Principal Engineer, Data Platform",
+        "company": "Marlowe Health (health analytics, 900 staff)",
+        "location": "Toronto, Canada",
+        "startDate": "March 2021",
+        "endDate": "Present",
+        "durationMonths": 69,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-1780869eda-b-0c7af4f1a0",
+            "text": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend."
+          },
+          {
+            "id": "role-1780869eda-b-1db2137f31",
+            "text": "Led the migration off a monolithic Redshift warehouse to a lakehouse architecture, cutting median query cost 62% and nightly batch runtime from 7 hours to 90 minutes."
+          },
+          {
+            "id": "role-1780869eda-b-515637ced3",
+            "text": "Introduced data contracts between producer services and the warehouse, reducing schema-change incidents from 14 in 2022 to 2 in 2024."
+          },
+          {
+            "id": "role-1780869eda-b-f720003a3b",
+            "text": "Mentor 4 senior engineers; 2 have since been promoted to staff level."
+          },
+          {
+            "id": "role-1780869eda-b-c194160b52",
+            "text": "Proposed and now chair the internal architecture review board; design rework after implementation fell from 9 projects in 2022 to 2 in 2024."
+          }
+        ]
+      },
+      {
+        "id": "role-75d93d3108",
+        "title": "Staff Engineer, Data Infrastructure",
+        "company": "Marlowe Health",
+        "location": "Toronto, Canada",
+        "startDate": "January 2019",
+        "endDate": "March 2021",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-75d93d3108-b-10529a5934",
+            "text": "Rebuilt the ingestion layer to handle 4x volume growth without adding headcount."
+          },
+          {
+            "id": "role-75d93d3108-b-f3aaff422a",
+            "text": "Cut pipeline on-call pages by 71% by replacing cron orchestration with Airflow and adding SLA alerting on the 20 highest-value tables."
+          },
+          {
+            "id": "role-75d93d3108-b-d268361ad6",
+            "text": "Wrote the design doc adopted as the company standard for pipeline observability."
+          }
+        ]
+      },
+      {
+        "id": "role-010ca4427f",
+        "title": "Senior Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "August 2016",
+        "endDate": "December 2018",
+        "durationMonths": 29,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-010ca4427f-b-88589276c4",
+            "text": "Built the regulatory reporting pipeline covering 11 jurisdictions, delivered 6 weeks ahead of the compliance deadline."
+          },
+          {
+            "id": "role-010ca4427f-b-ca5d80c038",
+            "text": "Reduced reconciliation breaks 43% by adding row-level lineage tracking."
+          }
+        ]
+      },
+      {
+        "id": "role-bb963789e6",
+        "title": "Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "July 2014",
+        "endDate": "August 2016",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bb963789e6-b-845be8075e",
+            "text": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-594280fd1d",
+        "institution": "University of Toronto",
+        "degree": "BASc",
+        "fieldOfStudy": "Computer Engineering",
+        "location": null,
+        "startDate": null,
+        "endDate": "2014",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Python",
+      "Scala",
+      "SQL",
+      "Spark",
+      "Airflow",
+      "dbt",
+      "Kafka",
+      "AWS",
+      "Terraform",
+      "data modelling",
+      "technical leadership",
+      "mentoring"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

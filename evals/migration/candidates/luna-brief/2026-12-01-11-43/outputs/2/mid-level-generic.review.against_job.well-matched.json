@@ -1,0 +1,343 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The resume presents four years of B2B software product marketing experience, but the job description asks for backend engineering evidence that the resume does not show. Every experience bullet describes work without a quantified outcome, which is a critical gap at this experience level. The resume is also generic relative to this posting; use the review-against-a-job path with the intended target role and add only relevant experience you can substantiate.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, Education, and Skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "None of the eight experience bullets states a measurable outcome; at this level, that makes the experience read as responsibilities rather than demonstrated impact."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "No scrambled text, pseudo-tables, or other parsing artifacts are visible in the extracted text."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets begin with weak or passive openers, including “Responsible for,” “Worked on,” “Helped,” “Involved in,” and “Assisted.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role receives the most space, but both roles are represented mainly by task lists rather than results."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume surfaces product marketing experience and tools, not the backend engineering requirements stated in this job description."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Responsible for product launch communications across the EMEA region, which [what changed as a result, and by how much].",
+        "reason": "This states a responsibility but no outcome; add a result you can support so the scope and impact of the work are clear.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Worked on positioning and messaging for two product lines, which [what changed as a result, and by how much].",
+        "reason": "The bullet gives scope but no outcome; add a measurable result if you have one.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": "Helped with sales enablement materials and competitive briefs, which [what changed as a result, and by how much].",
+        "reason": "This lists deliverables but does not show what changed because of them; add a defensible outcome.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7a41fb62b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-aa3a0ee92a",
+        "targetSection": null,
+        "originalText": "Involved in customer research interviews.",
+        "suggestedText": "Involved in customer research interviews, which [what changed as a result, and by how much].",
+        "reason": "The bullet gives no outcome or evidence of the interviews’ impact; add a result only if you can substantiate one.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-aa78bb58a7"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-4ecd9e5320",
+        "targetSection": null,
+        "originalText": "Assisted the demand generation team with campaign copy.",
+        "suggestedText": "Assisted the demand generation team with campaign copy, which [what changed as a result, and by how much].",
+        "reason": "This describes support provided without showing its outcome; add a result you can verify.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bf2f11a3a3"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Supported the marketing team with content production, which [what changed as a result, and by how much].",
+        "reason": "This is a broad duty with no stated outcome; add a specific result if one is available.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-82f75ad78c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, which [what changed as a result, and by how much].",
+        "reason": "The bullet names ownership areas but no outcome; quantify a result to show the value of that work.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f39d223ef5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Helped organise webinars and trade show presence, which [what changed as a result, and by how much].",
+        "reason": "This describes activity but not its result; add a measurable outcome if you can support it.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2d4343a254"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Skills",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The resume is not tailored to the stated backend role and does not surface its core technical requirements; use the review-against-a-job path with the intended role description and include relevant evidence only if you have it.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-acf10244ef"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": {
+      "whatLandsFirst": "A product marketing profile with four years of B2B software experience, followed by product marketing and marketing associate roles.",
+      "whatIsMissingUpTop": "No backend engineering experience, programming languages, database work, or other technical evidence relevant to the stated requirements is surfaced.",
+      "fifteenSecondVerdict": "The resume reads clearly as a marketing resume, but its visible experience does not map to the backend engineering requirements in this posting.",
+      "worksWell": [
+        "The candidate’s professional focus and B2B software context are clear.",
+        "The recent product marketing role is listed first, with relevant marketing skills and tools included."
+      ],
+      "worksAgainst": [
+        "The experience bullets report duties rather than quantified outcomes.",
+        "The listed skills do not show the languages, database, or event-streaming platform requested in the job description."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "3+ years of professional backend engineering experience.",
+        "status": "absent",
+        "evidenceInResume": "The summary states 4 years of B2B software product marketing experience; backend engineering experience is not stated.",
+        "howToAddress": "If you have backend engineering experience, add the relevant role or project with dates and concrete work evidence; do not imply that marketing experience is backend experience."
+      },
+      {
+        "requirement": "Strong Java or Python, and comfort reading code in the other.",
+        "status": "absent",
+        "evidenceInResume": "Neither Java nor Python is listed.",
+        "howToAddress": "If you have used either language and can read the other, name both accurately and show where you applied them."
+      },
+      {
+        "requirement": "Production experience with PostgreSQL, including query tuning and schema migrations.",
+        "status": "absent",
+        "evidenceInResume": "PostgreSQL, query tuning, and schema migrations are not mentioned.",
+        "howToAddress": "If you have this experience, describe the production work and identify query tuning or migrations you performed."
+      },
+      {
+        "requirement": "Experience with an event streaming platform such as Kafka.",
+        "status": "absent",
+        "evidenceInResume": "No event streaming platform is mentioned.",
+        "howToAddress": "If applicable, name the platform and describe your experience with it."
+      },
+      {
+        "requirement": "Willingness to take part in an on-call rotation.",
+        "status": "absent",
+        "evidenceInResume": "On-call availability or experience is not mentioned.",
+        "howToAddress": "If you are willing to participate, state that clearly; include prior on-call experience only if you have it."
+      },
+      {
+        "requirement": "Experience in payments, billing, or another domain with strict correctness requirements.",
+        "status": "absent",
+        "evidenceInResume": "The resume mentions B2B software product marketing but does not state payments, billing, or a domain with strict correctness requirements.",
+        "howToAddress": "If you have relevant domain experience, name the domain and the work you performed; otherwise, do not add a claim."
+      },
+      {
+        "requirement": "Kubernetes and container orchestration.",
+        "status": "absent",
+        "evidenceInResume": "Kubernetes and container orchestration are not mentioned.",
+        "howToAddress": "If you have used Kubernetes or other container orchestration, list the specific tools and relevant experience."
+      },
+      {
+        "requirement": "Experience migrating a production database with minimal downtime.",
+        "status": "absent",
+        "evidenceInResume": "Production database migration experience is not mentioned.",
+        "howToAddress": "If applicable, describe the migration and the downtime outcome you can substantiate."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and stated skills remain consistently within marketing, progressing from a marketing associate role to product marketing.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Marchetti",
+      "email": "sofia.marchetti@example.com",
+      "phone": "+39 320 000 0000",
+      "location": "Milan, Italy",
+      "links": []
+    },
+    "summary": "Product marketing professional with 4 years of experience in B2B software.",
+    "roles": [
+      {
+        "id": "role-d49c1dfc5b",
+        "title": "Product Marketing Manager",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "March 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d49c1dfc5b-b-b6ea56edda",
+            "text": "Responsible for product launch communications across the EMEA region."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-2d435f7127",
+            "text": "Worked on positioning and messaging for two product lines."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-51924f6173",
+            "text": "Helped with sales enablement materials and competitive briefs."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-aa3a0ee92a",
+            "text": "Involved in customer research interviews."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-4ecd9e5320",
+            "text": "Assisted the demand generation team with campaign copy."
+          }
+        ]
+      },
+      {
+        "id": "role-09d815047e",
+        "title": "Marketing Associate",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "June 2021",
+        "endDate": "March 2023",
+        "durationMonths": 21,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-09d815047e-b-9ed3267f51",
+            "text": "Supported the marketing team with content production."
+          },
+          {
+            "id": "role-09d815047e-b-290db9cacc",
+            "text": "Managed the company blog and social media calendar."
+          },
+          {
+            "id": "role-09d815047e-b-7abdf57396",
+            "text": "Helped organise webinars and trade show presence."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3c497d67ec",
+        "institution": "Università Commerciale di Lombardia",
+        "degree": "MSc",
+        "fieldOfStudy": "Marketing Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "2021",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-b6cbfb044a",
+        "institution": "Università di Milano Nord",
+        "degree": "BA",
+        "fieldOfStudy": "Economics",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Product marketing",
+      "positioning",
+      "messaging",
+      "content",
+      "HubSpot",
+      "Salesforce",
+      "Google Analytics",
+      "Italian (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

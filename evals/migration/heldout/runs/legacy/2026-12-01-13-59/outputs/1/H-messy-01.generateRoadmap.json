@@ -1,0 +1,181 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have solid adjacent tooling (Docker, GitHub Actions, AWS basics, Linux) and backend experience but lack production Kubernetes, Terraform, and observability experience required for a mid-level Platform/DevOps role — a focused advanced-only course + portfolio project will close the gap.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 16,
+  "totalDuration": "16 weeks (~4 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced platform & infra deep-dive (accelerated)",
+      "description": "Targeted advanced topics you don’t already have in production: Kubernetes cluster ops, Helm, Terraform for AWS, observability, and hardened CI/CD patterns.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Kubernetes fundamentals and local cluster practice",
+          "items": [
+            "Follow two focused modules on Kubernetes core concepts (pods, controllers, namespaces) — use a recommended course (e.g., kube101 or equivalent) for 2–3 hours.",
+            "Hands-on: install kind or minikube and run a small multi-container app (deploy, scale, inspect pods).",
+            "Create a single YAML manifest for a deployment + service and practice kubectl debugging (logs, exec, describe)."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Kubernetes networking, services and ingress",
+          "items": [
+            "Study Services, ClusterIP/NodePort/LoadBalancer, and Ingress concepts (1–2 hours).",
+            "Hands-on: deploy an NGINX Ingress Controller and expose app via Ingress with TLS (self-signed).",
+            "Practice network troubleshooting exercises: port-forwarding, port conflicts, DNS inside cluster."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Helm, upgrades, and cluster ops basics",
+          "items": [
+            "Learn Helm chart structure and templating (1–2 hours) and install stable charts into your cluster.",
+            "Create a minimal Helm chart for your sample app and practice upgrade/rollback scenarios.",
+            "Explore liveness/readiness probes, resource requests/limits and implement them for the app."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Terraform for AWS + EKS provisioning (practical)",
+          "items": [
+            "Complete a focused Terraform module tutorial for VPC and EKS (2 hours) and study state/backends best practices.",
+            "Hands-on: write Terraform to provision a dev VPC and an EKS cluster (use an AWS sandbox or mock provider).",
+            "Implement remote state with S3 + DynamoDB locking and run terraform plan/apply for the cluster."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Observability and advanced CI/CD patterns",
+          "items": [
+            "Learn Prometheus/Grafana basics and Micrometer (or client) integration for Spring Boot (1–2 hours).",
+            "Deploy kube-prometheus-stack or Prometheus + Grafana in cluster and verify app metrics collection.",
+            "Study advanced CI/CD: GitHub Actions workflows, canary/blue-green concepts and secrets handling; sketch a pipeline."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio: Deploy a Spring Boot service to EKS with Terraform + GitHub Actions",
+      "description": "Build a single, polished end-to-end project that demonstrates infra-as-code, production deployment patterns, observability, secure CI/CD, and a clear README/runbook for hiring managers.",
+      "weeks": [
+        {
+          "week": 6,
+          "focus": "Project planning and repo scaffolding",
+          "items": [
+            "Create a public monorepo on GitHub with clear directories: infra/, charts/, app/, docs/ (2–3 hours).",
+            "Define architecture diagram and README: components, flow, security, and deployment plan.",
+            "Add a lightweight Spring Boot sample endpoint (health, metrics) or reuse a simple existing service."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Terraform infra: network and EKS basics",
+          "items": [
+            "Implement Terraform modules for VPC, subnets, and EKS cluster skeleton; enable S3 remote state (2–3 hours).",
+            "Run terraform plan/apply in a dev sandbox; validate cluster creation and kubeconfig access.",
+            "Commit and document TF variables and how to run infrastructure locally or in CI."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Containerize app and create Helm chart",
+          "items": [
+            "Write Dockerfile for the Spring app, build locally and push to a container registry (ECR or Docker Hub).",
+            "Create a Helm chart for the app with values.yaml, templates for deployment/service/ingress.",
+            "Deploy app into EKS namespace and validate connectivity and basic scaling."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "CI/CD: GitHub Actions for build, test, deploy",
+          "items": [
+            "Create GitHub Actions pipeline: build, unit test (JUnit), image build+push, and helm deploy job (2–3 hours).",
+            "Implement pipeline secrets using GitHub Secrets or SSM (document secret management).",
+            "Add workflow protections: manual approvals for prod, branch protections, and change logs."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Observability: metrics, dashboards and alerts",
+          "items": [
+            "Instrument Spring app with Micrometer for Prometheus metrics and expose /actuator endpoint.",
+            "Deploy Prometheus + Grafana and create at least two dashboards (error rate, latency) and one alert rule.",
+            "Test alerting by simulating load or error and verify alert triggers (local test or Alertmanager mock)."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Logging, reliability and a safe deployment strategy",
+          "items": [
+            "Deploy a logging stack (Fluentd/FluentBit + Elasticsearch or simple EFK alternative) and ensure structured logs arrive.",
+            "Implement health checks, HPA (horizontal pod autoscaler), and a simple canary/rolling deployment using Helm values.",
+            "Run a failure scenario (pod crash, node drain) and record recovery steps; add to runbook."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Security hardening, cost notes and documentation",
+          "items": [
+            "Add basic security scans: image scanning with Trivy and Terraform checks (tfsec).",
+            "Document runbook: deploy steps, rollback steps, troubleshooting checklist, and cost estimate for the infra.",
+            "Polish README, add architecture diagram, demo GIF or short video, and prepare a 2‑minute project summary for interviews."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview practice & simulated on-call exercises",
+      "description": "Focused, time-boxed practice for platform interviews: debugging, system design for infra, on-call incident response and behavioral stories tailored to Tokyo/remote employers.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Technical mocks: debugging and k8s troubleshooting",
+          "items": [
+            "Do three 40–60 minute mock technical interviews: one live k8s troubleshooting session, one CI/CD pipeline debugging exercise, and one coding/test-writing (unit tests/JUnit) session.",
+            "Record answers and timing; iterate on explanations and commands you use (kubectl, helm, terraform).",
+            "Prepare concise STAR stories highlighting ownership, incidents you handled, or times you improved reliability."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "System design & incident simulation",
+          "items": [
+            "Timed system-design exercise: design a deployable CI/CD + EKS platform for a microservices app (30–45 minutes), then write a short design doc.",
+            "Simulated on-call incident: run a 45–60 minute broken-cluster scenario (e.g., crashed controller, failed deploy) and produce a postmortem draft.",
+            "Practice answering common interview questions in Japanese and English for platform roles (prepare 6–8 concise answers)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications and networking (Tokyo / remote)",
+      "description": "Apply to mid-level Platform/DevOps roles across Tokyo and remote markets, and use Japan-specific channels and communities to get referrals and interviews.",
+      "weeks": [
+        {
+          "week": 15,
+          "focus": "Application materials and company shortlist",
+          "items": [
+            "Tailor resume (Japanese and English versions) to emphasize infra, Terraform, k8s, CI/CD, and incident ownership; create a one-page project summary.",
+            "Update GitHub repo and README; add demo link and 2‑minute pitch for interviews.",
+            "Build a shortlist of 20 target roles in Tokyo/remote: use Wantedly, Green, LinkedIn, Forkwell, and company careers pages (include startups + mid-size companies like Mercari, SmartHR, and prominent platform teams)."
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Apply, outreach, and follow-ups",
+          "items": [
+            "Submit 10–15 tailored applications and messages; prioritize roles that list Kubernetes/Terraform/GitHub Actions.",
+            "Reach out for referrals via connpass/Meetup/DevOps Tokyo Slack, Qiita contributors, and alumni/past colleagues in Osaka/Tokyo.",
+            "Schedule interviews, follow up on applications, and share your project as a conversation starter; set targets for interview slots next month."
+          ]
+        }
+      ]
+    }
+  ]
+}

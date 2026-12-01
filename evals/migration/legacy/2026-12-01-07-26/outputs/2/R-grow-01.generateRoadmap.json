@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Strong overlap: you already own the executive revenue dashboard and redesigned forecasting (reduced variance 18%→7%), so you’re close to Revenue Analytics Manager; you mainly need a portfolio-grade productization + a predictive-model proof to prove managerial ownership. This plan focuses on delivering that work and converting it into a promotion or external hire.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Convert the executive dashboard + forecasting into a repeatable product (product spec, predictive prototype, data lineage, SLA, handoff)",
+      "description": "Build a production-ready package you can present internally: metrics spec, SLAs, data lineage and validation, a predictive forecast prototype (Prophet/ARIMA or SQL+Python), Tableau integration, commission analytics checks and a runbook.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project kickoff & stakeholder alignment",
+          "items": [
+            "Schedule 30–45m kickoff with manager, VP Finance and head of Sales to confirm priority metrics and success criteria.",
+            "Inventory current dashboard metrics, data sources, update cadence and current owners (document in a one-pager).",
+            "Extract baseline performance: capture current forecast vs actual variance (last 12 months) and dashboard usage stats."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Define metrics spec, SLAs and delivery calendar",
+          "items": [
+            "Draft Metrics Spec: definitions, calculation logic, owners, frequency, business use for each metric (ARR, bookings, net new ARR, churn, pipeline coverage).",
+            "Define SLAs: delivery times, data freshness, alert thresholds, SLA owner and escalation path.",
+            "Publish a monthly delivery calendar and embed in the one‑pager to share with stakeholders."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Map data lineage & quick data hygiene fixes",
+          "items": [
+            "Create a data lineage diagram for top 6 metrics (source systems: Salesforce, NetSuite, data warehouse).",
+            "Write 4–6 SQL checks to validate critical joins/aggregations (e.g., booking recognition, currency adjustments).",
+            "Document top 3 data hygiene issues and quick remedies to include in runbook."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Forecasting diagnostics & modeling plan",
+          "items": [
+            "Run exploratory time-series analysis on historical revenue (seasonality, trends, outliers) and summarize findings in 1 page.",
+            "Compare existing forecasting logic to simple statistical baselines (rolling mean, linear trend) and record current error metrics (MAPE).",
+            "Choose predictive approach (Prophet or ARIMA) and list required inputs/transformations."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build first predictive forecast prototype (notebook)",
+          "items": [
+            "Implement a reproducible model prototype in Python (Prophet or ARIMA) using a Jupyter notebook; include data extraction queries.",
+            "Backtest model on holdout windows (e.g., last 12 months) and produce error metrics vs baseline.",
+            "Write a short README with how to run the notebook, inputs, and expected outputs."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Integrate model outputs into the dashboard",
+          "items": [
+            "Export forecast outputs to a CSV or table your BI can consume and connect to Tableau (or create a sample extract).",
+            "Add forecast line, confidence intervals and toggle for scenario inputs (best/likely/worst) in the dashboard.",
+            "Create 2 executive views: 1) topline forecast + variance, 2) drillable view by segment (region or product)."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Commission analytics and reconciliation checks",
+          "items": [
+            "Map commission rules to bookings recognition logic and build a reconciliation query to highlight mismatches.",
+            "Create a simple commission variance view in the dashboard (expected vs paid) and document common exceptions.",
+            "Propose 2 pragmatic fixes or controls to reduce commission disputes and include them in the runbook."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Productize deliverables & prepare handoff materials",
+          "items": [
+            "Finalize runbook: metrics spec, data lineage, SQL checks, model notebook run steps, refresh cadence, and SLA owner list.",
+            "Prepare a 10–12 slide executive one-pager showing impact: forecast error reduction, dashboard usage, proposed SLA and next steps.",
+            "Schedule and rehearse a 20–30m handoff/delivery meeting with manager and VP Finance."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulated stakeholder forums, forecasting case practice and leadership interview drills",
+      "description": "Practice converting technical work into commercial decisions: run mock forecasting forums, do timed forecasting case presentations, and rehearse leadership/manager interview stories.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed forecasting case + presentation",
+          "items": [
+            "Do a 2-hour timed forecasting case (download dataset or use internal anonymized data), produce a 6–8 slide recommendation and record a 7–10 minute presentation.",
+            "Measure time-to-deliver and the clarity of the narrative; note 3 questions you struggled with.",
+            "Iterate slides based on feedback from a peer or mentor."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Mock cross-functional forecasting forum",
+          "items": [
+            "Run a 30–40 minute simulated forecasting forum: you present the forecast and handle Q&A from Sales, Finance and Product perspectives (use colleagues or a mentor to role-play).",
+            "Practice objection handling on pipeline changes, bookings recognition, and confidence intervals.",
+            "Capture action items and produce a short follow-up note to stakeholders (example of the forum deliverable)."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Leadership & behavioural interview practice",
+          "items": [
+            "Prepare 6 STAR stories that demonstrate managing influence, mentoring, leading cross-functional work and delivering executive-level results (include the forecasting redesign story).",
+            "Run 1–2 mock interviews with a recruiter/peer focusing on managerial questions (delegation, conflict, prioritization).",
+            "Refine your 60‑second pitch: current role, impact (quantified), why manager next and 90‑day plan summary."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Internal promotion push + external applications and recruiter outreach (Canada/Toronto focus)",
+      "description": "Convert the project and practice into promotion materials and external applications targeted at Revenue Analytics / RevOps Manager roles in Toronto and Canada.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Internal promotion presentation & 90‑day plan",
+          "items": [
+            "Deliver the handoff meeting: present the dashboard-as-product, SLA, runbook and forecast prototype to manager + VP Finance; ask explicitly for manager title or a promotion timeline.",
+            "Share a written 90‑day plan for the Manager role (owner responsibilities, team structure, quick wins) and request feedback/commitment.",
+            "If manager title not approved immediately, negotiate visible manager-style responsibilities (e.g., direct reports, hiring input, owning forum)."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Update external materials & start targeted applications",
+          "items": [
+            "Update resume and LinkedIn to highlight measurable impact (e.g., reduced forecast error 18%→7%, executive dashboard ownership, led workstream of 3).",
+            "Apply to 8–12 Toronto/Canada Revenue Analytics or RevOps Manager roles via LinkedIn, company career sites, Indeed and AngelList/TechJobs.",
+            "Target Canadian SaaS companies and fintechs and note ATS names (Greenhouse, Lever) for tailored keywords."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Recruiter outreach, community activation and interview scheduling",
+          "items": [
+            "Message 8–10 Toronto-based SaaS/RevOps recruiters on LinkedIn with a concise value pitch and attach your one-pager from the project.",
+            "Join/post in RevOps-focused communities relevant to Canada (Revenue Collective, SaaS North community, Toronto Tech Slack groups) and share a short case summary to attract interest.",
+            "Schedule interviews, continue follow-ups, and set interview goals for the next 4 weeks (aim to convert internal momentum or 1–2 external interviews)."
+          ]
+        }
+      ]
+    }
+  ]
+}

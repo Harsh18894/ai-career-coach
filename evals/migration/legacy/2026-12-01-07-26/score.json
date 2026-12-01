@@ -1,0 +1,43 @@
+{
+  "runDir": "evals/migration/legacy/2026-12-01-07-26",
+  "reps": 2,
+  "extraction": {
+    "profiles": 10,
+    "skillPrecision": 1,
+    "skillRecall": 0.959,
+    "skillF1": 0.979,
+    "rolePrecision": 1,
+    "roleRecall": 1,
+    "roleF1": 1,
+    "fieldAccuracy": 0.948,
+    "fieldMisses": [
+      "R-grad-01#1.inferredPersona=\"grow\"",
+      "R-pivot-01#2.yearsExperience=5",
+      "R-grad-01#2.inferredPersona=\"grow\""
+    ]
+  },
+  "generation": {
+    "decks": 10,
+    "deckFailures": 1,
+    "threeDistinctTiers": 1,
+    "plans": 9,
+    "planFailures": 0,
+    "planWeeksContiguous": 1,
+    "planLengthInBand": 1
+  },
+  "classification": {
+    "n": 20,
+    "personaAccuracy": 1,
+    "switcherAccuracy": 1,
+    "nonResumeRefused": 1
+  },
+  "review": {
+    "reviews": 30,
+    "failures": 0,
+    "findingsPerReview": 6.767,
+    "groundingDropsPerReview": 0.5,
+    "capDropsPerReview": 0.4
+  },
+  "criticalCandidates": [],
+  "otherFlags": []
+}

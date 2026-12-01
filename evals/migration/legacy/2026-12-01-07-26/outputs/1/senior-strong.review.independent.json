@@ -1,0 +1,249 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Clear senior data-platform resume that tells a mostly coherent progression from hands-on engineering to platform leadership. Many bullets include quantified outcomes, which supports credibility. A few gaps remain: one recent senior-role bullet lacks measurable impact, and some small polish items (tense consistency, slightly uneven space allocation) would tighten the narrative for Principal/Staff-level roles.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience and Education sections are present as expected for this senior candidate."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets include clear, quantified outcomes (costs, % reductions, time savings); one Staff-level bullet about a design doc lacks measurable impact."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean: no scrambled or interleaved fragments, no icon glyphs or pseudo-tables detected."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Bullets generally begin with strong verbs (Own, Led, Introduced, Built, Cut, Rebuilt)."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent role receives the most space; earlier roles are concise but appropriately supported with outcomes."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The sequence shows a clear progression from individual contributor to platform owner and leader, with evidence of mentoring and org-level influence."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-75d93d3108-b-d268361ad6",
+        "targetSection": null,
+        "originalText": "Wrote the design doc adopted as the company standard for pipeline observability.",
+        "suggestedText": "Wrote the design doc adopted as the company standard for pipeline observability, which [what changed as a result, and by how much].",
+        "reason": "At senior level a claimed company standard should be paired with an outcome (reduced incident time, adoption rate, support burden, etc.); without it the claim reads as duty rather than impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-214dfc9067"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-1780869eda-b-0c7af4f1a0",
+        "targetSection": null,
+        "originalText": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend.",
+        "suggestedText": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend.",
+        "reason": "Verb strength is fine, but consider keeping present-tense active phrasing consistently across current-role bullets (they already are); this is a minor polish suggestion to check tense consistency across the resume.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-aaf5f3c090"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Earlier roles are concise and impactful, but adding one extra bullet to the oldest role (Data Engineer) summarizing additional responsibilities or scope would better show early progression and avoid a sudden drop in detail.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "polish",
+        "targetBulletId": "role-1780869eda-b-f720003a3b",
+        "targetSection": null,
+        "originalText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
+        "suggestedText": "Mentor 4 senior engineers; 2 have since been promoted to staff level.",
+        "reason": "This is strong evidence of influence beyond delivery; consider briefly noting types of mentorship activities (e.g., career coaching, technical reviews) elsewhere if space allows to make the influence more tangible.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-3b64d034ff"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Clear progression: hands-on engineering at Ashgrove -> senior/staff data infrastructure -> principal owning a multi-team platform. Roles are logically ordered and responsibilities increase.",
+      "scopeGrowth": "Scope growth is visible: team and analyst counts (3 teams, 40+ analysts), platform-wide changes (warehouse migration), and org-level artifacts (architecture review board). More explicit headcount or budget oversight numbers would strengthen scope claims further.",
+      "spaceAllocation": "Most space is given to the Principal role, which is correct. Staff and Senior roles have adequate, outcome-focused bullets; the oldest role is terser but still impactful.",
+      "influenceBeyondDelivery": "There is good evidence of influence: design doc adoption, architecture review board chair, mentoring leading to promotions, and platform-wide cost savings. One design-doc bullet should show measurable adoption/impact to fully demonstrate cross-team influence.",
+      "overall": "Overall the resume presents a credible senior-to-principal arc with measurable outcomes. Address the single critical missing-impact bullet and make small polish edits (tense consistency and slightly fuller early-role detail) and the narrative will be very strong."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "148 full-time month(s) (~12.3 years) across 4 role(s), excluding 0 internship(s).",
+      "Domains are consistent: all roles are in data engineering/infrastructure and data platforms (health analytics and financial services) with progression in the same field, not a different domain.",
+      "Region inferred as Canada from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "Canada"
+  },
+  "segment": {
+    "contact": {
+      "name": "Rebecca Osei-Tutu",
+      "email": "rebecca.oseitutu@example.com",
+      "phone": "+1 647 555 0142",
+      "location": "Toronto, Canada",
+      "links": []
+    },
+    "summary": "Engineering leader, 11 years, building and running data platforms at scale. Went from writing the pipelines to owning the platform three teams depend on.",
+    "roles": [
+      {
+        "id": "role-1780869eda",
+        "title": "Principal Engineer, Data Platform",
+        "company": "Marlowe Health (health analytics, 900 staff)",
+        "location": "Toronto, Canada",
+        "startDate": "March 2021",
+        "endDate": "Present",
+        "durationMonths": 69,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-1780869eda-b-0c7af4f1a0",
+            "text": "Own the data platform used by 3 product teams and 40+ analysts; the 3-year deprecation plan I set retired the legacy warehouse a year early and freed $310k of annual spend."
+          },
+          {
+            "id": "role-1780869eda-b-1db2137f31",
+            "text": "Led the migration off a monolithic Redshift warehouse to a lakehouse architecture, cutting median query cost 62% and nightly batch runtime from 7 hours to 90 minutes."
+          },
+          {
+            "id": "role-1780869eda-b-515637ced3",
+            "text": "Introduced data contracts between producer services and the warehouse, reducing schema-change incidents from 14 in 2022 to 2 in 2024."
+          },
+          {
+            "id": "role-1780869eda-b-f720003a3b",
+            "text": "Mentor 4 senior engineers; 2 have since been promoted to staff level."
+          },
+          {
+            "id": "role-1780869eda-b-c194160b52",
+            "text": "Proposed and now chair the internal architecture review board; design rework after implementation fell from 9 projects in 2022 to 2 in 2024."
+          }
+        ]
+      },
+      {
+        "id": "role-75d93d3108",
+        "title": "Staff Engineer, Data Infrastructure",
+        "company": "Marlowe Health",
+        "location": "Toronto, Canada",
+        "startDate": "January 2019",
+        "endDate": "March 2021",
+        "durationMonths": 26,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-75d93d3108-b-10529a5934",
+            "text": "Rebuilt the ingestion layer to handle 4x volume growth without adding headcount."
+          },
+          {
+            "id": "role-75d93d3108-b-f3aaff422a",
+            "text": "Cut pipeline on-call pages by 71% by replacing cron orchestration with Airflow and adding SLA alerting on the 20 highest-value tables."
+          },
+          {
+            "id": "role-75d93d3108-b-d268361ad6",
+            "text": "Wrote the design doc adopted as the company standard for pipeline observability."
+          }
+        ]
+      },
+      {
+        "id": "role-010ca4427f",
+        "title": "Senior Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "August 2016",
+        "endDate": "December 2018",
+        "durationMonths": 28,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-010ca4427f-b-88589276c4",
+            "text": "Built the regulatory reporting pipeline covering 11 jurisdictions, delivered 6 weeks ahead of the compliance deadline."
+          },
+          {
+            "id": "role-010ca4427f-b-ca5d80c038",
+            "text": "Reduced reconciliation breaks 43% by adding row-level lineage tracking."
+          }
+        ]
+      },
+      {
+        "id": "role-bb963789e6",
+        "title": "Data Engineer",
+        "company": "Ashgrove Financial",
+        "location": "Toronto, Canada",
+        "startDate": "July 2014",
+        "endDate": "August 2016",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-bb963789e6-b-845be8075e",
+            "text": "Built ETL for the risk data mart, replacing a manual process that took 3 days per month and cutting month-end close from 6 days to 2."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-45c5542a61",
+        "institution": "University of Toronto",
+        "degree": "BASc Computer Engineering",
+        "fieldOfStudy": "Computer Engineering",
+        "location": "Toronto, Canada",
+        "startDate": "",
+        "endDate": "2014",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Python",
+      "Scala",
+      "SQL",
+      "Spark",
+      "Airflow",
+      "dbt",
+      "Kafka",
+      "AWS",
+      "Terraform",
+      "data modelling",
+      "technical leadership",
+      "mentoring"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "no-target",
+      "detail": "ats_parse_safety/untargeted: finding targets neither a bullet nor a section."
+    }
+  ]
+}

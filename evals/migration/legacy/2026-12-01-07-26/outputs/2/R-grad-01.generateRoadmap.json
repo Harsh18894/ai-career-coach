@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have direct, relevant experience (4-month Data Engineering internship at Quill Analytics) and concrete tool knowledge (Airflow, dbt, Python, PostgreSQL), so most core skills for a Junior Data / Analytics Engineer are present — you mainly need a portfolio-grade end-to-end pipeline and interview practice to prove ownership and scale. A 14-week push at 8–10 hours/week is realistic to produce a marketable portfolio and interview readiness.",
+  "weeklyHoursCommitment": "8-10 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio project — end-to-end Airflow + dbt + Postgres pipeline (public health dataset)",
+      "description": "Build, test, document and publish a production-like ETL pipeline using Airflow + dbt + Postgres on a public health dataset; include testing, basic monitoring/alerting, SQL performance tuning, and a clear README that explains tradeoffs and links to your internship experience.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Project kickoff, dataset & repo setup",
+          "items": [
+            "Select public health dataset (e.g., CDC BRFSS, HealthData.gov dataset, HHS Open Data) and define 2–3 concrete analytics questions the pipeline will answer",
+            "Create GitHub repo with clear README skeleton, LICENSE, CONTRIBUTING, issue tracker and project board",
+            "Set up local dev environment: Docker Compose with Postgres, Python venv or Docker image, and initial Git workflow"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Raw ingestion and Airflow local setup",
+          "items": [
+            "Write Python ingestion scripts to pull raw files (HTTP / S3) and load into raw Postgres tables",
+            "Stand up Airflow locally (Docker Compose) and commit a minimal DAG that runs the ingestion task",
+            "Add schema for raw tables and include basic data validation (row counts, not-null checks)"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "dbt project: staging models and tests",
+          "items": [
+            "Initialize dbt project and define sources, staging models and basic dbt schema/tests (unique, not_null, relationships)",
+            "Create seed or sample lookup tables if needed and run dbt run / dbt test locally",
+            "Commit models and example SQL queries that answer one of the analytics questions"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Core analytics models and Airflow orchestration",
+          "items": [
+            "Build analytics-level dbt models (incremental if data is large) and document model contracts",
+            "Implement Airflow DAG(s) to orchestrate ingestion -> transformations (trigger dbt run via CLI or dbt Cloud API)",
+            "Ensure DAG idempotency and add retries/SLAs for critical tasks"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Testing, linters and CI",
+          "items": [
+            "Add unit tests for Python ingestion code (pytest) and integration smoke tests for the full pipeline",
+            "Add dbt schema and data tests and a small set of edge-case tests (nulls, duplicates)",
+            "Create GitHub Actions that run linter, pytest and dbt test on PRs; document CI expectations"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Monitoring, alerting and SLA plan",
+          "items": [
+            "Implement Airflow email alerts and DAG-level SLAs; add a simple health-check task that validates row counts and runtimes",
+            "Create a short monitoring README describing metrics to track (run duration, success/failure counts, freshness) and alert thresholds",
+            "Optionally integrate a simple metric sink (CSV log + Grafana/Prometheus demo or use Datadog free trial) and show a dashboard screenshot"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "SQL performance tuning and query optimization",
+          "items": [
+            "Profile slow analytics queries using EXPLAIN ANALYZE, add indexes or partitioning strategies in Postgres where appropriate",
+            "Rewrite at least one expensive query to reduce runtime and document before/after metrics in the repo",
+            "Add a short section in README explaining tradeoffs (storage cost vs query speed, incremental vs full refresh)"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Polish, documentation and publish",
+          "items": [
+            "Finish a concise technical README that explains architecture, DAGs, dbt models, testing strategy and monitoring/alerts (explicitly mention Quill Analytics experience as related work)",
+            "Produce a 5–7 minute project walkthrough: short README demo, a GIF or video, and publish a 1-page blog post (Medium or Dev.to) linked from repo",
+            "Ensure repo has clear run instructions (Docker Compose), sample data or seeds, and a single script to reproduce baseline results"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Interview practice — timed take-homes, SQL & pipeline design mocks",
+      "description": "Simulate the interviews you will face: timed take-home mini-pipeline, SQL/live-model debugging, and system-design troubleshooting for data workflows. Focus on clear explanations, speed and debugging under time pressure.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed take-home simulation (pipeline build)",
+          "items": [
+            "Do a 3–4 hour timed mini-project: ingest a small dataset, write one dbt model and a basic Airflow DAG; open a PR to your repo as if it were a take-home",
+            "Self-review the PR using a checklist (tests, idempotency, docs) and iterate based on findings",
+            "Have 1 peer or mentor review the PR and provide targeted feedback (use GitHub or a Slack group)"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "SQL & model debugging practice",
+          "items": [
+            "Do 2–3 timed SQL problems on StrataScratch or Mode Analytics (45–60 minutes each) focusing on window functions, aggregation and performance",
+            "Walk through common dbt debugging scenarios: failing tests, model lineage issues and incremental model fixes; document quick troubleshooting steps",
+            "Record short explanations (2–3 minutes) of your SQL solutions for later use in interviews"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "System design / operational scenarios and mock interviews",
+          "items": [
+            "Run 2 mock interviews (45–60 minutes) focused on data pipeline design and reliability — use a peer, mentor or Pramp-like service and request technical feedback",
+            "Practice STAR stories that demonstrate ownership and scale from internships (turn each internship bullet into a 30–90 second impact story with metrics)",
+            "Prepare 5–7 questions to ask interviewers about data ownership, pipeline SLAs and team structure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications and networking (Austin + remote)",
+      "description": "Polish resume/GitHub/LinkedIn, apply to targeted junior data/analytics engineer roles, and use networking to increase interview volume. Track pipeline and iterate based on feedback.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Resume, GitHub and LinkedIn polish",
+          "items": [
+            "Tailor resume bullets to emphasize pipeline ownership, tools (Airflow, dbt, Postgres) and measurable outcomes; keep to 1 page",
+            "Polish GitHub repo README and fix any remaining run/CI issues; add a short 'How I would run this in production' section",
+            "Update LinkedIn headline/summary to 'Junior Data / Analytics Engineer — Airflow, dbt, Postgres' and add project link; enable 'Open to Work' with role/location"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply broadly and network",
+          "items": [
+            "Submit 8–12 targeted applications (Austin + remote): LinkedIn Easy Apply, Built In Austin, AngelList, company career pages (Lever/Greenhouse-hosted listings); prioritize B2B SaaS and healthtech roles",
+            "Message 10 contacts: alumni, internship managers, and recruiters on LinkedIn with a one-line project highlight + link to repo; join dbt Slack and Austin Data Engineering Meetup channel and post a short project summary",
+            "List and track applications in a simple spreadsheet (company, role, date, contact, next step)"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow-ups, interviews and negotiation prep",
+          "items": [
+            "Follow up on outstanding applications, respond promptly to recruiter screens and schedule interviews; prepare 1–2 tailored take-home templates for common ask patterns",
+            "Practice salary-band conversation and have target numbers ready ($85k–115k range for Austin); prepare fallback options (contract/interim roles or internships) if full-time offers are delayed",
+            "Iterate on project or resume based on feedback from interviews (add clarifying snippets to README that interviewers asked about)"
+          ]
+        }
+      ]
+    }
+  ]
+}

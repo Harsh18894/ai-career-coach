@@ -1,0 +1,269 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": true,
+    "path": "against_job",
+    "overallRead": "Clear career intent (retail manager transitioning to HR) and one strong, quantified HR-related result. The resume is thin for a senior candidate: missing contact phone, two roles have no bullets, and many role-level bullets lack outcomes. Fixing those gaps and adding one HR-specific project (HRIS exposure) will make this resume interview-ready for HR generalist roles.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact is missing a phone number; Experience has two roles with no bullets; Projects section empty though candidate is a career-switcher to HR."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "One strong quantified bullet exists, but other senior-role bullets lack outcomes; at this level missing outcomes is critical."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is coherent and not scrambled; no signs of interleaved columns, pseudo-tables, or private-use glyphs."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Some bullets start with strong verbs (Manage, Reduced) but two roles have no bullets to evaluate; several bullets could be sharper."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Most recent, most senior role has only two bullets for ~45 months — underallocated space for a senior candidate; older roles absent of detail."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The story (store leadership -> HR diploma -> HR transition) is present but under-evidenced: limited examples of influence beyond store-level operations and no HR-specific projects to show domain transfer."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "Diploma and people-management experience are present; Labour Relations/CCMA knowledge is present but listed as 'basics'; HRIS experience is absent."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Contact",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "A missing phone number in Contact makes it harder for recruiters to reach you quickly; expected for this senior persona.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-4a1261003c"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires.",
+        "suggestedText": "Implemented a structured buddy programme for new hires, reducing staff turnover from 48% to 31% in a year.",
+        "reason": "Good quantified impact; expand the role section to include 3–5 bullets (mix of process, people, and measurable outcomes) so resume space matches role seniority.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-72807624f1"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "There is a clear functional progression from part-time cashier to assistant manager to store manager while completing an HR diploma — the intended pivot to HR is explicit in the Summary and education but under-evidenced in concrete HR activities beyond hiring/onboarding and one turnover improvement.",
+      "scopeGrowth": "Scope growth is visible (35 staff in current role) but not shown as increasing responsibility over time (assistant and earlier roles lack detail); no explicit team-management metrics (e.g., budgets, direct reports, hiring volume) beyond headcount.",
+      "spaceAllocation": "The resume gives most space to the most recent role but only two bullets for ~45 months; older roles have zero bullets — overall allocation underweights important supporting evidence for a senior career switcher.",
+      "influenceBeyondDelivery": "Limited evidence of influence beyond store operations — no examples of cross-store initiatives, policy changes, training programs beyond the buddy programme, or mentoring outcomes.",
+      "overall": "The narrative (retail leadership -> HR diploma -> HR generalist ambition) is coherent but thin. Add 4–6 concrete bullets across the two most recent roles (transform duties into outcomes), show HRIS exposure or an HR project, and clarify Labour Relations/CCMA experience to complete the story."
+    },
+    "recruiterScan": {
+      "whatLandsFirst": "Summary 'Retail store manager looking to move into HR' and the reduced turnover bullet (quantified) are the first strong signals.",
+      "whatIsMissingUpTop": "Phone contact and an active links section; no projects or HRIS experience flagged in summary or skills.",
+      "fifteenSecondVerdict": "Experienced retail manager with a relevant HR diploma and one strong retention result — promising for an HR generalist but missing HRIS experience and role-level evidence for the intervening positions.",
+      "worksWell": [
+        "Clear career intent and relevant diploma (UNISA, completed 2024).",
+        "One strong, quantified accomplishment (turnover from 48% to 31%).",
+        "Relevant skill keywords present: recruitment, onboarding, labour relations, rostering."
+      ],
+      "worksAgainst": [
+        "No phone number in contact.",
+        "Two roles have no bullets (assistant manager, cashier), leaving gaps in progression evidence.",
+        "No HRIS experience listed — explicit requirement in job description."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "Diploma or degree in Human Resource Management.",
+        "status": "covered",
+        "evidenceInResume": "Diploma in Human Resource Management, UNISA (completed 2024 (part-time study))",
+        "howToAddress": "Keep as-is; consider moving Education or the diploma line higher or mentioning 'UNISA Diploma in HR Management (2024)' in the Summary for recruiters who skim."
+      },
+      {
+        "requirement": "2+ years in an HR or people-management role.",
+        "status": "covered",
+        "evidenceInResume": "Manage a store of 35 staff; role dates April 2023 – Present (~45 months) and Assistant Store Manager Feb 2021 – Mar 2023 (~25 months).",
+        "howToAddress": "Make people-management work explicit with 2–3 bullets showing hiring volume, number of direct reports, or scope of disciplinary cases handled to make the '2+ years' indisputable."
+      },
+      {
+        "requirement": "Recruitment, onboarding and employee relations experience, including disciplinary processes.",
+        "status": "covered",
+        "evidenceInResume": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding. Reduced staff turnover... buddy programme.",
+        "howToAddress": "Add 1–2 specific bullets outlining typical hiring volume per year, types of disciplinary hearings handled, and any repeatable processes you ran (e.g., standard onboarding itinerary)."
+      },
+      {
+        "requirement": "Working knowledge of the Labour Relations Act and the CCMA process.",
+        "status": "partial",
+        "evidenceInResume": "Skills list shows 'labour relations (CCMA basics)'; disciplinary hearings appear in duties.",
+        "howToAddress": "Replace 'CCMA basics' with concrete evidence (e.g., 'handled X disciplinary hearings, prepared cases for CCMA' or list relevant training/courses) or add a line under Skills/Education noting any LRA/CCMA coursework or practical exposures."
+      },
+      {
+        "requirement": "Experience with an HRIS (e.g. SAP SuccessFactors, Sage People).",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Add any HRIS exposure you have (even scheduling, rostering, or payroll modules), or complete a short HRIS trial/project and list it under Projects (e.g., 'HRIS: Sage People — sandbox import and reporting project')."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "118 full-time month(s) (~9.8 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate's recent full-time experience is in retail store management, but the resume signals a move into human resources (HR generalist/officer) with HR-adjacent responsibilities (hiring, onboarding, disciplinary actions, recruitment, labour relations) and related skills.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": true,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Thandiwe Dlamini",
+      "email": "thandi.dlamini@email.com",
+      "phone": null,
+      "location": "Johannesburg, South Africa",
+      "links": []
+    },
+    "summary": "Retail store manager looking to move into HR, starting as an HR generalist or HR officer.",
+    "roles": [
+      {
+        "id": "role-a666588bfc",
+        "title": "Store Manager — FreshMart, Rosebank branch (full-time)",
+        "company": "FreshMart",
+        "location": "Rosebank",
+        "startDate": "April 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-a666588bfc-b-66f7d8e803",
+            "text": "Manage a store of 35 staff; handle hiring, rosters, disciplinary hearings and onboarding."
+          },
+          {
+            "id": "role-a666588bfc-b-077e82564f",
+            "text": "Reduced staff turnover from 48% to 31% in a year with a structured buddy programme for new hires."
+          }
+        ]
+      },
+      {
+        "id": "role-30405f98cf",
+        "title": "Assistant Store Manager — FreshMart, Sandton branch (full-time)",
+        "company": "FreshMart",
+        "location": "Sandton",
+        "startDate": "February 2021",
+        "endDate": "March 2023",
+        "durationMonths": 25,
+        "isInternship": false,
+        "bullets": []
+      },
+      {
+        "id": "role-4885cd1d8b",
+        "title": "Cashier and Shift Leader — FreshMart, Sandton branch (part-time, while studying)",
+        "company": "FreshMart",
+        "location": "Sandton",
+        "startDate": "January 2017",
+        "endDate": "January 2021",
+        "durationMonths": 48,
+        "isInternship": false,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-5b00869a8d",
+        "institution": "UNISA",
+        "degree": "Diploma in Human Resource Management",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "completed 2024 (part-time study)",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-f48e35da5a",
+        "institution": "",
+        "degree": "National Senior Certificate",
+        "fieldOfStudy": "",
+        "location": "",
+        "startDate": "",
+        "endDate": "2016",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Recruitment",
+      "onboarding",
+      "rostering",
+      "labour relations (CCMA basics)",
+      "conflict resolution",
+      "Excel",
+      "isiZulu",
+      "English",
+      "Afrikaans (basic)"
+    ],
+    "other": []
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "section_completeness/(id: role-a666588bfc-b-077e82564f): bullet id not present in the segmented resume."
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "section_completeness/Experience: originalText was not found in the resume. quoted=<12c/2w#b7f5580b>"
+    },
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "quantified_impact/(id: role-a666588bfc-b-66f7d8e803): bullet id not present in the segmented resume."
+    },
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "action_verb_strength/(id: role-a666588bfc-b-66f7d8e803): bullet id not present in the segmented resume."
+    },
+    {
+      "kind": "finding",
+      "reason": "unknown-bullet-id",
+      "detail": "quantified_impact/(id: role-a666588bfc-b-077e82564f): bullet id not present in the segmented resume."
+    },
+    {
+      "kind": "finding",
+      "reason": "unsupported-claim",
+      "detail": "requirement_coverage/Skills: suggestedText asserts 5 terms absent from the resume, with no placeholder."
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "requirement_coverage/Skills: originalText was not found in the resume. quoted=<139c/15w#f9853396>"
+    },
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "ats_parse_safety/ROLES: originalText was not found in the resume. quoted=<116c/17w#86bfc31d>"
+    },
+    {
+      "kind": "finding",
+      "reason": "dimension-not-active-for-persona",
+      "detail": "projectSuggestions stripped: persona \"senior\" must never receive them."
+    }
+  ]
+}

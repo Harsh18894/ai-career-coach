@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "segment": {
+    "contact": {
+      "name": "kenji watanabe",
+      "email": "kenji.w@email.com",
+      "phone": null,
+      "location": "osaka japan",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-56cbf2e77b",
+        "title": "backend dev",
+        "company": "Hoshizora Logistics",
+        "location": "osaka",
+        "startDate": "2021",
+        "endDate": "now",
+        "durationMonths": 71,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-56cbf2e77b-b-31872b838e",
+            "text": "java spring boot, postgres."
+          },
+          {
+            "id": "role-56cbf2e77b-b-9d07588279",
+            "text": "built the shipment tracking api (about 1.2M requests/day)."
+          },
+          {
+            "id": "role-56cbf2e77b-b-ea68ea443d",
+            "text": "moved our deploys from manual to github actions, deploy time went from ~2h to 15 min"
+          }
+        ]
+      },
+      {
+        "id": "role-fbc3509672",
+        "title": "junior dev",
+        "company": "same company",
+        "location": null,
+        "startDate": "2020",
+        "endDate": "2021",
+        "durationMonths": 12,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-fbc3509672-b-067b2f1ff5",
+            "text": "mostly bug fixes + writing tests (junit)"
+          }
+        ]
+      },
+      {
+        "id": "role-ee81281e77",
+        "title": "contract QA tester",
+        "company": "Pixelnori Games",
+        "location": "remote",
+        "startDate": "2019",
+        "endDate": "2020",
+        "durationMonths": 12,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-ee81281e77-b-70a88362b4",
+            "text": "manual testing on mobile games, wrote test cases"
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-316dd0f51b",
+        "institution": "Osaka Prefecture University",
+        "degree": "BEng",
+        "fieldOfStudy": "Information Engineering",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "java",
+      "spring",
+      "postgres",
+      "docker",
+      "github actions",
+      "aws basics",
+      "junit",
+      "linux"
+    ],
+    "other": [
+      {
+        "heading": "also",
+        "content": "AWS Certified Cloud Practitioner (2022)"
+      },
+      {
+        "heading": "languages",
+        "content": "japanese native, english business level (TOEIC 815)"
+      },
+      {
+        "heading": "want",
+        "content": "something more senior, maybe platform/devops, open to tokyo or remote"
+      }
+    ]
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "95 full-time month(s) (~7.9 years) across 3 role(s), excluding 0 internship(s).",
+      "The candidate’s QA testing and subsequent backend development roles are all within software and technology, with no clear shift into a different professional domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

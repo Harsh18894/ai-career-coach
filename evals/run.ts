@@ -46,8 +46,8 @@ if (isCheap()) {
   console.log(`                          + ~${judgeCallEstimate} judge (OpenAI, ${config.judgeModel}, ${config.voteCount}x majority vote)`);
   console.log(`                          + ~${reviewRunEstimate} resume-review pipeline runs and ~${reviewClassifyEstimate} classify-only runs`);
   console.log(`                            (~${reviewRunEstimate * 3 + reviewClassifyEstimate * 2} further model calls, and the main cost driver of a full run)`);
-  console.log('gpt-5-nano is very cheap per call; the review calls use gpt-5-mini and cost more.');
-  console.log('Expect roughly $0.20-0.30 for a full run.\n');
+  console.log('All calls use gpt-6-luna (lib/ai/models.ts); the judge is config.judgeModel.');
+  console.log('Expect roughly $0.03-0.05 for a full run (measured 2026-12-01 on gpt-6-luna).\n');
 }
 
 const vitestResult = spawnSync(

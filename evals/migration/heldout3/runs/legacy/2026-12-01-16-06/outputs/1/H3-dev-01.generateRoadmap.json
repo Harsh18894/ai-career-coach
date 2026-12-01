@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have strong, directly relevant experience (React/TypeScript/Next.js/GraphQL) and informal leadership from 3 years 6 months at Tatrapay, so you mainly need portfolio-grade evidence of system-level decisions, hiring/mentorship artifacts and interview practice to sell a Lead Frontend seat.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio-grade architecture + impact case",
+      "description": "Build a reusable, presentation-ready case study that demonstrates system-level frontend architecture, measurable perf wins, test/design-system strategy and leadership artifacts (hiring rubric, mentorship plan, roadmap). This becomes the primary evidence in interviews and applications.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope & evidence collection",
+          "items": [
+            "Select 1-2 case studies (Tatrapay perf improvement + one architecture change or feature) and list concrete metrics (before/after: load times, LCP, bundle size).",
+            "Gather representative PRs, commits and RFCs from your work to cite; export diffs and links to include in portfolio.",
+            "Define acceptance criteria for the portfolio deliverable (2–3 page impact PDF, repo with demo, architecture doc, hiring rubric)."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Reproducible demo & measurement baseline",
+          "items": [
+            "Create a minimal Next.js demo (or forked sandbox) that represents the product area you'll showcase (GraphQL data fetching + client SSR paths).",
+            "Add Lighthouse scripting and synthetic benchmarks (PageSpeed Insights/Lighthouse CLI) to capture baseline metrics.",
+            "Set up a simple CI job to run Lighthouse snapshots for consistent measurement."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "SSR, code-splitting and bundle analysis",
+          "items": [
+            "Implement and document SSR/ISR flows in the demo and measure client/runtime differences.",
+            "Apply code-splitting/dynamic import changes; run bundle analysis (webpack-bundle-analyzer or next-bundle-analyzer).",
+            "Record metrics and short screenshots to include in the portfolio showing improvements."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Caching & edge strategies",
+          "items": [
+            "Implement caching strategies (stale-while-revalidate, appropriate cache-control headers, CDN edge examples) in demo.",
+            "Simulate rollout: describe cache invalidation and A/B rollout steps and capture perf delta.",
+            "Write a short tradeoffs note: CDN cost vs freshness, SSR cost, cache TTL decisions."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Design system & testing at scale",
+          "items": [
+            "Extract 2–3 reusable components into a small component library and document them in Storybook.",
+            "Add unit tests (Jest) and one visual regression test (Chromatic/Percy or snapshot strategy) and one Cypress E2E example.",
+            "Document testing strategy and testing pyramid decisions in the portfolio."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Observability, SLOs and performance monitoring",
+          "items": [
+            "Integrate RUM/synthetic monitoring example (Sentry/Perfy/Google Analytics/SpeedCurve) and create a perf dashboard screenshot.",
+            "Define 2–3 SLOs (e.g., LCP < 2.5s for 90% of users) and a short alerting/remediation playbook.",
+            "Include runbook excerpt that an on-call frontend team would use for regressions."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Architecture writeup and tradeoffs",
+          "items": [
+            "Write a 1–2 page architecture document: problem, proposed solution, key tradeoffs (SSR vs CSR, caching, cost, team velocity).",
+            "Create a simple diagram (sequence/data flow) and include concrete migration steps and rollback plan.",
+            "Annotate the doc with links to PRs and metrics from earlier weeks."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Leadership artifacts & final portfolio assembly",
+          "items": [
+            "Create a hiring rubric and 6-question interview loop for frontend candidates (skills, system design, culture fit, code exercise).",
+            "Write a mentorship/90-day plan template for a new hire and a 6-month roadmap for the frontend area you own.",
+            "Assemble a 2–3 page impact portfolio PDF and a small repo/demo; publish to GitHub + personal site and prepare a 10–12 slide deck."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Mock interviews & simulated on-job tasks",
+      "description": "Focused rehearsals: system-design and architecture walkthroughs, leadership/behavioral interviews, and timed technical take-homes tailored to Lead Frontend expectations at scale-ups.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "System-design mocks (frontend architecture)",
+          "items": [
+            "Do two 60–75 minute mock architecture interviews with senior peers or paid coach: present your architecture doc + answer tradeoff questions.",
+            "Record sessions and note recurring gaps; produce 3 concrete improvements for your deck.",
+            "Refine talk track for a 15-minute architecture walkthrough used in interviews."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Leadership & stakeholder scenarios",
+          "items": [
+            "Run three behavioral/leadership mocks (30–45 min) targeting cross-team influence, prioritization, and conflict resolution; use STAR-format answers.",
+            "Practice presenting roadmap and negotiating scope with a 'PM' in a role-play (30 minutes).",
+            "Polish stories that highlight: 3-person team leadership, the Tatrapay perf win, and mentoring outcomes."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Technical take-home & code-review simulation",
+          "items": [
+            "Complete a timed 4–6 hour take-home focused on performance-improving changes (mini Next.js task) and prepare a 10–15 minute walkthrough of decisions.",
+            "Do a simulated code review: review a collaborator's PR and write clear, constructive feedback (use a public PR or mock).",
+            "Practice a 45-minute live whiteboard/IDE debugging session (profiling, fixing a memory leak or long paint)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted applications, networking & offer readiness",
+      "description": "Tailored applications and active outreach in the Kraków/Poland scale-up market, combined with negotiation prep and immediate interview follow-up processes.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Package & launch applications",
+          "items": [
+            "Finalize CV tailored to 'Lead Frontend Engineer' (highlight 3-person leadership, 3 years 6 months at Tatrapay, perf metrics) and update LinkedIn headline/summary.",
+            "Publish portfolio PDF and repo links on personal site/GitHub and add to CV/LinkedIn.",
+            "Prepare 3 cover-message templates: cold-recruiter, hiring-manager, and referral message."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply & network aggressively",
+          "items": [
+            "Submit tailored applications to 8–12 target roles via No Fluff Jobs, Just Join IT, LinkedIn and company careers (target employers: Brainly, Booksy, Docplanner, Packhelp, Tidio, PayU/startups hiring in Kraków/remote).",
+            "Send 20–30 personalized LinkedIn or email messages to hiring managers/recruiters, and ask former colleagues for 5 targeted referrals.",
+            "Attend one local/frontend meetup or online community (React Kraków, React Poland Slack) and share your portfolio link."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview follow-up & negotiation prep",
+          "items": [
+            "Debrief any interviews to update the portfolio and talk tracks; iterate on weak spots discovered in practice/real interviews.",
+            "Prepare salary/offer negotiation script using the local range (indicative: 260,000–380,000 PLN/year) and decision criteria (team scope, hiring authority, remote flexibility).",
+            "Continue applying and schedule follow-up calls; maintain an application tracker and prepare materials for next-round interviews."
+          ]
+        }
+      ]
+    }
+  ]
+}

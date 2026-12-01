@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Contact information, an ongoing B.Tech degree with an expected graduation year, and skills are present. The main gap is that there are no projects or internships/experience listed; these are the strongest ways to show what you can do at this stage. The activities provide useful context, but they do not yet substitute for evidence of technical work.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Education, and Skills are present; the expected Projects or Internships/Experience evidence is absent."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "No scrambled text or other visible extraction artifacts are present."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role or project bullets to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "There are no roles or projects listed whose space allocation can be assessed."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "There are no projects or internships listed; adding technical evidence is the highest-leverage improvement."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "evidence_portfolio",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects or Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Projects and internships are the strongest evidence available at this stage, and neither is currently listed.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f5c7978745"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Java or Python coursework project",
+        "scope": "Build a small application that solves a problem you have encountered in coursework; document its purpose, core features, and what you implemented.",
+        "skillDemonstrated": "Programming fundamentals and ability to complete a working application",
+        "groundedIn": "B.Tech in Computer Science and the listed Java and Python skills",
+        "estimatedEffort": "2–4 weeks"
+      },
+      {
+        "title": "SQL data exploration project",
+        "scope": "Use a public dataset to write queries that answer a focused set of questions, then document the dataset, queries, and findings.",
+        "skillDemonstrated": "SQL querying and structured problem solving",
+        "groundedIn": "The listed SQL (coursework level) skill",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Technical festival registration tool",
+        "scope": "Create a simple registration page and a way to organize submitted entries; document the workflow and the features you implement.",
+        "skillDemonstrated": "Applying HTML/CSS and a programming language to a practical workflow",
+        "groundedIn": "The listed HTML/CSS skill and volunteering at the annual technical festival helping with event registration and scheduling",
+        "estimatedEffort": "2–3 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "unstop"
+      ],
+      "approach": [
+        "Search for student internships related to software development, programming, or data work, and filter for roles compatible with your studies.",
+        "Use any completed project as concrete evidence in applications; describe your own contribution and the technologies you actually used.",
+        "Consider relevant hackathons or competitions as another way to build and demonstrate technical work while applying."
+      ],
+      "leverageExisting": "Use your B.Tech studies and listed Java, Python, and SQL skills as starting points; describe the coding-club membership and hackathon attendance accurately, without presenting attendance as project delivery."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year. Attended two intra-college hackathons. Volunteered at the annual technical festival helping with event registration and scheduling. Class representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}

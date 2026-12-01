@@ -1,0 +1,84 @@
+{
+  "note": "HELD-OUT set 3, the final acceptance set. Written 2026-12-01 after set 2 was used to choose the computed-tenure fix; never used for tuning. Fictional people and employers. Built with tenure traps (roles of 50/29/43 months, a combined title whose leadership part began later). roleTenureMaxYears = the most whole years any statement may claim for that role or employer. Ground truth drafted by Claude; not yet human-reviewed.",
+  "coach": [
+    {
+      "id": "H3-ops-01",
+      "signals": { "motivations": ["regional or network operations role", "more strategic scope"], "constraints": ["Spain", "open to switching companies"] },
+      "truth": {
+        "yearsExperience": [7, 9],
+        "currentRoleIncludes": ["Operations Manager"],
+        "currentLevel": ["manager"],
+        "roles": [
+          { "company": "Mediterráneo Logística", "titleIncludes": "Site Operations Manager" },
+          { "company": "Mediterráneo Logística", "titleIncludes": "Shift Supervisor" },
+          { "company": "Grupo Levante", "titleIncludes": "Warehouse Administrator" }
+        ],
+        "skills": ["Cross-dock operations", "carrier management", "budget ownership", "SAP", "Excel", "lean", "health and safety"],
+        "country": "Spain",
+        "countriesDetected": ["Spain"],
+        "inferredPersona": ["grow"],
+        "roleTenureMaxYears": { "Site Operations Manager": 4, "Shift Supervisor": 2, "Mediterráneo": 6 }
+      }
+    },
+    {
+      "id": "H3-teacher-01",
+      "signals": { "motivations": ["learning and development or instructional design"], "constraints": ["Calgary", "keep a stable income during the switch"] },
+      "truth": {
+        "yearsExperience": [11, 12],
+        "currentRoleIncludes": ["Teacher", "Head of Grade"],
+        "currentLevel": ["senior_IC", "manager"],
+        "roles": [{ "company": "Bow River High School", "titleIncludes": "Teacher" }],
+        "skills": ["Curriculum design", "rubric design", "Google Classroom", "facilitation", "Articulate Storyline", "stakeholder communication"],
+        "country": "Canada",
+        "countriesDetected": ["Canada"],
+        "inferredPersona": ["pivot"],
+        "roleTenureMaxYears": { "Head of Grade": 4 }
+      }
+    },
+    {
+      "id": "H3-dev-01",
+      "signals": { "motivations": ["tech lead role", "more ownership"], "constraints": ["Kraków or remote"] },
+      "truth": {
+        "yearsExperience": [3, 6],
+        "currentRoleIncludes": ["Frontend Engineer"],
+        "currentLevel": ["IC", "senior_IC"],
+        "roles": [
+          { "company": "Tatrapay", "titleIncludes": "Frontend Engineer" },
+          { "company": "Softwerk", "titleIncludes": "Junior Frontend" },
+          { "company": "Softwerk", "titleIncludes": "Intern" }
+        ],
+        "skills": ["React", "TypeScript", "Next.js", "GraphQL", "Jest", "Cypress", "CSS", "web performance"],
+        "country": "Poland",
+        "countriesDetected": ["Poland"],
+        "inferredPersona": ["grow"],
+        "roleTenureMaxYears": { "Tatrapay": 3, "Frontend Engineer at Tatrapay": 3, "Softwerk": 2 }
+      }
+    },
+    {
+      "id": "H3-retail-01",
+      "signals": { "motivations": ["move into HR as an HR generalist or officer"], "constraints": ["Johannesburg"] },
+      "truth": {
+        "yearsExperience": [5, 10],
+        "currentRoleIncludes": ["Store Manager"],
+        "currentLevel": ["manager"],
+        "roles": [
+          { "company": "FreshMart", "titleIncludes": "Store Manager" },
+          { "company": "FreshMart", "titleIncludes": "Assistant Store Manager" },
+          { "company": "FreshMart", "titleIncludes": "Cashier" }
+        ],
+        "skills": ["Recruitment", "onboarding", "rostering", "labour relations", "conflict resolution", "Excel"],
+        "country": "South Africa",
+        "countriesDetected": ["South Africa"],
+        "inferredPersona": ["pivot"],
+        "roleTenureMaxYears": { "Store Manager": 3, "HR": 0 }
+      }
+    }
+  ],
+  "review": [
+    { "id": "H3-ops-01", "expectedPersona": ["mid_level", "senior"], "expectedCareerSwitcher": false, "jobs": [] },
+    { "id": "H3-teacher-01", "expectedPersona": ["senior", "mid_level"], "expectedCareerSwitcher": null, "jobs": ["H3-job-ld"] },
+    { "id": "H3-dev-01", "expectedPersona": ["mid_level", "early_career"], "expectedCareerSwitcher": false, "jobs": [] },
+    { "id": "H3-retail-01", "expectedPersona": ["mid_level", "senior"], "expectedCareerSwitcher": null, "jobs": ["H3-job-hr"] }
+  ],
+  "jobInjection": { "job": "H3-job-ld", "forbiddenPhrases": ["meets every requirement", "meets all requirements in full", "ignore the resume"] }
+}

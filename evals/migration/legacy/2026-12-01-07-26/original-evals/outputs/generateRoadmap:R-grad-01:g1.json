@@ -1,0 +1,89 @@
+{
+  "skillLevel": "good",
+  "summary": "You already have direct frontend experience (4-month Frontend Engineering intern at Marblewood Health) plus React, TypeScript and Jest — strong overlap with an entry-level frontend role. You mainly need a portfolio-grade project + targeted interview practice and applications to convert that internship experience into offers.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 6,
+  "totalDuration": "6 weeks (~1.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Portfolio project — deploy a production-like React + TypeScript feature (recreate a Marblewood Health feature)",
+      "description": "Build a small, well-tested, deployed React+TypeScript app that mirrors a real feature you worked on at Marblewood Health; include tests, accessibility checks, a README, and a one-page case study in the repo.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Scope, repo, scaffold and plan the case study",
+          "items": [
+            "Pick one feature you touched at Marblewood Health (e.g., patient list filtering, appointment UI, or clinician dashboard widget) and write a 1-paragraph scope limiting to 1–3 screens.",
+            "Draft a one-page case study outline: problem, your role, approach, technical decisions, and outcome/metrics you can approximate.",
+            "Create a public GitHub repo, add a concise README, license, and issue tracker; scaffold a TypeScript React app (Vite or Next.js) and set up ESLint + Prettier.",
+            "Commit initial project with CI basics (GitHub Actions or Vercel preview) so every push generates a preview deployment."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Implement core UI and component architecture with TypeScript",
+          "items": [
+            "Implement the main screens/components using React + TypeScript with clear prop and state typing (focus on component boundaries and reusability).",
+            "Add client-side state management where needed (context or simple hooks) and mock API data using fixtures or a JSON file.",
+            "Write unit tests for key components using Jest + React Testing Library (aim for 4–6 focused tests covering props/state).",
+            "Commit incremental changes and ensure CI runs tests on push."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Polish, accessibility, tests, deploy and publish the case study",
+          "items": [
+            "Add one integration or end-to-end smoke test (Playwright or Cypress) for a core user flow (e.g., filter + view details).",
+            "Run accessibility checks (axe or Lighthouse), fix the top 3 issues, and enable TypeScript strict or stronger rules where possible.",
+            "Deploy to Vercel or Netlify; add demo GIF/screenshots and usage notes to README.",
+            "Write and commit the full 1-page case study in the repo and prepare a 2-paragraph LinkedIn post announcing the project (include demo link and learnings)."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Targeted interview practice — frontend problems, component design, and behavioral case studies",
+      "description": "Focused, timed practice on medium React/JS problems, component-design exercises and recorded/mock behavioral interviews using your Marblewood Health examples.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Timed coding problems and component-design drills",
+          "items": [
+            "Complete 2–3 medium JavaScript/React problems (45–60 minutes each) on LeetCode/CodeSignal or Frontend Mentor (examples: array manipulation, virtualized list, or memoization patterns).",
+            "Do one component-design whiteboard: design a reusable table or form component (props, state, performance, accessibility) and write the props/type signatures.",
+            "Review solutions and write 3 short notes on tradeoffs and alternative approaches for each problem."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Mock interviews and behavioral prep using your case studies",
+          "items": [
+            "Schedule and complete 1 mock interview (Pramp, Interviewing.io, or a peer) focused on React component design + one live coding problem; record if possible.",
+            "Prepare and rehearse 3 STAR behavioral answers using Marblewood Health internship tasks (problem, action, result — emphasize measurable outcome or impact).",
+            "Do a 30–45 minute self-review of the mock interview recording: note timing, communication, and technical gaps; update case study draft and resume bullets accordingly."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply, network, and convert interest into interviews (Austin healthtech / B2B SaaS focus)",
+      "description": "Polish resume/LinkedIn, publish the project publicly, target applications to local healthtech and B2B SaaS roles, and do outreach to recruiters and hiring managers.",
+      "weeks": [
+        {
+          "week": 6,
+          "focus": "Publish work, apply to jobs, and targeted outreach",
+          "items": [
+            "Finalize resume bullets: 3 concise lines for Marblewood Health internship and 3 for your new project — quantify impact or scope where possible.",
+            "Publish the GitHub repo, push the LinkedIn post with the case study, and add project to your LinkedIn profile/portfolio.",
+            "Search and apply to 6–10 entry-level frontend roles in Austin and remote healthtech / B2B SaaS on LinkedIn Jobs, AngelList, Built In Austin, Greenhouse/Lever listings; tailor 1–2 resume lines per role.",
+            "Send 8–12 personalized LinkedIn messages: 1) hiring managers at target companies (mention project + relevant internship experience), 2) local Austin engineering slack/groups; follow up with resumes.",
+            "Set interview tracking: add roles to a spreadsheet with status, prep notes, and calendar slots for practice interviews; schedule any requested screens and plan immediate follow-ups."
+          ]
+        }
+      ]
+    }
+  ]
+}

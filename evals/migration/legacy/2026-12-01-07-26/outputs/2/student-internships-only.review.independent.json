@@ -1,0 +1,229 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "This is a competent early-career resume: contact, education with expected graduation, two short internships, and a clear skills list are all present. The biggest gap is a lack of demonstrative projects to amplify the internship experience; bullets are factual but can be slightly stronger in verb choice and in showing scope. Fixing those three areas and adding 1–2 portfolio projects will materially improve interview odds.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Education (with expected graduation), Internships/Experience, and Skills are present; Projects is empty which weakens evidence but is remediable."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text appears clean and free of scrambled fragments, pseudo-tables, or private-use glyphs—likely safe for ATS parsing."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Most bullets begin with specific verbs (Cleaned, Wrote, Documented, Supported) but one uses a weak/colloquial opener ('Sat in on'), which reads less professionally."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent 4-month internship has three concise bullets—good focus—but bullets are short and could use one line each of context or impact to better signal priorities."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "There are internships but no projects; at this stage projects are the highest-leverage addition to convert internship experience into a stronger application."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Projects",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Having at least one named project (with scope and tools) is expected for a student and helps recruiters assess applied skills quickly.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-dd8b297e4f"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-e222811d0c-b-8f8690e349",
+        "targetSection": null,
+        "originalText": "Sat in on supplier negotiation calls and wrote up the notes.",
+        "suggestedText": "Observed supplier negotiation calls and documented notes.",
+        "reason": "Start bullets with a concise, professional verb; 'Observed' reads more professional than the colloquial 'Sat in on' while preserving the original activity.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-78c7547a14"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "polish",
+        "targetBulletId": null,
+        "targetSection": "ROLES",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Bullets are concise but could each add one brief phrase of context (who used the work, scope, or frequency) to better show impact and responsibility.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-1ba24f6e50"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Shipment Data Reconciliation Dashboard",
+        "scope": "Recreate and extend the reconciliation you handled in the Vela Logistics internship: ingest sample shipment exports from three systems, reconcile mismatches, and present a Power BI dashboard showing exception counts by warehouse and week.",
+        "skillDemonstrated": "SQL queries for merging/aggregating multiple sources, Excel data cleaning, Power BI visualization, documenting process",
+        "groundedIn": "Cleaned and reconciled shipment tracking data across three warehouse systems; Skills: SQL, Excel, Power BI",
+        "estimatedEffort": "2–3 weeks"
+      },
+      {
+        "title": "Weekly Exceptions Automation (SQL + Python)",
+        "scope": "Build the SQL used for the weekly exception report into a repeatable script that exports exceptions, formats them in Excel, and emails a summary; include README with run instructions.",
+        "skillDemonstrated": "SQL query construction, basic Python scripting for automation, Excel formatting, process documentation",
+        "groundedIn": "Wrote SQL queries used by the operations team for their weekly exception report; Skills: SQL, Python (basic), Excel",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Promotions Performance Mini-Analysis",
+        "scope": "Using a sample retail sales dataset, replicate the kind of spreadsheet analysis done at Corvo Retail Group to compare promotional vs non-promotional sales, produce short findings, and store supporting spreadsheets and charts.",
+        "skillDemonstrated": "Excel analysis (pivot tables, formulas), written synthesis of findings, stakeholder-style notes",
+        "groundedIn": "Supported the pricing team with spreadsheet analysis of promotional performance; Skills: Excel",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "linkedin",
+        "indeed",
+        "wellfound"
+      ],
+      "approach": [
+        "Update LinkedIn profile with the two internships and link to one or two projects (above) in the 'Featured' section to make applications more credible.",
+        "Use tailored search filters on Indeed for short-term roles and internships in operations/business analytics; apply to roles that mention SQL, Excel, or Power BI and include a short customized cover note referencing your Vela Logistics reconciliation work.",
+        "On Wellfound, target startups with operations/fulfillment needs; highlight the shipment reconciliation and weekly exception report experience and offer to show a short demo or dashboard during interviews."
+      ],
+      "leverageExisting": "Lead with the Vela Logistics internship (shipment reconciliation, SQL) and the Corvo Retail analysis when networking and in applications; mention you can walk through the reconciliation process documentation you created and share the related project/dashboard."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "indeed",
+        "name": "Indeed",
+        "url": "https://www.indeed.com",
+        "notes": "Global, with country-specific domains. Very high volume, so filtering carefully matters more than on smaller boards."
+      },
+      {
+        "id": "wellfound",
+        "name": "Wellfound (formerly AngelList Talent)",
+        "url": "https://wellfound.com",
+        "notes": "Global, startup-focused. Startups are often more willing to weigh a strong project portfolio over formal credentials, which suits candidates with projects but no internships."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Daniel Ferreira",
+      "email": "daniel.ferreira@example.com",
+      "phone": "+351 900 000 000",
+      "location": "Lisbon, Portugal",
+      "links": []
+    },
+    "summary": null,
+    "roles": [
+      {
+        "id": "role-7e1bc5bafa",
+        "title": "Data Operations Intern",
+        "company": "Vela Logistics",
+        "location": "Lisbon, Portugal",
+        "startDate": "June 2025",
+        "endDate": "September 2025 (4 months)",
+        "durationMonths": 4,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-7e1bc5bafa-b-1a1316c43b",
+            "text": "Cleaned and reconciled shipment tracking data across three warehouse systems."
+          },
+          {
+            "id": "role-7e1bc5bafa-b-6c7f566b14",
+            "text": "Wrote SQL queries used by the operations team for their weekly exception report."
+          },
+          {
+            "id": "role-7e1bc5bafa-b-a744ba1e8c",
+            "text": "Documented the reconciliation process so the next intern could run it unaided."
+          }
+        ]
+      },
+      {
+        "id": "role-e222811d0c",
+        "title": "Business Analyst Internship",
+        "company": "Corvo Retail Group",
+        "location": "Lisbon, Portugal",
+        "startDate": "July 2024",
+        "endDate": "August 2024 (2 months)",
+        "durationMonths": 2,
+        "isInternship": true,
+        "bullets": [
+          {
+            "id": "role-e222811d0c-b-df8dc1e6c5",
+            "text": "Supported the pricing team with spreadsheet analysis of promotional performance."
+          },
+          {
+            "id": "role-e222811d0c-b-8f8690e349",
+            "text": "Sat in on supplier negotiation calls and wrote up the notes."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-a702f832f2",
+        "institution": "Licenciatura in Information Systems, Instituto Superior do Tejo",
+        "degree": null,
+        "fieldOfStudy": null,
+        "location": "Not specified",
+        "startDate": "",
+        "endDate": "Expected 2026",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "SQL",
+      "Excel (advanced)",
+      "Power BI",
+      "Python (basic)",
+      "Portuguese (native)",
+      "English (fluent)"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Treasurer of the student business society."
+      }
+    ]
+  },
+  "dropped": [
+    {
+      "kind": "finding",
+      "reason": "original-text-not-verbatim",
+      "detail": "evidence_portfolio/PROJECTS: originalText was not found in the resume. quoted=<6c/1w#552e4230>"
+    }
+  ]
+}

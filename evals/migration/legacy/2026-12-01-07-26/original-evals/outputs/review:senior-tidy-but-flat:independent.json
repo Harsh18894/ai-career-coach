@@ -1,0 +1,194 @@
+{
+  "result": {
+    "persona": "senior",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume reads like a functional inventory of tasks rather than a senior engineer's story of increasing scope and measurable outcomes. Sections expected for this persona are present, but most bullets are duties without results, the language is repetitive, and the resume gives little sense of technical leadership or broad impact over 12 years.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, and Education are present; Projects and Other sections are explicitly empty which is acceptable but could be consolidated."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "Most bullets list activities only; senior-level roles require outcome-oriented bullets with numbers or clear business/technical impact."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "Extracted text is clean and linear; no evidence of interleaved columns, pseudo-tables, or private-use glyphs."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Many bullets start with weak or generic verbs (Developed, Wrote, Participated, Fixed, Assisted) — stronger, more specific verbs would help."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "Recent, senior work receives about the same space as earlier junior roles; the most recent role should show more depth and higher-impact results."
+      },
+      {
+        "dimension": "narrative_coherence",
+        "note": "The role sequence lacks a visible progression of scope, responsibility, or influence despite 12 years of experience."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-84c7a0e8ba-b-51c0fcf6b1",
+        "targetSection": null,
+        "originalText": "Develop and maintain REST APIs using Java and Spring Boot.",
+        "suggestedText": "Develop and maintain REST APIs using Java and Spring Boot, which [what changed as a result, and by how much].",
+        "reason": "At senior level this duty-style bullet needs an outcome (performance, uptime, throughput, adoption, time saved, etc.) to prove impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-36b38478d9"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-84c7a0e8ba-b-a90d14ff76",
+        "targetSection": null,
+        "originalText": "Write unit and integration tests for new features.",
+        "suggestedText": "Write unit and integration tests for new features, resulting in [reduction in defects / increase in test coverage / reduction in regressions].",
+        "reason": "Testing work is valuable but must state the outcome (coverage %, defect reduction, release stability) for senior credibility.",
+        "addedPlaceholders": [
+          "[reduction in defects / increase in test coverage / reduction in regressions]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-d0541afdfd"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-84c7a0e8ba-b-fd43c358a1",
+        "targetSection": null,
+        "originalText": "Fix defects reported by QA and support teams.",
+        "suggestedText": "Fix defects reported by QA and support teams, decreasing [mean time to resolution / number of recurring incidents / customer-reported defects] by [X%].",
+        "reason": "Fixing defects is expected; quantify the effect on stability, cycle time, or customer experience to show senior-level impact.",
+        "addedPlaceholders": [
+          "[mean time to resolution / number of recurring incidents / customer-reported defects]",
+          "[X%]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-ea2eda11e4"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-cbb3430445-b-e0be56821d",
+        "targetSection": null,
+        "originalText": "Developed REST APIs using Java and Spring.",
+        "suggestedText": "Developed REST APIs using Java and Spring, which [what changed as a result, and by how much].",
+        "reason": "Repeated duty-like phrasing without outcomes across multiple roles weakens senior candidacy; outcomes are required.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f8b229aa43"
+      },
+      {
+        "dimension": "narrative_coherence",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Across four roles and 12 years there is no visible progression of scope, leadership, or increasing technical ownership; this undermines a senior-level narrative.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-9df03061c5"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-84c7a0e8ba-b-233e6b056d",
+        "targetSection": null,
+        "originalText": "Participate in code reviews and sprint planning.",
+        "suggestedText": "Participate in code reviews and sprint planning to [improve code quality / accelerate delivery / mentor teammates].",
+        "reason": "Opening with 'Participate' is weak and passive; clarify the contribution and add an outcome to show influence.",
+        "addedPlaceholders": [
+          "[improve code quality / accelerate delivery / mentor teammates]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2728a2b041"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "improvement",
+        "targetBulletId": "role-84c7a0e8ba-b-f8986c13ad",
+        "targetSection": null,
+        "originalText": "Work with PostgreSQL, including writing queries and stored procedures.",
+        "suggestedText": "Work with PostgreSQL, including writing queries and stored procedures, to [improve query performance / enable reporting / support new features].",
+        "reason": "Database work is a technical skill; add the result (performance, reliability, capability) to turn it into impact evidence.",
+        "addedPlaceholders": [
+          "[improve query performance / enable reporting / support new features]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bbab03abe3"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "improvement",
+        "targetBulletId": "role-cbb3430445-b-214fe88b46",
+        "targetSection": null,
+        "originalText": "Wrote unit tests and participated in code reviews.",
+        "suggestedText": "Wrote unit tests and participated in code reviews to [increase test coverage / prevent regressions / improve code quality].",
+        "reason": "Start-of-bullet verbs are generic; attaching the outcome clarifies the value delivered.",
+        "addedPlaceholders": [
+          "[increase test coverage / prevent regressions / improve code quality]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-c034ab0f66"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Most recent role (4 years) has the same number and level of generic bullets as earlier roles; expand the senior role with more detailed, outcome-focused items and prioritize recent achievements.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "action_verb_strength",
+        "severity": "polish",
+        "targetBulletId": "role-bad49d1e93-b-c5ad332af8",
+        "targetSection": null,
+        "originalText": "Assisted with development of backend components in Java.",
+        "suggestedText": "Assisted with development of backend components in Java under supervision.",
+        "reason": "'Assisted' is appropriate for a junior role but adding context (under supervision) clarifies early-career scope; consider stronger verbs where accurate.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-f535ecedcd"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": {
+      "progression": "Not evident: job titles are similar (Backend Developer / Java Developer) and bullets repeat similar duties without showing promotions, increasing scope, or broader responsibility.",
+      "scopeGrowth": "No clear evidence of growing scope such as leading projects, owning services, managing stakeholders, or increasing technical complexity; team size and impact metrics are absent.",
+      "spaceAllocation": "Recent, most senior role (Nordwind Systems, 4 years) receives only five short, generic bullets—same density as earlier roles—so the resume fails to prioritize the most relevant experience.",
+      "influenceBeyondDelivery": "No explicit evidence of mentoring, architecture decisions, cross-team initiatives, process improvements, or measurable influence beyond task execution.",
+      "overall": "The resume lists consistent technical experience but doesn't tell a senior story. To reach the senior bar, convert duties into outcomes, add evidence of ownership/leadership, and allocate more space to recent, higher-impact work."
+    },
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "senior",
+    "confidence": 0.95,
+    "signals": [
+      "170 full-time month(s) (~14.2 years) across 4 role(s), excluding 0 internship(s).",
+      "All roles are in backend Java development (Java, Spring, relational databases), so there is domain consistency rather than a career switch.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "against_job",
+    "overallRead": "The resume clearly presents a product-marketing background, but its bullets describe responsibilities without quantified outcomes, which is a significant gap at this experience level. Against this job description, it also does not show the requested clinical research experience or related evidence; this is a surface match observation, not a judgment about skills the candidate may have. A generic resume underperforms one tailored to a specific role, so use the review-against-a-job path for each target and add only verifiable evidence.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, Education, and Skills are all present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "None of the eight experience bullets states a quantified outcome; at this career stage, add a defensible result to each where available."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "The extracted text is readable and in a coherent sequence; no text-level parsing artifacts are apparent. This does not assess the original visual layout."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "Several bullets start with weak or passive openers such as “Responsible for,” “Worked on,” “Helped,” and “Involved in.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The current role appropriately receives more bullets than the earlier role, but both roles are presented as unquantified task lists."
+      },
+      {
+        "dimension": "requirement_coverage",
+        "note": "The resume's product-marketing content does not show most of the clinical monitoring requirements stated in the job description."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-b6ea56edda",
+        "targetSection": null,
+        "originalText": "Responsible for product launch communications across the EMEA region.",
+        "suggestedText": "Managed product launch communications across the EMEA region, resulting in [what changed as a result, and by how much].",
+        "reason": "This states a responsibility but not its outcome; a measurable result would show the scope and impact of the work.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-6a095c4574"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-2d435f7127",
+        "targetSection": null,
+        "originalText": "Worked on positioning and messaging for two product lines.",
+        "suggestedText": "Contributed to positioning and messaging for two product lines, resulting in [what changed as a result, and by how much].",
+        "reason": "The bullet names the work and its breadth but does not say what changed because of it.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-fdef338dbc"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-51924f6173",
+        "targetSection": null,
+        "originalText": "Helped with sales enablement materials and competitive briefs.",
+        "suggestedText": "Contributed to sales enablement materials and competitive briefs, resulting in [what changed as a result, and by how much].",
+        "reason": "Without an outcome, the bullet reads as assistance with a task rather than evidence of impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-a7a41fb62b"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-aa3a0ee92a",
+        "targetSection": null,
+        "originalText": "Involved in customer research interviews.",
+        "suggestedText": "Contributed to customer research interviews, resulting in [what changed as a result, and by how much].",
+        "reason": "The current wording is passive and gives no result or indication of the research's impact.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-aa78bb58a7"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-d49c1dfc5b-b-4ecd9e5320",
+        "targetSection": null,
+        "originalText": "Assisted the demand generation team with campaign copy.",
+        "suggestedText": "Assisted the demand generation team with campaign copy, resulting in [what changed as a result, and by how much].",
+        "reason": "This describes support provided but does not show what the campaign copy achieved.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-bf2f11a3a3"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-9ed3267f51",
+        "targetSection": null,
+        "originalText": "Supported the marketing team with content production.",
+        "suggestedText": "Supported the marketing team with content production, resulting in [what changed as a result, and by how much].",
+        "reason": "The bullet names a duty but not a measurable outcome, leaving the contribution difficult to assess.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-82f75ad78c"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-290db9cacc",
+        "targetSection": null,
+        "originalText": "Managed the company blog and social media calendar.",
+        "suggestedText": "Managed the company blog and social media calendar, resulting in [what changed as a result, and by how much].",
+        "reason": "Management responsibility alone does not show the reach or outcome of this work.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-f39d223ef5"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-09d815047e-b-7abdf57396",
+        "targetSection": null,
+        "originalText": "Helped organise webinars and trade show presence.",
+        "suggestedText": "Helped organise webinars and trade show presence, resulting in [what changed as a result, and by how much].",
+        "reason": "The bullet states involvement but gives no outcome that demonstrates the value of the events.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-2d4343a254"
+      },
+      {
+        "dimension": "requirement_coverage",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The experience section presents product marketing rather than evidence tied to the job's clinical monitoring requirements; tailor this section to the stated role using only relevant, verifiable experience.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-23f8a7e3de"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": {
+      "whatLandsFirst": "A product marketing professional with four years of experience, followed by a progression from Marketing Associate to Product Marketing Manager at the same company.",
+      "whatIsMissingUpTop": "Evidence of clinical monitoring, relevant life-sciences education, ICH-GCP or regulatory knowledge, monitoring reports, site escalations, travel willingness, and a driving licence is not stated.",
+      "fifteenSecondVerdict": "The resume reads as a product-marketing profile, while the job description asks for clinical research monitoring evidence. The resume does not show the requested requirements; that is a statement about the document's evidence, not the candidate's underlying abilities.",
+      "worksWell": [
+        "The summary gives a clear professional area and experience duration.",
+        "The job titles and dates make the progression at Vantaggio Cloud easy to scan.",
+        "Education and skills are easy to locate."
+      ],
+      "worksAgainst": [
+        "The experience bullets describe duties without quantified outcomes.",
+        "Several bullets use weak openers such as “Helped,” “Involved in,” and “Assisted.”",
+        "The content is not tailored to the clinical monitoring requirements in this job description."
+      ]
+    },
+    "requirementCoverage": [
+      {
+        "requirement": "5+ years of clinical monitoring experience within a CRO or pharmaceutical sponsor.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "The resume lists product marketing experience, not clinical monitoring experience. If you have relevant monitoring experience, state its duration and CRO or sponsor context; do not imply it if you do not."
+      },
+      {
+        "requirement": "Degree in life sciences, nursing, or a related discipline.",
+        "status": "absent",
+        "evidenceInResume": "MSc in Marketing Management and BA in Economics.",
+        "howToAddress": "The listed degrees are in marketing and economics. If you have an additional relevant degree or qualification, list it; otherwise, do not recast these degrees as life-sciences credentials."
+      },
+      {
+        "requirement": "Detailed working knowledge of ICH-GCP guidelines and applicable regulatory frameworks.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "ICH-GCP and regulatory frameworks are not mentioned. If you have this knowledge, name the specific frameworks and show where you applied them."
+      },
+      {
+        "requirement": "Experience authoring monitoring visit reports and managing site escalations.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Neither monitoring visit reports nor site escalations appear. If you have this experience, add a specific, accurate example and its outcome."
+      },
+      {
+        "requirement": "Willingness to travel to investigator sites up to 60% of the time.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Travel willingness is not stated. If accurate, state your willingness to travel up to the amount specified."
+      },
+      {
+        "requirement": "Valid driving licence.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "A driving licence is not mentioned. If you hold a valid licence, add it explicitly."
+      },
+      {
+        "requirement": "Oncology therapeutic area experience.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "Oncology experience is not mentioned. If you have it, state the therapeutic-area experience and relevant work; do not add it without evidence."
+      },
+      {
+        "requirement": "Experience with electronic data capture systems such as Medidata Rave.",
+        "status": "absent",
+        "evidenceInResume": null,
+        "howToAddress": "No electronic data capture system is listed; the named software skills are HubSpot, Salesforce, and Google Analytics. If you have EDC experience, list the system and your actual use of it."
+      }
+    ]
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "66 full-time month(s) (~5.5 years) across 2 role(s), excluding 0 internship(s).",
+      "The candidate’s roles and skills consistently remain within marketing, progressing from marketing associate to product marketing manager.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Sofia Marchetti",
+      "email": "sofia.marchetti@example.com",
+      "phone": "+39 320 000 0000",
+      "location": "Milan, Italy",
+      "links": []
+    },
+    "summary": "Product marketing professional with 4 years of experience in B2B software.",
+    "roles": [
+      {
+        "id": "role-d49c1dfc5b",
+        "title": "Product Marketing Manager",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "March 2023",
+        "endDate": "Present",
+        "durationMonths": 45,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-d49c1dfc5b-b-b6ea56edda",
+            "text": "Responsible for product launch communications across the EMEA region."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-2d435f7127",
+            "text": "Worked on positioning and messaging for two product lines."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-51924f6173",
+            "text": "Helped with sales enablement materials and competitive briefs."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-aa3a0ee92a",
+            "text": "Involved in customer research interviews."
+          },
+          {
+            "id": "role-d49c1dfc5b-b-4ecd9e5320",
+            "text": "Assisted the demand generation team with campaign copy."
+          }
+        ]
+      },
+      {
+        "id": "role-09d815047e",
+        "title": "Marketing Associate",
+        "company": "Vantaggio Cloud",
+        "location": "Milan, Italy",
+        "startDate": "June 2021",
+        "endDate": "March 2023",
+        "durationMonths": 21,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-09d815047e-b-9ed3267f51",
+            "text": "Supported the marketing team with content production."
+          },
+          {
+            "id": "role-09d815047e-b-290db9cacc",
+            "text": "Managed the company blog and social media calendar."
+          },
+          {
+            "id": "role-09d815047e-b-7abdf57396",
+            "text": "Helped organise webinars and trade show presence."
+          }
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-3c497d67ec",
+        "institution": "Università Commerciale di Lombardia",
+        "degree": "MSc",
+        "fieldOfStudy": "Marketing Management",
+        "location": null,
+        "startDate": null,
+        "endDate": "2021",
+        "isOngoing": false
+      },
+      {
+        "id": "edu-b6cbfb044a",
+        "institution": "Università di Milano Nord",
+        "degree": "BA",
+        "fieldOfStudy": "Economics",
+        "location": null,
+        "startDate": null,
+        "endDate": "2019",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Product marketing",
+      "positioning",
+      "messaging",
+      "content",
+      "HubSpot",
+      "Salesforce",
+      "Google Analytics",
+      "Italian (native)",
+      "English (fluent)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

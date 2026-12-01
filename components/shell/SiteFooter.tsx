@@ -12,8 +12,14 @@ export function SiteFooter() {
           <Wordmark className="text-[15px]" size={18} />
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+            <Link href="/explore" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
+              Career paths
+            </Link>
             <Link href="/review" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
               Resume review
+            </Link>
+            <Link href="/review?mode=job" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
+              Job match
             </Link>
             <Link href="/about" className="inline-flex min-h-6 items-center rounded transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi">
               How it works
@@ -31,7 +37,12 @@ export function SiteFooter() {
             </a>
           </nav>
 
-          <p className="text-sm text-ink-muted">Built by Harsh</p>
+          <Link
+            href="/about#built-by"
+            className="inline-flex min-h-6 items-center rounded text-sm text-ink-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi"
+          >
+            Built by Harsh
+          </Link>
         </div>
 
         <p className="mt-6 text-xs text-ink-muted">© {new Date().getFullYear()} Hachi</p>

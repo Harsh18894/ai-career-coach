@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "mid_level",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "The resume shows a clear progression and one strong quantified result: dashboard load time fell from 4.1s to 1.6s. Most other experience is described as ownership or duties without outcomes, which weakens the mid-level case; add defensible results where available. This is also a generic resume, so review it against a specific job description using the review-against-a-job path.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, Experience, Education, and Skills are present."
+      },
+      {
+        "dimension": "quantified_impact",
+        "note": "One bullet gives a quantified result; the other experience bullets do not state outcomes."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "No scrambled or otherwise suspicious text artifacts are evident in the extracted text."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "The bullets begin with clear verbs: “Own,” “Cut,” and “Built.”"
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "The recent role has useful detail, but earlier experience and the internship provide little evidence of scope or outcomes."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-6c365148e0-b-865dfdc15f",
+        "targetSection": null,
+        "originalText": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025.",
+        "suggestedText": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025, which [what changed as a result, and by how much].",
+        "reason": "The team size and start year show scope, but the bullet does not state an outcome of the ownership or leadership.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-477ef5d69a"
+      },
+      {
+        "dimension": "quantified_impact",
+        "severity": "critical",
+        "targetBulletId": "role-83a645d151-b-e57e07137b",
+        "targetSection": null,
+        "originalText": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients.",
+        "suggestedText": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients, resulting in [what changed as a result, and by how much].",
+        "reason": "The work is clear, but there is no outcome showing its impact for the clients or the business.",
+        "addedPlaceholders": [
+          "[what changed as a result, and by how much]"
+        ],
+        "claimsToCheck": null,
+        "id": "find-e4a3af5998"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The internship has no bullets, so it adds a role without showing relevant work or scope; add a concise evidence-based detail if it strengthens the application.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-869286c208"
+      },
+      {
+        "dimension": "signal_to_length",
+        "severity": "improvement",
+        "targetBulletId": null,
+        "targetSection": "Summary",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "The summary is generic; tailor the resume to a specific role by using the review-against-a-job path and aligning the summary and evidence to that posting.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-29a2074311"
+      }
+    ],
+    "projectSuggestions": null,
+    "internshipGuidance": null,
+    "resolvedPlatforms": null,
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "mid_level",
+    "confidence": 0.9,
+    "signals": [
+      "59 full-time month(s) (~4.9 years) across 2 role(s), excluding 1 internship(s).",
+      "The candidate’s roles and skills consistently focus on frontend software engineering, with no visible shift to a different career domain.",
+      "Region could not be inferred from contact, education, or role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": null
+  },
+  "segment": {
+    "contact": {
+      "name": "Kasia Wróblewska",
+      "email": "kasia.w@email.com",
+      "phone": null,
+      "location": "Kraków, Poland",
+      "links": [
+        "github.com/kasiaw"
+      ]
+    },
+    "summary": "Frontend engineer. Want to grow toward a tech-lead role.",
+    "roles": [
+      {
+        "id": "role-6c365148e0",
+        "title": "Frontend Engineer",
+        "company": "Tatrapay (payments)",
+        "location": "Kraków",
+        "startDate": "June 2023",
+        "endDate": "Present",
+        "durationMonths": 42,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-6c365148e0-b-865dfdc15f",
+            "text": "Own the merchant dashboard (React, TypeScript, GraphQL); lead a 3-person frontend group informally since 2025."
+          },
+          {
+            "id": "role-6c365148e0-b-801a16932b",
+            "text": "Cut dashboard load time from 4.1s to 1.6s by splitting bundles and caching queries."
+          }
+        ]
+      },
+      {
+        "id": "role-83a645d151",
+        "title": "Junior Frontend Developer",
+        "company": "Softwerk Agency",
+        "location": "Kraków",
+        "startDate": "January 2022",
+        "endDate": "May 2023",
+        "durationMonths": 17,
+        "isInternship": false,
+        "bullets": [
+          {
+            "id": "role-83a645d151-b-e57e07137b",
+            "text": "Built marketing sites and two e-commerce storefronts in Next.js for agency clients."
+          }
+        ]
+      },
+      {
+        "id": "role-a8b7e2eae5",
+        "title": "Frontend Intern",
+        "company": "Softwerk Agency",
+        "location": "Kraków",
+        "startDate": "May 2021",
+        "endDate": "December 2021",
+        "durationMonths": 8,
+        "isInternship": true,
+        "bullets": []
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-95f2cc8e85",
+        "institution": "AGH University of Kraków",
+        "degree": "BSc",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "2022",
+        "isOngoing": false
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "GraphQL",
+      "Jest",
+      "Cypress",
+      "CSS",
+      "web performance",
+      "Polish (native)",
+      "English (C1)"
+    ],
+    "other": []
+  },
+  "dropped": []
+}

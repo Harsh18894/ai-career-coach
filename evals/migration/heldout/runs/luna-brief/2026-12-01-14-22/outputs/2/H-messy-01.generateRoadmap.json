@@ -1,0 +1,164 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your backend and deployment-automation experience is a strong adjacent foundation, especially the GitHub Actions work that cut deployment time from about two hours to 15 minutes. AWS is currently described as basic, and Terraform, Kubernetes operations, and production observability are gaps, so this plan builds those skills before targeting full Cloud Platform Engineer roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced cloud platform foundations",
+      "description": "Focus on the specific AWS, infrastructure-as-code, Kubernetes, and operations skills needed for an adjacent move; skip introductory programming and Docker material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS production architecture and IAM",
+          "items": [
+            "Study AWS VPC networking, subnets, route tables, security groups, and load balancing using AWS Skill Builder materials.",
+            "Review IAM roles, policies, least privilege, and workload credentials; diagram a secure deployment path for a Spring Boot service.",
+            "Create a small AWS cost estimate for a public service, database, and monitoring."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Terraform for repeatable infrastructure",
+          "items": [
+            "Work through Terraform providers, resources, variables, outputs, and state using the official HashiCorp tutorials.",
+            "Practice remote state concepts, state locking, plan review, and safe change workflows.",
+            "Write a short example module for an AWS network or application component and run fmt, validate, and plan."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Kubernetes operations beyond Docker",
+          "items": [
+            "Study Deployments, Services, ConfigMaps, Secrets, probes, resource requests, and limits with Kubernetes documentation.",
+            "Use a local cluster such as kind to inspect rollout status, logs, events, and common scheduling failures.",
+            "Compare Kubernetes deployment and rollback behavior with the existing GitHub Actions deployment workflow."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Observability, reliability, and incident fundamentals",
+          "items": [
+            "Learn metrics, logs, traces, alert quality, and service-level indicators and objectives from Google SRE workbook materials.",
+            "Review CloudWatch dashboards and alarms, and identify actionable alerts for latency, errors, and saturation.",
+            "Draft a one-page incident runbook covering triage, escalation, customer impact, and recovery."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "AWS self-service deployment platform portfolio project",
+      "description": "Build a realistic, documented platform slice that deploys a containerized Spring Boot service with Terraform and GitHub Actions, exposes operational signals, and demonstrates a safe rollback.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Define the service and platform design",
+          "items": [
+            "Choose a small Spring Boot API, ideally a shipment-tracking-style service, and define deployment, availability, and cost goals.",
+            "Draw the AWS architecture and document trust boundaries, networking, secrets, and deployment flow.",
+            "Create a GitHub repository with a concise README, architecture diagram, and project milestones."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision the AWS foundation with Terraform",
+          "items": [
+            "Implement Terraform for the network and required application infrastructure using reusable variables and outputs.",
+            "Add formatting and validation checks, and document state storage and teardown procedures.",
+            "Review the plan for public exposure, least privilege, and avoidable cost before applying."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Containerize and deploy the service",
+          "items": [
+            "Create a production-conscious Docker image and configure health checks and runtime settings.",
+            "Use GitHub Actions to build, test, and publish the image, then deploy it to an appropriate AWS container runtime.",
+            "Document the deployment steps and verify a clean deployment from a fresh checkout."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add repeatable environment and configuration handling",
+          "items": [
+            "Separate environment configuration from the image and keep secrets out of source control.",
+            "Add a deployment workflow with reviewable changes and a clear failure signal.",
+            "Record estimated monthly cost and add a safe teardown path for non-production resources."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Implement rollout and rollback",
+          "items": [
+            "Add a staged deployment or equivalent safe rollout mechanism supported by the chosen runtime.",
+            "Demonstrate rollback to the previous known-good image and verify service health afterward.",
+            "Capture a short deployment and rollback runbook with expected command output or screenshots."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Instrument service health and reliability",
+          "items": [
+            "Create a CloudWatch dashboard for request volume, latency, errors, and resource health.",
+            "Configure a small set of actionable alarms and explain their thresholds and response actions.",
+            "Define one service-level objective and calculate how the project would track its error budget."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Test failure handling and polish the portfolio",
+          "items": [
+            "Inject a controlled deployment or health-check failure and document detection, diagnosis, and recovery.",
+            "Add architecture, security, operational trade-offs, and cost notes to the README.",
+            "Review repository permissions and remove credentials, unnecessary public exposure, and unused resources."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Cloud Platform Engineer interview and operations simulations",
+      "description": "Practice realistic platform-engineering scenarios and communication; these are simulations, not additional courses or project-building work.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Timed infrastructure and incident scenarios",
+          "items": [
+            "Complete a 45-minute mock incident: a deployment causes elevated API errors; explain triage, rollback, communications, and follow-up.",
+            "Do a timed whiteboard exercise for a secure, observable AWS deployment of a containerized backend service.",
+            "Practice explaining Terraform state, IAM least privilege, Kubernetes probes, and rollback trade-offs in concise answers."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Behavioral and platform design interview rehearsal",
+          "items": [
+            "Run a mock interview covering ownership, the deployment-time reduction, operational trade-offs, and lessons from a failure.",
+            "Practice a 30-minute platform case: design a self-service deployment path for several backend teams with guardrails.",
+            "Record answers, identify unclear metrics or ownership claims, and revise the project walkthrough."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Japan-market applications",
+      "description": "Apply to relevant full-time Cloud Platform Engineer, Platform Engineer, and cloud infrastructure roles in Japan, prioritizing Tokyo or remote options and clearly positioning the move as an adjacent step.",
+      "weeks": [
+        {
+          "week": 14,
+          "focus": "Launch targeted applications and referrals",
+          "items": [
+            "Update Japanese- and English-language resumes to quantify the 1.2 million daily requests and deployment-time reduction, while distinguishing production experience from the portfolio project.",
+            "Publish the project repository and a short architecture and rollback walkthrough; verify links and remove any credentials or sensitive data.",
+            "Find 5-8 suitable Tokyo or remote Japan openings through LinkedIn, Green, Japan Dev, and company career pages; prioritize roles asking for AWS, Terraform, CI/CD, and operations.",
+            "Contact two relevant recruiters or professional connections and request an informational conversation or referral; track applications and follow-ups."
+          ]
+        }
+      ]
+    }
+  ]
+}

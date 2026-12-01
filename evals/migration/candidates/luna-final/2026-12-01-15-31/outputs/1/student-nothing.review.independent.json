@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "result": {
+    "persona": "student",
+    "careerSwitcher": false,
+    "path": "independent",
+    "overallRead": "Contact, education, and skills are present, and the expected graduation year is stated. The main gap is that there are no projects or internships to demonstrate how you apply your skills; these are the strongest evidence-building levers at your stage.",
+    "dimensionNotes": [
+      {
+        "dimension": "section_completeness",
+        "note": "Contact, education, and skills are present; projects and internship/experience evidence are absent."
+      },
+      {
+        "dimension": "ats_parse_safety",
+        "note": "No scrambled or otherwise suspicious extracted text is evident."
+      },
+      {
+        "dimension": "action_verb_strength",
+        "note": "There are no role or project bullets to assess."
+      },
+      {
+        "dimension": "signal_to_length",
+        "note": "There are no role or project bullets whose length or allocation can be assessed."
+      },
+      {
+        "dimension": "evidence_portfolio",
+        "note": "No projects or internships are listed, leaving little evidence of applied skills."
+      }
+    ],
+    "findings": [
+      {
+        "dimension": "section_completeness",
+        "severity": "critical",
+        "targetBulletId": null,
+        "targetSection": "Projects and Experience",
+        "originalText": "",
+        "suggestedText": null,
+        "reason": "Without any projects or internships, the resume lacks the applied evidence expected from a student candidate.",
+        "addedPlaceholders": [],
+        "claimsToCheck": null,
+        "id": "find-a48ec35a30"
+      }
+    ],
+    "projectSuggestions": [
+      {
+        "title": "Coursework SQL Data Analysis",
+        "scope": "Choose a publicly available dataset, use SQL to answer a focused set of questions, and document the queries and findings in a concise README.",
+        "skillDemonstrated": "SQL querying, data organization, and clear technical documentation",
+        "groundedIn": "SQL (coursework level) listed in Skills",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "Java or Python Utility Application",
+        "scope": "Build a small command-line application around a clearly defined use case, include input validation, and document how to run it.",
+        "skillDemonstrated": "Programming fundamentals, input handling, and Git-based project documentation",
+        "groundedIn": "Java, Python, and Git listed in Skills",
+        "estimatedEffort": "1–2 weeks"
+      },
+      {
+        "title": "HTML/CSS Information Site",
+        "scope": "Create a responsive informational site for a topic or campus activity, with clearly structured pages and a short README describing the implementation.",
+        "skillDemonstrated": "HTML/CSS, responsive design, and basic project organization",
+        "groundedIn": "HTML/CSS listed in Skills and B.Tech in Computer Science",
+        "estimatedEffort": "1–2 weeks"
+      }
+    ],
+    "internshipGuidance": {
+      "platformIds": [
+        "internshala",
+        "linkedin",
+        "unstop"
+      ],
+      "approach": [
+        "Search for student-eligible internships that match your current programming and coursework skills.",
+        "Use one or two completed projects as work samples in applications, and tailor each application to the listed requirements.",
+        "Track applications and follow up through appropriate networking or referral channels."
+      ],
+      "leverageExisting": "Use your B.Tech studies and listed Java, Python, and SQL skills to identify suitable entry-level internship roles; add a completed project before applying where possible."
+    },
+    "resolvedPlatforms": [
+      {
+        "id": "internshala",
+        "name": "Internshala",
+        "url": "https://internshala.com",
+        "notes": "India-specific. The default starting point for student internships in India, including remote and part-time listings aimed at people still studying."
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/jobs",
+        "notes": "Global. Worth using for the networking and referral path as much as the listings — cold applications through it are competitive."
+      },
+      {
+        "id": "unstop",
+        "name": "Unstop",
+        "url": "https://unstop.com",
+        "notes": "India-specific. Competitions and case challenges alongside internships — useful when a student needs portfolio evidence as much as a placement."
+      }
+    ],
+    "narrativeAssessment": null,
+    "recruiterScan": null,
+    "requirementCoverage": null
+  },
+  "classification": {
+    "persona": "student",
+    "confidence": 0.92,
+    "signals": [
+      "No full-time role found; most recent education entry is marked ongoing (currently enrolled).",
+      "Not enough full-time history to assess a domain switch.",
+      "Region inferred as India from contact/education/role location."
+    ],
+    "careerSwitcher": false,
+    "inferredRegion": "India"
+  },
+  "segment": {
+    "contact": {
+      "name": "Nikhil Bansal",
+      "email": "nikhil.bansal@example.com",
+      "phone": "+91 90000 22222",
+      "location": "Bengaluru, India",
+      "links": []
+    },
+    "summary": null,
+    "roles": [],
+    "education": [
+      {
+        "id": "edu-f811698f6e",
+        "institution": "Karnataka Institute of Engineering",
+        "degree": "B.Tech",
+        "fieldOfStudy": "Computer Science",
+        "location": null,
+        "startDate": null,
+        "endDate": "Expected 2027",
+        "isOngoing": true
+      }
+    ],
+    "projects": [],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL (coursework level)",
+      "HTML/CSS",
+      "Git",
+      "Linux basics"
+    ],
+    "other": [
+      {
+        "heading": "ACTIVITIES",
+        "content": "Member, college coding club since first year.\nAttended two intra-college hackathons.\nVolunteered at the annual technical festival helping with event registration and scheduling.\nClass representative for one semester."
+      }
+    ]
+  },
+  "dropped": []
+}
