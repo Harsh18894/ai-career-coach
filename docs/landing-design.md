@@ -2,6 +2,12 @@
 
 For the page that gets posted to Reddit for feedback.
 
+> **Historical.** This is the design of the first landing page (eight sections). It was replaced
+> in December 2026 by a four-section page: hero, one interactive sample, questions, close. See
+> the header comment in `components/landing/LandingSections.tsx` for what changed and why. The
+> personas and the reasoning below still informed the redesign; the copy deck no longer matches
+> the site.
+
 ---
 
 ## A note on method, before anything else

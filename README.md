@@ -1,14 +1,58 @@
-# Hachi — your career pal
+# Hachi — a free AI career coach
 
-Talk through where your career is going, and get three specific paths — each traceable to something real in your background — plus a week-by-week plan for the one you pick.
+**See where your experience can take you.** Hachi reads your resume, suggests three realistic
+directions (the safest step, the one to aim for, and the biggest stretch), and builds a
+week-by-week plan for the one you pick. It also reviews your resume, on its own or against a
+specific job posting.
 
-Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Hachi guides candidates through a sharp, conversational coaching session that surfaces professional goals and constraints, culminating in exactly 3 personalized, traceable career path recommendations — and a concrete, week-by-week roadmap once you pick one.
+**[Try it live →](https://ai-career-coach-taupe-beta.vercel.app)** · free · no signup · works on
+your phone · or try it on a fictional sample resume first
+
+![Hachi's homepage: "See where your experience can take you", with three kinds of career move](docs/images/home.png)
+
+| Three directions, each tied to your resume | A week-by-week plan | Line-by-line resume review |
+|---|---|---|
+| ![Three career paths with fit reasoning and an honest ambition check](docs/images/paths.png) | ![A phased weekly plan: learn, build, practise, apply](docs/images/plan.png) | ![Resume review findings with rewrites and blanks for numbers](docs/images/review.png) |
+
+---
+
+## What makes it different
+
+- **It never invents your achievements.** Every rewrite is checked in code before you see it. A
+  number you did not give becomes a blank like `[X%]` for you to fill in, and a rewrite that
+  describes work your resume never mentions is dropped.
+- **Every path points at something you have actually done**, and an honest "ambition check" says
+  when a target is a reach and what it would take.
+- **The bar moves with you.** A student and someone eight years in are not judged the same way;
+  the review shows which level it used, and you can change it.
+- **Private by default.** No account, nothing sold, no third-party trackers. Your plan lives in
+  your browser. [What is sent where](https://ai-career-coach-taupe-beta.vercel.app/privacy).
+
+## Highlights for reviewers
+
+- **Grounding enforced in code, not prompts:** fabricated numbers, invented work, unverifiable
+  links and ungrounded quotes are rejected after generation (`lib/resume-review/post-validate.ts`),
+  and the same rules run as evals on every build.
+- **An eval harness with 24 checks** (`evals/`): deterministic invariants plus an LLM judge,
+  with a free snapshot mode for CI.
+- **A measured model migration** (`evals/migration/README.md`): when gpt-5-nano/mini were retired
+  in Dec 2026, candidates were benchmarked on frozen legacy outputs, a recalibrated judge, blind
+  pairwise comparisons and three held-out sets. The switch to `gpt-6-luna` made the app about
+  2× faster and 4–7× cheaper with no confirmed critical errors (24/24 evals vs 19/24 before).
+- **Streaming structured output** that shows each path, plan phase and review finding as soon as
+  it is complete and validated, never anything unchecked (`lib/ai/structured-stream.ts`).
+- **Cost and abuse controls for a public demo:** per-IP rate limits, a global daily spend cap,
+  invisible bot checks, and per-session ceilings (`lib/rate-limit.ts`, `lib/limits.ts`).
+- **First-party analytics** with no third-party pixel and no personal data (`lib/analytics.ts`).
+
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Zod, OpenAI API, Upstash
+Redis, Vitest. Quick start: [Setup](#-setup--installation).
 
 ---
 
 ## ⚡️ Key Features
 
-- **Five ways to start**: pick a PDF (the picker opens straight from the CTA), export and upload your LinkedIn profile as a PDF, paste resume text, skip the resume entirely and build a profile through a short adaptive Q&A, or run the whole thing on one of three fictional sample profiles.
+- **Four ways to start**: upload a PDF (a LinkedIn "Save to PDF" export works too), paste resume text, skip the resume entirely and build a profile through a short adaptive Q&A, or run the whole thing on one of three fictional sample profiles.
 - **Adaptive, not scripted, intake**: both the no-resume guided questions and the understanding-phase chat are generated turn-by-turn from everything said so far — nothing already answered gets re-asked, and a student is never asked about "years of experience."
 - **Personalized Opener**: Hachi's first message cites a real transition, tenure pattern, skill, or project from the candidate's resume/profile — never a generic greeting.
 - **Explicit State Machine**: the session tracks one of seven stages at all times instead of inferring intent from raw chat text:
@@ -18,7 +62,7 @@ Built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Hachi
 - **Market-aware recommendations**: if a resume spans multiple countries, Hachi asks once which market to target so salaries and role framing calibrate correctly.
 - **Traceable Recommendations**: exactly 3 path cards per deck, each citing a specific fact or statement from the candidate, with an indicative market-calibrated salary range, concrete upskills, a first move for the month, and an honest "ambition check" (calling out targets that are too high or too low for the evidence).
 - **Decline & Refine Loop**: declining a deck generates a fresh, non-overlapping deck (up to 3 decks, 9 paths total). After two declined decks, Hachi stops reshuffling blindly and asks directly what you'd change before generating a tailored final deck.
-- **Execution Roadmaps**: locking in a path generates a phased (course/project/practice/application), week-by-week roadmap classified to your actual skill level for *that specific path* — and the session stays open afterward for follow-up chat or roadmap adjustments.
+- **Execution Roadmaps**: choosing a path generates a phased (learn/build/practise/apply), week-by-week plan sized to your actual starting point on *that specific path* — and the session stays open afterward for follow-up chat or plan adjustments.
 - **Tailored Session Closure**: streams a customized wrap-up reflecting the selected path, or honestly naming the pattern across rejected directions.
 - **Eval harness**: an LLM-as-judge eval suite (`evals/`) with a free/cheap mode and a live/full mode, guarding the coach's behavior (scope discipline, opener grounding, path traceability, roadmap calibration, prompt-injection resistance, and more) against regressions.
 
@@ -210,6 +254,7 @@ percentiles, and the timeout budgets are sized against them.
 ```
 app/
   page.tsx                 the landing page (server-rendered)
+  opengraph-image.tsx      the link preview card (generated at build time)
   explore/ plan/           the session, on its two faces
   you/                     the returning person's home
   about/ privacy/ review/  the other surfaces
@@ -231,7 +276,8 @@ lib/
   plan-progress.ts         ticked plan items, per plan version
   review-history.ts        the last few reviews, kept in this browser
   protected-routes.ts      the cost surface BotId guards; shared by client and test
-  ai/                      coach.ts, schemas, output-limits, resilience
+  ai/                      models.ts (model + effort per call site), coach.ts, schemas,
+                           output-limits, resilience, structured-stream
   resume-review/           the second surface's pipeline, schemas, persona, registry
   limits.ts rate-limit.ts bot-protection.ts redis.ts       the ceilings
   analytics.ts journey.ts telemetry.ts                     the measurement
@@ -239,7 +285,10 @@ docs/
   resume-review-rubric.md  quality bar, written before the code; source of truth
   landing-design.md        the design process behind the landing page
 evals/                     LLM-as-judge suite, snapshots, baselines — see evals/README.md
-scripts/                   funnel-report, latency-report, check-platform-links
+  migration/               the Dec 2026 model migration: benchmark scripts, frozen outputs,
+                           held-out sets and the full write-up (README.md)
+scripts/                   funnel-report, event-counts, latency-report, latency-baseline,
+                           check-platform-links, build-landing-sample
 ```
 
 ---
@@ -251,10 +300,11 @@ scripts/                   funnel-report, latency-report, check-platform-links
 - **Styling**: Tailwind CSS v4, with the palette and spacing tokens declared via `@theme inline`
 - **Validation**: Zod v4 schemas for every structured AI output (profile, paths, roadmap, review), using OpenAI's strict structured-output mode
 - **State**: React `useState` with `localStorage` persistence (no backend database, no auth)
-- **LLM Integration**: OpenAI API, with the model sized to the task —
-  - `gpt-5-nano` for structured extraction/classification (resume parsing, persona classification, conversation signal tracking)
-  - `gpt-5-mini` for generation the user reads directly (chat replies, path decks, roadmaps), streamed where read live
-  - `max_completion_tokens` is sized per call site in `lib/ai/output-limits.ts`, because on this model family it bounds **reasoning plus visible output** — sizing it from the visible answer truncates everything
+- **LLM Integration**: OpenAI API, `gpt-6-luna` at every call site, with reasoning effort sized to the task (one table: `lib/ai/models.ts`) —
+  - `none` for structured extraction/classification (resume parsing, persona classification, conversation signal tracking)
+  - `low` for conversation, plans and the general resume review; `medium` for path decks and the job comparison, streamed where read live
+  - Chosen by benchmark when `gpt-5-nano` / `gpt-5-mini` were retired (Dec 2026): quality, speed and cost per workflow, with held-out acceptance tests — see `evals/migration/README.md`
+  - `max_completion_tokens` is sized per call site in `lib/ai/output-limits.ts`, because on reasoning models it bounds **reasoning plus visible output** — sizing it from the visible answer truncates everything
 - **Testing**: Vitest, in two layers — component/unit tests (`components/**/*.test.tsx`, `lib/**/*.test.ts`) run with `npm test`, and the LLM-as-judge eval suite (`evals/`) with snapshot caching for cheap, deterministic CI runs
 
 ---
@@ -282,6 +332,12 @@ DAILY_BUDGET_USD=5.00
 # Deploy only. Authenticates the daily Vercel Cron that keeps a free-tier Upstash database
 # from being archived. Without it the keep-alive route refuses every call.
 CRON_SECRET=
+
+# Optional. A custom domain for canonical links, the sitemap and link previews (Vercel's
+# production URL is used automatically otherwise), and per-call-site model overrides for
+# benchmarking or rollback (leave unset in production).
+NEXT_PUBLIC_SITE_URL=
+HACHI_MODEL_OVERRIDES=
 ```
 
 Upstash also backs the short-lived store that lets a resume review span two requests; without
@@ -355,12 +411,12 @@ injection resistance) need live calls and are skipped there.
    - Once Hachi has a concrete skill/domain and a real sense of direction from you, it transitions to recommending paths.
    - Look at the 3 cards. Confirm the **fit rationale** explicitly cites a fact from your resume/profile or a statement from the chat, and check the ambition-check note on each.
 6. **Refine / Regenerate**:
-   - Click **Show me more paths** to decline a deck and get a fresh, non-overlapping set (up to 3 decks total).
+   - Click **Show me different paths** to decline a deck and get a fresh, non-overlapping set (up to 3 decks total).
    - After declining 2 decks, Hachi asks directly what you'd change before generating the final, tailored deck.
-7. **Lock in a path**:
-   - Click into a path and lock it in. Hachi streams a tailored closing reflection *and* generates a full execution roadmap in parallel.
-   - Review the phased, week-by-week roadmap. Keep chatting or request roadmap adjustments — the session stays open.
-   - Alternatively, click **Decline all paths** to end the session with an honest closing instead.
+7. **Choose a path**:
+   - Click **Build my plan for this** on a path. Hachi streams a tailored closing reflection *and* builds the plan in parallel; phases appear as they are ready.
+   - Review the phased, week-by-week plan at `/plan`. Keep chatting or ask for adjustments — the session stays open.
+   - Alternatively, click **None of these fit** to end the session with an honest closing instead.
 8. **Try the resume review** (a separate surface — **Resume review** in the header, the link in
    the chooser, or the link under the upload box):
    - Pick a sample profile again if you would rather not upload anything; if you already
@@ -379,4 +435,11 @@ injection resistance) need live calls and are skipped there.
      recruiter sees in fifteen seconds, then walks the requirements one by one. Try a Greenhouse,
      Lever or Ashby link too; a LinkedIn link will fail on purpose, straight into the paste box.
 9. **Inspect the Architecture**:
-   - Click the **About the Logic** link in the header. Review the assumptions, the full step-by-step flow, the conversation state-machine diagram, and the section on how the resume review decides what to hold you to — all written for non-technical reviewers.
+   - Click **How it works** in the header. Review the assumptions, the full step-by-step flow, the conversation state-machine diagram, and the section on how the resume review decides what to hold you to — all written for non-technical reviewers.
+
+---
+
+## License
+
+[MIT](LICENSE). The link-preview font, Schibsted Grotesk, is under the SIL Open Font License
+(`app/_og/OFL.txt`).

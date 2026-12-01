@@ -20,7 +20,8 @@ import { zodResponseFormat } from 'openai/helpers/zod';
  * ===================================================================================== */
 
 /**
- * Measured, not guessed: the gpt-5 family spends most of its output budget on reasoning
+ * Measured, not guessed (on gpt-5, before the Dec 2026 switch to gpt-6-luna, which is faster on
+ * every call site — so these ceilings are now generous): the gpt-5 family spends most of its output budget on reasoning
  * tokens, and structured extraction is the slowest thing here — observed extractProfile runs
  * took 27s and 30s, so an even 30s ceiling times out on a healthy call.
  *
@@ -52,7 +53,8 @@ export const TIMEOUTS = {
   review: 110_000,
 } as const;
 
-/** Slowest output rate measured on the long gpt-5-mini calls, in tokens per second. Used to
+/** Slowest output rate measured on the long gpt-5-mini calls, in tokens per second (gpt-6-luna
+ * is faster, so this stays the conservative bound). Used to
  * check that a timeout can cover the output ceiling it is paired with (resilience.test.ts). */
 export const SLOWEST_MEASURED_TOKENS_PER_SECOND = 75;
 
@@ -283,61 +285,38 @@ export async function requestRepair(
   // Nothing came back: the model spent its whole output budget reasoning (finish_reason
   // "length" with zero visible tokens). There is no output to correct, and repeating the request
   // at the same effort repeats the runaway. Measured on gpt-6-luna at medium effort: a job match
-  // used all 5,376 tokens on reasoning, twice. So ask the original question again, one effort
-  // step lower. Never below 'low' — the gpt-5 models reject 'none'.
+  // used all 5,376 tokens on reasoning, twice. So ask the original question again one effort step
+  // lower — when there is a lower step; otherwise this falls through to the ordinary repair.
   const stripped = rawText.trim();
-  if (!stripped || stripped === '{}') {
-    return withSingleRetry(async () => {
-      const response = await trackedCompletion(
-        openai,
-        withOutputLimit({ ...params, reasoning_effort: stepDownEffort(params.reasoning_effort) }, `${call}:repair`),
-        `${call}:repair`,
-        requestOptions
-      );
-      return response.choices[0]?.message?.content || '{}';
-    }, `${call}:repair`, { retryOnTimeout });
-  }
+  const lowerEffort = STEP_DOWN[params.reasoning_effort ?? ''];
+  const repairParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming =
+    (!stripped || stripped === '{}') && lowerEffort
+      ? { ...params, reasoning_effort: lowerEffort }
+      : {
+          ...params,
+          messages: [
+            ...params.messages,
+            { role: 'assistant', content: rawText },
+            {
+              role: 'user',
+              content:
+                'That response did not match the required schema and was rejected by validation.\n\n' +
+                `Validation errors:\n${issues}\n\n` +
+                'Return the SAME content corrected to satisfy every requirement above. ' +
+                'Output a single valid JSON object and nothing else — no commentary, no code fences.',
+            },
+          ],
+        };
 
   return withSingleRetry(async () => {
-    const response = await trackedCompletion(
-      openai,
-      withOutputLimit({
-        ...params,
-        messages: [
-          ...params.messages,
-          { role: 'assistant', content: rawText },
-          {
-            role: 'user',
-            content:
-              'That response did not match the required schema and was rejected by validation.\n\n' +
-              `Validation errors:\n${issues}\n\n` +
-              'Return the SAME content corrected to satisfy every requirement above. ' +
-              'Output a single valid JSON object and nothing else — no commentary, no code fences.',
-          },
-        ],
-      }, `${call}:repair`),
-      `${call}:repair`,
-      requestOptions
-    );
+    const response = await trackedCompletion(openai, withOutputLimit(repairParams, `${call}:repair`), `${call}:repair`, requestOptions);
     return response.choices[0]?.message?.content || '{}';
   }, `${call}:repair`, { retryOnTimeout });
 }
 
-/** One reasoning-effort step down, floored at 'low' (see requestRepair). */
-export function stepDownEffort(
-  effort: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['reasoning_effort']
-): OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming['reasoning_effort'] {
-  switch (effort) {
-    case 'xhigh':
-      return 'high';
-    case 'high':
-      return 'medium';
-    case 'medium':
-      return 'low';
-    default:
-      return effort;
-  }
-}
+/** One reasoning-effort step down for an empty response. Floored at 'low': 'none' turns reasoning
+ * off entirely, and some models (the gpt-5 family, a possible override) reject it. */
+const STEP_DOWN: Record<string, 'low' | 'medium' | 'high'> = { medium: 'low', high: 'medium', xhigh: 'high' };
 
 type ParseResult<T> =
   | { ok: true; value: T; rawJson: unknown }

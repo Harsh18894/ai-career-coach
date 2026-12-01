@@ -1,5 +1,5 @@
 import type { Destination } from '@/components/trajectory/Trajectory';
-import { TIER_TIMELINE } from '@/lib/ai/tiers';
+import { tierMonthsLabel } from '@/lib/display';
 
 /* =====================================================================================
  * What the homepage illustration says: three KINDS of move, not three job titles.
@@ -18,7 +18,7 @@ import { TIER_TIMELINE } from '@/lib/ai/tiers';
  * ===================================================================================== */
 
 const timeline = (tier: Destination['tier']) =>
-  `Usually ${TIER_TIMELINE[tier].monthsLabel.replace('-', '–')}, at about 4–6 hours a week`;
+  `Usually ${tierMonthsLabel(tier)}, at about 4–6 hours a week`;
 
 export const HERO_DIRECTIONS: Destination[] = [
   {

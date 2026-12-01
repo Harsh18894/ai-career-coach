@@ -8,8 +8,8 @@ import { ResumeSegmentSchema, type ResumeSegment } from './schemas';
 /* =====================================================================================
  * Stage 1 of the review pipeline: segmentation. Pure extraction, no review judgement — turns
  * raw resume text into the structured ResumeSegment shape everything downstream (persona
- * classification, the review itself) reads from. gpt-5-nano, same class of task as
- * extractProfile in lib/ai/coach.ts.
+ * classification, the review itself) reads from. Same class of task, and same model settings
+ * group (extraction, lib/ai/models.ts), as extractProfile in lib/ai/coach.ts.
  *
  * The model is asked for a small number of genuine judgement calls (isInternship, isOngoing —
  * see the field comments in schemas.ts for why these can't be resolved by regex) inline as
@@ -172,12 +172,6 @@ export async function segmentResume(resumeText: string): Promise<ResumeSegment |
     openai,
     {
       ...modelFor('segmentResume'),
-      // Segmentation is transcription with a handful of small judgement calls, not a task that
-      // benefits from extended deliberation. Measured at default effort it spent 7,040
-      // reasoning tokens and 55.7s on one resume — nearly its own 60s ceiling, and most of the
-      // bill. 'low' keeps the judgement calls (isInternship, isOngoing) without paying for
-      // deliberation the task does not need.
-      // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.segmentResume).
       // Same argument as the review call's seed: a resume should parse the same way twice.
       // Segmentation variance is not cosmetic — bullet ids are derived from bullet text, so a
       // different split re-keys every finding and makes two reviews of one resume look

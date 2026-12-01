@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('./client', () => ({ getOpenAIClient: () => ({}) }));
-const { tenureLabel, profileForPrompt } = await import('./coach');
+const { tenureLabel, profileForPrompt, TENURE_RULE, MENTOR_SYSTEM_PROMPT } = await import('./coach');
 
 /* Tenure is put into words in code, so a model is never the one rounding 50 months to
  * "five years" (it did, on the held-out set). */
@@ -46,5 +46,11 @@ describe('profileForPrompt', () => {
 
   it('can be compact for the chat prompt', () => {
     expect(profileForPrompt(profile, 0)).not.toContain('\n');
+  });
+});
+
+describe('TENURE_RULE', () => {
+  it('is in the system prompt the paths, opener and chat use', () => {
+    expect(MENTOR_SYSTEM_PROMPT).toContain(TENURE_RULE);
   });
 });

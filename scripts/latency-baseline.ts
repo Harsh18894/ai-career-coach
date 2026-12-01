@@ -22,6 +22,7 @@
  */
 
 import { SAMPLE_PROFILES } from '../lib/samples';
+import { isNdjson, readNdjson } from '../lib/ndjson';
 import type { Profile, CareerPath } from '../lib/ai/schemas';
 import type { UserSignals } from '../lib/state/conversation';
 
@@ -114,28 +115,15 @@ async function postNdjson<T>(
     throw new Error(`${path} -> ${response.status}: ${(await response.text()).slice(0, 300)}`);
   }
   // Answers decided before any model call (needsCountry, notReady) come back as plain JSON.
-  if (!(response.headers.get('content-type') ?? '').includes('ndjson')) {
-    return { final: (await response.json()) as T, firstMs: null };
-  }
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = '';
+  if (!isNdjson(response)) return { final: (await response.json()) as T, firstMs: null };
+  // The app's own reader (lib/ndjson.ts), so the harness reads the stream exactly as the client does.
   let firstMs: number | null = null;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += value;
-    let newline: number;
-    while ((newline = buffer.indexOf('\n')) >= 0) {
-      const line = buffer.slice(0, newline).trim();
-      buffer = buffer.slice(newline + 1);
-      if (!line) continue;
-      const event = JSON.parse(line) as { type: string } & Record<string, unknown>;
-      if (event.type === firstType && firstMs === null) firstMs = Date.now() - since;
-      if (event.type === 'error') throw new Error(`${path} stream error: ${JSON.stringify(event.error).slice(0, 200)}`);
-      if (event.type === 'final') return { final: event as unknown as T, firstMs };
-    }
-  }
-  throw new Error(`${path}: stream ended without a final event`);
+  let final: T | undefined;
+  await readNdjson(response, (event) => {
+    if (event.type === firstType && firstMs === null) firstMs = Date.now() - since;
+    if (event.type === 'final') final = event as unknown as T;
+  });
+  return { final: final as T, firstMs };
 }
 
 /** Consumes a streamed response to completion. The text is discarded — the measurement that
@@ -322,7 +310,7 @@ async function main(): Promise<void> {
       console.log(
         result.note
           ? `${result.note} (${elapsed}s)`
-          : `intake→paths ${(result.intakeToPathsMs! / 1000).toFixed(1)}s, lock→roadmap ${(result.lockToRoadmapMs! / 1000).toFixed(1)}s (${elapsed}s total)` +
+          : `intake→paths ${fmt(result.intakeToPathsMs)}, lock→roadmap ${fmt(result.lockToRoadmapMs)} (${elapsed}s total)` +
               (STREAM
                 ? ` | first path ${fmt(result.intakeToFirstPathMs)}, first phase ${fmt(result.lockToFirstPhaseMs)}`
                 : '')

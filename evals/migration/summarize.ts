@@ -9,28 +9,13 @@
  * Percentiles use nearest-rank on the observed values. With n of 2-10 per call site, P95 is
  * effectively the maximum: reported, but labelled with its n so it is not over-read.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { LlmCallRecord } from '../../lib/telemetry';
+import { readJsonl } from './shared';
 
-type Call = {
-  fixture: string;
-  step: string;
-  rep: number;
-  call: string;
-  model: string;
-  reasoningEffort?: string;
-  promptTokens: number;
-  cachedTokens: number;
-  completionTokens: number;
-  reasoningTokens: number;
-  outputTokens: number;
-  estimatedCostUsd: number;
-  durationMs: number;
-  ttftMs?: number;
-  ok: boolean;
-  errorCode?: string;
-  finishReason?: string;
-};
+/** One telemetry line from a capture run, tagged with where in the run it happened. */
+type Call = LlmCallRecord & { fixture: string; step: string; rep: number };
 type Step = { fixture: string; step: string; rep: number; wallMs: number; ok: boolean; error?: string };
 
 const runDir = process.argv[2];
@@ -38,13 +23,23 @@ if (!runDir) {
   console.error('usage: summarize.ts <runDir>');
   process.exit(2);
 }
-const lines = (file: string) =>
-  readFileSync(join(runDir, file), 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((l) => JSON.parse(l));
-const calls: Call[] = lines('calls.jsonl');
-const steps: Step[] = lines('steps.jsonl');
+const calls = readJsonl<Call>(join(runDir, 'calls.jsonl'));
+const steps = readJsonl<Step>(join(runDir, 'steps.jsonl'));
+
+/** Appends to a Map of arrays without copying the array each time. */
+function groupBy<T>(items: T[], keyOf: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+  return groups;
+}
+const where = (x: { fixture: string; step: string; rep: number }) => `${x.fixture}|${x.step}|${x.rep}`;
+const callsByStep = groupBy(calls, where);
+const stepsByKey = new Map(steps.map((s) => [where(s), s]));
 
 const pct = (values: number[], p: number) => {
   if (!values.length) return null;
@@ -56,8 +51,7 @@ const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
 const round = (n: number | null, d = 0) => (n === null ? null : Number(n.toFixed(d)));
 
 // Per model call site (a ':repair' is reported under its own label so repairs are visible).
-const byCall = new Map<string, Call[]>();
-for (const c of calls) byCall.set(c.call, [...(byCall.get(c.call) ?? []), c]);
+const byCall = groupBy(calls, (c) => c.call);
 const callSites = [...byCall.entries()].map(([call, cs]) => {
   const ok = cs.filter((c) => c.ok);
   return {
@@ -82,17 +76,12 @@ const callSites = [...byCall.entries()].map(([call, cs]) => {
 });
 
 // Per step as the caller sees it: wall time includes retries/repairs and local validation.
-const byStep = new Map<string, Step[]>();
-for (const s of steps) {
-  const key = s.step.startsWith('review.against_job') ? 'review.against_job' : s.step;
-  byStep.set(key, [...(byStep.get(key) ?? []), s]);
-}
+const byStep = groupBy(steps, (s) => (s.step.startsWith('review.against_job') ? 'review.against_job' : s.step));
 const stepRows = [...byStep.entries()].map(([step, ss]) => {
   const ok = ss.filter((s) => s.ok);
   // Model time inside each step, to separate local work from waiting on the model.
   const localMs = ok.map((s) => {
-    const inside = calls.filter((c) => c.fixture === s.fixture && c.step === s.step && c.rep === s.rep);
-    return s.wallMs - sum(inside.map((c) => c.durationMs));
+    return s.wallMs - sum((callsByStep.get(where(s)) ?? []).map((c) => c.durationMs));
   });
   return {
     step,
@@ -105,7 +94,7 @@ const stepRows = [...byStep.entries()].map(([step, ss]) => {
 });
 
 // Journeys, composed from steps of the same fixture + rep.
-const wall = (fixture: string, step: string, rep: number) => steps.find((s) => s.fixture === fixture && s.step === step && s.rep === rep);
+const wall = (fixture: string, step: string, rep: number) => stepsByKey.get(where({ fixture, step, rep }));
 const journeys: Record<string, number[]> = { 'resume → paths': [], 'resume → paths → plan': [], 'review (prepare + independent)': [] };
 const failedJourneys: Record<string, number> = { 'resume → paths': 0, 'resume → paths → plan': 0, 'review (prepare + independent)': 0 };
 for (const s of steps.filter((x) => x.step === 'extractProfile')) {

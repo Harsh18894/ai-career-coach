@@ -364,7 +364,7 @@ job match) on the built app.
 After 11 Dec the legacy models do not exist, so rollback is to another **validated** gpt-6
 configuration, by environment variable (set in Vercel, then redeploy), no code change:
 
-- Slower but most conservative Luna: luna-mirror (`{"*":{"model":"gpt-6-luna"}}` — legacy efforts on Luna). Validated on dev.
+- Slower but most conservative Luna: luna-mirror (`{"extraction":{"reasoning_effort":"low"},"generateRoadmap":{"reasoning_effort":"medium"},"resumeReview:against_job":{"reasoning_effort":"low"}}` — the legacy efforts on Luna; the other call sites already match). Validated on dev.
 - Generation/review on Terra (`{"generation":{"model":"gpt-6.1-terra","reasoning_effort":"medium"},"review":{"model":"gpt-6.1-terra","reasoning_effort":"low"}}`). Validated on dev, 1 rep only; ~5× the cost.
 
 ## Limitations (read before approving)

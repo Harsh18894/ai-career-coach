@@ -53,8 +53,17 @@ const luna = (reasoning_effort: ReasoningEffort): ModelChoice => ({ model: 'gpt-
  *   - against_job at medium: fewer unsupported claims than low (0 vs 7 in the dev comparison).
  *     Its rare reasoning runaway is handled by the step-down repair in resilience.ts.
  *
+ * Two things to watch when changing an effort:
+ *   - analyzeSignals feeds canRecommend(), the gate on recommending at all. A regression there
+ *     shows up as recommending too early or never, not as worse prose (evals C3/E1/H1).
+ *   - Conversational rules (scope discipline, injection resistance) live in the system prompt as
+ *     instructions, not in deliberation, so lowering effort does not remove them (evals H1/L1).
+ *
+ * The per-call reasoning from the gpt-5 era is in evals/baselines/b3-reasoning-effort.md.
+ *
  * Validated alternatives, for rollback via HACHI_MODEL_OVERRIDES (see the README):
- *   {"*":{"model":"gpt-6-luna"}} with the previous efforts, or Terra for generation/review.
+ *   luna-mirror (Luna at the previous efforts): extraction low, generateRoadmap medium,
+ *   against_job low — or Terra for generation/review. Exact JSON in the README.
  */
 export const PRODUCTION: Readonly<Record<CallSite, ModelChoice>> = {
   extractProfile: luna('none'),

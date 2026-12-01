@@ -17,17 +17,13 @@
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { argOf } from './shared';
 
-const args = process.argv.slice(2);
-const argOf = (name: string) => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 ? args[i + 1] : undefined;
-};
 const outputs = argOf('outputs');
 const judgeModel = argOf('judge');
 const out = argOf('out');
 if (!outputs || !judgeModel || !out) {
-  console.error('usage: rejudge.ts --outputs <dir> --judge <model> --out <dir>');
+  console.error('usage: rejudge.ts --outputs <dir> --judge <model> --out <dir> [--expected <outputs dir>]');
   process.exit(2);
 }
 if (process.env.UPSTASH_REDIS_REST_URL) {
@@ -43,8 +39,9 @@ rmSync(results, { recursive: true, force: true });
 mkdirSync(runCache, { recursive: true });
 cpSync(outputs, runCache, { recursive: true });
 
-// Keys the suite asks for (from the legacy run, which exercised every suite).
-const expected = readdirSync(join(root, 'evals/migration/legacy/2026-12-01-07-26/original-evals/outputs'));
+// Keys the suite asks for: by default those of the legacy run, which exercised every suite. Pass
+// --expected <outputs dir> from a newer full run if the suite gains or renames a key.
+const expected = readdirSync(argOf('expected', join(root, 'evals/migration/legacy/2026-12-01-07-26/original-evals/outputs')));
 const missing = expected.filter((k) => !existsSync(join(runCache, k)));
 if (missing.length) console.warn(`WARNING: ${missing.length} outputs missing, will be generated live: ${missing.join(', ')}`);
 

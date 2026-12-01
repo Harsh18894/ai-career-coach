@@ -5,7 +5,7 @@ import type { ResumeSegment, Role, Education } from './schemas';
 
 /* =====================================================================================
  * Deterministic half of persona classification: the arithmetic and region inference that
- * run in code with no model call. classifyPersona itself makes one gpt-5-nano call for the
+ * run in code with no model call. classifyPersona itself makes one model call for the
  * career-switch judgement and so is exercised by the live eval suite (Task 7), not here.
  * ===================================================================================== */
 

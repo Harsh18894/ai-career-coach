@@ -2,7 +2,8 @@
  * Per-call-site output ceilings.
  *
  * ================================ THE IMPORTANT PART ================================
- * `max_completion_tokens` on the gpt-5 family bounds REASONING + VISIBLE OUTPUT, not just the
+ * `max_completion_tokens` on reasoning models (gpt-5, and gpt-6-luna since Dec 2026) bounds
+ * REASONING + VISIBLE OUTPUT, not just the
  * text. So these numbers are derived from measured `completionTokens`, NOT from the visible
  * `outputTokens` in the same telemetry.
  *

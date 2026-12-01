@@ -1,14 +1,13 @@
 'use client';
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CareerPath, Profile, Roadmap, RoadmapPhase } from '@/lib/ai/schemas';
+import type { CareerPath, Profile, Roadmap } from '@/lib/ai/schemas';
 import { TIER_TIMELINE } from '@/lib/ai/tiers';
-import { TIER_COPY, withoutIndicativePrefix } from '@/lib/display';
+import { PHASE_KIND, TIER_COPY, weekRange, withoutIndicativePrefix, withoutLeadingLevelLabel } from '@/lib/display';
 import { HachiMark } from '@/components/brand/HachiMark';
 import { itemKey, loadPlanProgress, savePlanProgress, summarizeProgress } from '@/lib/plan-progress';
 import { track } from '@/lib/analytics';
 import { PlanProgress } from './PlanProgress';
-import { withoutLeadingLevelLabel } from '@/lib/display';
 import { readingScrollTarget } from '@/lib/reading-scroll';
 
 /* =====================================================================================
@@ -47,12 +46,6 @@ import { readingScrollTarget } from '@/lib/reading-scroll';
  *     the same idea with real arrays: what you have, what is missing, where it leads.
  * ====================================================================================== */
 
-export const PHASE_KIND: Record<RoadmapPhase['type'], { label: string; youWillHave: string }> = {
-  course: { label: 'Learn', youWillHave: 'The foundations covered' },
-  project: { label: 'Build', youWillHave: 'Something you can show' },
-  practice: { label: 'Practise', youWillHave: 'Reps under real conditions' },
-  application: { label: 'Apply', youWillHave: 'Applications out the door' },
-};
 
 const SKILL_LEVEL_COPY: Record<Roadmap['skillLevel'], string> = {
   beginner: 'You’re starting this one from scratch.',
@@ -62,12 +55,6 @@ const SKILL_LEVEL_COPY: Record<Roadmap['skillLevel'], string> = {
 };
 
 /** Week range for a phase, from the real week numbers. */
-function weekRange(phase: RoadmapPhase): string {
-  const weeks = phase.weeks.map((w) => w.week);
-  const first = Math.min(...weeks);
-  const last = Math.max(...weeks);
-  return first === last ? `Week ${first}` : `Weeks ${first}–${last}`;
-}
 
 export function CareerPlan({
   profile,

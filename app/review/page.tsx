@@ -342,8 +342,8 @@ export default function ReviewPage() {
             {phase === 'preparing'
               ? 'Step 1 of 2 — working out the structure and your experience level.'
               : session?.path === 'against_job'
-                ? 'Step 2 of 2 — Hachi’s first read usually appears within 10–20 seconds, and fixes follow as they are checked. The full review against the job takes 30–60.'
-                : 'Step 2 of 2 — Hachi’s first read usually appears within 10–20 seconds, and fixes follow as they are checked. The full review takes 20–60.'}
+                ? 'Step 2 of 2 — Hachi reads the job closely first, so its first read usually appears after 20–30 seconds, and fixes follow as they are checked. The full review against the job takes 30–45.'
+                : 'Step 2 of 2 — Hachi’s first read usually appears within 10 seconds, and fixes follow as they are checked. The full review takes 10–20.'}
           </p>
         </div>
       )}

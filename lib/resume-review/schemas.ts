@@ -34,7 +34,7 @@ export const RoleSchema = z.object({
   // durationMonths in lib/ai/schemas.ts. The arithmetic happens once, during extraction; it is
   // never recomputed by a second model call. Null when the dates can't be resolved.
   durationMonths: z.number().nullish(),
-  // Judgement call (gpt-5-nano, made during segmentation): distinguishes an internship from a
+  // Judgement call (the extraction model, made during segmentation): distinguishes an internship from a
   // full-time role. Persona classification (persona.ts) excludes internship months from
   // "total full-time experience" using this flag, with no separate model call needed for the
   // split itself.
@@ -51,7 +51,7 @@ export const EducationSchema = z.object({
   location: z.string().nullish(),
   startDate: z.string().nullish(),
   endDate: z.string().nullish(), // verbatim, e.g. "2021", "Expected 2026", "June 2025"
-  // Judgement call (gpt-5-nano): a bare year doesn't say whether the candidate graduated or is
+  // Judgement call (the extraction model): a bare year doesn't say whether the candidate graduated or is
   // still enrolled toward a date the resume never spells out — the model reads surrounding
   // phrasing ("Expected", tense, adjacent resume content) to decide.
   isOngoing: z.boolean(),

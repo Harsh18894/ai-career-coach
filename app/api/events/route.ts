@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { z } from 'zod';
 import { CTA_IDS, FAQ_IDS, FEEDBACK_ANSWERS, FUNNEL_EVENTS, FUNNEL_PATHS, REVIEW_KINDS } from '@/lib/analytics-events';
 import { countEvent } from '@/lib/event-counts';
@@ -71,8 +71,9 @@ export async function POST(request: NextRequest) {
       })
     );
 
-    // Anonymous daily totals, so there is a baseline beyond the logs' short retention.
-    await countEvent(step, props.cta ?? props.faq ?? props.reviewKind ?? props.path);
+    // Anonymous daily totals, so there is a baseline beyond the logs' short retention. Counted
+    // after the response is sent: the visitor's ping should not wait on a Redis round trip.
+    after(() => countEvent(step, props.cta ?? props.faq ?? props.reviewKind ?? props.path));
 
     return NextResponse.json({ ok: true });
   } catch (error) {

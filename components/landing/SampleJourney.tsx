@@ -2,11 +2,10 @@
 
 import React, { useRef, useState } from 'react';
 import type { CareerPath, Roadmap } from '@/lib/ai/schemas';
-import { TIER_TIMELINE } from '@/lib/ai/tiers';
-import { TIER_COPY, withoutIndicativePrefix } from '@/lib/display';
+import { TIER_ORDER } from '@/lib/ai/tiers';
+import { PHASE_KIND, TIER_COPY, tierMonthsLabel, withoutIndicativePrefix } from '@/lib/display';
 import { StatusGlyph, type StatusKind } from '@/components/ui/StatusGlyph';
 import { StartHachiButton } from '@/components/StartHachi';
-import { PHASE_KIND } from '@/components/plan/CareerPlan';
 import { track } from '@/lib/analytics';
 
 /* =====================================================================================
@@ -29,12 +28,17 @@ import { track } from '@/lib/analytics';
 /** Just what the demo shows. Trimmed on the server (see sampleForDemo) so the browser downloads
  * a few KB instead of the whole run with every week's tasks. */
 export type DemoPath = Pick<CareerPath, 'title' | 'tier' | 'fitRationale' | 'salaryRange' | 'ambitionCheck'>;
-export type DemoPlan = Pick<Roadmap, 'totalDuration' | 'weeklyHoursCommitment' | 'totalWeeks'> & {
-  phases: { type: Roadmap['phases'][number]['type']; title: string; weeks: { week: number; focus: string }[] }[];
+export type DemoPlan = Pick<Roadmap, 'totalDuration' | 'weeklyHoursCommitment'> & {
+  /** `weeks` holds only the weeks shown; `weekCount` is the phase's full length. */
+  phases: {
+    type: Roadmap['phases'][number]['type'];
+    title: string;
+    range: string;
+    weekCount: number;
+    weeks: { week: number; focus: string }[];
+  }[];
 };
 export type DemoSample = { paths: DemoPath[]; plans: Record<string, DemoPlan> };
-
-const ORDER = ['conservative', 'realistic', 'ambitious'] as const;
 
 /** Verbatim lines from the fictional resume. */
 const RESUME_LINES = [
@@ -53,17 +57,8 @@ const AMBITION: Record<CareerPath['ambitionCheck']['verdict'], { kind: StatusKin
 /** "Revenue Operations Team Lead — formal owner of…" → "Revenue Operations Team Lead". */
 const shortTitle = (title: string) => title.split(/\s[—–(]\s?|\s\(/)[0].trim();
 
-function weekRange(phase: { weeks: { week: number }[] }) {
-  const weeks = phase.weeks.map((w) => w.week);
-  const first = Math.min(...weeks);
-  const last = Math.max(...weeks);
-  return first === last ? `Week ${first}` : `Weeks ${first}–${last}`;
-}
-
-const WEEKS_SHOWN = 3;
-
 export function SampleJourney({ sample }: { sample: DemoSample }) {
-  const PATHS = ORDER.map((tier) => sample.paths.find((p) => p.tier === tier)!).filter(Boolean);
+  const PATHS = TIER_ORDER.flatMap((tier) => sample.paths.filter((p) => p.tier === tier).slice(0, 1));
   const [selected, setSelected] = useState(1); // "Aim here" first: the one Hachi points at.
   const [phaseIndex, setPhaseIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -97,9 +92,9 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
 
   const path = PATHS[selected];
   const plan = sample.plans[path.title];
-  const phase = plan.phases[Math.min(phaseIndex, plan.phases.length - 1)];
-  const ambition = AMBITION[path.ambitionCheck.verdict] ?? AMBITION.aligned;
-  const hiddenWeeks = phase.weeks.length - WEEKS_SHOWN;
+  const phase = plan.phases[phaseIndex];
+  const ambition = AMBITION[path.ambitionCheck.verdict];
+  const hiddenWeeks = phase.weekCount - phase.weeks.length;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-12">
@@ -154,12 +149,14 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
           })}
         </div>
 
-        <div id="sample-panel" role="tabpanel" aria-labelledby={`sample-tab-${selected}`} className="mt-6 grid gap-6">
+        {/* minmax(0,1fr): a grid column otherwise grows to its widest unbreakable row — four
+            phase buttons with nowrap labels pushed it to 403px on a 390px phone. */}
+        <div id="sample-panel" role="tabpanel" aria-labelledby={`sample-tab-${selected}`} className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6">
           <div key={path.title} className="grid gap-4 animate-fade-in motion-reduce:animate-none">
             <div>
               <h3 className="text-title-3 font-semibold leading-snug text-ink">{path.title}</h3>
               <p className="mt-1 text-small text-ink-muted">
-                {TIER_TIMELINE[path.tier].monthsLabel.replace('-', '–')} · {withoutIndicativePrefix(path.salaryRange)}
+                {tierMonthsLabel(path.tier)} · {withoutIndicativePrefix(path.salaryRange)}
               </p>
             </div>
 
@@ -195,7 +192,7 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
                       setPhaseIndex(i);
                       noteInteraction();
                     }}
-                    style={{ flexGrow: ph.weeks.length, flexBasis: 0 }}
+                    style={{ flexGrow: ph.weekCount, flexBasis: 0 }}
                     className={`min-h-11 min-w-0 rounded-control border px-2 py-1.5 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi ${
                       isOpen ? 'border-hachi bg-surface' : 'border-border-soft bg-surface/60 hover:border-border-control'
                     }`}
@@ -203,7 +200,7 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
                     <span className={`block truncate text-caption font-semibold uppercase tracking-[0.08em] ${isOpen ? 'text-hachi' : 'text-ink-muted'}`}>
                       {PHASE_KIND[ph.type]?.label ?? ph.type}
                     </span>
-                    <span className="block truncate text-caption tabular-nums text-ink-muted">{weekRange(ph)}</span>
+                    <span className="block truncate text-caption tabular-nums text-ink-muted">{ph.range}</span>
                   </button>
                 );
               })}
@@ -212,7 +209,7 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
             <div key={`${path.title}-${phaseIndex}`} className="mt-4 animate-fade-in motion-reduce:animate-none">
               <p className="text-small font-semibold text-ink">{phase.title}</p>
               <ul className="mt-2 grid gap-1.5">
-                {phase.weeks.slice(0, WEEKS_SHOWN).map((w) => (
+                {phase.weeks.map((w) => (
                   <li key={w.week} className="grid grid-cols-[auto_1fr] gap-x-3 text-small leading-relaxed">
                     <span className="tabular-nums text-ink-muted">Week {w.week}</span>
                     <span className="text-ink">{w.focus}</span>

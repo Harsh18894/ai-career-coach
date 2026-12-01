@@ -8,6 +8,10 @@ import { drainStructured, streamStructured } from './structured-stream';
 import { getOpenAIClient } from './client';
 import { modelFor } from './models';
 
+/** Goes next to every profileForPrompt() in a prompt: the tenure field means nothing without it. */
+export const TENURE_RULE =
+  'When you say how long the candidate held a role, use that role\'s "tenure" exactly as written — never round it up, and never add different roles or employers together under one title.';
+
 export const MENTOR_SYSTEM_PROMPT = `Your name is Hachi. You are a sharp, experienced career mentor and career advisor — direct, warm, and economical with words.
 You speak like a senior operator who has seen thousands of careers, not like a chatbot or a recruiter. 
 You ask one good question at a time and react to what the person actually said. You never sound like a form. 
@@ -25,7 +29,7 @@ translate it into a full natural-language phrase first.
 3. Sound like you actually noticed what they said, not like you are filling a slot.
 
 4. Never assert seniority, job titles, tenure, or "years in the field" that the candidate's actual profile does not support.
-When you say how long they held a role, use that role's "tenure" exactly as written — never round it up, and never add different roles or employers together under one title.
+${TENURE_RULE}
 Match your framing to where they really are in their career.
 If they are a student or new grad, do not treat them like they're already in a field — they are exploring and figuring it out.
 
@@ -58,7 +62,7 @@ export function profileForPrompt(profile: Profile, indent = 2): string {
   const roleHistory = profile.roleHistory.map((role) =>
     typeof role.durationMonths === 'number' ? { ...role, tenure: tenureLabel(role.durationMonths) } : role
   );
-  return JSON.stringify({ ...profile, roleHistory }, null, indent || undefined);
+  return JSON.stringify({ ...profile, roleHistory }, null, indent);
 }
 
 export function deriveExperienceBand(
@@ -209,16 +213,6 @@ ${resumeText}
   // valid JSON reporting hasSufficientInfo: false — an outcome, not a failure.
   const extracted = await structuredCompletion(openai, {
     ...modelFor('extractProfile'),
-    // B3 step 1. These calls emit structured data judged by schema conformance, not prose a
-    // person reads, and the baseline measured them spending 8-10 reasoning tokens for every
-    // visible token they produced (extractProfile 4,288:541, analyzeSignals 2,304:226). That is
-    // deliberation bought for an audience that is a Zod schema.
-    //
-    // analyzeSignals is the riskier of the two despite being the cheaper-looking one: its output
-    // feeds canRecommend(), the programmatic gate on the whole recommendation flow. Degrading it
-    // does not look like a latency change, it looks like the coach recommending too early or
-    // refusing to recommend at all. Watched via C3/E1/H1 and the gate behaviour in the sessions.
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.extractProfile).
     messages: [
       { role: 'system', content: 'You are a career profile parser. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -285,7 +279,6 @@ If a required array has no items to report, output an empty array rather than om
 
   return structuredCompletion(openai, {
     ...modelFor('buildProfileFromAnswers'),
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.buildProfileFromAnswers).
     messages: [
       { role: 'system', content: 'You are a career profile builder. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -343,7 +336,6 @@ Output a single JSON object with EXACTLY these fields:
 
   return structuredCompletion(openai, {
     ...modelFor('nextGuidedProfileQuestion'),
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.nextGuidedProfileQuestion).
     messages: [
       { role: 'system', content: MENTOR_SYSTEM_PROMPT },
       { role: 'user', content: prompt }
@@ -416,19 +408,6 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
 
   const pathsParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
     ...modelFor('generatePaths'),
-    // B3 step 3 — MEDIUM, deliberately not low.
-    //
-    // This is the output the whole product is judged on. A path deck has to cite a real fact
-    // from the candidate, pick three genuinely different directions, calibrate a salary band to
-    // a market, and deliver an honest ambition check that sometimes has to tell someone their
-    // target is unrealistic. That last one is a judgement, not a formatting task, and it is the
-    // first thing to go when a model stops deliberating.
-    //
-    // The baseline also showed this call site is not where the reasoning waste is: 2,496
-    // reasoning tokens against 1,007 visible, a ratio of 2.0 — against 8-10x on the extraction
-    // calls. There is far less to reclaim here and far more to lose, so the step down is one
-    // notch rather than two.
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generatePaths).
     messages: [
       { role: 'system', content: `${MENTOR_SYSTEM_PROMPT} Output exactly 3 career paths in a JSON array inside a "paths" key matching the requested schema.` },
       { role: 'user', content: prompt }
@@ -650,15 +629,6 @@ Write the final closing: honestly name the pattern across their rejections in yo
 
   const stream = await resilientStream(openai, {
     ...modelFor('streamChatTurn'),
-    // B3 step 2: conversational turns. Moderate risk — this is prose a person reads, not a
-    // schema, so the failure mode is blander or less well-grounded writing rather than an
-    // invalid object. Watched via B1 (opener grounding) and H1 (scope discipline).
-    //
-    // The behavioural RULES are unaffected by effort: scope discipline, the recommendation
-    // gates and injection resistance live in the system instruction as instructions, not as
-    // deliberation. What low effort removes is silent pre-writing — which on the baseline was
-    // 7.1s of the 7.9s a streamed reply took to reach its first visible token.
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.streamChatTurn).
     messages,
     stream: true,
   }, 'streamChatTurn');
@@ -723,7 +693,6 @@ Output a single JSON object with EXACTLY these fields:
 
   return structuredCompletion(openai, {
     ...modelFor('generateUnderstandingTurn'),
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateUnderstandingTurn).
     messages,
   }, { call: 'generateUnderstandingTurn', schema: AdaptiveQuestionSchema });
 }
@@ -775,7 +744,6 @@ Output a single JSON object with EXACTLY these fields:
 
   return structuredCompletion(openai, {
     ...modelFor('generateOpeningMessage'),
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateOpeningMessage).
     messages: [
       { role: 'system', content: MENTOR_SYSTEM_PROMPT },
       { role: 'user', content: prompt }
@@ -813,7 +781,7 @@ Your task — update the UserSignals object:
 4. "rejectedDirections": things they explicitly rejected or disliked. ALWAYS a full natural-language phrase (e.g. "not interested in management", "avoid sales roles") — NEVER a category code/slug/snake_case.
 5. "knownSkills": concrete skills or tools the candidate has actually stated they know or are comfortable with. Empty array if none stated. Only real, specific skills — not aspirations.
 6. "knownDomains": concrete fields/industries/domains the candidate has stated interest in OR experience in (e.g. "digital marketing", "B2B client outreach"). Empty array if none. Capture these even when expressed loosely, so we never re-ask which field interests them.
-7. "country": a country/market the candidate has explicitly named as their target for this move. Null if they have not named one.
+7. "country": the country/market the candidate has named as their target for this move — directly ("India", "the UK") or through a city or region they want to work in ("I want to stay in Bangalore" → "India", "moving to Berlin" → "Germany"), or by confirming one the coach suggested ("yes, India"). Give the country name. Null if they have named neither a country nor a place to work.
 8. "notes": brief plain-English analytical notes (state of mind, contradictions).
 9. "readyForRecommendation": true ONLY IF (a) "knownSkills" or "knownDomains" has at least one real entry, AND (b) the CANDIDATE has stated an actual motivation, constraint, or direction preference (e.g. grow in place vs switch roles/companies, what they're optimizing for) in their own words this conversation, reflected in "motivations" or "constraints" below. Do NOT count the assistant's own restated profile facts, or a bare acknowledgement like "yes"/"sure"/"ok" with no new content, as satisfying (b). If you have no concrete skill/domain, or no genuine candidate-stated direction, this MUST be false.
 10. "hasUsableInfo": false ONLY if, across the ENTIRE conversation, the candidate has given no real career-relevant information at all — every reply has been a refusal, a non-answer ("idk", "whatever"), or off-topic. true the moment they've shared anything genuinely usable, even a small detail.
@@ -835,13 +803,10 @@ Preserve existing signals unless the user has directly changed their mind or con
   });
 
   const signals = await structuredCompletion(openai, {
-    // gpt-5-nano (not -mini): this is a structured-extraction-into-a-fixed-schema task, the
-    // same class of work extractProfile already does on nano — and it's the highest-frequency
-    // call in the app (every chat turn), so model choice matters most here cost-wise.
+    // Extraction-class settings (lib/ai/models.ts): a structured-extraction-into-a-fixed-schema
+    // task, the same class of work as extractProfile — and the highest-frequency call in the app
+    // (every chat turn), so its model and effort matter most here cost-wise.
     ...modelFor('analyzeSignals'),
-    // B3 step 1 — see the note on extractProfile. This one feeds the recommendation gate, so a
-    // regression here shows up as wrong gate behaviour rather than as worse prose.
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.analyzeSignals).
     messages: [
       { role: 'system', content: 'You are a career signals extractor. Output JSON matching the requested schema.' },
       { role: 'user', content: prompt }
@@ -881,7 +846,7 @@ export async function generateRoadmap(
 
 Candidate profile:
 ${profileForPrompt(profile)}
-When you say how long the candidate held a role, use that role's "tenure" exactly as written — never round it up, and never add different roles or employers together under one title.
+${TENURE_RULE}
 
 Conversation signals (motivations, constraints, rejected directions):
 ${JSON.stringify(signals, null, 2)}
@@ -922,13 +887,6 @@ Output a single JSON object with EXACTLY these fields:
 
   const roadmapParams: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
     ...modelFor('generateRoadmap'),
-    // B3 step 3 — MEDIUM, deliberately not low. Same reasoning as generatePaths.
-    //
-    // This call site had the LOWEST reasoning-to-output ratio in the baseline (1,152 reasoning
-    // against 1,807 visible, ~1.0): almost everything it spends is on the answer itself. There
-    // is very little deliberation here to remove, which is the strongest argument for not
-    // reaching for 'low' — the cost would be paid in roadmap quality without buying much time.
-    // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.generateRoadmap).
     messages: [
       { role: 'system', content: 'You are a career roadmap planner. Output JSON matching the requested schema exactly.' },
       { role: 'user', content: prompt }

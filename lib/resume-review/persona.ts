@@ -15,7 +15,7 @@ import type { PersonaClassification } from './persona-types';
  *
  *   - Years-of-experience arithmetic (the bulk of the classification) is pure code, computed
  *     from durationMonths values segmentation already normalized — no model call, no variance.
- *   - gpt-5-nano is used for exactly one genuine judgement call: whether the resume shows
+ *   - A model is used for exactly one genuine judgement call: whether the resume shows
  *     evidence of a career switch. That's not arithmetic; it requires reading a career's shape.
  *   - Every classification carries a confidence score and plain-language `signals`. Low
  *     confidence is a signal to the caller (the UI, Task 6) to surface the one-click override
@@ -317,11 +317,6 @@ Output a single JSON object with exactly:
     openai,
     {
       ...modelFor('detectCareerSwitch'),
-      // B3 step 1: the last of the gpt-5-nano classification calls. A boolean plus one sentence
-      // of justification, judged by R7's classification accuracy — the same "structured data,
-      // not prose" shape as extractProfile and analyzeSignals. Segmentation and the review call
-      // were already low from the resume-review phase.
-      // Model and reasoning effort: lib/ai/models.ts (PRODUCTION.detectCareerSwitch).
       messages: [
         { role: 'system', content: 'You are a career-history analyst. Output JSON matching the requested schema.' },
         { role: 'user', content: prompt },

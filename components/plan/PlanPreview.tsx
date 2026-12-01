@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import type { Roadmap } from '@/lib/ai/schemas';
 import { HachiMark } from '@/components/brand/HachiMark';
 import { TypeText, useOnceWhen, useRevealQueue } from '@/components/ui/Typewriter';
-import { withoutLeadingLevelLabel } from '@/lib/display';
+import { weekRange, withoutLeadingLevelLabel } from '@/lib/display';
 
 /* =====================================================================================
  * The plan while it is being written.
@@ -23,12 +23,6 @@ export type StreamingPlan = {
 
 type Phase = Roadmap['phases'][number];
 
-function weekRange(phase: Phase): string {
-  const weeks = phase.weeks.map((w) => w.week);
-  const first = Math.min(...weeks);
-  const last = Math.max(...weeks);
-  return first === last ? `Week ${first}` : `Weeks ${first}–${last}`;
-}
 
 const phaseLength = (phase: Phase) => phase.title.length + phase.weeks.reduce((n, w) => n + w.focus.length + 10, 0);
 

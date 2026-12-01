@@ -1,3 +1,6 @@
+import type { RoadmapPhase } from '@/lib/ai/schemas';
+import { TIER_TIMELINE, type PathTier } from '@/lib/ai/tiers';
+
 /* =====================================================================================
  * Small text clean-ups applied at render time to model output the user reads.
  *
@@ -58,4 +61,31 @@ export const TIER_COPY: Record<'conservative' | 'realistic' | 'ambitious', { nam
 export function withoutIndicativePrefix(range: string): string {
   const stripped = range.replace(/^\s*indicative(?:ly)?\s*(?:pay|range|salary)?\s*[:\-–—]\s*/i, '').trim();
   return stripped || range;
+}
+
+/* =====================================================================================
+ * Plan and tier labels shared by the plan page, the plan preview and the homepage sample.
+ * Kept here, in a plain module, so the homepage does not pull in the whole plan component.
+ * ===================================================================================== */
+
+
+/** What each kind of plan phase is called, and what you have at the end of it. */
+export const PHASE_KIND: Record<RoadmapPhase['type'], { label: string; youWillHave: string }> = {
+  course: { label: 'Learn', youWillHave: 'The foundations covered' },
+  project: { label: 'Build', youWillHave: 'Something you can show' },
+  practice: { label: 'Practise', youWillHave: 'Reps under real conditions' },
+  application: { label: 'Apply', youWillHave: 'Applications out the door' },
+};
+
+/** "Week 3" or "Weeks 3–6", from a phase's week numbers. */
+export function weekRange(phase: { weeks: { week: number }[] }): string {
+  const weeks = phase.weeks.map((w) => w.week);
+  const first = Math.min(...weeks);
+  const last = Math.max(...weeks);
+  return first === last ? `Week ${first}` : `Weeks ${first}–${last}`;
+}
+
+/** A tier's timeline for reading ("3–4 months"); the prompts use TIER_TIMELINE's plain hyphen. */
+export function tierMonthsLabel(tier: PathTier): string {
+  return TIER_TIMELINE[tier].monthsLabel.replace('-', '–');
 }

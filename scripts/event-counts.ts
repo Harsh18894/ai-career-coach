@@ -20,12 +20,13 @@ async function main() {
   if (!redis) throw new Error('Redis is not configured (UPSTASH_REDIS_REST_URL / _TOKEN).');
 
   const days = Number(process.argv[2] ?? 14);
-  const rows: { day: string; counts: Record<string, number> }[] = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-    const counts = ((await redis.hgetall(eventCountKey(date))) ?? {}) as Record<string, number>;
-    rows.push({ day: date.toISOString().slice(0, 10), counts });
-  }
+  const dates = Array.from({ length: days }, (_, i) => new Date(Date.now() - (days - 1 - i) * 24 * 60 * 60 * 1000));
+  const rows = await Promise.all(
+    dates.map(async (date) => ({
+      day: date.toISOString().slice(0, 10),
+      counts: ((await redis.hgetall(eventCountKey(date))) ?? {}) as Record<string, number>,
+    }))
+  );
 
   const events = [...new Set(rows.flatMap((r) => Object.keys(r.counts)))].sort();
   if (events.length === 0) {

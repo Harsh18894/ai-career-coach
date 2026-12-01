@@ -333,7 +333,8 @@ flag tells the review to:
   demonstrates the new domain," not "here's how to get your first internship."
 
 Flag detection is a model judgement (Task 2: "whether a domain shift constitutes a career
-switch" is explicitly listed as one of the judgement calls left to `gpt-5-nano`), not a
+switch" is explicitly listed as one of the judgement calls left to the extraction model — `gpt-5-nano`
+when this was written, `gpt-6-luna` since Dec 2026), not a
 deterministic rule — there's no clean numeric threshold that reliably distinguishes a career
 switch from a lateral move within the same field.
 

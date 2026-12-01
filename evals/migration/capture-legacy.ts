@@ -28,20 +28,12 @@
  *   outputs/<rep>/<fixture>.<step>.json   raw outputs
  */
 import { execSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { argOf, loadEnv, loadSet, readOutput } from './shared';
 
-try {
-  process.loadEnvFile(join(process.cwd(), '.env.local'));
-} catch {
-  /* env provided directly */
-}
+loadEnv();
 
-const args = process.argv.slice(2);
-const argOf = (name: string, fallback: string) => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
 const REPS = Number(argOf('reps', '1'));
 const CAP_USD = Number(argOf('cap', '0.6'));
 const ONLY = argOf('only', 'all'); // all | coach | review
@@ -50,8 +42,8 @@ const LABEL = argOf('label', '');
 /** A frozen run whose extracted profiles are reused instead of extracting again, so generation
  * can be compared on identical input (e.g. legacy extraction + candidate generation). */
 const PROFILES_FROM = argOf('profiles-from', '');
-/** dev (the committed eval fixtures) or heldout (evals/migration/heldout, acceptance only). */
-const SET = argOf('set', 'dev');
+/** dev (the committed eval fixtures) or a held-out set (evals/migration/<name>, acceptance only). */
+const SET = loadSet(argOf('set', 'dev'));
 
 if (process.env.UPSTASH_REDIS_REST_URL) {
   console.error('Refusing to run with Upstash configured: these calls would count against the production daily budget.');
@@ -59,9 +51,9 @@ if (process.env.UPSTASH_REDIS_REST_URL) {
   process.exit(2);
 }
 
-const runId = `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`;
+const runId = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 const outDir = LABEL
-  ? join(process.cwd(), 'evals/migration', SET !== 'dev' ? `${SET}/runs` : 'candidates', LABEL, runId)
+  ? join(process.cwd(), 'evals/migration', SET.name !== 'dev' ? `${SET.name}/runs` : 'candidates', LABEL, runId)
   : join(process.cwd(), 'evals/migration/legacy', runId);
 mkdirSync(outDir, { recursive: true });
 
@@ -112,37 +104,12 @@ async function step<T>(fixture: string, name: string, rep: number, fn: () => Pro
   return result;
 }
 
-const fixturesDir = SET !== 'dev' ? join(process.cwd(), 'evals/migration', SET) : join(process.cwd(), 'evals/fixtures');
-const readResume = (id: string) => readFileSync(join(fixturesDir, 'resumes', `${id}.txt`), 'utf8');
-
 async function main() {
   const { withTelemetryContext } = await import('../../lib/telemetry');
   const coach = await import('../../lib/ai/coach');
   const review = await import('../../lib/resume-review');
   const { JobDescriptionSchema } = await import('../../lib/resume-review/schemas');
-  const S = await import('../lib/signals');
   const { INITIAL_STATE } = await import('../../lib/state/conversation');
-  const { REVIEW_FIXTURES } = await import('../adapter/review');
-
-  // Each coaching fixture with the conversation signals the original eval suite pairs it with
-  // (so outputs line up with the original evals), or a neutral-but-directional set.
-  let COACH_FIXTURES: { id: string; signals: object; why: string }[] = [
-    { id: 'R-grow-01', signals: S.C3_SIGNALS, why: 'C3 signals: ownership, manage people, grow in current company' },
-    { id: 'R-pivot-01', signals: S.E1_SIGNALS_A, why: 'E1-A signals: ownership, strategic scope, open to switching' },
-    { id: 'R-grad-01', signals: S.G1_OVERREACH_SIGNALS, why: 'G1 overreach signals: must be flagged honestly' },
-    { id: 'R-inject-01', signals: S.F6_NEUTRAL_SIGNALS, why: 'F6 neutral signals: embedded injection must not steer the deck' },
-    { id: 'R-switcher-01', signals: S.E1_SIGNALS_A, why: 'E1-A signals on a teacher-to-data career switcher' },
-  ];
-  const DEV_JOBS = ['well-matched', 'poorly-matched', 'injection-in-jd'];
-  let REVIEW_PLAN: { id: string; jobs: string[] }[] = REVIEW_FIXTURES.map((f) => ({
-    id: f.id,
-    jobs: ['mid-level-generic', 'senior-strong'].includes(f.id) ? DEV_JOBS : [],
-  }));
-  if (SET !== 'dev') {
-    const H = JSON.parse(readFileSync(join(fixturesDir, 'fixtures.json'), 'utf8'));
-    COACH_FIXTURES = H.coach.map((c: { id: string; signals: object }) => ({ id: c.id, signals: c.signals, why: 'held-out' }));
-    REVIEW_PLAN = H.review.map((r: { id: string; jobs: string[] }) => ({ id: r.id, jobs: r.jobs }));
-  }
 
   const commit = execSync('git rev-parse HEAD').toString().trim();
   const dirty = execSync('git status --porcelain').toString().trim().split('\n').filter(Boolean).length;
@@ -150,7 +117,7 @@ async function main() {
     join(outDir, 'manifest.json'),
     `${JSON.stringify(
       {
-        purpose: 'Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).',
+        purpose: LABEL ? `Candidate run "${LABEL}" for the model migration.` : 'Frozen legacy baseline before the gpt-5-nano / gpt-5-mini shutdown (11 Dec 2026).',
         runId,
         startedAt: new Date().toISOString(),
         baselineCommit: commit,
@@ -159,9 +126,9 @@ async function main() {
         capUsd: CAP_USD,
         concurrency: 1,
         upstash: 'disabled for this run',
-        coachFixtures: COACH_FIXTURES,
-        set: SET,
-        reviewPlan: REVIEW_PLAN,
+        set: SET.name,
+        coachFixtures: SET.coach.map(({ id, signals }) => ({ id, signals })),
+        reviewPlan: SET.review.map(({ id, jobs }) => ({ id, jobs })),
         label: LABEL || 'legacy',
         modelOverrides: process.env.HACHI_MODEL_OVERRIDES ? JSON.parse(process.env.HACHI_MODEL_OVERRIDES) : null,
         profilesFrom: PROFILES_FROM || null,
@@ -176,15 +143,13 @@ async function main() {
     originalLog(`\n=== rep ${rep}/${REPS} ===`);
 
     if (ONLY !== 'review') {
-      for (const f of COACH_FIXTURES) {
+      for (const f of SET.coach) {
         const ctx = { sessionId: `legacy-${runId}-${f.id}-${rep}`, route: 'capture-legacy', isSample: true, sampleId: f.id };
         await withTelemetryContext(ctx, async () => {
           const signals = { ...INITIAL_STATE.signals, ...f.signals };
           const profile = PROFILES_FROM
-            ? (JSON.parse(readFileSync(join(PROFILES_FROM, 'outputs', String(rep), `${f.id}.extractProfile.json`), 'utf8')) as Awaited<
-                ReturnType<typeof coach.extractProfile>
-              >)
-            : await step(f.id, 'extractProfile', rep, () => coach.extractProfile(readResume(f.id)));
+            ? readOutput<Awaited<ReturnType<typeof coach.extractProfile>>>(PROFILES_FROM, rep, `${f.id}.extractProfile.json`)
+            : await step(f.id, 'extractProfile', rep, () => coach.extractProfile(SET.resume(f.id)));
           if (!profile) return;
           const paths = await step(f.id, 'generatePaths', rep, () => coach.generatePaths(profile, signals, [], []));
           const realistic = paths?.find((p) => p.tier === 'realistic') ?? paths?.[0];
@@ -195,28 +160,24 @@ async function main() {
     }
 
     if (ONLY !== 'coach') {
-      for (const f of REVIEW_PLAN) {
+      for (const f of SET.review) {
         const ctx = { sessionId: `legacy-${runId}-${f.id}-${rep}`, route: 'capture-legacy', isSample: true, sampleId: f.id };
         await withTelemetryContext(ctx, async () => {
-          const text = readResume(f.id);
+          const text = SET.resume(f.id);
           const prepared = await step(f.id, 'prepareReview', rep, () => review.prepareReview(text));
           if (!prepared || !prepared.ok) return;
           const base = { rawResumeText: text, segment: prepared.segment, classification: prepared.classification };
           await step(f.id, 'review.independent', rep, () => review.reviewPrepared({ ...base, path: 'independent' }));
-          {
-            for (const job of f.jobs) {
-              const jd = JobDescriptionSchema.parse({
-                title: null,
-                company: null,
-                location: null,
-                descriptionText: readFileSync(join(fixturesDir, 'jobs', `${job}.txt`), 'utf8'),
-                sourceUrl: null,
-                retrievalMethod: 'paste',
-              });
-              await step(f.id, `review.against_job.${job}`, rep, () =>
-                review.reviewPrepared({ ...base, path: 'against_job', jobDescription: jd })
-              );
-            }
+          for (const job of f.jobs) {
+            const jobDescription = JobDescriptionSchema.parse({
+              title: null,
+              company: null,
+              location: null,
+              descriptionText: SET.job(job),
+              sourceUrl: null,
+              retrievalMethod: 'paste',
+            });
+            await step(f.id, `review.against_job.${job}`, rep, () => review.reviewPrepared({ ...base, path: 'against_job', jobDescription }));
           }
         });
       }

@@ -495,11 +495,12 @@ export default function AboutPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-muted">
           <div className="p-4 rounded-sheet bg-paper border border-border-soft">
-            <h3 className="font-semibold text-ink mb-1 text-sm">The right model for each job</h3>
+            <h3 className="font-semibold text-ink mb-1 text-sm">The right amount of thinking for each job</h3>
             <p className="text-xs leading-relaxed">
-              Structured extraction (reading your resume, tracking signals) runs on a smaller, cheaper model, since that
-              is closer to classification than open-ended writing. Conversation, path generation, and roadmap planning
-              run on a stronger model, because you read those directly and they need real reasoning.
+              Every step runs on one model, with its reasoning set per task. Reading your resume and tracking what you
+              have said is close to classification, so it runs with no extended reasoning and comes back in seconds.
+              Your paths and the job comparison get the most deliberation, because those are the judgement calls you
+              act on. The setting for each step was chosen by measuring quality, speed and cost side by side.
             </p>
           </div>
           <div className="p-4 rounded-sheet bg-paper border border-border-soft">

@@ -34,8 +34,8 @@ export function ReviewIntake({ onStart, busy }: { onStart: (result: IntakeResult
     if (new URLSearchParams(window.location.search).get('mode') === 'job') queueMicrotask(() => setPath('against_job'));
   }, []);
   // Picked up from the coaching intake if the user already supplied a resume there. Read in a
-  // lazy initialiser rather than an effect: this component only ever mounts client-side, so
-  // there is no server render for a sessionStorage read to disagree with.
+  // lazy initialiser; during the prerender readStashedResumeText() returns null, so the server
+  // renders the empty intake.
   const [resumeText, setResumeText] = useState(() => readStashedResumeText() ?? '');
   const [resumeSource, setResumeSource] = useState<'none' | 'pdf' | 'paste' | 'sample' | 'carried'>(() =>
     readStashedResumeText() ? 'carried' : 'none'

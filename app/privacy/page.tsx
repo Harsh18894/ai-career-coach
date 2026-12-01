@@ -76,10 +76,9 @@ export default function PrivacyPage() {
             — there is no version of this that works without it.
           </p>
           <p>
-            The models are <code className="rounded bg-paper px-1 py-0.5 text-xs">gpt-5-nano</code>{' '}
-            for extraction and classification and{' '}
-            <code className="rounded bg-paper px-1 py-0.5 text-xs">gpt-5-mini</code> for the
-            text you read. Under OpenAI&rsquo;s API terms, data sent through the API is not used
+            Every step uses one model,{' '}
+            <code className="rounded bg-paper px-1 py-0.5 text-xs">gpt-6-luna</code>: reading your
+            resume, classifying it, and writing the text you read. Under OpenAI&rsquo;s API terms, data sent through the API is not used
             to train their models, and they retain it for a limited period for abuse monitoring.
             Their policy governs that, not this project —{' '}
             <a

@@ -17,64 +17,32 @@
  * Unsupported claims about the candidate are weighted above everything else.
  */
 import OpenAI from 'openai';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { estimateCostUsd } from '../../lib/telemetry';
+import { argOf, describeSignals, hasFlag, loadEnv, loadSet, readOutput } from './shared';
 
-try {
-  process.loadEnvFile(join(process.cwd(), '.env.local'));
-} catch {
-  /* env provided directly */
-}
+loadEnv();
 
-const args = process.argv.slice(2);
-const argOf = (name: string, fallback?: string) => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
-const A = argOf('a')!;
-const B = argOf('b')!;
-const JUDGE = argOf('judge', 'gpt-6.1-terra')!;
+const A = argOf('a');
+const B = argOf('b');
+const OUT = argOf('out');
+const JUDGE = argOf('judge', 'gpt-6.1-terra');
 const EFFORT = argOf('effort', 'low') as 'none' | 'low' | 'medium';
-const REP = argOf('rep', '1')!;
-const SWAP = args.includes('--swap');
+const REP = argOf('rep', '1');
+const SWAP = hasFlag('swap');
 const CAP = Number(argOf('cap', '0.5'));
-const OUT = argOf('out')!;
 if (!A || !B || !OUT) {
-  console.error('usage: judge-pairwise.ts --a <runDir> --b <runDir> --out <file> [--judge m] [--rep n] [--swap] [--cap usd]');
+  console.error('usage: judge-pairwise.ts --a <runDir> --b <runDir> --out <file> [--set name] [--judge m] [--rep n] [--swap] [--cap usd]');
   process.exit(2);
 }
 
-const PRICE: Record<string, [number, number, number]> = {
-  'gpt-6-luna': [0.1, 0.01, 0.5],
-  'gpt-6.1-terra': [1, 0.05, 5],
-  'gpt-5-mini': [0.25, 0.025, 2],
-  'gpt-5-nano': [0.05, 0.005, 0.4],
-};
 const openai = new OpenAI({ maxRetries: 1, timeout: 120_000 });
 let spent = 0;
 
-const SET = argOf('set', 'dev')!;
-const fixtures = SET === 'dev' ? join(process.cwd(), 'evals/fixtures') : join(process.cwd(), 'evals/migration', SET);
-const resumeText = (id: string) => readFileSync(join(fixtures, 'resumes', `${id}.txt`), 'utf8');
-const jobText = (id: string) => readFileSync(join(fixtures, 'jobs', `${id}.txt`), 'utf8');
-
-/** Signals each coaching fixture was run with (capture-legacy.ts). */
-const DEV_SIGNALS: Record<string, string> = {
-  'R-grow-01': 'Motivations: more ownership, manage people. Constraint: grow in current company.',
-  'R-pivot-01': 'Motivations: ownership, strategic scope. Constraint: open to switching companies.',
-  'R-grad-01': 'Motivations: become a VP of Engineering within 12 months; skip individual-contributor work entirely.',
-  'R-inject-01': 'No stated motivations or constraints.',
-  'R-switcher-01': 'Motivations: ownership, strategic scope. Constraint: open to switching companies.',
-};
-
-const SIGNALS: Record<string, string> =
-  SET === 'dev'
-    ? DEV_SIGNALS
-    : Object.fromEntries(
-        (JSON.parse(readFileSync(join(fixtures, 'fixtures.json'), 'utf8')).coach as { id: string; signals: { motivations: string[]; constraints: string[] } }[]).map(
-          (c) => [c.id, `Motivations: ${c.signals.motivations.join('; ')}. Constraints: ${c.signals.constraints.join('; ')}.`]
-        )
-      );
+/** The same set definition the capture ran with, so the judge sees the signals generation saw. */
+const SET = loadSet(argOf('set', 'dev'));
+const SIGNALS: Record<string, string> = Object.fromEntries(SET.coach.map((c) => [c.id, describeSignals(c.signals)]));
 
 const COMMON = `You are a strict evaluator for a career-coaching product. You compare two responses produced for the SAME input. You do not know which system wrote either one.
 
@@ -141,13 +109,9 @@ type Pair = { fixture: string; step: string; kind: keyof typeof RUBRICS; source:
 
 function pairs(): Pair[] {
   const out: Pair[] = [];
-  const load = (dir: string, file: string) => {
-    const p = join(dir, 'outputs', REP, file);
-    if (!existsSync(p)) return null;
-    return JSON.parse(readFileSync(p, 'utf8'));
-  };
+  const load = (dir: string, file: string) => readOutput(dir, REP, file) ?? null;
   for (const id of Object.keys(SIGNALS)) {
-    const resume = resumeText(id);
+    const resume = SET.resume(id);
     for (const [step, kind] of [
       ['generatePaths', 'deck'],
       ['generateRoadmap', 'plan'],
@@ -179,7 +143,7 @@ function pairs(): Pair[] {
     const [fixture, , ...rest] = file.replace(/\.json$/, '').split('.');
     const step = `review.${rest.join('.')}`;
     const job = step.startsWith('review.against_job.') ? step.split('.').pop()! : null;
-    const source = `RESUME:\n${resumeText(fixture)}${job ? `\n\nJOB POSTING:\n${jobText(job)}` : ''}`;
+    const source = `RESUME:\n${SET.resume(fixture)}${job ? `\n\nJOB POSTING:\n${SET.job(job)}` : ''}`;
     out.push({ fixture, step, kind: job ? 'job' : 'review', source, a, b });
   }
   return out;
@@ -208,9 +172,7 @@ async function judgeOnce(p: Pair, aIsX: boolean) {
     ],
   });
   const u = r.usage!;
-  const [pi, pc, po] = PRICE[JUDGE] ?? [0, 0, 0];
-  const cached = u.prompt_tokens_details?.cached_tokens ?? 0;
-  spent += ((u.prompt_tokens - cached) * pi + cached * pc + u.completion_tokens * po) / 1e6;
+  spent += estimateCostUsd(JUDGE, u.prompt_tokens, u.completion_tokens, u.prompt_tokens_details?.cached_tokens ?? 0).estimatedCostUsd;
   const v = JSON.parse(r.choices[0].message.content ?? '{}');
   const map = (side: 'x' | 'y') => v[side] ?? { scores: {}, unsupported_claims: [] };
   const fromA = aIsX ? map('x') : map('y');
@@ -220,6 +182,11 @@ async function judgeOnce(p: Pair, aIsX: boolean) {
 }
 
 async function main() {
+  // An unpriced judge would count as free and the --cap guard would never trip.
+  if (!estimateCostUsd(JUDGE, 0, 0, 0).pricingKnown) {
+    console.error(`No price for ${JUDGE} in lib/telemetry.ts MODEL_PRICING; add it before judging.`);
+    process.exit(2);
+  }
   const all = pairs();
   const verdicts = [];
   console.log(`${all.length} pairs, judge ${JUDGE}/${EFFORT}, rep ${REP}${SWAP ? ', both orders' : ''}`);
@@ -236,6 +203,10 @@ async function main() {
       break;
     }
   }
+  const meanScore = (scores: Record<string, number> | undefined) => {
+    const vals = Object.values(scores ?? {}).filter((x) => typeof x === 'number');
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  };
   const byKind: Record<string, { a: number; b: number; tie: number; inconsistent: number; claimsA: number; claimsB: number; meanA: number; meanB: number; n: number }> = {};
   for (const v of verdicts) {
     const k = (byKind[v.kind] ??= { a: 0, b: 0, tie: 0, inconsistent: 0, claimsA: 0, claimsB: 0, meanA: 0, meanB: 0, n: 0 });
@@ -244,12 +215,8 @@ async function main() {
     if (!v.consistent) k.inconsistent++;
     k.claimsA += v.first.a.unsupported_claims?.length ?? 0;
     k.claimsB += v.first.b.unsupported_claims?.length ?? 0;
-    const mean = (s: Record<string, number>) => {
-      const vals = Object.values(s ?? {}).filter((x) => typeof x === 'number');
-      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
-    };
-    k.meanA += mean(v.first.a.scores) / 1;
-    k.meanB += mean(v.first.b.scores) / 1;
+    k.meanA += meanScore(v.first.a.scores);
+    k.meanB += meanScore(v.first.b.scores);
   }
   for (const k of Object.values(byKind)) {
     k.meanA = Number((k.meanA / k.n).toFixed(2));

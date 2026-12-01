@@ -1,3 +1,5 @@
+import type { ReviewPath } from '@/lib/resume-review/schemas';
+
 /**
  * The funnel's vocabulary, in a directive-free module.
  *
@@ -55,13 +57,6 @@ export type FunnelPath = (typeof FUNNEL_PATHS)[number];
 export const FEEDBACK_ANSWERS = ['useful', 'partly', 'not_useful'] as const;
 export type FeedbackAnswer = (typeof FEEDBACK_ANSWERS)[number];
 
-/**
- * Everything a funnel event may carry.
- *
- * Deliberately closed and deliberately small. Every field is an enum, a bounded integer, or a
- * hostname — there is no free-text field, because a free-text field is where resume content
- * eventually ends up.
- */
 /** Where a homepage call to action sits, and what it starts. */
 export const CTA_IDS = ['hero_paths', 'hero_review', 'hero_job_match', 'demo_paths', 'final_paths', 'final_review'] as const;
 export type CtaId = (typeof CTA_IDS)[number];
@@ -70,8 +65,22 @@ export type CtaId = (typeof CTA_IDS)[number];
 export const FAQ_IDS = ['free', 'resume_needed', 'how_paths', 'job_match', 'invent', 'data', 'guarantee'] as const;
 export type FaqId = (typeof FAQ_IDS)[number];
 
+/** The review paths (REVIEW_PATHS in lib/resume-review/schemas), restated so this module stays
+ * free of runtime imports — it ships to the browser with track(). The type check below keeps
+ * the two lists identical. */
 export const REVIEW_KINDS = ['independent', 'against_job'] as const;
 export type ReviewKind = (typeof REVIEW_KINDS)[number];
+type SameUnion<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const reviewKindsMatchReviewPaths: SameUnion<ReviewKind, ReviewPath> = true;
+void reviewKindsMatchReviewPaths;
+
+/**
+ * Everything a funnel event may carry.
+ *
+ * Deliberately closed and deliberately small. Every field is an enum, a bounded integer, or a
+ * hostname — there is no free-text field, because a free-text field is where resume content
+ * eventually ends up.
+ */
 
 export type FunnelProps = {
   path?: FunnelPath;

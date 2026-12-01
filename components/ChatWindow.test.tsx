@@ -215,7 +215,7 @@ describe('ChatWindow failure handling', () => {
     fetchMock.mockResolvedValue({
       ok: false,
       status: 500,
-      json: async () => ({ error: 'Error: 429 Rate limit reached for gpt-5-mini in org-abc123' }),
+      json: async () => ({ error: 'Error: 429 Rate limit reached for gpt-6-luna in org-abc123' }),
     } as unknown as Response);
 
     renderChat();
@@ -223,7 +223,7 @@ describe('ChatWindow failure handling', () => {
 
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(ERROR_MESSAGES.UNKNOWN);
-    expect(alert).not.toHaveTextContent(/gpt-5-mini|org-abc123|rate limit reached/i);
+    expect(alert).not.toHaveTextContent(/gpt-6-luna|org-abc123|rate limit reached/i);
   });
 
   it('always stops the loading indicator when a turn fails', async () => {

@@ -38,7 +38,7 @@ function completionWith(content: string) {
 }
 
 const PARAMS = {
-  model: 'gpt-5-mini',
+  model: 'gpt-6-luna',
   messages: [{ role: 'user' as const, content: 'hello' }],
   response_format: { type: 'json_object' as const },
 };
@@ -227,7 +227,7 @@ describe('structuredCompletion', () => {
     expect(second.messages).toEqual(PARAMS.messages); // the original question, no empty "answer" to repair
   });
 
-  it('never steps effort below low (the gpt-5 models reject none)', async () => {
+  it('never steps effort below low (none turns reasoning off, and some models reject it)', async () => {
     const create = vi
       .fn()
       .mockResolvedValueOnce(completionWith(''))
@@ -330,7 +330,7 @@ describe('structuredCompletion', () => {
 
 describe('resilientStream', () => {
   const streamParams = {
-    model: 'gpt-5-mini',
+    model: 'gpt-6-luna',
     messages: [{ role: 'user' as const, content: 'hi' }],
     stream: true as const,
   };

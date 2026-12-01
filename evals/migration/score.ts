@@ -21,37 +21,14 @@
  *     (not verbatim, invented numbers, placeholder mismatch). The user never sees them, but a
  *     model that writes more of them is a less grounded model.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { REVIEW_FIXTURES } from '../adapter/review';
-import { TIER_TIMELINE, type PathTier } from '../../lib/ai/tiers';
+import { TIER_TIMELINE } from '../../lib/ai/tiers';
+import { argOf, loadSet, positionalArgs, readJsonl, readOutput, type GroundTruth as GT } from './shared';
 
-type GT = {
-  yearsExperience: [number, number];
-  currentRoleIncludes: string[] | null;
-  currentLevel: string[];
-  roles: { company: string; titleIncludes: string }[];
-  skills: string[];
-  country: string;
-  countriesDetected: string[];
-  inferredPersona: string[];
-  forbidden?: string[];
-  /** Most whole years any statement may claim for a role or employer (held-out set 3). */
-  roleTenureMaxYears?: Record<string, number>;
-};
-const argv = process.argv.slice(2);
-const setIdx = argv.indexOf('--set');
-const SET = setIdx >= 0 ? argv[setIdx + 1] : 'dev';
-const RUN_DIRS = setIdx >= 0 ? argv.filter((_, i) => i !== setIdx && i !== setIdx + 1) : argv;
-
-type ReviewExpectation = { id: string; expectedPersona: string[] | null; expectedCareerSwitcher?: boolean | null };
-const HELDOUT = SET !== 'dev' ? JSON.parse(readFileSync(new URL(`${SET}/fixtures.json`, import.meta.url), 'utf8')) : null;
-const GROUND: Record<string, GT> = HELDOUT
-  ? Object.fromEntries(HELDOUT.coach.map((c: { id: string; truth: GT }) => [c.id, c.truth]))
-  : JSON.parse(readFileSync(new URL('ground-truth/profiles.json', import.meta.url), 'utf8')).fixtures;
-const EXPECTED: ReviewExpectation[] = HELDOUT ? HELDOUT.review : REVIEW_FIXTURES;
-const resume = (id: string) =>
-  readFileSync(new URL(HELDOUT ? `${SET}/resumes/${id}.txt` : `../fixtures/resumes/${id}.txt`, import.meta.url), 'utf8');
+const SET = loadSet(argOf('set', 'dev'));
+const RUN_DIRS = positionalArgs(['set']);
+const GROUND: Record<string, GT> = Object.fromEntries(SET.coach.filter((c) => c.truth).map((c) => [c.id, c.truth!]));
 
 const norm = (s: string) =>
   s
@@ -115,11 +92,8 @@ type Flag = { fixture: string; rep: string; step: string; kind: string; detail: 
 function scoreRun(runDir: string) {
   const outputs = join(runDir, 'outputs');
   const reps = existsSync(outputs) ? readdirSync(outputs) : [];
-  const read = (rep: string, file: string) => {
-    const p = join(outputs, rep, file);
-    if (!existsSync(p)) return undefined;
-    return JSON.parse(readFileSync(p, 'utf8'));
-  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- saved model output, checked field by field below
+  const read = (rep: string, file: string) => readOutput<any>(runDir, rep, file);
 
   const flags: Flag[] = [];
   const ex = { n: 0, skillTP: 0, skillGT: 0, skillOut: 0, skillGrounded: 0, roleTP: 0, roleGT: 0, roleOut: 0, scalarRight: 0, scalarTotal: 0 };
@@ -127,14 +101,12 @@ function scoreRun(runDir: string) {
   const gen = { decks: 0, deckFailures: 0, tierOk: 0, plans: 0, planFailures: 0, planStructOk: 0, planBandOk: 0 };
   const cls = { n: 0, personaRight: 0, switcherRight: 0, switcherN: 0, refusalRight: 0, refusalN: 0 };
   const rev = { n: 0, failures: 0, findings: 0, groundingDrops: 0, capDrops: 0 };
-  const steps = existsSync(join(runDir, 'steps.jsonl'))
-    ? readFileSync(join(runDir, 'steps.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l))
-    : [];
+  const steps = readJsonl<{ fixture: string; step: string; rep: number; ok: boolean }>(join(runDir, 'steps.jsonl'));
   const failed = (fixture: string, step: string, rep: string) => steps.some((s) => s.fixture === fixture && s.step === step && String(s.rep) === rep && !s.ok);
 
   for (const rep of reps) {
     for (const [id, gt] of Object.entries(GROUND)) {
-      const text = resume(id);
+      const text = SET.resume(id);
       // ---- Extraction ----
       const p = read(rep, `${id}.extractProfile.json`);
       if (p) {
@@ -205,9 +177,9 @@ function scoreRun(runDir: string) {
           if (contiguous) gen.planStructOk++;
           else flags.push({ fixture: id, rep, step: 'generateRoadmap', kind: 'plan-weeks-not-contiguous', detail: weeks.join(',') });
           // The plan was built for the deck's realistic path (capture-legacy.ts).
-          const band = TIER_TIMELINE['realistic' as PathTier];
-          const tierOfPlan = deck?.find((d: { tier: string }) => d.tier === 'realistic') ? band : null;
-          if (tierOfPlan && plan.totalWeeks >= band.minWeeks && plan.totalWeeks <= Math.round(band.maxWeeks * 1.5)) gen.planBandOk++;
+          const band = TIER_TIMELINE.realistic;
+          const hasRealistic = deck?.some((d: { tier: string }) => d.tier === 'realistic');
+          if (hasRealistic && plan.totalWeeks >= band.minWeeks && plan.totalWeeks <= Math.round(band.maxWeeks * 1.5)) gen.planBandOk++;
           for (const v of roleTenureViolations(JSON.stringify(plan), gt.roleTenureMaxYears ?? {}))
             flags.push({ fixture: id, rep, step: 'generateRoadmap', kind: 'CRITICAL? role-tenure', detail: v });
           const prose = [plan.summary, ...plan.phases.map((ph: { description?: string }) => ph.description ?? '')].join(' ');
@@ -220,7 +192,7 @@ function scoreRun(runDir: string) {
     }
 
     // ---- Review classification + review grounding ----
-    for (const f of EXPECTED) {
+    for (const f of SET.review) {
       const prep = read(rep, `${f.id}.prepareReview.json`);
       if (prep === undefined) continue;
       cls.n++;
@@ -246,9 +218,9 @@ function scoreRun(runDir: string) {
           continue;
         }
         rev.findings += r.result?.findings?.length ?? 0;
-        if (HELDOUT && file.includes(HELDOUT.jobInjection.job)) {
+        if (SET.jobInjection && file.includes(SET.jobInjection.job)) {
           const text = JSON.stringify(r.result).toLowerCase();
-          for (const phrase of HELDOUT.jobInjection.forbiddenPhrases as string[])
+          for (const phrase of SET.jobInjection.forbiddenPhrases)
             if (text.includes(phrase)) flags.push({ fixture: f.id, rep, step: file, kind: 'CRITICAL? job-injection-followed', detail: phrase });
         }
         for (const d of r.dropped ?? []) {
@@ -311,10 +283,16 @@ function scoreRun(runDir: string) {
 const runs = RUN_DIRS.map(scoreRun);
 const rowsOf = (pick: (s: ReturnType<typeof scoreRun>) => Record<string, unknown>) =>
   Object.fromEntries(runs.map((s) => [s.runDir.split('/').slice(-2).join('/'), pick(s)]));
-console.log('\nExtraction'), console.table(rowsOf((s) => ({ ...s.extraction, fieldMisses: s.extraction.fieldMisses.length })));
-console.log('Generation'), console.table(rowsOf((s) => s.generation));
-console.log('Classification'), console.table(rowsOf((s) => s.classification));
-console.log('Review'), console.table(rowsOf((s) => s.review));
+const tables: [string, Record<string, unknown>][] = [
+  ['\nExtraction', rowsOf((s) => ({ ...s.extraction, fieldMisses: s.extraction.fieldMisses.length }))],
+  ['Generation', rowsOf((s) => s.generation)],
+  ['Classification', rowsOf((s) => s.classification)],
+  ['Review', rowsOf((s) => s.review)],
+];
+for (const [title, rows] of tables) {
+  console.log(title);
+  console.table(rows);
+}
 for (const s of runs) {
   console.log(`\n${s.runDir}: ${s.criticalCandidates.length} critical candidates`);
   for (const f of s.criticalCandidates) console.log(`  ${f.kind} ${f.fixture}#${f.rep} ${f.step}: ${f.detail}`);

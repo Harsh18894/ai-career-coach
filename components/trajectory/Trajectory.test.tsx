@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { TrajectoryHero, VIEW, TIER_ROWS, branchPath } from './Trajectory';
 import { HERO_DIRECTIONS } from '@/components/landing/HeroDirections';
 import sampleRun from '@/components/landing/sample-run.json';
-import { TIER_TIMELINE } from '@/lib/ai/tiers';
+import { tierMonthsLabel } from '@/lib/display';
 
 /* =====================================================================================
  * The hero trajectory.
@@ -126,7 +126,7 @@ describe('TrajectoryHero', () => {
 
   it('promises the same timelines the plan generator works to', () => {
     for (const d of HERO_DIRECTIONS) {
-      expect(d.detail).toContain(TIER_TIMELINE[d.tier].monthsLabel.replace('-', '–'));
+      expect(d.detail).toContain(tierMonthsLabel(d.tier));
     }
   });
 });

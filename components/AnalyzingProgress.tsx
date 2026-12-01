@@ -34,32 +34,34 @@ export interface WaitStage {
   typicalSeconds: [number, number];
 }
 
-/** extractProfile — measured 7.6–10.4 s. */
+/** extractProfile — measured 3.2–6.0 s on gpt-6-luna (2026-12-01; was 7.6–10.4 s on gpt-5-nano). */
 export const INTAKE_READING: WaitStage = {
   title: 'Reading your resume',
   detail: 'Pulling out your roles, skills and dates.',
-  typicalSeconds: [5, 15],
+  typicalSeconds: [3, 10],
 };
 
-/** generateOpeningMessage — measured 3.9–4.5 s. */
+/** generateOpeningMessage — measured 3.4–6.9 s on gpt-6-luna (2026-12-01). */
 export const INTAKE_OPENER: WaitStage = {
   title: 'Writing Hachi’s first question',
   detail: 'Based on what stood out in your resume.',
   typicalSeconds: [3, 10],
 };
 
-/** generatePaths — a single call that cannot stream; measured 22.6–37.0 s. */
+/** generatePaths — streamed; measured on gpt-6-luna in app sessions (2026-12-01): first token
+ * 15.3 s median, whole deck 21.0 s median, 26.3 s worst of 6 (was 22.6–37.0 s on gpt-5-mini). */
 export const PATH_GENERATION: WaitStage = {
   title: 'Writing your three paths',
   detail: 'From your background and everything you have said here.',
-  typicalSeconds: [20, 40],
+  typicalSeconds: [15, 30],
 };
 
-/** generateRoadmap — measured 26.3–32.3 s. */
+/** generateRoadmap — measured on gpt-6-luna in app sessions (2026-12-01): 16.2 s median, 23.1 s
+ * worst of 6 (was 26.3–32.3 s on gpt-5-mini). */
 export const ROADMAP_GENERATION: WaitStage = {
   title: 'Building your week-by-week plan',
   detail: 'Sized to where you are starting from on this path.',
-  typicalSeconds: [25, 40],
+  typicalSeconds: [10, 25],
 };
 
 const SHOW_ELAPSED_AFTER_S = 20;

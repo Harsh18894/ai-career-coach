@@ -9,7 +9,7 @@ import { AppError } from '../errors';
  * ===================================================================================== */
 
 const Schema = z.object({ title: z.string(), items: z.array(z.object({ n: z.number(), label: z.string() })) });
-const PARAMS = { model: 'gpt-5-mini', messages: [{ role: 'user' as const, content: 'hello' }] };
+const PARAMS = { model: 'gpt-6-luna', messages: [{ role: 'user' as const, content: 'hello' }] };
 
 function chunk(content: string) {
   return { choices: [{ delta: { content }, finish_reason: null }] };

@@ -13,13 +13,9 @@
  *     detects truncation)
  */
 import OpenAI from 'openai';
-import { join } from 'node:path';
+import { loadEnv } from './shared';
 
-try {
-  process.loadEnvFile(join(process.cwd(), '.env.local'));
-} catch {
-  /* env provided directly */
-}
+loadEnv();
 
 const models = process.argv.slice(2).length ? process.argv.slice(2) : ['gpt-6-luna', 'gpt-6.1-terra'];
 const efforts = ['none', 'low', 'medium'] as const;

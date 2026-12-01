@@ -24,8 +24,9 @@ import { parseAndValidate, requestRepair, strictResponseFormat, withOutputLimit,
  * ===================================================================================== */
 
 export const STREAM_DEADLINES = {
-  /** gpt-5-mini at medium effort spends ~15-20s reasoning before the first visible token
-   * (generatePaths/generateRoadmap telemetry); low effort less. */
+  /** Reasoning happens before the first visible token. Measured: gpt-5-mini at medium effort
+   * ~15-20s; gpt-6-luna (Dec 2026) 15.3s median for generatePaths at medium, 7.9s for
+   * generateRoadmap at low, ~23s for the job comparison at medium. */
   firstContentMs: 45_000,
   /** Between visible chunks. Normal gaps are milliseconds. */
   idleMs: 20_000,
