@@ -2,7 +2,18 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { Upload, AlertCircle, Link2, ChevronDown, FlaskConical } from 'lucide-react';
+import {
+  Upload,
+  AlertCircle,
+  Link2,
+  ChevronDown,
+  FlaskConical,
+  ClipboardPaste,
+  MessagesSquare,
+  FileSearch,
+  ArrowUpRight,
+  type LucideIcon,
+} from 'lucide-react';
 import { offersPasteFallback, type ClientError } from '@/lib/errors';
 import { SAMPLE_PROFILES, type SampleProfile } from '@/lib/samples';
 import { LIMITS, formatBytes } from '@/lib/limits';
@@ -25,6 +36,26 @@ interface ResumeUploadProps {
   onStartWithoutResume: () => void;
   /** Raised by the hoisted intake runner. Rendered here so there is one error surface. */
   error?: ClientError | null;
+}
+
+function TileIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-hachi/8 text-hachi transition-colors group-hover:bg-hachi group-hover:text-white"
+    >
+      <Icon className="h-[18px] w-[18px]" />
+    </span>
+  );
+}
+
+function TileText({ title, hint }: { title: string; hint: string }) {
+  return (
+    <span className="min-w-0">
+      <span className="block text-small font-semibold text-ink">{title}</span>
+      <span className="mt-0.5 block text-caption text-ink-muted">{hint}</span>
+    </span>
+  );
 }
 
 export default function ResumeUpload({
@@ -126,6 +157,10 @@ export default function ResumeUpload({
   const altClass =
     'inline-flex min-h-10 items-center gap-1.5 rounded-control text-left text-small font-semibold text-ink underline decoration-border-control underline-offset-4 transition-colors hover:decoration-hachi focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi';
 
+  // The four other ways in, as equal-weight tiles: icon, a short title, one line of what it means.
+  const tileClass =
+    'group flex h-full w-full items-start gap-3 rounded-sheet border border-border-soft bg-surface p-4 text-left transition-colors hover:border-border-control hover:bg-hachi/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-hachi';
+
   return (
     <div className="mx-auto w-full max-w-2xl">
       {/* Says what happens, in the same words as the chooser the header opens — this is the
@@ -211,15 +246,22 @@ export default function ResumeUpload({
       {/* Every other way in, as one quiet list rather than four centred sentences. The paste box
           is always reachable, not only after a parse failure: offersPasteFallback is false for a
           network or rate-limit error, which used to hide the one workaround when it was needed. */}
-      <ul className="mt-6 grid gap-0.5 border-t border-border-soft pt-4">
+      <ul className="mt-6 grid grid-cols-1 gap-3 border-t border-border-soft pt-6 sm:grid-cols-2">
         <li>
-          <button type="button" onClick={() => setShowTextFallback(true)} className={altClass}>
-            Paste your resume text instead
+          <button
+            type="button"
+            onClick={() => setShowTextFallback(true)}
+            aria-expanded={pasteVisible}
+            className={tileClass}
+          >
+            <TileIcon icon={ClipboardPaste} />
+            <TileText title="Paste your resume text" hint="Skip the PDF and paste it in." />
           </button>
         </li>
         <li>
-          <button type="button" onClick={onStartWithoutResume} className={altClass}>
-            No resume? Build your profile in chat instead
+          <button type="button" onClick={onStartWithoutResume} className={tileClass}>
+            <TileIcon icon={MessagesSquare} />
+            <TileText title="No resume? Build it in chat" hint="Answer a few questions instead." />
           </button>
         </li>
         <li>
@@ -227,19 +269,24 @@ export default function ResumeUpload({
             type="button"
             onClick={() => setShowLinkedinHelp((prev) => !prev)}
             aria-expanded={showLinkedinHelp}
-            className={altClass}
+            className={tileClass}
           >
-            <Link2 aria-hidden="true" className="h-3.5 w-3.5" />
-            Use your LinkedIn profile
+            <TileIcon icon={Link2} />
+            <TileText title="Use your LinkedIn profile" hint="Save it as a PDF in four clicks." />
             <ChevronDown
               aria-hidden="true"
-              className={`h-3.5 w-3.5 transition-transform duration-[var(--duration-disclose)] motion-reduce:transition-none ${showLinkedinHelp ? 'rotate-180' : ''}`}
+              className={`ml-auto mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform duration-[var(--duration-disclose)] motion-reduce:transition-none ${showLinkedinHelp ? 'rotate-180' : ''}`}
             />
           </button>
         </li>
         <li>
-          <Link href="/review" className={altClass}>
-            Just want your resume checked? Get a line-by-line review
+          <Link href="/review" className={tileClass}>
+            <TileIcon icon={FileSearch} />
+            <TileText title="Just get your resume checked" hint="A line-by-line review, no plan." />
+            <ArrowUpRight
+              aria-hidden="true"
+              className="ml-auto mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
           </Link>
         </li>
       </ul>

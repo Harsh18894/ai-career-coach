@@ -21,7 +21,7 @@ import { track } from '@/lib/analytics';
  * by a visitor — the run happened once, offline.
  *
  * The resume lines on the left are quoted word for word from that fictional resume
- * (evals/fixtures/resumes/R-grow-01.txt), in the "your words" face, because they are the
+ * (evals/fixtures/resumes/R-grow-01-in.txt), in the "your words" face, because they are the
  * evidence the paths cite.
  * ===================================================================================== */
 
@@ -104,7 +104,7 @@ export function SampleJourney({ sample }: { sample: DemoSample }) {
         <h3 id="sample-profile-title" className="mt-2 text-body font-semibold leading-snug text-ink">
           Senior Analyst, Revenue Operations
         </h3>
-        <p className="text-small text-ink-muted">5 years · fintech · Toronto</p>
+        <p className="text-small text-ink-muted">5 years · fintech · Bengaluru</p>
         <p className="mt-4 text-caption font-semibold uppercase tracking-[0.12em] text-ink-muted">From the resume</p>
         <ul className="mt-2 grid gap-2">
           {RESUME_LINES.map((line) => (
