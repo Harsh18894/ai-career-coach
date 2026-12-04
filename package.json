@@ -13,6 +13,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "lint": "eslint",
     "test": "vitest run",
     "check:platform-links": "tsx scripts/check-platform-links.ts",

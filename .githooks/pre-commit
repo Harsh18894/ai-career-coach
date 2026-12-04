@@ -1,0 +1,14 @@
+#!/bin/sh
+# Blocks a commit unless unit tests and the zero-cost evals pass.
+# Turned on by `npm install` (the "prepare" script sets core.hooksPath to .githooks).
+# eval:cheap makes no API calls; it reads committed snapshots only.
+set -e
+echo "pre-commit: npm test"
+npm test --silent
+echo "pre-commit: npm run eval:cheap"
+npm run --silent eval:cheap > /tmp/hachi-precommit-eval.log 2>&1 || {
+  tail -40 /tmp/hachi-precommit-eval.log
+  echo "pre-commit: eval:cheap failed (full log: /tmp/hachi-precommit-eval.log)"
+  exit 1
+}
+echo "pre-commit: eval:cheap passed"
