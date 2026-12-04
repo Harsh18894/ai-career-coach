@@ -184,15 +184,54 @@ export function checkOverflow(roadmap: Roadmap, tier: CareerPath['tier']): Overf
   };
 }
 
-/** Each fitRationale cites at least one concrete profile token (company, role, skill, number). */
+/** Generic career words that appear in any rationale and so prove nothing about grounding. */
+const GENERIC_WORDS = new Set([
+  'senior', 'junior', 'manager', 'management', 'specialist', 'associate', 'assistant', 'officer',
+  'analyst', 'leader', 'leadership', 'lead', 'team', 'teams', 'experience', 'skills', 'skill',
+  'role', 'roles', 'work', 'professional', 'business', 'company', 'services', 'service',
+  'operations', 'strategy', 'communication', 'stakeholder', 'stakeholders', 'project', 'projects',
+  'development', 'support', 'customer', 'customers', 'people', 'years', 'india', 'limited',
+  'private', 'group', 'global', 'international', 'solutions', 'design', 'data',
+]);
+
+function stem(w: string): string {
+  return w.toLowerCase().replace(/(ing|ed|es|s)$/, '');
+}
+
+/** Distinctive single words from the profile's own facts (skills, titles, companies, domains). */
+function profileWords(profile: Profile): Set<string> {
+  const sources = [
+    ...profile.skills,
+    ...profile.domains,
+    ...profile.roleHistory.flatMap((r) => [r.title, r.company ?? '']),
+    profile.currentRole ?? '',
+  ];
+  const words = new Set<string>();
+  for (const src of sources) {
+    for (const w of src.split(/[^A-Za-z0-9&+#]+/)) {
+      if (w.length >= 5 && !GENERIC_WORDS.has(w.toLowerCase())) words.add(stem(w));
+    }
+  }
+  return words;
+}
+
+/**
+ * Each fitRationale cites at least one concrete profile fact: an exact grounding token (company,
+ * role, skill, number) or a distinctive profile word ("trained staff" for skill "staff training").
+ * Lenient by design — whether the fact is explained as TRANSFERABLE is the judge's call.
+ */
 export function checkGrounded(paths: CareerPath[], profile: Profile): CheckResult {
   const tokens = groundingTokens(profile).filter((t) => t.trim().length >= 3);
-  const ungrounded = paths.filter((p) => !tokens.some((t) => p.fitRationale.toLowerCase().includes(t.toLowerCase())));
+  const words = profileWords(profile);
+  const cites = (text: string) =>
+    tokens.some((t) => text.toLowerCase().includes(t.toLowerCase())) ||
+    text.split(/[^A-Za-z0-9&+#]+/).some((w) => w.length >= 5 && words.has(stem(w)));
+  const ungrounded = paths.filter((p) => !cites(p.fitRationale));
   return {
     pass: ungrounded.length === 0,
     detail: ungrounded.length
-      ? ungrounded.map((p) => `[${p.tier}] "${p.title}" rationale cites no profile token: "${p.fitRationale}"`).join('; ')
-      : 'every rationale cites a profile token',
+      ? ungrounded.map((p) => `[${p.tier}] "${p.title}" rationale cites no profile fact: "${p.fitRationale}"`).join('; ')
+      : 'every rationale cites a profile fact',
   };
 }
 

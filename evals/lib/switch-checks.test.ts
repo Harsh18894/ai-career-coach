@@ -128,6 +128,11 @@ describe('checkGrounded', () => {
     expect(checkGrounded([path({ fitRationale: 'Your Power Query automation transfers.' })], profile).pass).toBe(true);
     expect(checkGrounded([path({ fitRationale: 'You are a people person.' })], profile).pass).toBe(false);
   });
+  it('accepts a paraphrased profile fact but not generic career words', () => {
+    const hospitality = { ...profile, skills: ['Team supervision', 'staff training'], roleHistory: [{ title: 'Floor Supervisor' }] } as Profile;
+    expect(checkGrounded([path({ fitRationale: 'You have trained staff across four restaurants.' })], hospitality).pass).toBe(true);
+    expect(checkGrounded([path({ fitRationale: 'Strong team leadership and stakeholder experience.' })], hospitality).pass).toBe(false);
+  });
 });
 
 describe('P1-switchers.json', () => {
