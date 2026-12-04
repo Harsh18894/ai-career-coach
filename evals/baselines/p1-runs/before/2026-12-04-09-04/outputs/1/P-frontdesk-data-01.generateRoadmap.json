@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your hotel operations background, guest-relations experience, and Excel skill give you useful adjacent foundations for service-operations analysis, but SQL, Power BI, statistics, and data-cleaning experience are not listed. This 14-week plan uses the default 4–6 hours per week to build those skills and demonstrate them in a portfolio.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "SQL, statistics, and Power BI for service operations",
+      "description": "Focus on the advanced-only toolkit for turning operational data into useful analysis; skip introductory Excel material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL querying and filtering",
+          "items": [
+            "Practice SELECT, WHERE, ORDER BY, and LIMIT using a public hotel or customer-service dataset",
+            "Write five queries answering questions about complaints, ratings, or check-in times",
+            "Save queries and results in a GitHub repository"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "SQL aggregation and joins",
+          "items": [
+            "Practice GROUP BY, aggregate functions, CASE, and date functions",
+            "Join guest, stay, and feedback tables in a sample dataset",
+            "Write three queries comparing service outcomes by shift, day, or guest segment"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Data cleaning and basic statistics",
+          "items": [
+            "Use SQL or Excel to identify missing values, duplicates, inconsistent categories, and outliers",
+            "Review mean, median, percent change, rates, and simple distributions",
+            "Document one cleaning decision and how it affects a service metric"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Power BI dashboard fundamentals",
+          "items": [
+            "Import a cleaned dataset and define relationships between tables",
+            "Create measures for complaint rate, average rating, and check-in delay",
+            "Build one interactive report page with filters and clear metric labels"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Build a service-operations analytics portfolio",
+      "description": "Create two portfolio projects using realistic hospitality or customer-service data, showing SQL, cleaning, analysis, visualization, and business recommendations.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Project 1: define the hotel service question",
+          "items": [
+            "Choose a public hospitality dataset or create a clearly labeled synthetic dataset",
+            "Frame a question about complaint drivers or check-in delays",
+            "Define the measures, likely data limitations, and intended audience"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Project 1: query and clean",
+          "items": [
+            "Use SQL to inspect, filter, aggregate, and join relevant tables",
+            "Record cleaning steps and check for missing or inconsistent records",
+            "Export a documented analysis-ready dataset"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Project 1: analyze and visualize",
+          "items": [
+            "Compare service outcomes across relevant groups such as shift, day, or guest type",
+            "Build a Power BI dashboard with three to five operational measures",
+            "Write three findings and two practical recommendations"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Project 1: publish and explain",
+          "items": [
+            "Publish SQL scripts, dashboard screenshots, and a concise project README",
+            "Explain assumptions and avoid claiming causation from observational patterns",
+            "Prepare a two-minute walkthrough connecting findings to hotel operations"
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Project 2: analyze customer feedback",
+          "items": [
+            "Select a second dataset or a distinct question using hospitality feedback data",
+            "Clean rating, date, and category fields and document the process",
+            "Use SQL to compare feedback patterns across service categories or time periods"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Project 2: dashboard and recommendations",
+          "items": [
+            "Build a Power BI dashboard showing trends and relevant service segments",
+            "Check that totals and measures reconcile with the source data",
+            "Publish a README with findings, recommendations, limitations, and reproducible steps"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate junior data analyst work and interviews",
+      "description": "Use timed analysis and interview drills to practice the tasks and explanations expected of a Junior Data Analyst, Service Operations.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Timed SQL and data-quality case",
+          "items": [
+            "Complete a 45-minute SQL exercise covering joins, aggregation, and date-based comparisons",
+            "Review a messy service dataset and explain the cleaning checks you would run",
+            "Practice describing one project clearly in a five-minute mock interview"
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Operational case and stakeholder communication",
+          "items": [
+            "Complete a 60-minute simulated case on rising complaints or slower check-ins",
+            "Create a one-page summary with evidence, caveats, and a practical next step",
+            "Practice answering questions about metric choice, data limitations, and recommendations"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply for India-based junior data analyst roles",
+      "description": "Target junior or entry-level analyst roles in India, especially service operations, hospitality, customer experience, and related operations teams; tailor applications to the demonstrated portfolio.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Prepare targeted applications",
+          "items": [
+            "Create a one-page resume emphasizing operational context, Excel, SQL, Power BI, and quantified portfolio outcomes",
+            "Update LinkedIn and Naukri profiles with analyst-focused keywords and project links",
+            "Identify 10 suitable India-based Junior Data Analyst, Operations Analyst, or Customer Experience Analyst openings"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Apply, follow up, and improve",
+          "items": [
+            "Submit at least six tailored applications through Naukri, LinkedIn, and employer career pages",
+            "Contact three relevant recruiters or analysts on LinkedIn with a concise portfolio-led message",
+            "Track applications and use any assessment results to identify the next skill gap"
+          ]
+        }
+      ]
+    }
+  ]
+}

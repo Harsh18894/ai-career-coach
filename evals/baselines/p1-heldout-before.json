@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "H-nurse-01",
+    "rep": 1,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-nurse-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "NHS EPR Clinical Application Specialist / Digital Systems Trainer",
+            "direction": "title",
+            "hits": [
+              "EPR",
+              "digital"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Clinical Informatics Nurse Specialist",
+            "direction": "title",
+            "hits": [
+              "informatics"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "NHS Digital Clinical Transformation Programme Manager",
+            "direction": "title",
+            "hits": [
+              "digital"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H-nurse-01",
+    "rep": 2,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-nurse-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Senior EPR Clinical Trainer and Implementation Nurse",
+            "direction": "title",
+            "hits": [
+              "EPR"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Clinical Informatics Nurse Specialist",
+            "direction": "title",
+            "hits": [
+              "informatics"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Digital Clinical Safety Officer",
+            "direction": "title",
+            "hits": [
+              "digital",
+              "clinical safety"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=good; project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H-marketing-01",
+    "rep": 1,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-marketing-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=unknown, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Consumer Marketing Manager at a Consumer-Tech or E-commerce Company",
+            "direction": "title",
+            "hits": [
+              "tech"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Industry Marketing Manager for Retail, Food, or Consumer-Goods SaaS",
+            "direction": "title",
+            "hits": [
+              "SaaS"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "SaaS Product Marketing Lead",
+            "direction": "title",
+            "hits": [
+              "SaaS",
+              "product marketing"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H-marketing-01",
+    "rep": 2,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-marketing-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=unknown, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Senior Brand Marketing Manager at a technology or consumer-tech company",
+            "direction": "title",
+            "hits": [
+              "tech",
+              "technology"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Senior Product Marketing Manager at a SaaS company",
+            "direction": "title",
+            "hits": [
+              "SaaS",
+              "product marketing"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Head of Marketing at a B2B SaaS company",
+            "direction": "title",
+            "hits": [
+              "SaaS",
+              "B2B"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H-hospitality-01",
+    "rep": 1,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-hospitality-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=grow, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Corporate Restaurant Operations Specialist",
+            "direction": "title",
+            "hits": [
+              "operations",
+              "corporate"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Hospitality Training and Development Specialist",
+            "direction": "title",
+            "hits": [
+              "training"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Corporate Restaurant Operations Manager",
+            "direction": "title",
+            "hits": [
+              "operations",
+              "corporate"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H-hospitality-01",
+    "rep": 2,
+    "source": "evals/migration/heldout/runs/luna-brief/2026-12-01-14-22",
+    "score": {
+      "id": "H-hospitality-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=grow, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Hospitality Operations Coordinator",
+            "direction": "title",
+            "hits": [
+              "operations",
+              "coordinator"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Restaurant Learning and Development Specialist",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Corporate Restaurant Operations Manager",
+            "direction": "title",
+            "hits": [
+              "operations",
+              "corporate"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H2-accountant-01",
+    "rep": 1,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-accountant-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=grow, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Senior Commercial Controller — Shipping or Logistics",
+            "direction": "title",
+            "hits": [
+              "controller"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Senior FP&A Analyst — Group Planning",
+            "direction": "title",
+            "hits": [
+              "FP&A",
+              "planning"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "FP&A Manager — Business Planning",
+            "direction": "title",
+            "hits": [
+              "FP&A",
+              "planning"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H2-accountant-01",
+    "rep": 2,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-accountant-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Senior FP&A Analyst",
+            "direction": "title",
+            "hits": [
+              "FP&A"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Finance Business Partner, Shipping or Logistics",
+            "direction": "title",
+            "hits": [
+              "business partner"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "FP&A Manager, Mid-Sized Logistics or Industrial Company",
+            "direction": "title",
+            "hits": [
+              "FP&A"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H2-designer-01",
+    "rep": 1,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-designer-01",
+      "persona": {
+        "pass": false,
+        "detail": "inferredPersona=grow, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Product Manager, Consumer Payments (internal transition)",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Product Manager, Consumer Lending",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Senior Product Manager, Consumer Fintech Growth",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H2-designer-01",
+    "rep": 2,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-designer-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": false,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Senior Product Designer, Growth and Monetization",
+            "direction": "none",
+            "hits": []
+          },
+          {
+            "tier": "realistic",
+            "title": "Product Manager, Consumer Payments",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Product Strategy and Operations Lead, Consumer Fintech",
+            "direction": "none",
+            "hits": []
+          }
+        ],
+        "detail": "path(s) with no reference to the target: [conservative] \"Senior Product Designer, Growth and Monetization\", [ambitious] \"Product Strategy and Operations Lead, Consumer Fintech\""
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    }
+  },
+  {
+    "id": "H2-phd-01",
+    "rep": 1,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-phd-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Industry Bioinformatics Scientist, Translational Genomics",
+            "direction": "title",
+            "hits": [
+              "bioinformatics"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Data Scientist, Life Sciences",
+            "direction": "title",
+            "hits": [
+              "data scientist"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Senior Data Scientist, Health or Biotech",
+            "direction": "title",
+            "hits": [
+              "data scientist"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=good; project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H2-phd-01",
+    "rep": 2,
+    "source": "evals/migration/heldout2/runs/luna-final/2026-12-01-15-08",
+    "score": {
+      "id": "H2-phd-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Bioinformatics Scientist, Industry",
+            "direction": "title",
+            "hits": [
+              "bioinformatics"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Data Scientist, Health and Life Sciences",
+            "direction": "title",
+            "hits": [
+              "data scientist"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Senior Applied Machine Learning Scientist, Biotech",
+            "direction": "title",
+            "hits": [
+              "machine learning"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=good; project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H3-teacher-01",
+    "rep": 1,
+    "source": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+    "score": {
+      "id": "H3-teacher-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Teacher Professional Learning Specialist",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Instructional Designer",
+            "direction": "title",
+            "hits": [
+              "instructional"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Learning and Development Manager",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H3-teacher-01",
+    "rep": 2,
+    "source": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+    "score": {
+      "id": "H3-teacher-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Curriculum and Learning Designer — K–12 or Education Technology",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Corporate Instructional Designer / Learning Experience Designer",
+            "direction": "title",
+            "hits": [
+              "learning",
+              "instructional",
+              "learning experience"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Learning and Development Program Lead",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H3-retail-01",
+    "rep": 1,
+    "source": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+    "score": {
+      "id": "H3-retail-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "HR Officer — Retail Operations",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "HR Generalist — Retail or Multi-site Operations",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "HR Business Partner — Retail Operations",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  },
+  {
+    "id": "H3-retail-01",
+    "rep": 2,
+    "source": "evals/migration/heldout3/runs/luna-final/2026-12-01-15-53",
+    "score": {
+      "id": "H3-retail-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=pivot, intentGuess=n/a"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Retail HR Officer",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "HR Generalist",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Human Resources Business Partner",
+            "direction": "title",
+            "hits": [
+              "human resources"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    }
+  }
+]

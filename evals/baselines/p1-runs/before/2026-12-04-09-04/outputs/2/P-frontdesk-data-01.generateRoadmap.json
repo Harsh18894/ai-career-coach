@@ -1,0 +1,164 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your hotel operations experience and Excel room-readiness tracker give you useful adjacent experience, but you have no stated SQL or BI skills, so you need focused job-ready training before applying. This plan uses 4–6 hours per week and targets full junior operations-analyst roles in India.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Job-ready SQL and Power BI",
+      "description": "Focused training for someone comfortable with Excel: build practical SQL querying and dashboard skills, then learn to explain operational metrics. Skip spreadsheet basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL querying and filtering",
+          "items": [
+            "Use PostgreSQL or SQL Server to practice SELECT, aliases, WHERE, CASE, and date filters.",
+            "Load a small public hotel or travel dataset and write 5 queries answering operational questions.",
+            "Save queries and note the business question each one answers."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Joins and aggregations",
+          "items": [
+            "Practice INNER and LEFT JOINs using related bookings, properties, or customer tables.",
+            "Use GROUP BY, HAVING, COUNT, and SUM to calculate occupancy, booking volume, and revenue measures.",
+            "Complete 6 timed queries and check results for duplicate-row or null issues."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Subqueries and data quality",
+          "items": [
+            "Practice subqueries and common table expressions to compare performance across properties or periods.",
+            "Handle nulls, inconsistent categories, and duplicate records in a small dataset.",
+            "Write a one-page metric definition sheet covering occupancy, cancellation rate, and average booking value."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Power BI and concise analysis",
+          "items": [
+            "Import cleaned data into Power BI and create relationships between tables.",
+            "Build measures for occupancy, cancellations, and average booking value; add slicers for date and property.",
+            "Write a 150-word findings summary with one recommendation and a caveat about the data."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Hotel operations analytics portfolio project",
+      "description": "Create a portfolio-grade analysis of a public hotel or travel dataset. Document SQL, show a usable Power BI dashboard, and connect the findings to an operational decision.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Define the business question and dataset",
+          "items": [
+            "Choose a public hotel bookings or travel dataset from Kaggle or another reputable source.",
+            "Frame a question such as which booking patterns are associated with cancellations or demand peaks.",
+            "Create a data dictionary and record the source, limitations, and intended audience."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Prepare and inspect the data",
+          "items": [
+            "Profile columns, missing values, duplicates, and date ranges using SQL or Excel.",
+            "Write reproducible SQL to clean or exclude problematic records and explain each decision.",
+            "Create a small validation checklist comparing source totals with cleaned totals."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Analyze operational patterns",
+          "items": [
+            "Use SQL joins and aggregations to calculate monthly demand, cancellations, and relevant segment comparisons.",
+            "Test at least three useful comparisons, such as lead time, season, or customer segment.",
+            "Keep a query file with comments and short interpretations beside key results."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build dashboard structure",
+          "items": [
+            "Plan a one-page Power BI dashboard with a clear audience, key metrics, and decision flow.",
+            "Create KPI cards and time-series and comparison visuals; use consistent labels and units.",
+            "Add date and segment filters, and check that selections update visuals as expected."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Validate and refine findings",
+          "items": [
+            "Reconcile dashboard totals against SQL results for at least three metrics.",
+            "Check for misleading comparisons, small sample sizes, and limitations in the public dataset.",
+            "Revise the dashboard to prioritize the most decision-relevant findings."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Package the portfolio and tell the story",
+          "items": [
+            "Write a concise case study: business question, data, method, findings, recommendation, and limitations.",
+            "Publish the SQL and project README on GitHub and include dashboard screenshots or a shareable Power BI link.",
+            "Prepare a three-minute walkthrough connecting the analysis to hotel operations experience without implying the public dataset was company data."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Junior operations analyst interview and work simulations",
+      "description": "Practice timed analysis, business communication, and interview responses using the portfolio project and realistic operations scenarios.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Timed SQL and data interpretation",
+          "items": [
+            "Complete a 45-minute SQL exercise covering joins, aggregations, filters, and a subquery.",
+            "Interpret a small operations table and summarize two findings and one data-quality concern in five minutes.",
+            "Review mistakes and repeat the weakest query type under a 20-minute timer."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Dashboard walkthrough and mock interview",
+          "items": [
+            "Run a 20-minute mock interview with questions on metric choice, dashboard design, and data limitations.",
+            "Deliver the three-minute portfolio walkthrough, then answer follow-up questions about your recommendation.",
+            "Simulate a manager request to investigate a sudden rise in cancellations and present a concise response."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted India job search",
+      "description": "Apply to relevant full-time junior roles such as Junior Data Analyst, Operations Analyst, MIS Analyst, and Reporting Analyst. Use India-focused job channels and tailor applications to demonstrate operations knowledge plus SQL and Power BI evidence.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Prepare targeted applications",
+          "items": [
+            "Update your resume headline and skills section for junior data and operations analytics; lead with the room-readiness tracker result and portfolio project.",
+            "Verify role dates and current employment status before publishing your resume, since the supplied end date may need confirmation.",
+            "Set alerts on Naukri, LinkedIn Jobs, and Indeed India for junior data, operations analyst, MIS, and reporting roles.",
+            "Identify 10 suitable India-market openings and tailor your resume to the most relevant 5."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Apply, follow up, and improve",
+          "items": [
+            "Submit 5 tailored applications through company career pages or the India-focused job channels selected in week 13.",
+            "Contact 3 relevant recruiters or alumni on LinkedIn with a brief note and portfolio link.",
+            "Track applications, requirements, and responses in a spreadsheet; use recurring gaps in job descriptions to set the next learning priority."
+          ]
+        }
+      ]
+    }
+  ]
+}
