@@ -1077,3 +1077,283 @@ describe('ChatWindow domain-change buttons', () => {
     expect(await screen.findByRole('button', { name: /Deck 3 path/ })).toBeInTheDocument();
   });
 });
+
+/* =====================================================================================
+ * A candidate who gives nothing: the session must end, not loop.
+ *
+ * Every AI call is mocked. The analysis never adds a skill, domain, motivation, constraint or
+ * country, and (as the real model tends to) keeps hasUsableInfo true. The server refuses to
+ * recommend (notReady), as canRecommend() does with nothing to go on.
+ * ===================================================================================== */
+
+const EMPTY_PROFILE: Profile = {
+  name: null,
+  yearsExperience: 0,
+  currentRole: null,
+  currentLevel: null,
+  roleHistory: [],
+  skills: [],
+  domains: [],
+  region: null,
+  country: null,
+  countriesDetected: [],
+  notableTransitions: [],
+  tensions: [],
+  inferredPersona: 'unknown',
+} as unknown as Profile;
+
+const NOTHING_NEW_SIGNALS = {
+  intentGuess: 'unknown',
+  motivations: [],
+  constraints: [],
+  rejectedDirections: [],
+  knownSkills: [],
+  knownDomains: [],
+  country: null,
+  notes: [],
+  readyForRecommendation: false,
+  hasUsableInfo: true,
+};
+
+const NON_ANSWERS = ['yes', 'no', 'everything', 'all', 'nothing', 'yes', 'no', 'everything', 'all', 'nothing', 'yes', 'no'];
+const GIBBERISH = ['asdbgoiae sung diga ibguert', 'qwpoeiru zmxnc bvlakj', 'hhhjjkk lpoiuy trewq', 'zzkq mmvb ploo', 'asdf ghjk'];
+const CLOSED_TEXT = /mentoring session is closed/i;
+const HONEST_TRANSITION = "I don't have much to go on yet, so I'll ask a few simpler questions.";
+const PERFECT_TRANSITION = /Perfect — that gives me a real picture/;
+
+type Signals = {
+  [key: string]: unknown;
+  knownSkills: string[];
+  knownDomains: string[];
+  motivations: string[];
+  constraints: string[];
+  readyForRecommendation: boolean;
+};
+
+/** Counts closing requests: `chat` calls whose turn is the insufficient_info decline. */
+function insufficientInfoCalls() {
+  return fetchMock.mock.calls.filter(([, init]) => {
+    if (actionOf(init) !== 'chat') return false;
+    return JSON.parse(String(init?.body ?? '{}')).turn?.kind === 'insufficient_info';
+  });
+}
+
+/**
+ * Mocks every coach call. `analyze(n)` returns the signals for the n-th analysis (1-based),
+ * cumulative like the real one. `recommend` mirrors canRecommend(): paths only when the signals
+ * are ready and hold a skill/domain and a motivation, notReady otherwise.
+ */
+function mockCoach({
+  analyze = () => NOTHING_NEW_SIGNALS,
+  builtProfile = EMPTY_PROFILE,
+}: { analyze?: (n: number) => Signals; builtProfile?: Profile } = {}) {
+  let analyzeCalls = 0;
+  fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+    const action = actionOf(init);
+    const body = JSON.parse(String(init?.body ?? '{}'));
+    if (action === 'next-profile-question') {
+      return jsonResponse({ message: 'Tell me a bit more?', options: null, allowMultiple: false, offTopic: false });
+    }
+    if (action === 'build-profile') return jsonResponse({ profile: builtProfile });
+    if (action === 'analyze') {
+      analyzeCalls += 1;
+      return jsonResponse({ signals: analyze(analyzeCalls) });
+    }
+    if (action === 'understanding-turn') {
+      return jsonResponse({ message: 'What would you like to do next?', options: null, allowMultiple: false, offTopic: false });
+    }
+    if (action === 'recommend') {
+      const sig = body.signals as Signals;
+      const ready = sig.readyForRecommendation && (sig.knownSkills.length > 0 || sig.knownDomains.length > 0) && sig.motivations.length > 0;
+      return jsonResponse(ready ? { paths: [{ ...PATH, title: 'Deck 1 path' }], country: 'India' } : { notReady: true });
+    }
+    if (action === 'chat') {
+      return streamResponse([body.turn?.kind === 'insufficient_info' ? 'Closing: nothing to go on.' : 'What would you like to do next?']);
+    }
+    return streamResponse(['ok']);
+  });
+}
+
+/** Sends `answers` one by one, stopping as soon as the session closes. Returns how many were sent. */
+async function sendUntilClosed(answers: string[]) {
+  let sent = 0;
+  for (const answer of answers) {
+    await waitFor(() => {
+      if (!screen.queryByText(CLOSED_TEXT)) expect(screen.getByRole('textbox')).not.toBeDisabled();
+    });
+    if (screen.queryByText(CLOSED_TEXT)) break;
+    await sendMessage(answer);
+    sent += 1;
+  }
+  return sent;
+}
+
+const renderGuided = () => render(<ChatWindow initialProfile={null} initialOpener={null} onReset={vi.fn()} />);
+
+describe('ChatWindow candidate who gives nothing', () => {
+  it('1. guided path: non-answers close the session by answer 10, with exactly one closing', async () => {
+    mockCoach();
+    renderGuided();
+
+    const sent = await sendUntilClosed(NON_ANSWERS);
+
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(sent).toBeLessThanOrEqual(10);
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
+  it('2. resume path: non-answers close the session by answer 10 at the latest', async () => {
+    mockCoach();
+    renderChat();
+
+    const sent = await sendUntilClosed(NON_ANSWERS);
+
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(sent).toBeLessThanOrEqual(10);
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
+  it('3. three conversation answers in a row that add nothing close the session early, at answer 3', async () => {
+    mockCoach();
+    renderChat();
+
+    const sent = await sendUntilClosed(NON_ANSWERS);
+
+    expect(sent).toBe(3);
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
+  it('4. a real skill and a real goal by answer 4 get paths, with no decline', async () => {
+    const skill = { ...NOTHING_NEW_SIGNALS, knownSkills: ['Python'] };
+    const goal = { ...skill, motivations: ['more ownership of systems'], readyForRecommendation: true };
+    mockCoach({ analyze: (n) => (n === 1 ? NOTHING_NEW_SIGNALS : n === 2 ? skill : goal) });
+    renderChat();
+
+    // The goal lands on answer 3 and the deck follows; the composer then waits on the deck.
+    await sendUntilClosed(['no', 'I write Python', 'I want more ownership of systems']);
+
+    expect(await screen.findByRole('button', { name: /Deck 1 path/ })).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(0);
+    expect(screen.queryByText(CLOSED_TEXT)).toBeNull();
+  }, 30000);
+
+  it('5. one real detail at answer 3 restarts the streak, and the session still closes by answer 10', async () => {
+    const skill = { ...NOTHING_NEW_SIGNALS, knownSkills: ['Excel'] };
+    mockCoach({ analyze: (n) => (n < 3 ? NOTHING_NEW_SIGNALS : skill) });
+    renderChat();
+
+    const sent = await sendUntilClosed(['no', 'nothing', 'I use Excel', 'yes', 'no', 'all', 'nothing', 'yes', 'no', 'all', 'no']);
+
+    // Without the restart it would have closed at answer 3; with it, 3 more empty answers (4-6).
+    expect(sent).toBe(6);
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
+  it('the hard limit: something new every turn but never enough to recommend ends the session at exactly answer 10', async () => {
+    mockCoach({ analyze: (n) => ({ ...NOTHING_NEW_SIGNALS, constraints: Array.from({ length: n }, (_, i) => `constraint ${i + 1}`) }) });
+    renderGuided();
+
+    const sent = await sendUntilClosed(NON_ANSWERS);
+
+    expect(sent).toBe(10);
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
+  it('6. an empty guided profile gets the honest transition, not "Perfect"', async () => {
+    mockCoach();
+    renderGuided();
+
+    await sendUntilClosed(NON_ANSWERS.slice(0, 5));
+
+    expect(await screen.findByText(HONEST_TRANSITION, IN_TRANSCRIPT)).toBeInTheDocument();
+    expect(screen.queryByText(PERFECT_TRANSITION, IN_TRANSCRIPT)).toBeNull();
+  }, 30000);
+
+  it('6b. a guided profile with real content still gets "Perfect"', async () => {
+    mockCoach({ builtProfile: { ...EMPTY_PROFILE, skills: ['Excel'] } });
+    renderGuided();
+
+    await sendUntilClosed(['I work in a shop', 'retail', 'I use Excel daily', 'more pay', 'India']);
+
+    expect(await screen.findByText(PERFECT_TRANSITION, IN_TRANSCRIPT)).toBeInTheDocument();
+    expect(screen.queryByText(HONEST_TRANSITION, IN_TRANSCRIPT)).toBeNull();
+  }, 30000);
+
+  it('7. once the session closes, there is no way to send another message', async () => {
+    mockCoach();
+    renderChat();
+
+    await sendUntilClosed(NON_ANSWERS);
+    await screen.findByText(CLOSED_TEXT);
+    await waitFor(() => expect(screen.getByText('Closing: nothing to go on.', IN_TRANSCRIPT)).toBeInTheDocument());
+
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Send message' })).toBeNull();
+    const callsAtClose = fetchMock.mock.calls.length;
+    await new Promise((r) => setTimeout(r, 50));
+    expect(fetchMock.mock.calls.length).toBe(callsAtClose);
+  }, 30000);
+
+  it('after paths are shown, short replies that add nothing never close the session, even past 10 answers', async () => {
+    // A deck was shown and the conversation went back to questions (e.g. a refused re-deck).
+    // The candidate has already sent 10 messages, so both the streak and the answer limit would
+    // fire if they still applied after paths.
+    const earlier = Array.from({ length: 10 }, (_, i) => [
+      { id: `u${i}`, role: 'user', content: `earlier answer ${i + 1}`, createdAt: new Date().toISOString() },
+      { id: `a${i}`, role: 'assistant', content: `earlier question ${i + 1}`, createdAt: new Date().toISOString() },
+    ]).flat();
+    seedSession({
+      shownPaths: [PATH.title],
+      deckCount: 1,
+      understandingMessageCount: 0,
+      candidateAnswerCount: 10,
+      messages: earlier,
+    });
+    mockCoach({ analyze: () => ({ ...SIGNALS }) as unknown as Signals });
+    renderChat();
+
+    const sent = await sendUntilClosed(['ok', 'thanks', 'ok', 'sure']);
+    await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+
+    expect(sent).toBe(4);
+    expect(screen.queryByText(CLOSED_TEXT)).toBeNull();
+    expect(insufficientInfoCalls()).toHaveLength(0);
+  }, 30000);
+
+  it('in the plan chat after a path is chosen, "ok" and "thanks" never close the session', async () => {
+    seedSession({
+      stage: 'ROADMAP',
+      shownPaths: [PATH.title],
+      deckCount: 1,
+      chosenPath: PATH,
+      roadmap: ROADMAP,
+      roadmapVersion: 1,
+      selectedPathIndex: 0,
+      understandingMessageCount: 3,
+    });
+    mockCoach({ analyze: () => ({ ...SIGNALS }) as unknown as Signals });
+    renderChat();
+    await openConversationFromPlan();
+
+    const sent = await sendUntilClosed(['ok', 'thanks', 'ok']);
+    await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+
+    expect(sent).toBe(3);
+    expect(screen.queryByText(CLOSED_TEXT)).toBeNull();
+    expect(insufficientInfoCalls()).toHaveLength(0);
+  }, 30000);
+
+  it('8. gibberish on 3 answers in a row closes early, exactly like "nothing"', async () => {
+    mockCoach();
+    renderChat();
+
+    const sent = await sendUntilClosed(GIBBERISH);
+
+    expect(sent).toBe(3);
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+});

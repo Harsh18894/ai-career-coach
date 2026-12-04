@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Send, RotateCcw, AlertTriangle, Sparkles, Compass, Globe, FlaskConical } from 'lucide-react';
 import { Profile, CareerPath, Roadmap, AdaptiveQuestion } from '@/lib/ai/schemas';
 import type { CoachTurn } from '@/lib/ai/coach';
-import { ConversationState, ChatMessage, UserSignals, INITIAL_STATE } from '@/lib/state/conversation';
+import { ConversationState, ChatMessage, UserSignals, INITIAL_STATE, addedSomethingNew } from '@/lib/state/conversation';
 import {
   ClientApiError,
   clientErrorFrom,
@@ -41,11 +41,22 @@ import { STORAGE_KEYS } from '@/lib/brand';
 import { clearPlanProgress } from '@/lib/plan-progress';
 
 // Readiness gating for the UNDERSTANDING phase: ask at least this many questions before
-// recommending, recommend regardless after the cap so the conversation can't stall forever,
-// and bail into the witty decline if the candidate has given nothing usable for this many turns.
+// recommending, and try to recommend after the cap. The server can still refuse (notReady) when
+// the candidate has given nothing to go on, so the cap alone does not end the conversation.
 const MIN_UNDERSTANDING_TURNS = 2;
 const MAX_UNDERSTANDING_TURNS = 5;
-const NO_USABLE_INFO_DECLINE_STREAK = 3;
+// Decline early when this many conversation turns in a row added nothing new. "Nothing new" is
+// decided in code (addedSomethingNew), not by the model, which rarely concludes "nothing".
+const NOTHING_NEW_DECLINE_STREAK = 3;
+// Hard limit, enforced in code: once the candidate has sent this many messages (guided intake
+// answers included) and the server still cannot recommend, end the session with the
+// insufficient_info closing instead of asking again. Without it, every turn after the cap tried
+// to recommend, was refused, and asked another question, forever.
+const MAX_ANSWERS_BEFORE_DECLINE = 10;
+
+/** How many messages the candidate has sent. Counted from the transcript rather than incremented
+ * per send, so a retried turn is never counted twice. */
+const countCandidateAnswers = (messages: ChatMessage[]) => messages.filter((m) => m.role === 'user').length;
 
 // Total step count stays fixed at 5 for a predictable, bounded intake. Only the opening question
 // (nothing is known yet) and the closing region question (never redundant, always needed for
@@ -528,8 +539,25 @@ export default function ChatWindow({
     const updatedAnswers = [...state.profileBuildAnswers, textToSend.trim()];
     const questionsAskedSoFar = state.profileBuildQuestions;
     const nextStep = state.profileBuildStep + 1;
+    const candidateAnswerCount = countCandidateAnswers(updatedMessages);
     setInputValue('');
-    setState((prev) => ({ ...prev, pendingTurnOptions: null }));
+    setState((prev) => ({ ...prev, pendingTurnOptions: null, candidateAnswerCount }));
+
+    // The answer limit applies here too. It cannot be reached with 5 guided questions, but if
+    // the intake ever grows, the session still ends instead of asking past the limit.
+    if (candidateAnswerCount >= MAX_ANSWERS_BEFORE_DECLINE) {
+      setApiError(null);
+      setIsThinking(true);
+      const attempt = () => closeForInsufficientInfo(updatedMessages, state.signals, null);
+      try {
+        await attempt();
+      } catch (err) {
+        failTurn(err, attempt);
+      } finally {
+        setIsThinking(false);
+      }
+      return;
+    }
 
     // Middle 3 steps are turn-by-turn adaptive — ask the model for the next question given
     // everything answered so far, instead of indexing into a fixed script.
@@ -623,9 +651,14 @@ export default function ChatWindow({
           ...state.signals,
           intentGuess: builtProfile.inferredPersona,
         };
+        // Only claim a real picture when the answers produced one.
+        const profileHasContent =
+          builtProfile.skills.length > 0 || builtProfile.domains.length > 0 || Boolean(builtProfile.currentRole?.trim());
         const transitionMessage: ChatMessage = makeMessage(
           'assistant',
-          "Perfect — that gives me a real picture of where you're starting from. A few quick questions, then I'll map out some paths for you."
+          profileHasContent
+            ? "Perfect — that gives me a real picture of where you're starting from. A few quick questions, then I'll map out some paths for you."
+            : "I don't have much to go on yet, so I'll ask a few simpler questions."
         );
         const messagesWithTransition = [...updatedMessages, transitionMessage];
 
@@ -848,6 +881,17 @@ export default function ChatWindow({
     }));
   };
 
+  /** Ends the session with the insufficient_info closing: the candidate has given nothing Hachi
+   * could build paths from, so it says so and stops asking. */
+  const closeForInsufficientInfo = async (
+    messagesSoFar: ChatMessage[],
+    signalsForTurn: UserSignals,
+    profileForTurn: Profile | null = state.profile
+  ) => {
+    setState((prev) => ({ ...prev, stage: 'CLOSED', pendingTurnOptions: null, messages: messagesSoFar }));
+    await streamCoachTurn(messagesSoFar, { kind: 'insufficient_info' }, signalsForTurn, profileForTurn);
+  };
+
   // Calls the `recommend` action and handles every shape it can return: a real deck, `notReady`
   // (the server's readiness gate disagrees even though the client thought it was time), or
   // `needsCountry` (the resume spans multiple countries and the market isn't confirmed yet).
@@ -855,7 +899,10 @@ export default function ChatWindow({
   const runRecommendFlow = async (
     messagesSoFar: ChatMessage[],
     signalsForRecommend: UserSignals,
-    options?: { changeRequests?: string; transitionMessage?: string }
+    // answerCount: the candidate's answers so far, passed only before the first deck. At the
+    // limit, a refusal ends the session instead of asking again. One country question is still
+    // allowed past it (answer 11): that candidate has given enough, only the market is missing.
+    options?: { changeRequests?: string; transitionMessage?: string; answerCount?: number }
   ) => {
     cancelPrefetch();
     setDeckArrivedInParts(false);
@@ -899,6 +946,13 @@ export default function ChatWindow({
       setStreamingPaths(null);
     }
 
+    const answerCount = options?.answerCount;
+
+    if (recommendData.needsCountry && answerCount !== undefined && answerCount > MAX_ANSWERS_BEFORE_DECLINE) {
+      await closeForInsufficientInfo(messagesSoFar, signalsForRecommend);
+      return;
+    }
+
     if (recommendData.needsCountry) {
       setDetectedCountries(recommendData.detectedCountries ?? []);
       setState((prev) => ({ ...prev, stage: 'ASK_COUNTRY', messages: messagesSoFar }));
@@ -907,6 +961,11 @@ export default function ChatWindow({
         { kind: 'ask_country', detectedCountries: recommendData.detectedCountries ?? [] },
         signalsForRecommend
       );
+      return;
+    }
+
+    if (recommendData.notReady && answerCount !== undefined && answerCount >= MAX_ANSWERS_BEFORE_DECLINE) {
+      await closeForInsufficientInfo(messagesSoFar, signalsForRecommend);
       return;
     }
 
@@ -1015,12 +1074,17 @@ export default function ChatWindow({
     });
     const nextSignals = analyzeData.signals || state.signals;
 
+    // Every answer before the first deck counts toward the hard limit, the guided intake's
+    // included. Once a deck has been shown the limit no longer applies.
+    const candidateAnswerCount = countCandidateAnswers(updatedMessages);
+    const answerCountForLimit = state.shownPaths.length === 0 ? candidateAnswerCount : undefined;
+
     // The candidate just answered "which country?" — re-attempt recommend with the
     // (possibly now-populated) country; runRecommendFlow re-checks needsCountry server-side
     // and either proceeds or re-asks, so there's no separate "still ambiguous" branch needed here.
     if (state.stage === 'ASK_COUNTRY') {
-      setState((prev) => ({ ...prev, signals: nextSignals, messages: updatedMessages }));
-      await runRecommendFlow(updatedMessages, nextSignals);
+      setState((prev) => ({ ...prev, signals: nextSignals, messages: updatedMessages, candidateAnswerCount: answerCountForLimit ?? prev.candidateAnswerCount }));
+      await runRecommendFlow(updatedMessages, nextSignals, { answerCount: answerCountForLimit });
       setIsThinking(false);
       return;
     }
@@ -1028,32 +1092,40 @@ export default function ChatWindow({
     // Count user messages sent since entering the UNDERSTANDING phase
     // (not the raw message array length, since guided profile-building turns precede it)
     const understandingMessageCount = state.understandingMessageCount + 1;
-    const noUsefulInfoStreak = nextSignals.hasUsableInfo === false ? state.noUsefulInfoStreak + 1 : 0;
+    // Decided in code: a turn that added no new skill, domain, motivation, constraint or country
+    // extends the streak, whatever the model said about it (a rude or gibberish reply included).
+    const noUsefulInfoStreak = addedSomethingNew(state.signals, nextSignals) ? 0 : state.noUsefulInfoStreak + 1;
+    const reachedAnswerLimit =
+      answerCountForLimit !== undefined && answerCountForLimit >= MAX_ANSWERS_BEFORE_DECLINE;
 
     setState((prev) => ({
       ...prev,
       signals: nextSignals,
       noUsefulInfoStreak,
+      // Frozen once a deck has been shown: it counts answers before the first paths only.
+      candidateAnswerCount: answerCountForLimit ?? prev.candidateAnswerCount,
     }));
 
-    const shouldDecline = state.stage === 'UNDERSTANDING' && noUsefulInfoStreak >= NO_USABLE_INFO_DECLINE_STREAK;
+    // Only before the first deck: once paths have been shown, short replies like "ok" or
+    // "thanks" are normal and must never end the session.
+    const shouldDecline =
+      state.stage === 'UNDERSTANDING' &&
+      state.shownPaths.length === 0 &&
+      noUsefulInfoStreak >= NOTHING_NEW_DECLINE_STREAK;
+    // At the answer limit, make one last attempt: the server either recommends or refuses, and a
+    // refusal now ends the session (see runRecommendFlow) instead of asking again.
     const shouldRecommend =
       state.stage === 'UNDERSTANDING' &&
       !shouldDecline &&
       ((understandingMessageCount >= MIN_UNDERSTANDING_TURNS && nextSignals.readyForRecommendation) ||
-        understandingMessageCount >= MAX_UNDERSTANDING_TURNS);
+        understandingMessageCount >= MAX_UNDERSTANDING_TURNS ||
+        reachedAnswerLimit);
 
     // The candidate has stonewalled every question — stop probing and decline honestly
     // instead of fabricating a recommendation from nothing.
     if (shouldDecline) {
-      setState((prev) => ({
-        ...prev,
-        stage: 'CLOSED',
-        understandingMessageCount,
-        messages: updatedMessages,
-      }));
-
-      await streamCoachTurn(updatedMessages, { kind: 'insufficient_info' }, nextSignals);
+      setState((prev) => ({ ...prev, understandingMessageCount }));
+      await closeForInsufficientInfo(updatedMessages, nextSignals);
       setIsThinking(false);
     } else if (shouldRecommend) {
       setState((prev) => ({
@@ -1064,6 +1136,7 @@ export default function ChatWindow({
 
       await runRecommendFlow(updatedMessages, nextSignals, {
         transitionMessage: "Got it. Let me compile three career paths tailored specifically to what we've discussed...",
+        answerCount: answerCountForLimit,
       });
       setIsThinking(false);
     } else {

@@ -26,7 +26,9 @@ export type UserSignals = {
   country?: string | null; // resolved market country (from profile or user confirmation)
   notes: string[];
   readyForRecommendation: boolean; // enough real signal gathered to generate a meaningful, non-generic deck
-  hasUsableInfo: boolean; // false if the candidate's replies so far contain no real career-relevant information
+  // No longer used to decide when to stop asking (see addedSomethingNew). Still produced by
+  // analyzeSignals; follow-up: remove it from the schema and prompt.
+  hasUsableInfo: boolean;
 };
 
 export type ConversationState = {
@@ -45,7 +47,10 @@ export type ConversationState = {
   selectedPathIndex: number | null; // which path in currentPaths is selected/expanded in the accordion deck
   roadmapPanelOpen: boolean; // no longer read: the roadmap drawer is gone. Kept so saved sessions still parse.
   understandingMessageCount: number; // user messages sent since entering UNDERSTANDING
-  noUsefulInfoStreak: number; // consecutive UNDERSTANDING turns where analyzeSignals reported hasUsableInfo === false
+  noUsefulInfoStreak: number; // consecutive UNDERSTANDING turns that added nothing new (see addedSomethingNew)
+  // Every message the candidate has sent before the first deck of paths: guided intake answers,
+  // conversation answers and country answers alike. Drives the hard answer limit in ChatWindow.
+  candidateAnswerCount: number;
   profileBuildStep: number; // index into the guided no-resume question sequence
   profileBuildAnswers: string[]; // answers collected so far during guided profile building
   // Actual question text asked at each step. The middle steps are turn-by-turn adaptive
@@ -86,8 +91,29 @@ export const INITIAL_STATE: ConversationState = {
   roadmapPanelOpen: false,
   understandingMessageCount: 0,
   noUsefulInfoStreak: 0,
+  candidateAnswerCount: 0,
   profileBuildStep: 0,
   profileBuildAnswers: [],
   profileBuildQuestions: [],
   pendingTurnOptions: null,
 };
+
+/** The signal lists a turn can add to. A turn that adds to none of them (and sets no country)
+ * gave nothing new, whatever the model thought of it. */
+const PROGRESS_LISTS = ['knownSkills', 'knownDomains', 'motivations', 'constraints'] as const;
+
+const normalise = (value: string) => value.trim().toLowerCase();
+
+/**
+ * Whether a turn added real information, decided in code by comparing the signals before and
+ * after it, never by the model's own judgement. True only if a new entry appears in knownSkills,
+ * knownDomains, motivations or constraints (ignoring case and surrounding spaces), or the country
+ * goes from empty to a value.
+ */
+export function addedSomethingNew(before: UserSignals, after: UserSignals): boolean {
+  for (const key of PROGRESS_LISTS) {
+    const seen = new Set((before[key] ?? []).map(normalise));
+    if ((after[key] ?? []).some((entry) => normalise(entry) !== '' && !seen.has(normalise(entry)))) return true;
+  }
+  return !before.country?.trim() && Boolean(after.country?.trim());
+}
