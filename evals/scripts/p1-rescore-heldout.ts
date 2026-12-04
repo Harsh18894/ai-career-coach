@@ -48,7 +48,7 @@ for (const fx of loadSwitchFixtures().heldout) {
     }
     const s = scoreFixture(fx, profile, undefined, paths, roadmap, roadmapPath(paths).tier);
     results.push({ id: fx.id, rep, source: dir.replace(process.cwd() + '/', ''), score: s });
-    const fails = (['persona', 'toward', 'ambition', 'roadmapLevel', 'overflow', 'grounded'] as const).filter((k) => !s[k].pass);
+    const fails = (['persona', 'toward', 'ambition', 'roadmapLevel', 'realisticTarget', 'overflow', 'grounded'] as const).filter((k) => !s[k].pass);
     console.log(`${fx.id} rep${rep}: ${s.programmaticPass ? 'PASS' : `FAIL [${fails.join(', ')}]`}  persona=${s.persona.detail}; ${s.overflow.detail.split(' — ')[0]}; roadmap ${s.roadmapLevel.detail}`);
     for (const k of fails) console.log(`    ${k}: ${s[k].detail}`);
   }

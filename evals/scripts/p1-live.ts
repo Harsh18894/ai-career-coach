@@ -14,11 +14,13 @@
  *   scores.json                           programmatic + judged result per fixture per rep
  * and appends one line per run to evals/baselines/pivot-spend.jsonl (the running spend log).
  * --snapshot copies rep 1's outputs into evals/.cache/snapshots/ so eval:cheap scores them.
+ * --from <runDir> re-scores and re-judges a saved run's outputs instead of calling the coach (only the
+ *   judge costs money). Used when the checks or rubric change, so before/after use the same rules.
  *
  * Refuses to run with Upstash configured: these calls must not count against production's
  * daily budget.
  */
-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync } from 'node:child_process';
 import '../config';
@@ -30,11 +32,22 @@ import { loadSwitchFixtures } from '../lib/switch-checks';
 import { judgeP1, runP1Fixture, scoreP1, type Call } from '../lib/p1-pipeline';
 import { config } from '../config';
 
+// A flag with a space inside it means the shell passed several flags as one string (e.g. an
+// unquoted $args in zsh): argOf would then miss --from and the run would silently go live.
+if (process.argv.slice(2).some((a) => a.startsWith('--') && /\s/.test(a))) {
+  console.error(`Refusing to run: an argument contains whitespace (${JSON.stringify(process.argv.slice(2))}). Pass each flag separately.`);
+  process.exit(2);
+}
 const LABEL = argOf('label', 'adhoc');
 const REPS = Number(argOf('reps', '2'));
 const CAP_USD = Number(argOf('cap', '0.3'));
 const ONLY = argOf('only', '');
 const SNAPSHOT = hasFlag('snapshot');
+const FROM = argOf('from', '');
+if (FROM && SNAPSHOT) {
+  console.error('--from and --snapshot together would overwrite snapshots with old outputs; pick one.');
+  process.exit(2);
+}
 
 if (process.env.UPSTASH_REDIS_REST_URL) {
   console.error('Refusing to run with Upstash configured: these calls would count against the production daily budget.');
@@ -87,7 +100,7 @@ async function main() {
   const fixtures = ONLY ? all.filter((f) => ONLY.split(',').includes(f.id)) : all;
   writeFileSync(
     join(outDir, 'manifest.json'),
-    `${JSON.stringify({ label: LABEL, runId, startedAt: new Date().toISOString(), commit, uncommittedFiles: dirty, reps: REPS, capUsd: CAP_USD, judgeModel: config.judgeModel, fixtures: fixtures.map((f) => f.id) }, null, 2)}\n`
+    `${JSON.stringify({ label: LABEL, from: FROM || undefined, runId, startedAt: new Date().toISOString(), commit, uncommittedFiles: dirty, reps: REPS, capUsd: CAP_USD, judgeModel: config.judgeModel, fixtures: fixtures.map((f) => f.id) }, null, 2)}\n`
   );
   originalLog(`P1 live — label=${LABEL} reps=${REPS} cap=$${CAP_USD} commit=${commit}${dirty ? ` (+${dirty} uncommitted)` : ''}`);
 
@@ -100,7 +113,14 @@ async function main() {
           const step = key.split(':')[0];
           current = { fixture: fx.id, step, rep };
           const started = performance.now();
-          const value = await fn();
+          let value: Awaited<ReturnType<typeof fn>>;
+          if (FROM) {
+            const saved = join(root, FROM, 'outputs', String(rep), `${fx.id}.${step}.json`);
+            if (!existsSync(saved)) throw new Error(`--from: no saved output at ${saved}`);
+            value = JSON.parse(readFileSync(saved, 'utf8'));
+          } else {
+            value = await fn();
+          }
           const wallMs = Math.round(performance.now() - started);
           appendFileSync(join(outDir, 'steps.jsonl'), `${JSON.stringify({ fixture: fx.id, step, rep, wallMs })}\n`);
           const repDir = join(outDir, 'outputs', String(rep));

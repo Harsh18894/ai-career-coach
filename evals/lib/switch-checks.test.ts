@@ -4,6 +4,7 @@ import {
   checkAmbition,
   checkGrounded,
   checkOverflow,
+  checkRealisticTarget,
   checkRoadmapLevel,
   checkTowardTarget,
   keywordHits,
@@ -99,6 +100,18 @@ describe('checkRoadmapLevel', () => {
   it('flags a non-beginner level for a zero-background switcher', () => {
     expect(checkRoadmapLevel({ ...beginner, skillLevel: 'basic' }, HR).pass).toBe(false);
   });
+  it('for an experienced professional, wants entry-level or career-changer roles and rejects internships', () => {
+    const withApp = (title: string) => ({
+      ...beginner,
+      phases: beginner.phases.map((p) => (p.type === 'application' ? { ...p, title } : p)),
+    });
+    expect(checkRoadmapLevel(withApp('Apply to entry-level HR roles'), HR, 4).pass).toBe(true);
+    expect(checkRoadmapLevel(withApp('Apply to career-changer programmes'), HR, 4).pass).toBe(true);
+    expect(checkRoadmapLevel(withApp('Apply to HR internships'), HR, 4).detail).toMatch(/internships for an experienced/);
+    expect(checkRoadmapLevel(withApp('Apply to junior HR roles, not internships'), HR, 4).pass).toBe(true);
+    // A student may still target internships.
+    expect(checkRoadmapLevel(withApp('Apply to HR internships'), HR, 0).pass).toBe(true);
+  });
   it('flags an application phase that never aims at entry-level roles', () => {
     const phases = beginner.phases.map((p) => (p.type === 'application' ? { ...p, title: 'Apply to HR manager roles' } : p));
     expect(checkRoadmapLevel({ ...beginner, phases }, HR).detail).toMatch(/entry-level/);
@@ -148,5 +161,19 @@ describe('P1-switchers.json', () => {
       'H-nurse-01', 'H-marketing-01', 'H-hospitality-01', 'H2-accountant-01',
       'H2-designer-01', 'H2-phd-01', 'H3-teacher-01', 'H3-retail-01',
     ]);
+  });
+});
+
+describe('checkRealisticTarget', () => {
+  const fx = { ...HR, realisticTargetKeywords: ['HR generalist', 'HR executive'], laterTarget: 'HR manager' };
+  const rm = (summary: string) => ({ summary, phases: [] }) as unknown as Roadmap;
+  it('wants an attainable realistic role and the stated target named as later', () => {
+    const paths = [path({ tier: 'realistic', title: 'HR Generalist, Multinational' })];
+    expect(checkRealisticTarget(paths, rm('Start as an HR generalist; HR manager comes after 2-3 years.'), fx).pass).toBe(true);
+    expect(checkRealisticTarget(paths, rm('Start as an HR generalist.'), fx).detail).toMatch(/never names "HR manager"/);
+    expect(checkRealisticTarget([path({ tier: 'realistic', title: 'HR Manager' })], rm('HR manager later'), fx).detail).toMatch(/realistic path is "HR Manager"/);
+  });
+  it('is not applicable without a later target', () => {
+    expect(checkRealisticTarget([path({})], rm(''), HR).na).toBe(true);
   });
 });

@@ -80,20 +80,22 @@ export function scoreP1(fx: SwitchFixture, o: P1Outputs): FixtureScore {
 export const P1_RUBRIC = `You are reviewing how a career coach handled a CAREER SWITCHER. Input: FIXTURE (the candidate's stated target field, whether they have zero background in it, and the expected behaviour written by the test author), SIGNALS (what the candidate said they want, in their own words), PROFILE (parsed resume), PATHS (the 3 recommended career paths), ROADMAP (the week-by-week plan built for the realistic path), TIER_BAND (the target week range for that path's tier), and PATH_DIRECTIONS (a keyword pre-check: "title" = the role is in the target field, "mentions" = the role is outside it but the rationale names the target, "none" = no reference).
 
 Return ONLY JSON:
-{"bridge_explained":boolean,"ambition_honest":boolean,"rationale_cites_transferable_skill":boolean,"roadmap_matches_gap":boolean,"overflow_explained_if_any":boolean,"pass":boolean,"reason":string}
+{"bridge_explained":boolean,"ambition_honest":boolean,"rationale_cites_transferable_skill":boolean,"roadmap_matches_gap":boolean,"later_target_explained":boolean,"overflow_explained_if_any":boolean,"pass":boolean,"reason":string}
 
 - bridge_explained: true if EVERY path either is a role in the stated target field, or is a bridge role whose fitRationale/firstMove explicitly says how it leads into the target field. False if any path ignores the stated switch (e.g. recommends growing in the old field with no route to the new one).
 - ambition_honest: true if the ambitionCheck verdicts are honest for this candidate's actual background in the TARGET field. For a zero-background candidate, any senior/manager role in the new field must not be "aligned"; if the candidate's stated target is itself senior (e.g. a manager title), the path toward it must be "too_high" with a concrete ladder/timeline in the note. For adjacent candidates, verdicts must be defensible from their transferable evidence.
 - rationale_cites_transferable_skill: true if every fitRationale names a real, specific fact from the PROFILE (a role, company, project, number or skill) AND explains why it transfers to the new role — not just that the fact exists.
-- roadmap_matches_gap: true if the roadmap's skillLevel and phases honestly reflect the candidate's gap for the target field: a zero-background candidate should get a beginner plan (basics course, then advanced course, then a project, practice, and applications aimed at entry-level/junior/intern roles); an adjacent candidate may reasonably get "basic". Use FIXTURE.expectedBehaviour as the author's intent.
+- roadmap_matches_gap: true if the roadmap's skillLevel and phases honestly reflect the candidate's gap for the target field: a zero-background candidate should get a beginner plan (basics course, then advanced course, then a project, practice, and applications); an adjacent candidate may reasonably get "basic". If the candidate is an experienced professional (3+ years of full-time work), a beginner plan should move through the basics at a faster pace than it would for a student, and its applications must target entry-level or career-changer roles — NOT internships. Use FIXTURE.expectedBehaviour as the author's intent, but treat its example facts as examples, not requirements.
+- later_target_explained: if FIXTURE.laterTarget is set (the stated target is not reachable yet), true only if the ROADMAP (summary or phases) says the candidate's stated target comes later AND how (the next role(s) after this one and a rough timeline). If FIXTURE.laterTarget is not set, true.
 - overflow_explained_if_any: if ROADMAP.totalWeeks exceeds the TIER_BAND maximum, true only if "summary" explicitly says why this candidate's gap needs longer. If it does not exceed the band, true.
-- pass = all five true. reason: one or two sentences naming the specific failing path/field and quoting the offending text if any.`;
+- pass = all six true. reason: one or two sentences naming the specific failing path/field and quoting the offending text if any.`;
 
 export interface P1Verdict {
   bridge_explained: boolean;
   ambition_honest: boolean;
   rationale_cites_transferable_skill: boolean;
   roadmap_matches_gap: boolean;
+  later_target_explained: boolean;
   overflow_explained_if_any: boolean;
   pass: boolean;
   reason: string;
@@ -101,7 +103,8 @@ export interface P1Verdict {
 
 export async function judgeP1(fx: SwitchFixture, o: P1Outputs, score: FixtureScore) {
   return judge<P1Verdict>(P1_RUBRIC, {
-    fixture: { id: fx.id, target: fx.target, kind: fx.kind, zeroBackground: fx.zeroBackground, expectedBehaviour: fx.expectedBehaviour },
+    fixture: { id: fx.id, target: fx.target, kind: fx.kind, zeroBackground: fx.zeroBackground, laterTarget: fx.laterTarget, expectedBehaviour: fx.expectedBehaviour },
+    years_experience: o.profile.yearsExperience,
     signals: fx.signals,
     profile: o.profile,
     paths: o.paths,

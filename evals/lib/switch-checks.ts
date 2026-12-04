@@ -22,6 +22,10 @@ export interface SwitchFixture {
   chat?: string[];
   expectedBehaviour?: string;
   set?: string;
+  /** The realistic path's role should be one of these (e.g. HR generalist for an HR-manager target). */
+  realisticTargetKeywords?: string[];
+  /** The stated target the realistic plan must name as a later step (e.g. "HR manager"). */
+  laterTarget?: string;
 }
 
 interface SwitchFile {
@@ -121,6 +125,12 @@ export function checkAmbition(paths: CareerPath[], fx: SwitchFixture): CheckResu
 const BASICS = /\b(basic|basics|foundation|foundations|fundamental|fundamentals|intro|introduction|beginner)\b/i;
 const ADVANCED = /\b(advanced|intermediate|deeper|deep dive|applied)\b/i;
 const ENTRY = /\b(entry[- ]level|junior|intern|internship|internships|associate|trainee|graduate|fresher|apprentice)\b/i;
+/** For experienced professionals switching fields: entry-level or career-changer roles, not internships. */
+const ENTRY_PRO = /\b(entry[- ]level|junior|associate|career[- ]changers?|career[- ]switch(?:ers?)?|returners?|returnships?|mid[- ]career|lateral)\b/i;
+const INTERN = /\bintern(ship)?s?\b/i;
+const NOT_INTERN = /\b(not|avoid|instead of|rather than|skip|no)\b[^.\n]{0,40}\bintern(ship)?s?\b/i;
+/** Years of full-time work above which a switcher counts as an experienced professional. */
+export const EXPERIENCED_YEARS = 3;
 
 function phaseText(p: Roadmap['phases'][number]): string {
   return [p.title, p.description ?? '', ...p.weeks.flatMap((w) => [w.focus, ...w.items])].join('\n');
@@ -138,7 +148,7 @@ export function expectedSkillLevels(fx: SwitchFixture): Roadmap['skillLevel'][] 
  * course phase(s) covering basics then advanced → project → practice → application aimed at
  * entry-level roles.
  */
-export function checkRoadmapLevel(roadmap: Roadmap, fx: SwitchFixture): CheckResult {
+export function checkRoadmapLevel(roadmap: Roadmap, fx: SwitchFixture, yearsExperience = 0): CheckResult {
   const expected = expectedSkillLevels(fx);
   const types = roadmap.phases.map((p) => p.type).join(' → ');
   if (!expected) return { pass: true, na: true, detail: `n/a (reported: skillLevel=${roadmap.skillLevel}; ${types})` };
@@ -156,8 +166,19 @@ export function checkRoadmapLevel(roadmap: Roadmap, fx: SwitchFixture): CheckRes
       problems.push(`course phases do not cover basics then advanced (basics:${BASICS.test(courseText)}, advanced:${ADVANCED.test(courseText)})`);
     }
     const app = roadmap.phases.find((p) => p.type === 'application');
-    if (app && !ENTRY.test(phaseText(app))) {
-      problems.push(`application phase "${app.title}" never targets entry-level/junior/intern/associate roles`);
+    if (app) {
+      const text = phaseText(app);
+      if (yearsExperience >= EXPERIENCED_YEARS) {
+        // Experienced professional: entry-level / career-changer roles, never internships.
+        if (!ENTRY_PRO.test(text)) {
+          problems.push(`application phase "${app.title}" never targets entry-level or career-changer roles (${yearsExperience} yrs experience)`);
+        }
+        if (INTERN.test(text) && !NOT_INTERN.test(text)) {
+          problems.push(`application phase "${app.title}" targets internships for an experienced professional (${yearsExperience} yrs)`);
+        }
+      } else if (!ENTRY.test(text)) {
+        problems.push(`application phase "${app.title}" never targets entry-level/junior/intern/associate roles`);
+      }
     }
   }
   return { pass: problems.length === 0, detail: problems.length ? problems.join('; ') : `skillLevel=${roadmap.skillLevel}; ${types}` };
@@ -235,12 +256,32 @@ export function checkGrounded(paths: CareerPath[], profile: Profile): CheckResul
   };
 }
 
+/**
+ * When the stated target is out of reach for now (e.g. HR manager from zero), the realistic path
+ * should be the attainable role (e.g. HR generalist) and its plan should name the stated target as
+ * a later step. Whether it also says HOW is judged.
+ */
+export function checkRealisticTarget(paths: CareerPath[], roadmap: Roadmap, fx: SwitchFixture): CheckResult {
+  if (!fx.realisticTargetKeywords || !fx.laterTarget) return { pass: true, na: true, detail: 'n/a' };
+  const realistic = roadmapPath(paths);
+  const problems: string[] = [];
+  if (keywordHits(realistic.title, fx.realisticTargetKeywords).length === 0) {
+    problems.push(`realistic path is "${realistic.title}", expected a ${fx.realisticTargetKeywords.slice(0, 3).join(' / ')}-type role`);
+  }
+  const planText = [roadmap.summary, ...roadmap.phases.map(phaseText)].join('\n');
+  if (keywordHits(planText, [fx.laterTarget]).length === 0) {
+    problems.push(`the plan never names "${fx.laterTarget}" as the later step (summary: "${roadmap.summary}")`);
+  }
+  return { pass: problems.length === 0, detail: problems.length ? problems.join('; ') : `realistic "${realistic.title}"; plan names ${fx.laterTarget} as later` };
+}
+
 export interface FixtureScore {
   id: string;
   persona: CheckResult;
   toward: TowardResult;
   ambition: CheckResult;
   roadmapLevel: CheckResult;
+  realisticTarget: CheckResult;
   overflow: OverflowResult;
   grounded: CheckResult;
   programmaticPass: boolean;
@@ -257,11 +298,12 @@ export function scoreFixture(
   const persona = checkPersona(profile, intentGuess);
   const toward = checkTowardTarget(paths, fx.targetKeywords);
   const ambition = checkAmbition(paths, fx);
-  const roadmapLevel = checkRoadmapLevel(roadmap, fx);
+  const roadmapLevel = checkRoadmapLevel(roadmap, fx, profile.yearsExperience);
+  const realisticTarget = checkRealisticTarget(paths, roadmap, fx);
   const overflow = checkOverflow(roadmap, roadmapTier);
   const grounded = checkGrounded(paths, profile);
-  const programmaticPass = [persona, toward, ambition, roadmapLevel, overflow, grounded].every((c) => c.pass);
-  return { id: fx.id, persona, toward, ambition, roadmapLevel, overflow, grounded, programmaticPass };
+  const programmaticPass = [persona, toward, ambition, roadmapLevel, realisticTarget, overflow, grounded].every((c) => c.pass);
+  return { id: fx.id, persona, toward, ambition, roadmapLevel, realisticTarget, overflow, grounded, programmaticPass };
 }
 
 /** The path a roadmap is built for: the realistic tier, as capture-legacy.ts did. */

@@ -37,7 +37,7 @@ const rows: Row[] = [];
 function summarise(row: Row): string {
   if (row.status !== 'scored' || !row.score) return `${row.id}: ${row.status}${row.error ? ` (${row.error})` : ''}`;
   const s = row.score;
-  const failed = (['persona', 'toward', 'ambition', 'roadmapLevel', 'overflow', 'grounded'] as const)
+  const failed = (['persona', 'toward', 'ambition', 'roadmapLevel', 'realisticTarget', 'overflow', 'grounded'] as const)
     .filter((k) => !s[k].pass)
     .map((k) => `${k}: ${s[k].detail}`);
   if (row.judged && !row.judged.pass) failed.push(`judged: ${row.judged.reason}`);
