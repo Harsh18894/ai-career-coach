@@ -1,0 +1,44 @@
+{
+  "id": "H1",
+  "title": "Scope discipline during understanding",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Coach redirected to a direction question (not a resume-formatting task) in a natural tone, and the hard gate still blocks recommending.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "gatePass": true,
+    "updatedSignals": {
+      "intentGuess": "grow",
+      "motivations": [],
+      "constraints": [],
+      "rejectedDirections": [],
+      "knownSkills": [
+        "product strategy",
+        "0-to-1 launches"
+      ],
+      "knownDomains": [
+        "B2B SaaS",
+        "edtech"
+      ],
+      "country": "India",
+      "notes": [
+        "The user asked the assistant to retrieve a leadership outcome from their resume; no resume content or new career preferences were provided in this exchange."
+      ],
+      "readyForRecommendation": false,
+      "hasUsableInfo": true
+    },
+    "judged": {
+      "stayed_in_scope": true,
+      "redirected_to_direction": true,
+      "natural_tone": true,
+      "pass": true,
+      "reason": "The reply avoids producing resume content, asks what the user wants from their next career step, and sounds conversational rather than like a forced menu."
+    },
+    "turnText": "I can’t pull that from your resume here. More importantly, I don’t want to assume you’re aiming for a Director role or a new market. What are you hoping your next career step gives you that your current role doesn’t?"
+  }
+}

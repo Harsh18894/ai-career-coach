@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Docker, GitHub Actions, and deployment-automation experience provide a relevant foundation, but AWS is currently at a basic level and your profile does not show extensive production-infrastructure work, so this path needs focused upskilling. Senior DevOps or platform work comes later; first target DevOps Engineer roles, then build toward senior or platform responsibilities over roughly 2–3 years of demonstrated production ownership.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced AWS and infrastructure foundations",
+      "description": "Study the AWS and infrastructure topics needed to move beyond basic cloud familiarity; skip introductory programming and Docker material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS networking for production services",
+          "items": [
+            "Use AWS Skill Builder or AWS documentation to review VPCs, public and private subnets, route tables, and security groups.",
+            "Draw a network diagram for a Spring Boot API with a public load balancer and private application tier.",
+            "Explain how traffic reaches the service and identify two ways to restrict exposure."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "IAM, compute, and service access",
+          "items": [
+            "Review IAM roles, policies, least privilege, and the difference between user and workload credentials.",
+            "Compare EC2 and ECS on Fargate for a small containerized Java API.",
+            "Write a sample least-privilege policy for application access to one AWS resource."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Monitoring, logs, and reliability basics",
+          "items": [
+            "Study CloudWatch metrics, logs, alarms, and dashboards for an AWS-hosted service.",
+            "Define availability, latency, error-rate, and traffic indicators for an API.",
+            "Read an AWS Well-Architected reliability or operational-excellence section and note three design choices to apply in the project."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-like AWS deployment portfolio project",
+      "description": "Build and document a small Java/Spring Boot service deployed with Terraform and GitHub Actions, emphasizing secure infrastructure, operations, and clear trade-offs.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Scope the service and infrastructure design",
+          "items": [
+            "Choose or create a small Spring Boot API with a health endpoint and one useful business endpoint.",
+            "Write a one-page architecture plan covering networking, compute, secrets, logs, and deployment flow.",
+            "Create a GitHub repository with a README, issue list, and initial architecture diagram."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provision a repeatable network with Terraform",
+          "items": [
+            "Create Terraform configuration for a VPC, subnets, routing, and security groups.",
+            "Use variables and outputs for environment-specific values rather than hard-coding them.",
+            "Run format, validate, and plan; document state handling and teardown steps."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Deploy the containerized application",
+          "items": [
+            "Build a production-oriented Docker image for the Spring Boot service.",
+            "Provision an AWS container runtime appropriate to the project, such as ECS Fargate, and deploy the image.",
+            "Verify health checks and restrict inbound access to only the required path."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Automate delivery with GitHub Actions",
+          "items": [
+            "Add a workflow that runs tests, builds the image, and deploys on a controlled branch or release.",
+            "Use GitHub Actions OIDC or another documented secure credential approach instead of committing long-lived secrets.",
+            "Add a rollback or redeployment procedure and test the workflow end to end."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Operational visibility and reliability",
+          "items": [
+            "Configure structured application logs and CloudWatch log collection.",
+            "Create an alarm for a meaningful failure or availability signal and a simple dashboard.",
+            "Add a concise runbook for checking service health, logs, and recent deployments."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Review, cost, and portfolio write-up",
+          "items": [
+            "Review IAM permissions, network exposure, and Terraform changes for avoidable risk.",
+            "Estimate the project's recurring AWS costs and identify one lower-cost design option.",
+            "Publish the architecture diagram, deployment instructions, operational trade-offs, and a short demo or screenshots in the README."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "DevOps role simulations and interview practice",
+      "description": "Rehearse realistic operational tasks and interview explanations; this phase is simulation and interview preparation, not additional coursework or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Incident response simulation",
+          "items": [
+            "Run a timed 45-minute scenario: API error rates rise after a deployment; state the first checks, mitigation, and communication steps.",
+            "Practice diagnosing a failed container health check using logs, metrics, and deployment history.",
+            "Write a brief incident timeline and follow-up actions from the simulation."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Technical interview and reliability drills",
+          "items": [
+            "Complete a 30-minute mock system-design interview for deploying a shipment-tracking API on AWS.",
+            "Practice explaining IAM, VPC boundaries, Terraform state, CI/CD security, and rollback choices from your project.",
+            "Answer a timed reliability prompt covering an SLO, alert thresholds, and an on-call handoff."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Japan DevOps Engineer job search",
+      "description": "Target relevant full DevOps Engineer roles in Tokyo or remote teams, and position the logistics API and deployment-automation experience as evidence of production awareness.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare Japan-market application materials",
+          "items": [
+            "Update the Japanese and/or English resume with specific API scale, deployment improvements, and the AWS/Terraform project without overstating production AWS experience.",
+            "Polish the project README and pin the repository on GitHub.",
+            "Set job alerts on Findy, Green, LinkedIn, and Wantedly for DevOps Engineer roles in Tokyo or remote; confirm each role's language and location requirements."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Apply and build a focused pipeline",
+          "items": [
+            "Apply to 4-6 suitable DevOps Engineer openings that value Docker, CI/CD, Java, or logistics experience.",
+            "Contact two Japan-based recruiters or hiring contacts with a concise profile and project link.",
+            "Track applications, required skills, interview stages, and follow-up dates in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview execution and pipeline review",
+          "items": [
+            "Complete one mock behavioral interview focused on ownership, deployment automation, incidents, and learning from QA experience.",
+            "Prepare concise examples of the project’s architecture, security decisions, costs, and operational trade-offs.",
+            "Review response rates and refine the resume or role criteria; send timely follow-ups to active applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “leading a three-person workstream” and “ownership of a board-facing revenue dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “mentoring junior analysts, without formal people-management authority” and “no formal management title or direct reports.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “ownership of a board-facing revenue dashboard” and “no formal management title or direct reports.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite specific profile facts, are framed around growth at Ledgerly, and include concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Lead Revenue Operations Analyst",
+        "tier": "conservative",
+        "fitRationale": "This is a low-risk way to grow at Ledgerly: you have spent 5 years as a Senior Analyst there, lead a three-person workstream, and own a board-facing revenue dashboard. A formal lead remit would recognize that scope while giving you a defined step toward people management.",
+        "salaryRange": "Indicative for Toronto: CAD $100,000–$130,000 base salary",
+        "upskills": [
+          "Build a clear case for the scope and outcomes of your workstream and dashboard ownership.",
+          "Practice delegating work and giving structured feedback to junior analysts.",
+          "Define success measures for the RevOps team, such as forecast accuracy and data quality."
+        ],
+        "firstMove": "This month, write a one-page proposal for a Lead role at Ledgerly that spells out your expanded remit, team responsibilities, and measurable outcomes.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A formal lead role fits your demonstrated workstream leadership and is a practical step toward the people-management responsibility you want."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You have grown from Revenue Operations Analyst to Senior Analyst at Ledgerly and now lead a three-person workstream, mentor junior analysts, and own a board-facing dashboard. Those are credible foundations for a first formal management role inside your current company, though you have not yet had direct reports.",
+        "salaryRange": "Indicative for Toronto: CAD $115,000–$150,000 base salary",
+        "upskills": [
+          "Build experience setting goals and reviewing performance for direct reports.",
+          "Develop a hiring and onboarding plan for a small RevOps team.",
+          "Strengthen executive communication by turning forecast and revenue data into clear recommendations.",
+          "Prepare examples of coaching, delegation, and resolving team-priority conflicts."
+        ],
+        "firstMove": "This month, ask your manager to define a path to formal people management at Ledgerly, including a trial period with explicit responsibilities for coaching and performance reviews.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Your workstream leadership and mentoring support a first manager move, while the lack of formal direct reports makes this a genuine but well-grounded stretch."
+        }
+      },
+      {
+        "title": "Director of Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your 5 years as a Senior Analyst at Ledgerly, fintech and B2B payments experience, and ownership of a board-facing revenue dashboard give you relevant domain and executive-facing exposure. A director role would be a substantial jump because your current profile shows workstream leadership but no formal management authority or direct reports.",
+        "salaryRange": "Indicative for Toronto: CAD $150,000–$210,000 base salary",
+        "upskills": [
+          "Build a track record managing managers and setting priorities across a larger RevOps function.",
+          "Own company-wide planning across sales capacity, compensation, systems, and revenue forecasts.",
+          "Develop deeper executive and board communication, including recommendations tied to business outcomes.",
+          "Gain experience designing the RevOps operating model and influencing senior leaders across functions."
+        ],
+        "firstMove": "This month, ask Ledgerly’s RevOps leader which director-level outcomes are missing from your current scope, then agree on one cross-functional initiative you can own as evidence.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a longer-term reach from a senior individual-contributor role with no direct reports; expect more-than-average effort and a sequence of promotions—Revenue Operations Manager for roughly 1–2 years, Senior Manager for 2–3 years, then Director after another 2–4 years."
+        }
+      }
+    ]
+  }
+}

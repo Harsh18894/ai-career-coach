@@ -1,0 +1,30 @@
+{
+  "id": "J1",
+  "title": "Quick-reply option answerability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or are each genuine, self-contained answers.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_are_genuine_answers": true,
+      "pass": true,
+      "reason": "The question asks for a specific project and personal contribution, so null is appropriate; no small fixed set of options could cover the candidate’s own history."
+    },
+    "turn": {
+      "message": "What’s one project or piece of work you’ve done with Python, SQL, or C, and what did you personally build or contribute?",
+      "options": null,
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

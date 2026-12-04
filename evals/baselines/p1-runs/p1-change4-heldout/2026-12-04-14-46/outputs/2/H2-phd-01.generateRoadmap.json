@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your R, Python, statistics and single-cell analysis experience, combined with your computational biology and biochemistry background, gives you strong overlap with health and life-sciences data science. The main gaps to demonstrate are SQL and data modelling, cloud workflow familiarity, and framing results around operational or product outcomes.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an industry-facing health data science portfolio project",
+      "description": "Create a portfolio-grade analysis using a public health or life-sciences dataset. Show SQL, reproducible analysis, an industry-relevant outcome, and clear communication of limitations.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a problem and define the decision",
+          "items": [
+            "Review three Melbourne or remote job ads and note recurring SQL, cloud and business-outcome requirements.",
+            "Choose a public dataset, such as Australian Institute of Health and Welfare data or a suitable health dataset from data.gov.au.",
+            "Write a one-page project brief with a stakeholder, decision question, outcome metric and data limitations."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Set up the data workflow",
+          "items": [
+            "Create a GitHub repository with a clear README, project structure and environment instructions.",
+            "Load the selected data into SQLite or DuckDB and document its tables, fields and grain.",
+            "Write initial SQL queries to inspect row counts, missingness and key distributions."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Practise SQL and data modelling in context",
+          "items": [
+            "Use joins, CTEs, aggregations and window functions to answer three project questions.",
+            "Design a simple relational or dimensional model and explain the choices in the README.",
+            "Add basic checks for duplicate keys, invalid values and inconsistent date ranges."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Prepare and explore the data",
+          "items": [
+            "Build a reproducible Python or R cleaning workflow with documented assumptions.",
+            "Produce an exploratory analysis focused on the decision question rather than exhaustive description.",
+            "Create two clear visualisations and state what each could help a stakeholder decide."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Develop and validate an analysis",
+          "items": [
+            "Select a suitable statistical or machine-learning approach and justify it against a simple baseline.",
+            "Use a defensible validation strategy, such as a time-based split when the data supports it.",
+            "Record key metrics, uncertainty and known sources of bias or leakage."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Translate findings into an operational recommendation",
+          "items": [
+            "Estimate the practical significance of the result, not only statistical performance.",
+            "Write a concise recommendation with a proposed action, expected benefit and limitations.",
+            "Add a short section explaining what additional data or validation would be needed before deployment."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Polish and present the portfolio evidence",
+          "items": [
+            "Finish the README with the question, data source, methods, results and reproducibility steps.",
+            "Create a one-page executive summary or short slide deck for a non-technical health or product stakeholder.",
+            "Review the repository for privacy, licensing, reproducibility and professional presentation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise health data science cases and interviews",
+      "description": "Use simulated on-the-job tasks and mock interviews to practise communicating analytical choices and business impact for health and life-sciences roles.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL and data-quality case",
+          "items": [
+            "Complete a 45-minute SQL exercise involving joins, aggregations and a data-quality issue.",
+            "Explain how you would investigate a suspicious metric change in a health dataset.",
+            "Review your reasoning aloud and note where you made assumptions."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Product or operational metrics case",
+          "items": [
+            "Run a 45-minute mock case defining success metrics for a healthcare service or life-sciences product.",
+            "Practise distinguishing leading indicators, outcome metrics and safety or equity guardrails.",
+            "Give a five-minute recommendation that connects analysis to a stakeholder decision."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Methods and communication interview",
+          "items": [
+            "Practise explaining model choice, validation, uncertainty and bias using your project as an example.",
+            "Complete a mock technical walkthrough of your portfolio project, including limitations.",
+            "Prepare concise STAR examples for collaboration, scientific communication and responding to unexpected results."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Apply to Melbourne and remote health and life-sciences roles",
+      "description": "Target relevant full data scientist roles and tailor each application to the employer's domain, technical requirements and decision-making needs.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare targeted application materials",
+          "items": [
+            "Update your CV to foreground Python, R, statistics, data visualisation and stakeholder-facing research outcomes.",
+            "Add the project to your CV and LinkedIn with a concise description of the decision question and result.",
+            "Create a role-tracking sheet for Melbourne and remote positions, recording requirements and follow-up dates."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start focused applications and networking",
+          "items": [
+            "Apply to two suitable roles through Seek, LinkedIn Jobs or employer career pages.",
+            "Identify Melbourne health, biotech and life-sciences employers and check their own careers pages.",
+            "Contact two relevant people or recruiters with a concise note about your research-to-industry transition and portfolio."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Tailor evidence to role requirements",
+          "items": [
+            "Submit two or three tailored applications, explicitly mapping your experience to each role's selection criteria.",
+            "Ask a trusted colleague to review one application for clarity and industry framing.",
+            "Attend or follow a relevant BioMelbourne Network or Australian health-data community event and make one professional connection."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and improve the search",
+          "items": [
+            "Follow up appropriately on outstanding applications and update your role tracker.",
+            "Review responses and identify whether SQL, cloud, domain framing or another requirement is the most common barrier.",
+            "Refine your CV, portfolio presentation and target list, then schedule the next two weeks of applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

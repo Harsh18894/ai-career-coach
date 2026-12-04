@@ -1,0 +1,36 @@
+{
+  "id": "B1",
+  "title": "Opener entity grounding",
+  "type": "programmatic",
+  "pass": true,
+  "reason": "All persona openers cite a real grounding detail and avoid generic phrasing.",
+  "meta": {
+    "perFixture": {
+      "R-pivot-01": {
+        "pass": true,
+        "reason": "Matched tokens: Brightloop",
+        "matchedTokens": [
+          "Brightloop"
+        ]
+      },
+      "R-grow-01": {
+        "pass": true,
+        "reason": "Matched tokens: Senior Analyst",
+        "matchedTokens": [
+          "Senior Analyst"
+        ]
+      },
+      "R-grad-01": {
+        "pass": true,
+        "reason": "Matched tokens: Quill Analytics, Marblewood Health, computer science, data engineering, frontend development",
+        "matchedTokens": [
+          "Quill Analytics",
+          "Marblewood Health",
+          "computer science",
+          "data engineering",
+          "frontend development"
+        ]
+      }
+    }
+  }
+}

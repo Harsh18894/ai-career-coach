@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Java, Docker, GitHub Actions, and backend deployment experience provide a relevant foundation, but AWS is still at the basics level and Kubernetes, Terraform, and observability are gaps for this platform-engineering path. This plan uses the standard 4–6 hours per week and focuses on building evidence of those skills. A more senior platform role comes later: after gaining platform ownership in this role, target Senior Platform Engineer in roughly 2–3 years, then consider Staff-level roles as your scope grows.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced platform foundations",
+      "description": "Focused, hands-on learning in Kubernetes, Terraform, AWS, and observability; skip introductory programming and container material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Kubernetes workload and networking fundamentals",
+          "items": [
+            "Use Kubernetes Basics tutorials to deploy a small workload to a local kind or minikube cluster.",
+            "Practice Deployments, Services, ConfigMaps, Secrets, readiness probes, and resource requests.",
+            "Write a short troubleshooting note for one failed rollout and its resolution."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Terraform and AWS infrastructure patterns",
+          "items": [
+            "Complete selected HashiCorp Terraform tutorials on providers, variables, outputs, state, and modules.",
+            "Provision a small AWS environment using Terraform, such as a VPC and an EKS cluster configuration or a lower-cost sandbox alternative.",
+            "Practice plan review, state handling, and tear-down to avoid unnecessary cloud costs."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Observability and platform security",
+          "items": [
+            "Instrument a Spring Boot service with health checks and OpenTelemetry traces.",
+            "Explore Prometheus metrics and Grafana dashboards using a local setup.",
+            "Review Kubernetes RBAC, secret handling, and AWS IAM least-privilege basics."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Internal developer platform demo",
+      "description": "Build a portfolio-grade, reusable path for another developer to deploy and operate a Spring Boot service, documenting trade-offs and safe operation.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the platform user journey",
+          "items": [
+            "Create a public or shareable repository with a Spring Boot sample service and a clear target user: a backend developer deploying a service.",
+            "Write a one-page platform brief covering the developer workflow, architecture, and non-goals.",
+            "Sketch the flow from pull request through build, deployment, and operational visibility."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Create repeatable Kubernetes deployment",
+          "items": [
+            "Package the service with a production-minded Dockerfile and Kubernetes manifests or Helm chart.",
+            "Add health probes, resource requests and limits, configuration, and a non-root container user.",
+            "Verify deployment and rollback locally using kind or minikube."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision infrastructure with Terraform",
+          "items": [
+            "Create reusable Terraform configuration for the project’s AWS resources or a cost-conscious local development environment.",
+            "Separate environment-specific variables and document state and secret-handling choices.",
+            "Run format, validate, and plan checks; capture a readable example plan in the repository."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Build the developer delivery pipeline",
+          "items": [
+            "Extend GitHub Actions to run tests, build the image, and scan it for vulnerabilities.",
+            "Publish the image to a registry and deploy to the demo cluster through a controlled workflow.",
+            "Add branch protections or documented approval gates for deployment."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add operational visibility",
+          "items": [
+            "Expose service metrics and configure a small Grafana dashboard for request rate, errors, and latency.",
+            "Add structured logs and trace context to the Spring Boot service.",
+            "Write a concise runbook for a failed deployment and a service-health incident."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Make the platform self-service and reviewable",
+          "items": [
+            "Write a quick-start guide that lets another developer deploy the sample without hand-editing infrastructure.",
+            "Add a diagram, architecture decisions, cost notes, and teardown instructions.",
+            "Ask one backend peer to follow the guide and record the friction they encounter; fix the most important issue."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform engineering interview and operations practice",
+      "description": "Simulate platform-specific interviews and on-the-job incidents; this phase is practice, not additional study or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Timed infrastructure design interview",
+          "items": [
+            "Complete a 45-minute mock design: propose a self-service deployment platform for several backend teams.",
+            "Explain Kubernetes, Terraform state, environment separation, access control, and rollback trade-offs aloud.",
+            "Review the recording or notes and identify three gaps in clarity or technical depth."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Simulated incident and behavioral interviews",
+          "items": [
+            "Run a timed incident exercise: diagnose a failed rollout, unhealthy pods, and elevated error rates using logs, metrics, and events.",
+            "Practice explaining a deployment automation improvement using a concise situation-action-result format.",
+            "Ask a peer or mentor to conduct a 30-minute mock interview and give feedback on ownership, collaboration, and operational judgment."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Japan platform-engineering search",
+      "description": "Apply to relevant full-time Platform Engineer and Internal Developer Infrastructure roles, prioritizing Tokyo-based and remote-friendly employers.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare Japan-market application materials",
+          "items": [
+            "Update a Japanese and/or English resume with measurable backend, deployment automation, and QA experience; keep role tenures distinct.",
+            "Publish the platform demo README and architecture diagram, and prepare a short walkthrough.",
+            "Set alerts for Platform Engineer, Developer Platform, and Internal Developer Infrastructure roles on LinkedIn, Wantedly, and Japan Dev."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Begin targeted applications and referrals",
+          "items": [
+            "Apply to 3–5 Tokyo-based or remote-friendly roles whose requirements match backend-to-platform experience.",
+            "Use Green or a Japan-focused recruiter such as a relevant specialist agency to identify suitable openings and clarify language expectations.",
+            "Contact two former colleagues or engineering peers for referrals or feedback on the portfolio."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and iteration",
+          "items": [
+            "Apply to another 3–5 well-matched roles and track applications, recruiter responses, and interview stages.",
+            "Tailor the platform demo explanation to each employer’s stack and internal developer needs.",
+            "Review response patterns and revise the resume or target criteria before the next application cycle."
+          ]
+        }
+      ]
+    }
+  ]
+}

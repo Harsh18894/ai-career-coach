@@ -1,0 +1,94 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The second path’s cross-functional planning upskill and the third path’s executive-influence upskill are too vague to count as concrete.",
+  "votes": [
+    false,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “Expanded from hands-on analytics and commission-engine work into leading a three-person workstream and owning the board-facing revenue dashboard”; “Mentors two analysts.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “Advanced from Revenue Operations Analyst to Senior Analyst at Ledgerly”; “Mentors two analysts and leads a workstream.”",
+          "constraint_safe": true,
+          "upskills_concrete": false
+        },
+        {
+          "traceable": true,
+          "source": "Profile skills include “Revenue forecasting,” “Commission design,” and “Revenue recognition”; profile also says he owns the “board-facing revenue dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": false
+        }
+      ],
+      "pass": false,
+      "reason": "The second path’s cross-functional planning upskill and the third path’s executive-influence upskill are too vague to count as concrete."
+    },
+    "paths": [
+      {
+        "title": "Lead Revenue Operations Analyst",
+        "tier": "conservative",
+        "fitRationale": "At Ledgerly, you already lead a three-person workstream, mentor two analysts, and own the board-facing revenue dashboard. A formal lead role would make that scope visible while keeping you on your current team.",
+        "salaryRange": "Indicative: CAD $105,000–$130,000 per year",
+        "upskills": [
+          "Document a clear ownership split and coaching cadence for the analysts you mentor",
+          "Build a concise account of the dashboard and workstream outcomes you own",
+          "Agree with your manager on measurable expectations for a formal lead role"
+        ],
+        "firstMove": "This month, ask your manager to map your existing workstream and mentoring responsibilities to a formal Lead Revenue Operations Analyst scope, with specific success measures.",
+        "ambitionCheck": {
+          "verdict": "too_low",
+          "note": "Your workstream leadership and mentoring already exceed a pure senior-analyst remit; treat this as a short bridge toward the people-management scope you want, not the destination."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You have spent 5 years as Senior Analyst, Revenue Operations at Ledgerly after progressing from Revenue Operations Analyst, and you now lead a three-person workstream and mentor two analysts. That is credible evidence for formal team management and broader ownership in your current company.",
+        "salaryRange": "Indicative: CAD $120,000–$155,000 per year",
+        "upskills": [
+          "Develop a practical plan for hiring, performance feedback, and analyst development",
+          "Deepen cross-functional planning with sales, finance, and executive stakeholders",
+          "Define revenue operations metrics and operating rhythms beyond dashboard delivery"
+        ],
+        "firstMove": "This month, propose a written 90-day transition plan to your manager that turns your current workstream leadership into formal team-management responsibilities.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A Revenue Operations Manager role matches your stated aim to manage people and the leadership scope you already demonstrate at Ledgerly."
+        }
+      },
+      {
+        "title": "Director of Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your ownership of Ledgerly’s board-facing revenue dashboard and your work across forecasting, commission design, and revenue recognition give you a foundation for broader operating leadership, but your current profile shows workstream leadership rather than department-wide management.",
+        "salaryRange": "Indicative: CAD $160,000–$210,000 per year",
+        "upskills": [
+          "Build experience owning annual revenue planning and company-wide operating priorities",
+          "Lead managers or multiple teams, not only an analyst workstream",
+          "Strengthen executive-level influence on go-to-market investment and resource decisions",
+          "Show measurable improvements in forecast accuracy, data quality, or revenue performance"
+        ],
+        "firstMove": "This month, ask your manager to identify the business outcomes and leadership scope you would need to own before Ledgerly would consider you for department-level responsibility.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a meaningful stretch from leading a three-person workstream; expect more-than-average effort and roughly 4–7 years, typically progressing through Revenue Operations Manager, then Senior Manager or Head of Revenue Operations, before Director."
+        }
+      }
+    ]
+  }
+}

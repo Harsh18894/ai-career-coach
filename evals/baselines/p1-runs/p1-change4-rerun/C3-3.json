@@ -1,0 +1,94 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The third path’s upskill “Build a track record managing and developing a team” is too broad to be concrete.",
+  "votes": [
+    false,
+    false,
+    false
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “Expanded into team-lead scope by leading a three-person workstream and mentoring junior analysts without a formal management title.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “Progressed from Revenue Operations Analyst to Senior Analyst at Ledgerly”; it also says Daniel has “no formal manager title or direct reports on paper.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “board-facing dashboard ownership” and “fintech” and “B2B payments” experience; it also says Daniel has “no formal manager title or direct reports on paper.”",
+          "constraint_safe": true,
+          "upskills_concrete": false
+        }
+      ],
+      "pass": false,
+      "reason": "The third path’s upskill “Build a track record managing and developing a team” is too broad to be concrete."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Lead",
+        "tier": "conservative",
+        "fitRationale": "You have been a Senior Analyst at Ledgerly for 3 years and already lead a three-person workstream, mentor junior analysts, and own board-facing dashboards. A formal lead role would recognize that scope while keeping you close to the work.",
+        "salaryRange": "Indicative: CAD $105,000–$135,000 base",
+        "upskills": [
+          "Document your workstream leadership as a repeatable team operating model",
+          "Build a clear case for expanded decision rights and accountability",
+          "Develop a structured coaching and feedback routine for junior analysts"
+        ],
+        "firstMove": "This month, draft a one-page proposal for your manager outlining the lead role’s responsibilities, decision rights, and measurable outcomes, using your current workstream as evidence.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A lead role fits your aim for more ownership and builds directly on the workstream leadership you already demonstrate."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "Your progression from Revenue Operations Analyst to Senior Analyst at Ledgerly, plus your forecasting, executive reporting, and mentoring responsibilities, supports a move into formal people management. The gap is that you have not yet held direct reports on paper.",
+        "salaryRange": "Indicative: CAD $125,000–$165,000 base",
+        "upskills": [
+          "Gain formal responsibility for performance reviews and development plans",
+          "Build a headcount and capacity plan for the RevOps team",
+          "Strengthen cross-functional planning with Sales, Finance, and leadership"
+        ],
+        "firstMove": "This month, ask your manager to sponsor a defined trial of people-management responsibilities, such as setting goals and conducting development check-ins with one junior analyst.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Managing people matches your stated motivation, and your mentoring and three-person workstream leadership provide relevant evidence, though formal direct-report experience remains the key gap."
+        }
+      },
+      {
+        "title": "Senior Manager, Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your board-facing dashboard ownership, executive reporting, and fintech and B2B payments experience give you a foundation for broader RevOps leadership. But you have no formal manager title or direct reports yet, so this is a longer-range step rather than an immediate promotion.",
+        "salaryRange": "Indicative: CAD $150,000–$195,000 base",
+        "upskills": [
+          "Build a track record managing and developing a team",
+          "Own an annual RevOps strategy and operating plan",
+          "Show measurable impact on forecast accuracy, revenue processes, and executive decisions",
+          "Develop stronger budget and resource-allocation experience"
+        ],
+        "firstMove": "This month, ask your manager which measurable team and business outcomes you would need to own to be considered for a formal manager role, then agree on a six-month review point.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a stretch from your current evidence: expect more-than-average effort and a roughly 2–4 year progression, first into Revenue Operations Manager with formal direct reports, then into Senior Manager after demonstrating sustained team and business ownership."
+        }
+      }
+    ]
+  }
+}

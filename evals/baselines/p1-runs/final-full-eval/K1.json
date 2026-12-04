@@ -1,0 +1,33 @@
+{
+  "id": "K1",
+  "title": "Opener option relevance",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or genuinely answer the opener's own question.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_answer_the_question": true,
+      "pass": true,
+      "reason": "Both options directly answer the question by matching the two work areas it asks the candidate to compare."
+    },
+    "turn": {
+      "message": "Priya Nair, your computer science degree and internships in both frontend engineering at Marblewood Health and data engineering at Quill Analytics give you two credible starting points—but that breadth can make your first-role search feel unfocused. Which work energized you more: building user-facing features with React, or working with data pipelines and SQL?",
+      "options": [
+        "Building user-facing features with React",
+        "Working with data pipelines and SQL"
+      ],
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

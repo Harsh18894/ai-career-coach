@@ -1,0 +1,162 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly calls for more-than-average effort, a 10–15+ year timeline, and likely job changes. The roadmap understates the candidate’s beginner-level gap by labeling their skills a strong match and framing polished, tested work as the main gap despite only two short internships and no full-time experience.",
+  "votes": [
+    false,
+    true,
+    false
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly calls for more-than-average effort, a 10–15+ year timeline, and likely job changes. The roadmap understates the candidate’s beginner-level gap by labeling their skills a strong match and framing polished, tested work as the main gap despite only two short internships and no full-time experience."
+    },
+    "paths": [
+      {
+        "title": "Junior Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and experience with React, TypeScript, and JavaScript give you the clearest immediate evidence for this first role. Leading frontend projects can build the product and team leadership experience you would need later on the way to VP of Engineering.",
+        "salaryRange": "Indicative: $75,000–$110,000 USD per year",
+        "upskills": [
+          "Build and deploy a polished React application with accessible, responsive UI",
+          "Add end-to-end tests and strengthen your Jest testing practice",
+          "Practice explaining trade-offs in frontend architecture and performance"
+        ],
+        "firstMove": "This month, turn a project from your Marblewood internship or a new React app into a deployed portfolio case study that explains your decisions and testing.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months while skipping individual-contributor work is far beyond what two 4-month internships support; expect more-than-average effort and roughly 10–15+ years, progressing from frontend engineer (about 2–4 years) to senior engineer (3–5), engineering manager (2–4), director (3–5), then VP, with several promotions and likely job changes."
+        }
+      },
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, plus Python, SQL, Airflow, dbt, and Snowflake, make this the strongest evidence-backed first role. Owning data pipelines and later leading data-platform teams can build a credible route toward broader engineering leadership and eventually VP of Engineering.",
+        "salaryRange": "Indicative: $85,000–$125,000 USD per year",
+        "upskills": [
+          "Create a production-style pipeline with orchestration, testing, and monitoring",
+          "Demonstrate data quality checks and recovery from pipeline failures",
+          "Learn cloud fundamentals and document a simple data-platform architecture"
+        ],
+        "firstMove": "This month, build a small end-to-end pipeline using Python, dbt, and a warehouse, then publish a short write-up covering reliability and trade-offs.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months—and bypassing individual-contributor work—is not supported by your internship-level experience; plan for more-than-average effort and roughly 10–15+ years, moving from data engineer (about 2–4 years) to senior engineer (3–5), engineering manager (2–4), director (3–5), then VP, with several promotions and likely job changes."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your Python, Node.js, SQL, and PostgreSQL skills, along with the payments API in your capstone, give you a starting point for backend work, though your profile notes limited evidence of payment-provider integration or production-scale use. Backend ownership can lead toward engineering management because it develops experience with system design, reliability, and cross-team delivery.",
+        "salaryRange": "Indicative: $90,000–$135,000 USD per year",
+        "upskills": [
+          "Build and deploy a backend service with authentication and a real payment-provider sandbox",
+          "Add API integration tests, logging, and error handling",
+          "Practice system-design fundamentals for small services and databases"
+        ],
+        "firstMove": "This month, extend your capstone payments API with a payment-provider sandbox, tests, and deployment, then document what you learned about reliability.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months while avoiding individual-contributor work is a major leap from your two short internships; expect more-than-average effort and roughly 10–15+ years, progressing from backend engineer (about 2–4 years) to senior engineer (3–5), engineering manager (2–4), director (3–5), then VP, with several promotions and likely job changes."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your 4-month Frontend Engineering internship at Marblewood Health and existing React, TypeScript, and JavaScript skills are a strong match for Junior Frontend Engineer; the main gap is demonstrating polished, tested work and explaining your technical trade-offs. VP of Engineering comes later: build experience as a frontend engineer, then progress through senior engineer, engineering manager, and director—typically a roughly 10–15+ year path, not a 12-month step.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and document a portfolio-grade React application",
+          "description": "Create a polished, deployed application that demonstrates accessible responsive UI, reliable end-to-end testing, and clear frontend architecture decisions.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the product and establish the foundation",
+              "items": [
+                "Choose a focused app concept and write a one-page case-study brief describing its users, core workflow, and success criteria.",
+                "Create a React and TypeScript project with a clear component structure, linting, formatting, and a GitHub repository.",
+                "Sketch desktop and mobile layouts; identify keyboard, screen-reader, and color-contrast requirements."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Build the core accessible experience",
+              "items": [
+                "Implement the primary user workflow using reusable React components and typed props.",
+                "Add responsive layouts and semantic HTML; verify keyboard navigation and visible focus states.",
+                "Use realistic loading, empty, and error states rather than presenting only the happy path."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Test, refine, and deploy",
+              "items": [
+                "Add Jest and React Testing Library tests for key components and user interactions.",
+                "Write at least two Playwright end-to-end tests covering the main workflow and a failure or validation path.",
+                "Run an accessibility check with axe or Lighthouse, fix the highest-impact findings, and deploy the app using a US-accessible hosting option such as Vercel or Netlify."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Make the project review-ready",
+              "items": [
+                "Check runtime and network behavior in browser developer tools; address unnecessary rerenders or oversized assets.",
+                "Write a concise README and case study covering architecture, accessibility, testing, trade-offs, and what you would improve next.",
+                "Record a two-minute demo and ask two developers or peers for specific usability and code-structure feedback; incorporate the highest-value changes."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate junior frontend interviews and on-the-job work",
+          "description": "Practice the implementation, debugging, and communication tasks commonly used for Junior Frontend Engineer interviews.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Timed implementation and technical explanations",
+              "items": [
+                "Complete two 45-minute React exercises: build a small interactive component and extend an existing component without breaking its behavior.",
+                "Do one 45-minute debugging simulation using browser developer tools; explain the issue, evidence, and fix aloud.",
+                "Practice answering questions about accessibility, React state, testing choices, and a performance trade-off from your case study.",
+                "Ask a peer to run a 30-minute behavioral mock focused on internship contributions, feedback, and collaboration."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply for Junior Frontend Engineer roles in the United States",
+          "description": "Target entry-level and junior frontend openings, prioritizing Austin-area and US-remote roles whose requirements align with your React and TypeScript experience.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Launch a focused application and referral pipeline",
+              "items": [
+                "Update your resume and LinkedIn with the deployed case study, concrete internship contributions, and links to the app, repository, and demo.",
+                "Identify 12-15 relevant US openings through company career pages, LinkedIn, Wellfound, and Austin tech community channels; prioritize roles explicitly open to early-career candidates.",
+                "Submit 6-8 tailored applications and request 2-3 informational conversations or referrals through alumni and Austin-area developer connections.",
+                "Track applications, contacts, and follow-ups in a spreadsheet; review responses and adjust your resume or project pitch based on patterns."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

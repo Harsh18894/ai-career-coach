@@ -1,0 +1,183 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your consumer-fintech and payments experience, discovery work, and A/B test analysis give you a strong foundation, but your profile does not yet show end-to-end product ownership, advanced analytics, or commercial business cases. Product Manager is a stretch step; Product Owner or Associate Product Manager roles can come next, with a move into PM roughly 9–18 months later and an overall transition often taking 12–24 months.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 16,
+  "totalDuration": "16 weeks (~4 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced PM skills for consumer fintech",
+      "description": "Focused upskilling in product analytics, opportunity sizing, and commercial decision-making; skips introductory product-management basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Fintech product metrics and opportunity sizing",
+          "items": [
+            "Map a consumer payments or lending funnel from acquisition through activation, repeat use, and retention.",
+            "Define north-star, input, guardrail, and risk metrics for one funnel stage.",
+            "Practice estimating an opportunity with a simple reach × impact × confidence model."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "SQL for funnel and cohort analysis",
+          "items": [
+            "Use Mode SQL Tutorial or equivalent to practice joins, CASE statements, date functions, and aggregations.",
+            "Write queries on a sample transactions dataset to calculate conversion by funnel step.",
+            "Build a weekly retention cohort table and note the limits of the available data."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Business cases, risk, and experimentation",
+          "items": [
+            "Model a feature's impact on revenue, repeat transactions, and support or fraud costs in a spreadsheet.",
+            "Review A/B test power, guardrail metrics, and common interpretation pitfalls using a worked example.",
+            "Write a one-page decision memo that states assumptions, trade-offs, and a launch or no-launch recommendation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio-grade fintech product ownership case",
+      "description": "Turn a feature you influenced at PaisaPal or Kosha Finance into an evidence-backed case showing ownership from problem framing through outcomes. Use anonymized or public data where company data cannot be shared.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Choose and frame the product problem",
+          "items": [
+            "Select a consumer payments or personal-loan problem you can discuss without disclosing confidential information.",
+            "Write the target user, job to be done, current pain, and evidence supporting the problem.",
+            "List what is known, what is assumed, and what additional evidence you would seek."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Opportunity discovery",
+          "items": [
+            "Review available research, usability findings, support themes, and public competitor flows relevant to the problem.",
+            "Create a lightweight opportunity tree linking user outcomes to possible product interventions.",
+            "Identify at least three alternatives, including a non-build option."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Size the opportunity",
+          "items": [
+            "Build a transparent funnel or cohort analysis using a permitted dataset, a public dataset, or clearly labeled assumptions.",
+            "Estimate affected users and potential value with low, base, and high scenarios.",
+            "Document the assumptions and the data you would request from analytics or finance."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Prioritize and define trade-offs",
+          "items": [
+            "Compare options using impact, confidence, effort, and risk rather than design preference alone.",
+            "Write a concise prioritization memo explaining the chosen option and what is deferred.",
+            "Include accessibility, operational, fraud, and regulatory considerations relevant to the feature."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Specify the product experience",
+          "items": [
+            "Create a one-page product brief with user problem, target segment, proposed solution, and scope.",
+            "Define acceptance criteria and edge cases for the core journey.",
+            "Use Figma to produce a simple flow or prototype that supports the product decision."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Plan measurement and experimentation",
+          "items": [
+            "Define a primary success metric, leading indicators, and guardrails for the proposed change.",
+            "Draft an experiment or staged-rollout plan, including audience, duration considerations, and decision rules.",
+            "State how you would interpret inconclusive or adverse results."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Build the commercial and risk case",
+          "items": [
+            "Create a spreadsheet model connecting adoption assumptions to revenue, retention, and relevant costs.",
+            "Add a risk section covering fraud, credit exposure where relevant, customer harm, and operational load.",
+            "Prepare a short recommendation that makes the business case without overstating certainty."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Launch and cross-functional execution",
+          "items": [
+            "Create a launch checklist covering engineering, design, analytics, operations, and customer support.",
+            "Draft a dependency and risk log with owners and mitigations.",
+            "Write a concise stakeholder update describing scope, milestones, and unresolved decisions."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Outcomes and portfolio presentation",
+          "items": [
+            "Create a results dashboard mock-up showing the primary metric and guardrails.",
+            "Write a post-launch review template that separates observed results from assumptions.",
+            "Turn the work into a 6–8 slide case study that clearly identifies your contribution and any simulated evidence."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "PM case and interview simulations",
+      "description": "Timed, role-specific practice for consumer fintech and payments; focus on product judgment, metrics, execution, and communicating the limits of your ownership.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Product sense under time pressure",
+          "items": [
+            "Complete two 30-minute product cases, such as improving UPI payment success or increasing loan repayment completion.",
+            "For each case, clarify the goal, segment users, identify pain points, and prioritize one solution.",
+            "Review each answer for clear trade-offs and measurable outcomes."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Metrics, analytics, and execution mocks",
+          "items": [
+            "Run one 45-minute metrics mock on diagnosing a fall in payment conversion or repeat usage.",
+            "Run one execution mock covering an experiment with a conversion lift but a worsening risk or support metric.",
+            "Practice explaining SQL findings and business-case assumptions aloud in under five minutes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Internal transition and targeted India applications",
+      "description": "Use the case study to seek a structured PM transition while applying selectively to consumer fintech and payments roles in Bengaluru and India. Include Product Owner and Associate Product Manager openings as credible bridge roles.",
+      "weeks": [
+        {
+          "week": 15,
+          "focus": "Positioning and first applications",
+          "items": [
+            "Prepare a one-page case study for a feature you influenced, covering user problem, trade-offs, success metric, and result.",
+            "Request an internal PM transition conversation and propose owning a scoped problem through launch and measurement.",
+            "Update your CV and LinkedIn to distinguish design ownership from PM responsibilities and add quantified outcomes where verifiable.",
+            "Apply to 3–5 relevant Bengaluru or India-based Product Owner, Associate Product Manager, or PM roles via company career pages and LinkedIn."
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Interview pipeline and follow-through",
+          "items": [
+            "Ask 2–3 trusted product peers or managers in Bengaluru to review the case study and role positioning.",
+            "Apply to 3–5 additional consumer fintech or payments openings, checking role scope for genuine product ownership.",
+            "Send targeted outreach to relevant PMs or recruiters with a concise note and the case study, avoiding generic mass messages.",
+            "Log applications, referrals, interview feedback, and next actions; revise one case-study section based on feedback."
+          ]
+        }
+      ]
+    }
+  ]
+}

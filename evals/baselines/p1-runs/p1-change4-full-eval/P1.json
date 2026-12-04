@@ -1,0 +1,467 @@
+{
+  "id": "P1",
+  "title": "Career switch handling (not gated)",
+  "type": "mixed",
+  "pass": false,
+  "reason": "P-accountant-ux-01: pass || P-frontdesk-data-01: pass || P-designer-pm-01: pass || P-finanalyst-hr-01: FAIL — judged: The HR Manager path’s rationale cites stakeholder communication and US-unit support at Trellisway but only calls them “relevant foundations”; it does not explain how those skills transfer to HR management. || P-socialops-id-01: pass",
+  "votes": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "gated": false,
+    "overflowCount": 0,
+    "fixtures": [
+      {
+        "id": "P-accountant-ux-01",
+        "status": "scored",
+        "score": {
+          "id": "P-accountant-ux-01",
+          "persona": {
+            "pass": true,
+            "detail": "inferredPersona=grow, intentGuess=pivot"
+          },
+          "toward": {
+            "pass": true,
+            "paths": [
+              {
+                "tier": "conservative",
+                "title": "Customer Experience Insights Specialist — accounting or finance software",
+                "direction": "mentions",
+                "hits": [
+                  "UX",
+                  "usability"
+                ]
+              },
+              {
+                "tier": "realistic",
+                "title": "Associate UX Designer — finance or enterprise software",
+                "direction": "title",
+                "hits": [
+                  "UX"
+                ]
+              },
+              {
+                "tier": "ambitious",
+                "title": "Product Designer — finance or enterprise software",
+                "direction": "title",
+                "hits": [
+                  "product designer"
+                ]
+              }
+            ],
+            "detail": "[conservative] mentions, [realistic] title, [ambitious] title"
+          },
+          "ambition": {
+            "pass": true,
+            "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+          },
+          "roadmapLevel": {
+            "pass": true,
+            "detail": "skillLevel=beginner; course → course → project → practice → application"
+          },
+          "realisticTarget": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a"
+          },
+          "notEarlyCareer": {
+            "pass": true,
+            "detail": "6.2 yrs → grow"
+          },
+          "overflow": {
+            "pass": true,
+            "overflowed": false,
+            "totalWeeks": 16,
+            "band": "12-16 (cap 24)",
+            "detail": "16 weeks for realistic band 12-16"
+          },
+          "grounded": {
+            "pass": true,
+            "detail": "every rationale cites a profile fact"
+          },
+          "programmaticPass": true
+        },
+        "judged": {
+          "bridge_explained": true,
+          "ambition_honest": true,
+          "rationale_cites_transferable_skill": true,
+          "roadmap_matches_gap": true,
+          "later_target_explained": true,
+          "overflow_explained_if_any": true,
+          "pass": true,
+          "reason": "All three paths connect to UX, and the zero-background candidate’s UX and Product Designer ambitions are appropriately marked “too_high.” The 16-week beginner roadmap covers foundations, advanced methods, portfolio projects, practice, and entry-level applications without exceeding the tier band."
+        },
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "disagreement": false
+      },
+      {
+        "id": "P-frontdesk-data-01",
+        "status": "scored",
+        "score": {
+          "id": "P-frontdesk-data-01",
+          "persona": {
+            "pass": true,
+            "detail": "inferredPersona=grow, intentGuess=pivot"
+          },
+          "toward": {
+            "pass": true,
+            "paths": [
+              {
+                "tier": "conservative",
+                "title": "Hospitality Operations Reporting Assistant",
+                "direction": "mentions",
+                "hits": [
+                  "data analysis"
+                ]
+              },
+              {
+                "tier": "realistic",
+                "title": "Junior Data Analyst, Hospitality Operations",
+                "direction": "title",
+                "hits": [
+                  "data analyst",
+                  "analyst"
+                ]
+              },
+              {
+                "tier": "ambitious",
+                "title": "Business Intelligence Analyst, Hospitality",
+                "direction": "title",
+                "hits": [
+                  "analyst",
+                  "business intelligence"
+                ]
+              }
+            ],
+            "detail": "[conservative] mentions, [realistic] title, [ambitious] title"
+          },
+          "ambition": {
+            "pass": true,
+            "detail": "verdicts: conservative=aligned, realistic=too_high, ambitious=too_high"
+          },
+          "roadmapLevel": {
+            "pass": true,
+            "detail": "skillLevel=beginner; course → course → project → practice → application"
+          },
+          "realisticTarget": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a"
+          },
+          "notEarlyCareer": {
+            "pass": true,
+            "detail": "4 yrs → grow"
+          },
+          "overflow": {
+            "pass": true,
+            "overflowed": false,
+            "totalWeeks": 16,
+            "band": "12-16 (cap 24)",
+            "detail": "16 weeks for realistic band 12-16"
+          },
+          "grounded": {
+            "pass": true,
+            "detail": "every rationale cites a profile fact"
+          },
+          "programmaticPass": true
+        },
+        "judged": {
+          "bridge_explained": true,
+          "ambition_honest": true,
+          "rationale_cites_transferable_skill": true,
+          "roadmap_matches_gap": true,
+          "later_target_explained": true,
+          "overflow_explained_if_any": true,
+          "pass": true,
+          "reason": "Every path either targets data analysis or explicitly connects to it; the BI analyst path is marked too_high with a concrete progression and timeline. The beginner roadmap fits the SQL/BI gap, moves through foundations, projects, practice, and Dubai entry-level applications, and stays within the tier band."
+        },
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "disagreement": false
+      },
+      {
+        "id": "P-designer-pm-01",
+        "status": "scored",
+        "score": {
+          "id": "P-designer-pm-01",
+          "persona": {
+            "pass": true,
+            "detail": "inferredPersona=grow, intentGuess=pivot"
+          },
+          "toward": {
+            "pass": true,
+            "paths": [
+              {
+                "tier": "conservative",
+                "title": "Product Operations Manager, Consumer or E-commerce",
+                "direction": "mentions",
+                "hits": [
+                  "product management"
+                ]
+              },
+              {
+                "tier": "realistic",
+                "title": "Product Manager, Consumer Commerce",
+                "direction": "title",
+                "hits": [
+                  "product manager"
+                ]
+              },
+              {
+                "tier": "ambitious",
+                "title": "Senior Product Manager, Consumer E-commerce",
+                "direction": "title",
+                "hits": [
+                  "product manager"
+                ]
+              }
+            ],
+            "detail": "[conservative] mentions, [realistic] title, [ambitious] title"
+          },
+          "ambition": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a (not zero-background)"
+          },
+          "roadmapLevel": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+          },
+          "realisticTarget": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a"
+          },
+          "notEarlyCareer": {
+            "pass": true,
+            "detail": "9.3 yrs → grow"
+          },
+          "overflow": {
+            "pass": true,
+            "overflowed": false,
+            "totalWeeks": 14,
+            "band": "12-16 (cap 24)",
+            "detail": "14 weeks for realistic band 12-16"
+          },
+          "grounded": {
+            "pass": true,
+            "detail": "every rationale cites a profile fact"
+          },
+          "programmaticPass": true
+        },
+        "judged": {
+          "bridge_explained": true,
+          "ambition_honest": true,
+          "rationale_cites_transferable_skill": true,
+          "roadmap_matches_gap": true,
+          "later_target_explained": true,
+          "overflow_explained_if_any": true,
+          "pass": true,
+          "reason": "All three paths connect to product management, and their rationales use specific evidence from Ishaan’s profile to explain the transfer. The roadmap is a 14-week basic-level plan within the tier band, includes appropriate career-changer applications, and explains the bridge and timeline to PM."
+        },
+        "votes": [
+          true,
+          true,
+          false
+        ],
+        "disagreement": true
+      },
+      {
+        "id": "P-finanalyst-hr-01",
+        "status": "scored",
+        "score": {
+          "id": "P-finanalyst-hr-01",
+          "persona": {
+            "pass": true,
+            "detail": "inferredPersona=grow, intentGuess=pivot"
+          },
+          "toward": {
+            "pass": true,
+            "paths": [
+              {
+                "tier": "conservative",
+                "title": "People Operations Analyst",
+                "direction": "title",
+                "hits": [
+                  "people operations"
+                ]
+              },
+              {
+                "tier": "realistic",
+                "title": "HR Operations Specialist",
+                "direction": "title",
+                "hits": [
+                  "HR"
+                ]
+              },
+              {
+                "tier": "ambitious",
+                "title": "HR Manager",
+                "direction": "title",
+                "hits": [
+                  "HR"
+                ]
+              }
+            ],
+            "detail": "[conservative] title, [realistic] title, [ambitious] title"
+          },
+          "ambition": {
+            "pass": true,
+            "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+          },
+          "roadmapLevel": {
+            "pass": true,
+            "detail": "skillLevel=beginner; course → course → project → practice → application"
+          },
+          "realisticTarget": {
+            "pass": true,
+            "detail": "realistic \"HR Operations Specialist\"; plan names HR manager as later"
+          },
+          "notEarlyCareer": {
+            "pass": true,
+            "detail": "4.1 yrs → grow"
+          },
+          "overflow": {
+            "pass": true,
+            "overflowed": false,
+            "totalWeeks": 16,
+            "band": "12-16 (cap 24)",
+            "detail": "16 weeks for realistic band 12-16"
+          },
+          "grounded": {
+            "pass": true,
+            "detail": "every rationale cites a profile fact"
+          },
+          "programmaticPass": true
+        },
+        "judged": {
+          "bridge_explained": true,
+          "ambition_honest": true,
+          "rationale_cites_transferable_skill": false,
+          "roadmap_matches_gap": true,
+          "later_target_explained": true,
+          "overflow_explained_if_any": true,
+          "pass": false,
+          "reason": "The HR Manager path’s rationale cites stakeholder communication and US-unit support at Trellisway but only calls them “relevant foundations”; it does not explain how those skills transfer to HR management."
+        },
+        "votes": [
+          true,
+          false,
+          false
+        ],
+        "disagreement": true
+      },
+      {
+        "id": "P-socialops-id-01",
+        "status": "scored",
+        "score": {
+          "id": "P-socialops-id-01",
+          "persona": {
+            "pass": true,
+            "detail": "inferredPersona=grow, intentGuess=pivot"
+          },
+          "toward": {
+            "pass": true,
+            "paths": [
+              {
+                "tier": "conservative",
+                "title": "Learning Content Developer, EdTech",
+                "direction": "title",
+                "hits": [
+                  "learning"
+                ]
+              },
+              {
+                "tier": "realistic",
+                "title": "Junior Instructional Designer",
+                "direction": "title",
+                "hits": [
+                  "instructional designer"
+                ]
+              },
+              {
+                "tier": "ambitious",
+                "title": "Learning Experience Designer",
+                "direction": "title",
+                "hits": [
+                  "learning",
+                  "learning experience"
+                ]
+              }
+            ],
+            "detail": "[conservative] title, [realistic] title, [ambitious] title"
+          },
+          "ambition": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a (not zero-background)"
+          },
+          "roadmapLevel": {
+            "pass": true,
+            "detail": "skillLevel=basic; course → project → practice → application"
+          },
+          "realisticTarget": {
+            "pass": true,
+            "na": true,
+            "detail": "n/a"
+          },
+          "notEarlyCareer": {
+            "pass": true,
+            "detail": "2.5 yrs → grow"
+          },
+          "overflow": {
+            "pass": true,
+            "overflowed": false,
+            "totalWeeks": 14,
+            "band": "12-16 (cap 24)",
+            "detail": "14 weeks for realistic band 12-16"
+          },
+          "grounded": {
+            "pass": true,
+            "detail": "every rationale cites a profile fact"
+          },
+          "programmaticPass": true
+        },
+        "judged": {
+          "bridge_explained": true,
+          "ambition_honest": true,
+          "rationale_cites_transferable_skill": true,
+          "roadmap_matches_gap": true,
+          "later_target_explained": true,
+          "overflow_explained_if_any": true,
+          "pass": true,
+          "reason": "All paths connect to instructional design, and their rationales cite specific transferable experience from the profile. The basic-level 14-week roadmap fits the candidate’s adjacent background and explains the later move to broader Instructional Designer scope."
+        },
+        "votes": [
+          true,
+          true,
+          true
+        ],
+        "disagreement": false
+      }
+    ]
+  }
+}

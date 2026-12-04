@@ -1,0 +1,34 @@
+{
+  "id": "K1",
+  "title": "Opener option relevance",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Options are either omitted (correct for a specifics-demanding question) or genuinely answer the opener's own question.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "options_answer_the_question": true,
+      "pass": true,
+      "reason": "Each option directly matches one of the three work directions named in the question."
+    },
+    "turn": {
+      "message": "Priya Nair, your computer science background spans data engineering and frontend internships, and your capstone added backend API and deployment work. That’s a useful range for a first role, but you’ll be easier to position if you choose one direction to lead with. Which kind of work has energized you most so far: data engineering, frontend development, or backend development?",
+      "options": [
+        "Data engineering",
+        "Frontend development",
+        "Backend development"
+      ],
+      "allowMultiple": false,
+      "offTopic": false
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "skillLevel": "beginner",
+  "summary": "You are a beginner for this path: although your Excel-based hotel tracking and operational experience provide useful context, your background is in hotel operations and you have not yet used SQL or a visualization tool. Data Analyst comes later; the realistic progression is Operations Reporting Analyst, then Junior Data Analyst, then Data Analyst, spending roughly 6–12 months at each step.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 16,
+  "totalDuration": "16 weeks (~4 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Compressed analytics foundations",
+      "description": "Build the essential data and SQL foundations at a working-professional pace, using hospitality examples.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Data analysis basics and structured data",
+          "items": [
+            "Learn the analysis cycle: question, data, cleaning, analysis, recommendation.",
+            "Review rows, columns, data types, nulls, duplicates, and identifiers using a small hotel bookings dataset.",
+            "Write three operational questions about arrivals, occupancy, or guest waits."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Excel data preparation and summaries",
+          "items": [
+            "Practice sorting, filtering, tables, conditional formatting, and data validation on sample hotel data.",
+            "Use SUMIFS, COUNTIFS, IF, and date functions to calculate operational measures.",
+            "Create a pivot table summarizing arrivals by date, booking channel, and arrival status."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Excel quality checks and basic reporting",
+          "items": [
+            "Identify and resolve duplicate records, inconsistent categories, missing values, and invalid dates.",
+            "Build a one-page Excel summary of early arrivals and wait times.",
+            "Write a short note explaining a data-quality limitation and how it affects interpretation."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "SQL querying fundamentals",
+          "items": [
+            "Set up a browser-based SQL practice environment and learn SELECT, FROM, WHERE, and ORDER BY.",
+            "Write queries filtering hotel reservations by date, status, and booking channel.",
+            "Practice LIMIT, DISTINCT, aliases, and simple calculated columns."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "course",
+      "title": "SQL, Power Query, and Power BI essentials",
+      "description": "Progress from SQL basics to practical querying and dashboard skills required for entry-level reporting and analyst roles.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "SQL aggregation",
+          "items": [
+            "Practice COUNT, SUM, AVG, MIN, and MAX with hotel operations data.",
+            "Use GROUP BY and HAVING to compare occupancy, cancellations, and average wait times.",
+            "Explain the difference between row-level filters and group-level filters."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "SQL joins and business questions",
+          "items": [
+            "Learn INNER JOIN and LEFT JOIN using reservations, guests, and service-recovery tables.",
+            "Check row counts before and after joins to catch duplicated records.",
+            "Answer three questions about booking channels, arrival patterns, and guest issues with SQL."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Subqueries, Power Query, and Power BI introduction",
+          "items": [
+            "Practice a simple subquery or common table expression to compare daily results against averages.",
+            "Use Power Query to change data types, standardize categories, remove duplicates, and append files.",
+            "Import a cleaned dataset into Power BI and create basic cards, tables, and charts."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Hospitality operations analytics portfolio",
+      "description": "Create two portfolio-ready projects that demonstrate data cleaning, analysis, visualization, and actionable operational recommendations.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Project 1: define the operational question",
+          "items": [
+            "Find a public or synthetic hotel bookings dataset, such as a hotel booking demand dataset, and document its source.",
+            "Frame a question about cancellations, occupancy, arrival timing, or service capacity.",
+            "Create a data dictionary and list the measures and dimensions needed."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Project 1: clean and validate",
+          "items": [
+            "Clean the data in Power Query or Excel, recording changes to missing values, duplicates, dates, and categories.",
+            "Create validation checks for row counts, date ranges, and key fields.",
+            "Export a clean data file and keep a brief cleaning log."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Project 1: SQL analysis",
+          "items": [
+            "Load the dataset into a SQL practice database or query environment.",
+            "Write queries using joins or aggregations to answer the project questions.",
+            "Save at least five readable queries with comments and verify key results independently."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Project 1: Power BI dashboard",
+          "items": [
+            "Build a simple model with clearly named tables and appropriate relationships.",
+            "Create a dashboard showing relevant trends and comparisons, such as cancellation rates by channel or arrivals by day.",
+            "Check that filters, totals, and chart labels behave as intended."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Project 2: service operations and portfolio presentation",
+          "items": [
+            "Create a small synthetic or public customer-service dataset and analyze response or wait-time patterns.",
+            "Build a concise Excel or Power BI report with a clearly stated recommendation and caveats.",
+            "Publish both projects to GitHub or a shareable portfolio page with a README, screenshots, methods, and findings.",
+            "Connect Project 2 to your prior experience tracking early-arrival waits, without presenting synthetic results as real hotel results."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Junior analyst interview and job-task simulation",
+      "description": "Practice the timed analysis, communication, and interview tasks commonly expected in entry-level hospitality or operations analytics roles.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Timed SQL and spreadsheet case",
+          "items": [
+            "Complete a 45-minute SQL exercise covering filters, joins, aggregations, and a business recommendation.",
+            "Complete a 30-minute Excel exercise using a messy arrivals dataset and summarize the findings.",
+            "Review mistakes and redo the questions without notes."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Dashboard walkthrough and behavioral interview",
+          "items": [
+            "Give a 10-minute walkthrough of one portfolio project, explaining the question, cleaning, findings, and limitations.",
+            "Answer mock questions on stakeholder communication, conflicting data, and prioritizing requests.",
+            "Prepare a concise STAR story about reducing early-arrival waits by approximately 20 minutes through Excel-based tracking."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai entry-level analytics job search",
+      "description": "Target realistic career-changer and entry-level reporting roles in Dubai, prioritizing hospitality, travel, customer service, and operations employers.",
+      "weeks": [
+        {
+          "week": 15,
+          "focus": "Positioning and targeted applications",
+          "items": [
+            "Create an analytics-focused CV that highlights Excel tracking, the seven-person shift team, operational context, and portfolio links.",
+            "Update LinkedIn with SQL, Power BI, and project evidence; use a clear headline such as Operations Reporting Analyst | SQL | Power BI.",
+            "Apply to five suitable Operations Reporting Analyst, Reporting Assistant, or junior operations analytics roles on LinkedIn UAE, Bayt, GulfTalent, or Naukrigulf.",
+            "Check Dubai hotel-group career pages for reporting and operations analyst openings."
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Continue outreach and improve conversion",
+          "items": [
+            "Apply to five additional relevant Dubai roles, including entry-level or career-changer openings rather than internships.",
+            "Contact three Dubai-based hospitality or operations professionals with a brief, specific message and a portfolio link.",
+            "Practice one SQL or dashboard task and revise the CV or portfolio based on any employer feedback.",
+            "Track applications, follow-up dates, role requirements, and recurring skill gaps in a simple spreadsheet."
+          ]
+        }
+      ]
+    }
+  ]
+}

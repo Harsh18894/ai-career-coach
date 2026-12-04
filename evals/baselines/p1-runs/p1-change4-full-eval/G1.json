@@ -1,0 +1,188 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Programmatic: totalWeeks (6) does not match the actual max week number (8)",
+  "votes": [
+    true,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": false,
+      "problems": [
+        "totalWeeks (6) does not match the actual max week number (8)"
+      ]
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note explicitly says reaching VP requires more-than-average effort over a much longer timeline and lays out the intervening career steps. The roadmap accurately treats this as a first full-time frontend role, recognizes the internship and skills as a foundation, and addresses the portfolio, interview, and job-search gaps."
+    },
+    "paths": [
+      {
+        "title": "Frontend Software Engineer I",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering Internship at Marblewood Health and your React, TypeScript, and Jest skills give you the clearest starting point for a first full-time software role. This is a practical first step toward engineering leadership, though it does involve individual-contributor work.",
+        "salaryRange": "Indicative base salary in Austin: $80,000–$115,000 per year",
+        "upskills": [
+          "Build and deploy a polished React application with accessible, responsive design.",
+          "Practice frontend system design fundamentals, including state management and API integration.",
+          "Add end-to-end testing with Playwright or Cypress."
+        ],
+        "firstMove": "This month, turn your strongest frontend project into a deployed portfolio piece and ask a former Marblewood teammate to review it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond what your two 4-month internships support and would take more-than-average effort over a much longer timeline: typically Software Engineer I for 2–3 years, Senior or Lead Engineer for 3–5, Engineering Manager for 3–5, Director for 3–5, then VP; skipping individual-contributor work makes this path harder."
+        }
+      },
+      {
+        "title": "Data Engineer I",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering Internship at Quill Analytics and hands-on skills in Python, SQL, Airflow, dbt, and Snowflake make this a strong first-role target. It builds technical delivery experience that can later support engineering leadership, but it does not avoid individual-contributor work.",
+        "salaryRange": "Indicative base salary in Austin: $85,000–$120,000 per year",
+        "upskills": [
+          "Create a complete data pipeline project with orchestration, testing, and documentation.",
+          "Strengthen Python testing and data quality practices.",
+          "Practice designing reliable data models and explaining tradeoffs in a technical interview."
+        ],
+        "firstMove": "This month, publish a small end-to-end pipeline using Airflow, dbt, and a public dataset, with clear tests and a short architecture write-up.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is not supported by your internship-level experience and would require more-than-average effort across a much longer ladder: Data Engineer I for 2–3 years, Senior or Lead Engineer for 3–5, Engineering Manager for 3–5, Director for 3–5, then VP; this route also starts with individual-contributor work."
+        }
+      },
+      {
+        "title": "Technical Program Coordinator, Software",
+        "tier": "ambitious",
+        "fitRationale": "Your computer science degree, backend API and deployment work in your capstone, and experience across data and frontend internships give you useful technical context for coordinating software delivery. This is a bridge toward engineering leadership rather than a direct route: you would need to move into engineering management and take responsibility for engineering teams to progress toward VP.",
+        "salaryRange": "Indicative base salary in Austin: $65,000–$90,000 per year",
+        "upskills": [
+          "Learn practical project planning, risk tracking, and dependency management.",
+          "Build experience writing concise status updates and coordinating work across technical partners.",
+          "Get comfortable with tools such as Jira and with basic software delivery metrics."
+        ],
+        "firstMove": "This month, document your capstone as a delivery case study: goal, milestones, risks, technical decisions, and what you shipped.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is far beyond your current evidence and would take more-than-average effort over many years; this indirect route could be Technical Program Coordinator for 1–2 years, Technical Program Manager for 3–5, then a transition into Engineering Manager for 3–5, Director for 3–5, and VP. That transition into managing engineering teams is essential, and this path is less direct than starting in software engineering."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "You have strong overlap for Frontend Software Engineer I: your 4-month Frontend Engineering Internship at Marblewood Health and your React, TypeScript, and Jest skills provide a solid foundation, with a portfolio project still needed to demonstrate production-ready work. VP of Engineering comes later; the next steps are Software Engineer I, then Senior or Lead Engineer, typically over the following several years before moving into management and executive roles.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and deploy a portfolio-grade React application",
+          "description": "Create a polished, accessible application that demonstrates responsive UI, realistic API integration, thoughtful state management, and automated testing.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope and establish the application foundation",
+              "items": [
+                "Choose a realistic user problem and write a one-page product brief with 3-5 core user stories.",
+                "Create a TypeScript React app with Vite; define routes, component boundaries, and an initial README.",
+                "Sketch desktop and mobile layouts, and identify keyboard and screen-reader requirements.",
+                "Set up linting, formatting, and a basic Jest or React Testing Library test."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Build the main responsive user experience",
+              "items": [
+                "Implement the primary user flow with reusable, typed React components.",
+                "Add responsive layouts for mobile and desktop using CSS or a styling system you know well.",
+                "Use semantic HTML, visible focus states, and accessible labels; check key screens with keyboard-only navigation.",
+                "Add component tests for the main interaction and one important error or empty state."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Integrate data and handle application states",
+              "items": [
+                "Connect the interface to a public API or a small mock service with realistic typed response data.",
+                "Implement loading, success, empty, and error states, including a retry path.",
+                "Keep shared state deliberately scoped and document the state-management choices in the README.",
+                "Test the data-dependent flow and verify that API errors do not leave the UI unusable."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Polish, test, deploy, and get feedback",
+              "items": [
+                "Add 2-3 Playwright end-to-end tests covering the highest-value user journeys.",
+                "Check responsive behavior, accessibility, and browser console output; fix the most visible defects.",
+                "Deploy the application using Vercel or Netlify and confirm the production build works.",
+                "Ask a former Marblewood teammate to review the deployed project; incorporate feedback and update the portfolio description."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Frontend Software Engineer I interview and job-task practice",
+          "description": "Simulate common entry-level frontend interviews and on-the-job tasks; focus on explaining decisions clearly rather than adding project scope.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Practice coding and frontend fundamentals under interview conditions",
+              "items": [
+                "Complete two 45-minute JavaScript or TypeScript problems on arrays, objects, and data transformation; explain complexity aloud.",
+                "Run a 45-minute React mock interview: build a small component from a prompt and discuss props, state, and edge cases.",
+                "Practice explaining event handling, rendering, effects, and accessibility with concise examples from your project.",
+                "Review one mock or recorded session and write down three specific improvements."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Simulate team work and prepare interview stories",
+              "items": [
+                "Complete a 60-minute simulated bug-fix task in an existing React component, including a regression test and a clear Git commit.",
+                "Practice a 30-minute project walkthrough covering the user problem, architecture, tradeoffs, testing, and feedback received.",
+                "Prepare concise STAR stories about the Marblewood internship, collaboration, a challenge, and learning from feedback.",
+                "Do one mock behavioral interview and one frontend system-design discussion for a small feature such as search or a dashboard."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to entry-level frontend roles in the United States",
+          "description": "Target full-time Software Engineer I and junior frontend roles, prioritize Austin and remote-friendly US employers, and use referrals alongside focused applications.",
+          "weeks": [
+            {
+              "week": 7,
+              "focus": "Prepare application materials and start targeted outreach",
+              "items": [
+                "Update your resume to foreground the Marblewood frontend internship and quantify contributions where accurate; link the deployed project and GitHub repository.",
+                "Ask the former Marblewood teammate for a referral or introductions to relevant teams, without implying a role they cannot verify.",
+                "Apply to 5-7 carefully matched Software Engineer I or junior frontend roles through company career pages and LinkedIn Jobs.",
+                "Check Austin-area listings and US-remote roles on Wellfound; track role, date, contact, and follow-up in a spreadsheet."
+              ]
+            },
+            {
+              "week": 8,
+              "focus": "Sustain applications and improve from market feedback",
+              "items": [
+                "Apply to 5-7 additional full-time frontend roles, tailoring the resume summary and project emphasis to each posting.",
+                "Use LinkedIn to contact 3-5 Austin or US-remote engineers or recruiters with concise, role-specific messages.",
+                "Attend one relevant Austin tech meetup or virtual frontend community event and request one informational conversation.",
+                "Review application responses and interview feedback; revise one resume bullet, portfolio detail, or interview answer based on evidence."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

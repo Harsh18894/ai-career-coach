@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your statistics, Python, pandas, scikit-learn and health-science background give you a relevant foundation, but the profile does not yet show applied SQL, Australian health-data governance or industry-style model validation. This roadmap focuses on those advanced gaps and on demonstrating your skills with a realistic health-data portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced health analytics: SQL, governance and validation",
+      "description": "Targeted advanced learning only: build practical SQL fluency, understand Australian health-data privacy and governance, and strengthen validation and uncertainty communication.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Analytical SQL foundations",
+          "items": [
+            "Use PostgreSQL or DuckDB to practise joins, CTEs, aggregation and window functions on a public health dataset.",
+            "Write 8-10 queries answering cohort, time-trend and subgroup questions; save them in a version-controlled notebook.",
+            "Review how missing values and duplicate records can distort health-data summaries."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Australian health-data governance",
+          "items": [
+            "Read the OAIC Australian Privacy Principles guidance and summarise the principles most relevant to health information.",
+            "Review the AIHW data governance and data access information; note how de-identification and access controls affect analysis.",
+            "Draft a one-page data handling checklist covering purpose, minimum necessary data, disclosure risk and secure storage."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Model validation and uncertainty",
+          "items": [
+            "Practise train/validation/test separation and cross-validation, including avoiding leakage in time-based or grouped data.",
+            "Compare calibration, discrimination and decision-threshold measures for a binary health outcome.",
+            "Write a plain-language explanation of confidence intervals, subgroup performance and limitations for a non-technical audience."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Australian health-data portfolio analysis",
+      "description": "Create a reproducible, portfolio-grade analysis using a public Australian health dataset. Include SQL, transparent validation, governance considerations and a concise recommendation for a non-technical health stakeholder.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Choose a dataset and define a decision question",
+          "items": [
+            "Select a suitable public source such as AIHW data, ABS health or population data, or a state health department open-data portal.",
+            "Record the dataset's provenance, permitted use, population, time period and key limitations.",
+            "Write a focused question that could inform a clinical or population-health decision without implying unsupported causality."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Ingest, inspect and document data",
+          "items": [
+            "Build a reproducible Python workflow to load the data and profile types, missingness, duplicates and implausible values.",
+            "Create a data dictionary for the fields used and document any exclusions or recoding.",
+            "Commit the initial notebook and README to a GitHub repository, excluding any restricted or sensitive data."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Query and construct the analysis cohort",
+          "items": [
+            "Load data into DuckDB or PostgreSQL and use SQL joins and CTEs to create the analysis table.",
+            "Add checks for join duplication, date ranges and denominator consistency.",
+            "Explain inclusion and exclusion criteria in a short cohort definition."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Explore patterns and uncertainty",
+          "items": [
+            "Produce descriptive summaries and two clear visualisations relevant to the decision question.",
+            "Quantify uncertainty with suitable intervals or sensitivity checks rather than presenting point estimates alone.",
+            "Check whether key patterns differ across meaningful population subgroups and flag small-sample risks."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build and validate an appropriate model or statistical analysis",
+          "items": [
+            "If the question supports prediction, establish a simple baseline and use leakage-aware validation; otherwise use an interpretable statistical analysis.",
+            "Report suitable performance or effect measures, calibration where relevant, and limitations of the available data.",
+            "Compare results against a simple benchmark and document why the chosen approach fits the question."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Communicate recommendations and finish the portfolio",
+          "items": [
+            "Write a one-page plain-language brief with the finding, uncertainty, recommended next step and caveats.",
+            "Polish the README with setup instructions, data-source links, methods and a governance note.",
+            "Ask one research or health-data colleague to review the brief for clarity; incorporate their feedback."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Health data scientist work simulations",
+      "description": "Practise role-specific timed analysis and stakeholder communication using the completed portfolio project; this phase is simulation, not further coursework or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Timed SQL and analysis case",
+          "items": [
+            "Complete a 60-minute SQL exercise using synthetic patient or population tables: cohort selection, joins, aggregation and data-quality checks.",
+            "In 30 minutes, turn a small health dataset into two findings and one caveat; explain the denominator and uncertainty.",
+            "Review errors and practise describing your reasoning aloud."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Stakeholder and model-review simulation",
+          "items": [
+            "Give a 10-minute mock briefing of your portfolio findings to a non-technical health manager, followed by 15 minutes of questions.",
+            "Respond to a simulated request to explain model performance, subgroup limitations, privacy considerations and appropriate use.",
+            "Practise a concise example of translating research analysis skills into an industry health-data setting."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Australian health data scientist applications",
+      "description": "Apply for relevant Health Data Scientist, health analytics and population-health data science roles in Melbourne or remote within Australia. Use the portfolio to evidence applied work while being candid about the transition from academic research.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Positioning and first applications",
+          "items": [
+            "Tailor a two-page resume to health data scientist and health analytics roles, foregrounding Python, statistics, single-cell analysis and scientific communication.",
+            "Add the portfolio repository and a short project summary to LinkedIn; state the decision question, methods and limitations.",
+            "Apply to 3-4 suitable Melbourne or Australia-remote roles via SEEK, LinkedIn Jobs and employer career pages such as AIHW or health services."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Build targeted connections and continue applications",
+          "items": [
+            "Apply to 3-4 additional relevant roles, prioritising health research institutes, public health organisations, health services and health analytics employers.",
+            "Contact two Melbourne-based health analytics or biostatistics professionals with a concise message requesting an informational conversation.",
+            "Attend one relevant Australian health-data, biostatistics or data-science community event, such as an AHDA or local data-science meetup event when available."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and application iteration",
+          "items": [
+            "Apply to 3-4 further well-matched roles and track role requirements, contacts, application dates and follow-ups.",
+            "Refine resume and project framing using recurring requirements from advertisements and any recruiter feedback.",
+            "Rehearse a 90-second career-pivot introduction and concise portfolio walkthrough for recruiter screens."
+          ]
+        }
+      ]
+    }
+  ]
+}

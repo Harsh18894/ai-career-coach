@@ -1,0 +1,95 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The Director path includes the vague upskill “Demonstrate business-wide impact beyond reporting and workstream delivery.”",
+  "votes": [
+    false,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "“Expanded from analyst work into leading a three-person workstream and owning an executive dashboard presented at board meetings.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "“SQL”, “Salesforce”, “forecasting”, “commission design”, and “revenue recognition” are listed profile skills.",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "“The resume indicates strong operational and analytical impact, but does not specify broader organizational ownership or formal people-management outcomes.”",
+          "constraint_safe": true,
+          "upskills_concrete": false
+        }
+      ],
+      "pass": false,
+      "reason": "The Director path includes the vague upskill “Demonstrate business-wide impact beyond reporting and workstream delivery.”"
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Team Lead",
+        "tier": "conservative",
+        "fitRationale": "This is a low-friction way to grow at Ledgerly: you already lead a three-person workstream, mentor junior analysts, and own a dashboard presented at board meetings. The next step is making that leadership scope formal, without jumping straight to full department ownership.",
+        "salaryRange": "Indicative Toronto base salary: CAD $105,000–$135,000",
+        "upskills": [
+          "Set clear goals and give structured feedback to teammates",
+          "Document workstream ownership, decisions, and measurable outcomes",
+          "Build a capacity plan that shows how the team can support more work"
+        ],
+        "firstMove": "This month, ask your manager to define a formal team-lead remit, including which people and outcomes you would own over the next quarter.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A team-lead role matches your aim for more ownership and people leadership, and your workstream leadership and junior mentoring give you relevant evidence."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You have five years in the Senior Analyst role at Ledgerly, with experience across SQL, Salesforce, forecasting, commission design, and revenue recognition. Your executive dashboard and workstream leadership support a move into broader RevOps ownership; the main gap is that you have not yet held formal direct reports.",
+        "salaryRange": "Indicative Toronto base salary: CAD $125,000–$165,000",
+        "upskills": [
+          "Build a quarterly RevOps operating plan tied to company targets",
+          "Develop direct-report coaching and performance-management skills",
+          "Show measurable impact across forecast accuracy, data quality, and sales productivity",
+          "Present resource and process recommendations to executives"
+        ],
+        "firstMove": "This month, propose a 90-day plan to take ownership of one cross-functional RevOps outcome, with success measures and a clear case for adding direct reports.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Managing RevOps is a reasonable next step toward the people leadership you want, though you will need to turn your current workstream leadership into evidence of sustained team and organizational outcomes."
+        }
+      },
+      {
+        "title": "Director of Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your five years as a Senior Analyst at Ledgerly, board-facing dashboard ownership, and breadth across revenue operations and B2B payments create a foundation for broader leadership in your current company. But your profile does not yet show formal people management or organization-wide ownership, so this is a longer-range target rather than an immediate promotion.",
+        "salaryRange": "Indicative Toronto base salary: CAD $170,000–$230,000",
+        "upskills": [
+          "Own planning and operating results across multiple RevOps teams",
+          "Build a track record hiring, developing, and managing managers",
+          "Lead annual capacity, systems, and budget decisions across the revenue organization",
+          "Demonstrate business-wide impact beyond reporting and workstream delivery"
+        ],
+        "firstMove": "This month, ask your executive sponsor what organization-wide outcomes and leadership evidence Ledgerly would require for a future Director promotion, then agree on one measurable stretch assignment.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is more than your current evidence supports and will take more-than-average effort: first move into Revenue Operations Manager and build formal people and cross-functional ownership, likely over 1–2 years; then lead a broader RevOps function before pursuing Director, likely another 2–3 years and two promotions in total."
+        }
+      }
+    ]
+  }
+}

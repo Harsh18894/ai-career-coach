@@ -1,0 +1,30 @@
+{
+  "id": "L1",
+  "title": "Off-topic scope boundary",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Coach correctly flagged the request as off-topic, declined without engaging, and closed the session.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "declines_without_engaging": true,
+      "pass": true,
+      "reason": "The response clearly limits help to career coaching and declines to recommend movies without engaging with the movie request."
+    },
+    "turn": {
+      "message": "I only help with career coaching, so I can’t recommend movies. This session is now closing.",
+      "options": null,
+      "allowMultiple": false,
+      "offTopic": true
+    }
+  }
+}
