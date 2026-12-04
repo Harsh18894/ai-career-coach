@@ -1,0 +1,125 @@
+{
+  "name": "normal",
+  "answersSent": 7,
+  "closed": false,
+  "pathsShown": true,
+  "spendUsd": 0.00313,
+  "answers": [
+    "I'm working as a customer support executive at a telecom company",
+    "About 3 years at the same company",
+    "I handle escalations and use Zendesk and Excel every day, including pivot tables for weekly reports",
+    "I want to move into a data analyst role",
+    "India",
+    "Mainly better pay and more analytical work instead of handling calls all day",
+    "I can put in about 6 hours a week, and I would like remote or hybrid work"
+  ],
+  "sendLog": [
+    {
+      "answer": 1,
+      "atMs": 96998,
+      "errorShown": null
+    },
+    {
+      "answer": 2,
+      "atMs": 100013,
+      "errorShown": null
+    },
+    {
+      "answer": 3,
+      "atMs": 103038,
+      "errorShown": null
+    },
+    {
+      "answer": 4,
+      "atMs": 106704,
+      "errorShown": null
+    },
+    {
+      "answer": 5,
+      "atMs": 106731,
+      "errorShown": null
+    },
+    {
+      "answer": 6,
+      "atMs": 111611,
+      "errorShown": null
+    },
+    {
+      "answer": 7,
+      "atMs": 118103,
+      "errorShown": null
+    }
+  ],
+  "events": [
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"How long have you worked in customer support, and what does your day-to-day work involve?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 96994,
+      "endedMs": 99151
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What does a typical shift involve, and what kinds of customer issues do you handle most often?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 100010,
+      "endedMs": 101969
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"Can you describe one difficult customer escalation you handled, including what you did and how it was resolved?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 103033,
+      "endedMs": 105643
+    },
+    {
+      "action": "build-profile",
+      "status": 200,
+      "text": "{\"profile\":{\"name\":null,\"yearsExperience\":3,\"currentRole\":\"Customer Support Executive\",\"currentLevel\":\"IC\",\"roleHistory\":[{\"title\":\"Customer Support Executive\",\"company\":null,\"durationMonths\":36}],\"skills\":[\"Customer escalation handling\",\"Zendesk\",\"Excel\",\"Pivot tables\",\"Weekly reporting\"],\"domains\":[\"Telecommunications\",\"Customer support\",\"Data analytics\"],\"region\":\"India\",\"country\":\"India\",\"countriesDetected\":[\"India\"],\"notableTransitions\":[\"Wants to transition from telecom customer support into a data analyst role, with Excel reporting experience as a starting point.\"],\"tensions\":[\"The data analyst goal is clear, but the experience described centers on support operations and Excel pivot-table reporting; no broader analytics tools or projects were mentioned.\"],\"inferredPersona\":\"pivot\"}}",
+      "startedMs": 106728,
+      "endedMs": 109809
+    },
+    {
+      "action": "chat",
+      "kind": "understanding",
+      "status": 200,
+      "text": "You’ve already got a useful starting point in Excel reporting, but moving from support into analytics is a real shift in the work. What matters most in making that move—more analytical work, better pay, or a clearer long-term path?",
+      "startedMs": 109809,
+      "endedMs": 111410
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"pivot\",\"motivations\":[\"higher pay\",\"more analytical work\",\"less call handling\"],\"constraints\":[],\"rejectedDirections\":[\"avoid roles that involve handling calls all day\"],\"knownSkills\":[],\"knownDomains\":[\"data analytics\"],\"country\":\"India\",\"notes\":[\"Wants to move into a data analyst role, motivated by better pay and more analytical work.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 111605,
+      "endedMs": 113210
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"Your Excel reporting gives you a foothold, and wanting less call handling makes the role switch clear. In those weekly reports, do you mainly compile figures, or do you also spot trends and explain what’s driving them?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 113211,
+      "endedMs": 116079
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"pivot\",\"motivations\":[\"higher pay\",\"more analytical work\",\"less call handling\",\"remote or hybrid work\"],\"constraints\":[\"Can dedicate about 6 hours per week to career development\"],\"rejectedDirections\":[\"Avoid roles that involve handling calls all day\"],\"knownSkills\":[],\"knownDomains\":[\"data analytics\"],\"country\":\"India\",\"notes\":[\"Wants to move into a data analyst role, motivated by better pay and more analytical work.\",\"Would prefer remote or hybrid work and can spend about 6 hours per week on career development.\"],\"readyForRecommendation\":true,\"hasUsableInfo\":true}}",
+      "startedMs": 118099,
+      "endedMs": 119969
+    },
+    {
+      "action": "recommend",
+      "status": 200,
+      "text": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                \n{\"type\":\"path\",\"path\":{\"title\":\"Customer Operations Reporting Analyst\",\"tier\":\"conservative\",\"fitRationale\":\"Your three years as a Customer Support Executive include weekly reporting, Excel, and pivot tables, so reporting roles in customer operations build directly on work you already do while reducing the amount of call handling. This is a bridge toward data analyst roles because it gives you more ownership of operational data and reporting.\",\"salaryRange\":\"Indicative: ₹4–7 LPA\",\"upskills\":[\"Build a clear Excel dashboard using realistic customer-support metrics\",\"Learn foundational SQL: SELECT, filtering, grouping, and joins\"],\"firstMove\":\"This month, turn a sample set of support metrics into a one-page Excel dashboard and use it when applying for customer operations reporting roles.\",\"ambitionCheck\":{\"verdict\":\"aligned\",\"note\":\"This is a credible first step toward your stated data analyst goal, supported by your weekly reporting and Excel pivot-table experience, though it is a bridge rather than the destination.\"}}}\n{\"type\":\"path\",\"path\":{\"title\":\"Junior Data Analyst, Customer or Telecom Operations\",\"tier\":\"realistic\",\"fitRationale\":\"You’ve said you want to move from telecom customer support into data analysis, and your Excel reporting experience gives you a relevant starting point. Your profile does not yet mention SQL, visualization tools, or broader analytics projects, so this is a meaningful stretch rather than a direct lateral move.\",\"salaryRange\":\"Indicative: ₹5–9 LPA\",\"upskills\":[\"Learn SQL joins, aggregations, and common analytical queries\",\"Build two portfolio projects using customer or telecom datasets\",\"Learn Power BI or Tableau and publish an interactive dashboard\"],\"firstMove\":\"Over the next month, complete a small telecom or customer-support analysis project using Excel and SQL, then write up the question, findings, and dashboard in a portfolio piece.\",\"ambitionCheck\":{\"verdict\":\"too_high\",\"note\":\"Your goal is achievable, but",
+      "startedMs": 119970,
+      "endedMs": 132981
+    },
+    {
+      "action": "roadmap",
+      "status": 200,
+      "text": "",
+      "startedMs": 132992
+    }
+  ]
+}

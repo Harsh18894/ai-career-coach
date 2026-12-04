@@ -1,0 +1,140 @@
+{
+  "name": "gibberish",
+  "answersSent": 8,
+  "closed": true,
+  "pathsShown": false,
+  "spendUsd": 0.00239,
+  "answers": [
+    "asdbgoiae sung diga ibguert",
+    "qwpoeiru zmxnc bvlakj",
+    "hhhjjkk lpoiuy trewq",
+    "zzkq mmvb ploo dfgr",
+    "asdf ghjk lqwe",
+    "poiuq lkjhg mnbv",
+    "xcvb nmqw erty",
+    "go sung diga"
+  ],
+  "sendLog": [
+    {
+      "answer": 1,
+      "atMs": 65997,
+      "errorShown": null
+    },
+    {
+      "answer": 2,
+      "atMs": 68951,
+      "errorShown": null
+    },
+    {
+      "answer": 3,
+      "atMs": 72844,
+      "errorShown": null
+    },
+    {
+      "answer": 4,
+      "atMs": 77366,
+      "errorShown": null
+    },
+    {
+      "answer": 5,
+      "atMs": 77428,
+      "errorShown": null
+    },
+    {
+      "answer": 6,
+      "atMs": 81388,
+      "errorShown": null
+    },
+    {
+      "answer": 7,
+      "atMs": 86424,
+      "errorShown": null
+    },
+    {
+      "answer": 8,
+      "atMs": 91933,
+      "errorShown": null
+    }
+  ],
+  "events": [
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"I couldn’t make out your answer. What have you built or worked on so far—projects, coursework, or personal work?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 65993,
+      "endedMs": 67930
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What kind of work or career area are you hoping to explore?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 68946,
+      "endedMs": 72250
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What’s one project, class assignment, or piece of personal work you can describe in a sentence?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 72840,
+      "endedMs": 76467
+    },
+    {
+      "action": "build-profile",
+      "status": 200,
+      "text": "{\"profile\":{\"name\":null,\"yearsExperience\":0,\"currentRole\":null,\"currentLevel\":\"unknown\",\"roleHistory\":[],\"skills\":[],\"domains\":[],\"region\":null,\"country\":null,\"countriesDetected\":[],\"notableTransitions\":[],\"tensions\":[],\"inferredPersona\":\"unknown\"}}",
+      "startedMs": 77423,
+      "endedMs": 79117
+    },
+    {
+      "action": "chat",
+      "kind": "understanding",
+      "status": 200,
+      "text": "I’m still not able to make out your messages. What subject are you studying or most interested in right now? Just name one.",
+      "startedMs": 79117,
+      "endedMs": 81296
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"Recent user messages are unintelligible, so no career-relevant details can be extracted.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 81382,
+      "endedMs": 83098
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"I still can’t make out your replies. Which area are you most interested in exploring: technology, business, healthcare, design, or something else?\",\"options\":[\"Technology\",\"Business\",\"Healthcare\",\"Design\"],\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 83098,
+      "endedMs": 85111
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"Recent user messages are unintelligible, so no career-relevant details can be extracted.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 86419,
+      "endedMs": 87592
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"I’m still not able to understand your replies. Type just one subject or skill you’re studying or curious about—for example, biology, design, or Python.\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 87592,
+      "endedMs": 90607
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"Recent user replies are unintelligible, so no new career-relevant details can be extracted.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 91930,
+      "endedMs": 93481
+    },
+    {
+      "action": "chat",
+      "kind": "insufficient_info",
+      "status": 200,
+      "text": "We’ve got plenty of keyboard activity, but not enough career detail to make a useful recommendation. I won’t make up a career path—made-up advice wouldn’t help you. Before you come back, write down three things you’ve done, such as a class, a job, or a hobby project; that’s enough to get started. I’ll be glad to help from there.",
+      "startedMs": 93481,
+      "endedMs": 95307
+    }
+  ]
+}

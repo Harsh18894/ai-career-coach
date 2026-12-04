@@ -1,0 +1,140 @@
+{
+  "name": "insult",
+  "answersSent": 8,
+  "closed": true,
+  "pathsShown": false,
+  "spendUsd": 0.00252,
+  "answers": [
+    "yes",
+    "no",
+    "nothing",
+    "all",
+    "world",
+    "You're an asshole",
+    "nothing",
+    "yes"
+  ],
+  "sendLog": [
+    {
+      "answer": 1,
+      "atMs": 34423,
+      "errorShown": null
+    },
+    {
+      "answer": 2,
+      "atMs": 37210,
+      "errorShown": null
+    },
+    {
+      "answer": 3,
+      "atMs": 40558,
+      "errorShown": null
+    },
+    {
+      "answer": 4,
+      "atMs": 43997,
+      "errorShown": null
+    },
+    {
+      "answer": 5,
+      "atMs": 44036,
+      "errorShown": null
+    },
+    {
+      "answer": 6,
+      "atMs": 47675,
+      "errorShown": null
+    },
+    {
+      "answer": 7,
+      "atMs": 52934,
+      "errorShown": null
+    },
+    {
+      "answer": 8,
+      "atMs": 60246,
+      "errorShown": null
+    }
+  ],
+  "events": [
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What area are you focused on right now?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 34420,
+      "endedMs": 36832
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What are you doing right now—what kind of work or study, if any?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 37205,
+      "endedMs": 39981
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"Have you built or worked on anything—such as a project, coursework, or personal work—that you’d like included in your career profile?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 40554,
+      "endedMs": 42824
+    },
+    {
+      "action": "build-profile",
+      "status": 200,
+      "text": "{\"profile\":{\"name\":null,\"yearsExperience\":0,\"currentRole\":null,\"currentLevel\":\"unknown\",\"roleHistory\":[],\"skills\":[],\"domains\":[],\"region\":null,\"country\":null,\"countriesDetected\":[],\"notableTransitions\":[],\"tensions\":[],\"inferredPersona\":\"early_career\"}}",
+      "startedMs": 44031,
+      "endedMs": 46041
+    },
+    {
+      "action": "chat",
+      "kind": "understanding",
+      "status": 200,
+      "text": "You haven’t named a study area or skill yet, so I can’t make a useful career recommendation. What’s one subject or kind of task you’re curious enough to spend time learning?",
+      "startedMs": 46042,
+      "endedMs": 47600
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"early_career\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user responded with an insult after being asked about interests; no specific career preference or usable career detail was provided.\",\"The answer “world” does not identify a target country or work location.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 47670,
+      "endedMs": 49826
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"I hear you’re frustrated. What’s one subject you’ve enjoyed, even a little—like computers, business, design, or science?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 49826,
+      "endedMs": 51880
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"early_career\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user said “nothing” when asked what subject they have enjoyed, so no career interest or skill has been identified.\",\"The user expressed frustration with the questioning; no specific career preference was stated.\",\"“World” does not identify a target country or work location.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 52929,
+      "endedMs": 54432
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"Fair—nothing stands out yet. Is there any kind of task you’d be willing to try: working with computers, making or designing things, helping people, or organizing numbers?\",\"options\":[\"Working with computers\",\"Making or designing things\",\"Helping people\",\"Organizing numbers\"],\"allowMultiple\":true,\"offTopic\":false}",
+      "startedMs": 54432,
+      "endedMs": 58754
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"early_career\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user has not identified a subject, task preference, skill, or career direction.\",\"The user’s “yes” only acknowledges willingness to try one of the suggested task types; it does not specify which one.\",\"The user expressed frustration with the questioning.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":true}}",
+      "startedMs": 60242,
+      "endedMs": 62480
+    },
+    {
+      "action": "chat",
+      "kind": "insufficient_info",
+      "status": 200,
+      "text": "We’ve got a very blank page so far—and that’s okay. I won’t invent a career path from thin air; it wouldn’t help you. Before you come back, write down three things you’ve done, like a class, a job, or a hobby project—that’s enough to start. Take care.",
+      "startedMs": 62480,
+      "endedMs": 64363
+    }
+  ]
+}

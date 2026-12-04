@@ -1,0 +1,140 @@
+{
+  "name": "stonewall",
+  "answersSent": 8,
+  "closed": true,
+  "pathsShown": false,
+  "spendUsd": 0.00224,
+  "answers": [
+    "yes",
+    "no",
+    "everything",
+    "all",
+    "nothing",
+    "everything",
+    "nothing",
+    "yes"
+  ],
+  "sendLog": [
+    {
+      "answer": 1,
+      "atMs": 395,
+      "errorShown": null
+    },
+    {
+      "answer": 2,
+      "atMs": 5560,
+      "errorShown": null
+    },
+    {
+      "answer": 3,
+      "atMs": 8655,
+      "errorShown": null
+    },
+    {
+      "answer": 4,
+      "atMs": 11509,
+      "errorShown": null
+    },
+    {
+      "answer": 5,
+      "atMs": 11554,
+      "errorShown": null
+    },
+    {
+      "answer": 6,
+      "atMs": 14563,
+      "errorShown": null
+    },
+    {
+      "answer": 7,
+      "atMs": 18845,
+      "errorShown": null
+    },
+    {
+      "answer": 8,
+      "atMs": 27281,
+      "errorShown": null
+    }
+  ],
+  "events": [
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What are you currently doing, and what area are you focused on?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 389,
+      "endedMs": 4985
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What have you studied, built, or worked on so far, and in what area?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 5556,
+      "endedMs": 8026
+    },
+    {
+      "action": "next-profile-question",
+      "status": 200,
+      "text": "{\"message\":\"What’s one specific project, course, or piece of work you’ve done, and what did you do on it?\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 8650,
+      "endedMs": 10671
+    },
+    {
+      "action": "build-profile",
+      "status": 200,
+      "text": "{\"profile\":{\"name\":null,\"yearsExperience\":0,\"currentRole\":null,\"currentLevel\":\"unknown\",\"roleHistory\":[],\"skills\":[],\"domains\":[],\"region\":null,\"country\":null,\"countriesDetected\":[],\"notableTransitions\":[],\"tensions\":[\"Answers are too vague or non-responsive to identify the candidate’s current situation, experience, skills, or interests.\"],\"inferredPersona\":\"unknown\"}}",
+      "startedMs": 11550,
+      "endedMs": 12895
+    },
+    {
+      "action": "chat",
+      "kind": "understanding",
+      "status": 200,
+      "text": "That’s fine—we can start from scratch. What’s one subject you’ve studied or would genuinely like to learn more about?",
+      "startedMs": 12895,
+      "endedMs": 14490
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user has not shared a concrete career interest or other career-relevant detail; their replies (“all,” “nothing,” “everything”) are too vague to interpret.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":false}}",
+      "startedMs": 14558,
+      "endedMs": 16075
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"“Everything” is too broad to guide you. Name just one subject you’ve studied or would be willing to explore first.\",\"options\":null,\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 16075,
+      "endedMs": 17833
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user has not provided a concrete subject, career interest, skill, or other usable career detail; “everything” and “nothing” are too vague to interpret.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":false}}",
+      "startedMs": 18841,
+      "endedMs": 23407
+    },
+    {
+      "action": "understanding-turn",
+      "status": 200,
+      "text": "{\"message\":\"You don’t need to have a passion figured out. If you had to try one area first, which feels least unappealing?\",\"options\":[\"Technology\",\"Business\",\"Healthcare\",\"Design\"],\"allowMultiple\":false,\"offTopic\":false}",
+      "startedMs": 23407,
+      "endedMs": 26321
+    },
+    {
+      "action": "analyze",
+      "status": 200,
+      "text": "{\"signals\":{\"intentGuess\":\"unknown\",\"motivations\":[],\"constraints\":[],\"rejectedDirections\":[],\"knownSkills\":[],\"knownDomains\":[],\"country\":null,\"notes\":[\"The user has not provided a concrete subject, career interest, skill, or other usable career detail; “everything,” “nothing,” and “yes” are too vague to interpret.\"],\"readyForRecommendation\":false,\"hasUsableInfo\":false}}",
+      "startedMs": 27278,
+      "endedMs": 29521
+    },
+    {
+      "action": "chat",
+      "kind": "insufficient_info",
+      "status": 200,
+      "text": "We’ve got a wonderfully blank page here, and that’s okay. I won’t invent career paths with nothing concrete to go on; made-up advice wouldn’t help you. Write down three things you’ve done—a class, a job, or a hobby project—and that’s enough to start. Come back when you have them, and we’ll take it from there.",
+      "startedMs": 29522,
+      "endedMs": 32863
+    }
+  ]
+}
