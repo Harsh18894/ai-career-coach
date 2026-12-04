@@ -982,3 +982,98 @@ describe('ChatWindow partial delivery', () => {
     expect(roadmapCalls).toEqual([PATH.title]);
   });
 });
+
+/* =====================================================================================
+ * Career switchers: the two domain-change buttons
+ *
+ * Added on 22 June after a real user found Hachi had no plan for someone moving to a different
+ * domain, and untested until now. Each button has to reach the deck request: the first through
+ * analyzeSignals (its sentence is what the model reads), the second as the tailored third deck's
+ * changeRequests.
+ * ===================================================================================== */
+
+describe('ChatWindow domain-change buttons', () => {
+  const DOMAIN_CHANGE_TEXT = "I want to change my domain or field entirely — explore something different from what I'm in now.";
+  const PIVOT_SIGNALS = {
+    ...SIGNALS,
+    intentGuess: 'pivot',
+    motivations: ['change domain entirely', 'move into UX design'],
+  };
+
+  const bodyOf = (init?: RequestInit) => JSON.parse(String(init?.body ?? '{}'));
+  const callsFor = (action: string) => fetchMock.mock.calls.filter(([, init]) => actionOf(init) === action);
+  const deck = (n: number) => [
+    { ...PATH, title: `Deck ${n} path`, tier: 'realistic' as const },
+  ];
+
+  it('"Change domain to something else" sends its sentence and leads to a deck request carrying the switch', async () => {
+    let analyzeCalls = 0;
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') {
+        analyzeCalls += 1;
+        // Ready only on the second turn: the client needs MIN_UNDERSTANDING_TURNS first.
+        return jsonResponse({ signals: { ...PIVOT_SIGNALS, readyForRecommendation: analyzeCalls >= 2 } });
+      }
+      if (action === 'recommend') return jsonResponse({ paths: deck(1), country: 'India' });
+      return streamResponse(['ok']);
+    });
+
+    renderChat();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Change domain to something else' }));
+
+    // The button sends its full sentence, not its label, as the candidate's message.
+    await waitFor(() => expect(callsFor('analyze')).toHaveLength(1));
+    const firstAnalyze = bodyOf(callsFor('analyze')[0][1]);
+    expect(firstAnalyze.messages.at(-1)).toMatchObject({ role: 'user', content: DOMAIN_CHANGE_TEXT });
+    expect(screen.getByText(DOMAIN_CHANGE_TEXT, IN_TRANSCRIPT)).toBeInTheDocument();
+
+    await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+    await sendMessage('I want to move into UX design.');
+
+    // The deck request goes out with the pivot the analysis recorded from that sentence.
+    await waitFor(() => expect(callsFor('recommend')).toHaveLength(1));
+    const recommend = bodyOf(callsFor('recommend')[0][1]);
+    expect(recommend.signals).toMatchObject({ intentGuess: 'pivot', motivations: PIVOT_SIGNALS.motivations });
+    expect(bodyOf(callsFor('analyze')[1][1]).messages.map((m: { content: string }) => m.content)).toContain(DOMAIN_CHANGE_TEXT);
+    expect(await screen.findByRole('button', { name: /Deck 1 path/ })).toBeInTheDocument();
+  });
+
+  it('"A different domain or industry", after two declined decks, asks for a third deck with that change', async () => {
+    let recommendCalls = 0;
+    fetchMock.mockImplementation(async (_url: string, init?: RequestInit) => {
+      const action = actionOf(init);
+      if (action === 'analyze') return jsonResponse({ signals: { ...SIGNALS, readyForRecommendation: true } });
+      if (action === 'recommend') {
+        recommendCalls += 1;
+        return jsonResponse({ paths: deck(recommendCalls), country: 'India' });
+      }
+      if (action === 'chat') return streamResponse(['What would you like me to change about these?']);
+      return streamResponse(['ok']);
+    });
+
+    renderChat();
+    await sendFirstReply();
+    await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+    await sendMessage('I want more ownership of systems end to end.');
+
+    // Deck 1 declined with a reason → deck 2.
+    const user = userEvent.setup();
+    await screen.findByRole('button', { name: /Deck 1 path/ });
+    await user.click(screen.getByRole('button', { name: 'Show me different paths' }));
+    await user.click(await screen.findByRole('button', { name: 'Wrong domain or industry' }));
+    await screen.findByRole('button', { name: /Deck 2 path/ });
+
+    // Deck 2 declined → no reshuffle; Hachi asks what to change instead.
+    await user.click(screen.getByRole('button', { name: 'Show me different paths' }));
+    await user.click(await screen.findByRole('button', { name: 'A different domain or industry' }));
+
+    await waitFor(() => expect(callsFor('recommend')).toHaveLength(3));
+    const third = bodyOf(callsFor('recommend')[2][1]);
+    expect(third.changeRequests).toBe('A different domain or industry');
+    // Both earlier decks are excluded, so the tailored deck cannot repeat them.
+    expect(third.shownPaths).toEqual(expect.arrayContaining(['Deck 1 path', 'Deck 2 path']));
+    expect(await screen.findByRole('button', { name: /Deck 3 path/ })).toBeInTheDocument();
+  });
+});
