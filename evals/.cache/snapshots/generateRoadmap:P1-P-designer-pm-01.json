@@ -1,169 +1,164 @@
 {
-  "skillLevel": "beginner",
-  "summary": "You have valuable D2C and e-commerce context from your in-house consumer-brand role, but your experience is in design and campaign execution rather than core product-management work such as discovery, roadmap prioritization, and analytics. This 14-week plan moves quickly through PM fundamentals while leaving substantial time to build and demonstrate product ownership.",
+  "skillLevel": "basic",
+  "summary": "You have relevant e-commerce context from the website relaunch and product-page reviews at Chhaya Home Living, plus cross-functional leadership, but your profile does not yet show customer discovery, product analytics, prioritization, or roadmap ownership. This plan focuses on building and demonstrating those product-management skills for D2C and e-commerce roles.",
   "weeklyHoursCommitment": "4-6 hours/week",
   "totalWeeks": 14,
   "totalDuration": "14 weeks (~3.5 months)",
   "phases": [
     {
       "type": "course",
-      "title": "Product management fundamentals",
-      "description": "A compressed foundation in product thinking, customer problems, and the PM development cycle, using your D2C and e-commerce experience as context.",
+      "title": "Advanced Product Management Foundations",
+      "description": "Skip introductory product concepts and build practical capability in discovery, prioritization, metrics, and analytics for consumer e-commerce.",
       "weeks": [
         {
           "week": 1,
-          "focus": "Product thinking and the PM role",
+          "focus": "Customer discovery and evidence",
           "items": [
-            "Study the product lifecycle and distinguish product outcomes from design and campaign deliverables.",
-            "Map one familiar D2C shopping journey from discovery through purchase and identify three points of friction.",
-            "Read two India-focused product case studies from consumer or e-commerce businesses and note the user problem each addresses."
+            "Study interview design and non-leading questions using Teresa Torres's continuous discovery methods.",
+            "Draft an interview guide for shoppers buying home furnishings online.",
+            "Conduct two short customer interviews and record needs, workarounds, and evidence."
           ]
         },
         {
           "week": 2,
-          "focus": "Customer discovery and problem framing",
+          "focus": "Requirements and product decisions",
           "items": [
-            "Learn interview basics, avoiding leading questions, and separating observed behavior from assumptions.",
-            "Draft a problem statement for one shopping-journey friction point, including target user and evidence needed.",
-            "Write five interview questions and conduct two short conversations with likely users."
+            "Practice converting interview evidence into problem statements and user stories.",
+            "Write acceptance criteria for a product-page improvement, including mobile behavior.",
+            "Review examples of PRDs and create a one-page brief with assumptions and open questions."
           ]
-        }
-      ]
-    },
-    {
-      "type": "course",
-      "title": "Advanced PM skills for D2C and e-commerce",
-      "description": "Build practical capability in prioritization, product analytics, experimentation, and cross-functional delivery without repeating the fundamentals.",
-      "weeks": [
+        },
         {
           "week": 3,
-          "focus": "Prioritization and roadmap decisions",
+          "focus": "Metrics, funnels, and prioritization",
           "items": [
-            "Learn and compare RICE and impact-versus-effort prioritization.",
-            "Create a small backlog of improvements for the chosen journey and score each with explicit assumptions.",
-            "Write a one-page rationale for the top choice, including what you would defer and why."
-          ]
-        },
-        {
-          "week": 4,
-          "focus": "Metrics and product analytics",
-          "items": [
-            "Learn funnel, conversion, retention, and guardrail metrics for an e-commerce journey.",
-            "Define one primary success metric and two guardrails for your proposed improvement.",
-            "Practice interpreting a sample funnel and identifying where more evidence is needed before acting."
-          ]
-        },
-        {
-          "week": 5,
-          "focus": "Experimentation and delivery",
-          "items": [
-            "Study hypothesis-driven experiments, A/B testing limits, and qualitative validation.",
-            "Draft an experiment plan with audience, variant, duration assumptions, success metric, and decision rule.",
-            "Review a basic product requirements document and write acceptance criteria for one proposed change."
+            "Map an e-commerce funnel from product-page visit to purchase and identify measurable drop-offs.",
+            "Learn event, conversion, and retention metric basics; define a North Star and supporting metrics.",
+            "Compare RICE and opportunity-solution trees, then score three plausible improvements.",
+            "Complete a beginner SQL lesson on SELECT, WHERE, GROUP BY, and COUNT using sample commerce data."
           ]
         }
       ]
     },
     {
       "type": "project",
-      "title": "Portfolio case study: improve a D2C e-commerce journey",
-      "description": "Create an industry-realistic case study that shows customer evidence, a product decision, trade-offs, and a measurable outcome plan—not just visual execution.",
+      "title": "Portfolio Case Study: Improve a D2C Product Page",
+      "description": "Create an evidence-led case study based on a realistic home-furnishings e-commerce problem. Make clear what is known, what is assumed, and how success would be measured.",
       "weeks": [
         {
-          "week": 6,
-          "focus": "Choose and investigate a user problem",
+          "week": 4,
+          "focus": "Choose and frame the user problem",
           "items": [
-            "Select a specific journey, such as product discovery, product detail, cart, checkout, or post-purchase, from a D2C experience you know.",
-            "Review the journey on mobile and desktop and document observable friction without assuming its cause.",
-            "Conduct three short user conversations or usability sessions and summarize recurring evidence."
+            "Select one product-page or checkout problem relevant to home furnishings.",
+            "Review public product pages from three Indian D2C or retail brands and note friction points.",
+            "Write a problem statement, target user, business context, and assumptions."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Gather customer evidence",
+          "items": [
+            "Interview three target shoppers or conduct five structured usability reviews with participants.",
+            "Synthesize findings into themes, supporting quotes, and confidence levels.",
+            "Identify the highest-priority unmet need without jumping to a solution."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Explore solutions",
+          "items": [
+            "Generate at least three solution options for the validated problem.",
+            "Sketch a journey or low-fidelity flow for the leading option.",
+            "Check accessibility, mobile constraints, merchandising needs, and operational dependencies."
           ]
         },
         {
           "week": 7,
-          "focus": "Synthesize evidence and define the problem",
+          "focus": "Prioritize scope",
           "items": [
-            "Group observations into user needs, pain points, and open questions.",
-            "Write a focused problem statement and identify the target user segment.",
-            "Create a simple current-state journey or funnel and mark where the evidence is strongest and weakest."
+            "Score solution options with RICE or an opportunity-solution tree and explain the trade-offs.",
+            "Define an MVP and list explicitly what is out of scope.",
+            "Create a dependency and risk list covering design, engineering, content, and analytics."
           ]
         },
         {
           "week": 8,
-          "focus": "Generate options and make a trade-off",
+          "focus": "Define success and instrumentation",
           "items": [
-            "Develop three possible product responses, including at least one low-effort option.",
-            "Score the options with impact and effort, stating assumptions and confidence.",
-            "Choose one direction and explain why alternatives are deferred, including customer and business trade-offs."
+            "Set a primary outcome metric and two guardrail metrics for the proposed change.",
+            "Map required events and properties for a simple product-page funnel.",
+            "Use a sample dataset or spreadsheet to calculate a baseline and an illustrative target; label assumptions clearly."
           ]
         },
         {
           "week": 9,
-          "focus": "Specify the solution and success measures",
+          "focus": "Build and present the case study",
           "items": [
-            "Sketch a low-fidelity flow or wireframe to communicate the proposed product change.",
-            "Write a concise product brief with user problem, scope, non-goals, and acceptance criteria.",
-            "Define a primary metric, guardrails, and a validation plan appropriate to a D2C business."
-          ]
-        },
-        {
-          "week": 10,
-          "focus": "Package and critique the case study",
-          "items": [
-            "Build a concise case study showing evidence, decision, prioritization, solution, risks, and measurement plan.",
-            "Ask one product or e-commerce professional for feedback and revise the weakest section.",
-            "Prepare a five-minute walkthrough that clearly distinguishes your product decision from the design execution."
+            "Create a concise product brief with problem evidence, decision rationale, MVP, metrics, and risks.",
+            "Add annotated wireframes or a clickable Figma prototype that communicates behavior rather than visual polish alone.",
+            "Prepare a 5-minute presentation and a one-page portfolio version; ask one product or engineering peer for critique."
           ]
         }
       ]
     },
     {
       "type": "practice",
-      "title": "APM interview and on-the-job simulations",
-      "description": "Rehearse the work and communication expected of an Associate Product Manager in D2C and e-commerce roles.",
+      "title": "Product Manager Interview and Execution Practice",
+      "description": "Rehearse the decision-making and communication expected in D2C and e-commerce product roles through timed cases and simulated on-the-job work.",
       "weeks": [
         {
-          "week": 11,
-          "focus": "Timed product cases",
+          "week": 10,
+          "focus": "Timed product sense cases",
           "items": [
-            "Complete two 30-minute product-sense cases about improving an e-commerce journey, then review problem framing and prioritization.",
-            "Complete one 30-minute metrics case involving a conversion drop and explain what data you would inspect first.",
-            "Rehearse your portfolio walkthrough with a timer and refine the decision and trade-off explanation."
+            "Complete two 25-minute cases: improve a product-page conversion rate and reduce checkout abandonment.",
+            "Practice clarifying the user, goal, constraints, and success metric before proposing solutions.",
+            "Review recordings or notes and identify one improvement in structure and one in evidence use."
           ]
         },
         {
-          "week": 12,
-          "focus": "Simulated product delivery and behavioral interviews",
+          "week": 11,
+          "focus": "Analytics and execution simulation",
           "items": [
-            "Run a mock prioritization meeting: rank five requests using impact, effort, evidence, and dependencies.",
-            "Practice a stakeholder scenario where marketing requests a campaign feature but engineering capacity is constrained.",
-            "Prepare concise STAR stories from your design leadership experience, including the turnaround reduction from five days to two, without presenting it as product ownership."
+            "Interpret a sample e-commerce funnel and explain where you would investigate a conversion decline.",
+            "Write a short SQL query using a provided sample table to group orders or sessions by device.",
+            "Run a simulated prioritization meeting: defend one roadmap choice and respond to a stakeholder requesting another feature."
           ]
         }
       ]
     },
     {
       "type": "application",
-      "title": "Targeted APM applications in India",
-      "description": "Apply for career-change-friendly Associate Product Manager and adjacent product roles in D2C, consumer, and e-commerce while validating salary fit against your current package.",
+      "title": "Targeted India Product Manager Search",
+      "description": "Apply to relevant full-time Product Manager and Associate Product Manager roles in D2C or e-commerce, emphasizing your consumer-brand, design, and cross-functional experience without presenting design delivery as prior PM ownership.",
       "weeks": [
         {
-          "week": 13,
-          "focus": "Positioning and first application wave",
+          "week": 12,
+          "focus": "Positioning and targeted applications",
           "items": [
-            "Rewrite your CV to foreground e-commerce journey knowledge, cross-functional work, team leadership, and measurable execution outcomes while accurately stating your product pivot.",
-            "Update LinkedIn and prepare a portfolio link featuring the case study and a short decision-focused summary.",
-            "Identify 8-10 APM or product associate openings at India-based D2C, consumer, and e-commerce companies through LinkedIn Jobs, Naukri, and company career pages; prioritize Kolkata, Bengaluru, and remote options.",
-            "Contact three product professionals or hiring managers through relevant LinkedIn connections for informational conversations or referrals."
+            "Rewrite your CV around customer problems, cross-functional decisions, website relaunch contributions, and any verifiable outcomes.",
+            "Publish the case study and add a clear portfolio link to your LinkedIn profile.",
+            "Build a list of 15 India-based D2C, retail, and e-commerce employers with Kolkata, Bengaluru, or remote options.",
+            "Apply to four well-matched full-time PM or APM roles through company career pages and LinkedIn."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Networking and role-specific outreach",
+          "items": [
+            "Ask five product managers or founders in Indian consumer commerce for brief informational conversations.",
+            "Explore relevant product communities such as Product Folks and local Bengaluru or Kolkata product meetups.",
+            "Send three tailored recruiter or hiring-manager messages connecting your portfolio case to the role's product area.",
+            "Apply to four additional roles and track status, fit, and follow-up dates."
           ]
         },
         {
           "week": 14,
-          "focus": "Interview pipeline and salary-fit check",
+          "focus": "Interview pipeline and compensation fit",
           "items": [
-            "Submit 5-7 tailored applications to relevant full-time APM or product associate roles; avoid relying on internships as the pivot route.",
-            "Join one India product community or event, such as Product Folks, and seek feedback on your case study or interview positioning.",
-            "Review responses and adjust role criteria, including responsibilities, location, and compensation; treat ₹12–22 LPA as indicative only and compare against your current package.",
-            "Schedule two further mock interviews or informational conversations based on gaps exposed by the first application wave."
+            "Follow up on earlier applications and review response patterns to refine role targeting.",
+            "Complete one final mock interview covering product sense, metrics, prioritization, and stakeholder conflict.",
+            "Prepare a transparent transition narrative and examples of decisions you influenced at Chhaya Home Living.",
+            "Compare offers and salary discussions against the indicative ₹20–35 LPA range, validating expectations against role scope and current compensation."
           ]
         }
       ]

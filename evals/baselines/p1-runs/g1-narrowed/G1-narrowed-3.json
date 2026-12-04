@@ -1,0 +1,160 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly sets a much longer timeline—often 10+ years—for the VP goal. The roadmap understates Priya’s beginner-level gap by labeling her skill level “good” and presenting reliable pipeline delivery and interview readiness as the main gaps, despite her limited internship experience and no full-time role.",
+  "votes": [
+    true,
+    false,
+    false
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly sets a much longer timeline—often 10+ years—for the VP goal. The roadmap understates Priya’s beginner-level gap by labeling her skill level “good” and presenting reliable pipeline delivery and interview readiness as the main gaps, despite her limited internship experience and no full-time role."
+    },
+    "paths": [
+      {
+        "title": "Junior Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, plus Python, SQL, Airflow, dbt, and Snowflake, gives you the clearest evidence for this first role. It builds the production delivery experience you’ll need before leading engineers and, later, an engineering organization.",
+        "salaryRange": "Indicative: $90,000–$125,000 USD per year",
+        "upskills": [
+          "Practice designing reliable pipelines with retries, monitoring, and data-quality checks",
+          "Build a cloud-based portfolio pipeline and document its architecture",
+          "Strengthen testing and deployment workflows for Airflow and dbt"
+        ],
+        "firstMove": "This month, turn one pipeline project into a concise portfolio case study showing the problem, design choices, tests, and measurable result.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond the evidence you have today; expect a much longer path—often 10+ years—with hands-on engineering, team leadership, and several promotions, and your first role will require individual-contributor work."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "realistic",
+        "fitRationale": "You have Node.js and API development skills, and your capstone included owning booking and payments APIs; that’s a concrete foundation for a first backend role. Owning services in production develops the technical judgment and delivery record that can later support engineering leadership.",
+        "salaryRange": "Indicative: $90,000–$130,000 USD per year",
+        "upskills": [
+          "Add integration and end-to-end tests for API workflows",
+          "Learn a cloud deployment platform and basic service monitoring",
+          "Practice database indexing, transactions, and API security"
+        ],
+        "firstMove": "This month, deploy your capstone API with tests, authentication, and monitoring, then write a short walkthrough of the design decisions.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months is not supported by an internship-and-capstone background; plan on a longer runway, commonly 10+ years, with individual-contributor work first and multiple promotions through technical and people leadership."
+        }
+      },
+      {
+        "title": "Associate Platform Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your data-pipeline work and experience with Python, SQL, Airflow, and Snowflake provide a starting point for platform work, though you’ll need to extend beyond building pipelines into the systems that support them. Platform engineering can lead toward VP Engineering by building broad infrastructure judgment, but the route still starts with hands-on technical work.",
+        "salaryRange": "Indicative: $100,000–$145,000 USD per year",
+        "upskills": [
+          "Learn cloud infrastructure fundamentals and infrastructure-as-code",
+          "Build a small service with containerization, deployment automation, and observability",
+          "Study distributed-systems basics, including queues, failure handling, and scaling"
+        ],
+        "firstMove": "This month, build a small data service that runs in containers, deploys through a basic CI pipeline, and reports health and failure metrics.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is a substantial jump from your current evidence; reaching it usually takes many years, individual-contributor experience, and several moves into technical leadership, management, and broader organizational responsibility."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Good fit for this specific path: Priya completed a 4-month Data Engineering internship at Quill Analytics and already has Python, SQL, Airflow, dbt, and Snowflake experience. The main gap is demonstrating reliable, tested pipeline delivery and interview readiness for a full-time role.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and document a production-style data pipeline",
+          "description": "Create a portfolio-grade cloud pipeline that demonstrates reliability, data quality, testing, and deployment—not just a successful one-off run.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Architecture and source ingestion",
+              "items": [
+                "Choose a public dataset with recurring updates and write a one-page problem statement, source description, and success criteria.",
+                "Diagram an AWS-based architecture using S3, Airflow, dbt, and Snowflake; document alternatives and cost-conscious choices.",
+                "Create a GitHub repository with a README, local development setup, and a small initial ingestion job."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Orchestration and dependable ingestion",
+              "items": [
+                "Build an Airflow DAG with clear task boundaries, retries, timeouts, and sensible scheduling.",
+                "Make ingestion incremental and idempotent; handle malformed records and API or source failures.",
+                "Add structured logging and record run metadata such as row counts, timestamps, and failures."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Transformations, quality, and deployment",
+              "items": [
+                "Build dbt staging and model layers with documented models and explicit data contracts.",
+                "Add dbt tests for uniqueness, nulls, relationships, and business-specific data quality expectations.",
+                "Add automated tests and GitHub Actions checks, then document how to deploy and recover a failed run."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Junior Data Engineer interview and work simulations",
+          "description": "Rehearse realistic entry-level data engineering tasks and explain tradeoffs using the portfolio pipeline as evidence.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Pipeline debugging and technical communication",
+              "items": [
+                "Complete two timed, 45-minute SQL exercises covering joins, aggregation, window functions, and data cleanup.",
+                "Simulate a failed Airflow run: diagnose logs, identify the failure, and explain a safe retry and backfill plan aloud.",
+                "Give a 10-minute walkthrough of the portfolio architecture, tests, and reliability choices; revise the README based on gaps."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Targeted U.S. entry-level applications",
+          "description": "Apply to junior and entry-level data engineering roles while using professional communities and referrals to improve access to U.S. employers.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Positioning and first application batch",
+              "items": [
+                "Tailor the resume for junior data engineer roles, highlighting the Quill Analytics internship as a 4-month role and quantifying verified impact.",
+                "Update LinkedIn and GitHub to feature the pipeline case study, architecture diagram, tests, and deployment instructions.",
+                "Submit 6-8 targeted applications through company career pages and U.S. job boards such as LinkedIn Jobs and Indeed; prioritize junior and entry-level roles."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Referrals, follow-up, and iteration",
+              "items": [
+                "Submit 6-8 additional tailored applications, including relevant Austin-area and remote U.S. openings.",
+                "Ask five alumni, former internship colleagues, or Austin data professionals for informational conversations or referrals; consider local Data Engineering or PyData meetups.",
+                "Track applications and follow-ups in a spreadsheet, review response rates, and revise resume bullets or project explanations based on feedback."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

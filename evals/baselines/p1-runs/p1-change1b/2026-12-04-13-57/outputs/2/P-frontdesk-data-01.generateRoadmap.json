@@ -1,0 +1,170 @@
+{
+  "skillLevel": "beginner",
+  "summary": "You are a beginner for this path: your four years in hotel operations and Opera PMS provide useful hospitality context, but your profile lists Excel rather than SQL or dashboard experience. This 14-week plan keeps the core analytics foundations while moving quickly through them, then builds evidence and targets entry-level or career-changer roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Analytics and tool foundations",
+      "description": "Build a compressed foundation in data analysis, SQL, and Power BI without spending time re-learning Excel skills you already use.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Data analysis fundamentals",
+          "items": [
+            "Learn the analyst workflow: define a business question, inspect data, analyze it, and communicate a finding.",
+            "Review data types, missing values, duplicates, and basic descriptive statistics using a small hotel bookings dataset.",
+            "Write three measurable questions about occupancy, cancellations, or guest satisfaction."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "SQL basics",
+          "items": [
+            "Set up a SQL practice environment such as PostgreSQL or an interactive SQL learning platform.",
+            "Practice SELECT, WHERE, ORDER BY, LIMIT, and aliases on hotel-style tables.",
+            "Write and save 8-10 queries answering basic booking and guest questions."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Power BI and data preparation basics",
+          "items": [
+            "Import a CSV into Power BI and inspect column types, blanks, and inconsistent values.",
+            "Practice basic Power Query steps: rename columns, change types, remove duplicates, and filter rows.",
+            "Build a simple report page with occupancy and booking-volume visuals, then explain two findings in plain language."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "course",
+      "title": "SQL and Power BI advanced skills",
+      "description": "Develop the specific querying, modeling, and dashboard skills expected in junior analyst work.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "SQL joins and relational thinking",
+          "items": [
+            "Learn primary and foreign keys and how hotel bookings, guests, room types, and complaints relate.",
+            "Practice INNER JOIN and LEFT JOIN with at least two hotel-style tables.",
+            "Write 6-8 joined queries and check whether joins duplicate or omit records."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Aggregations and subqueries",
+          "items": [
+            "Practice GROUP BY, HAVING, COUNT, SUM, AVG, and conditional aggregation.",
+            "Use CASE statements to group bookings by channel, season, or complaint category.",
+            "Write subqueries or common table expressions for comparisons such as monthly occupancy against the overall average."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Data modeling and dashboard design",
+          "items": [
+            "Learn fact and dimension tables and create a simple star schema for bookings and guest feedback.",
+            "Practice Power BI relationships, date tables, and basic DAX measures for occupancy, average daily rate, and complaint rate.",
+            "Apply visual hierarchy and filter design to a two-page dashboard; document the measures and assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Hospitality analytics portfolio project",
+      "description": "Create a portfolio-grade analysis of hotel performance using SQL and Power BI, with clear business questions, documented assumptions, and findings relevant to hotel operations.",
+      "weeks": [
+        {
+          "week": 7,
+          "focus": "Scope and source the project data",
+          "items": [
+            "Choose a public hotel bookings dataset or create a clearly labeled synthetic dataset if suitable public data is unavailable.",
+            "Define three questions, such as which booking segments drive cancellations, how occupancy varies by month, and which complaint types take longest to resolve.",
+            "Create a data dictionary and note privacy, provenance, and any limitations."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Clean and structure the data",
+          "items": [
+            "Profile missing values, duplicates, date ranges, and inconsistent categories in SQL or Power Query.",
+            "Create a repeatable cleaning log and document every exclusion or assumption.",
+            "Prepare a bookings fact table and relevant dimensions, including date, channel, room type, and complaint category where available."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Answer questions with SQL",
+          "items": [
+            "Write SQL queries for monthly occupancy or booking trends, cancellation rates by channel, and guest feedback patterns.",
+            "Use joins, aggregations, CASE logic, and a subquery or CTE in the analysis.",
+            "Check key results with an independent calculation in Excel or Power BI and record the validation."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Build the Power BI model and dashboard",
+          "items": [
+            "Load the cleaned data and create a documented relationship model and date table.",
+            "Create measures for the available business metrics, clearly labeling any proxy measures when the dataset lacks actual room inventory or revenue.",
+            "Build a two-page dashboard: an executive overview and a diagnostic view with useful filters."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Finish and publish the case study",
+          "items": [
+            "Write a one-page case study covering the business questions, data preparation, methods, findings, and limitations.",
+            "Add a concise README and selected SQL queries to a GitHub repository; include dashboard screenshots or a shareable Power BI link where appropriate.",
+            "Ask one hospitality colleague to review whether the findings and recommendations are understandable and operationally relevant."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Junior analyst work simulations",
+      "description": "Practice realistic analyst tasks and interview formats using the completed hospitality project; this phase is for timed execution and explanation, not additional courses or project building.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Timed analysis and interview practice",
+          "items": [
+            "Complete a 60-minute SQL case using unfamiliar hotel-style data: cleanly answer questions with joins, aggregations, and a short written interpretation.",
+            "Run a 30-minute Power BI walkthrough of your project, explaining metric definitions, data limitations, and one recommendation.",
+            "Practice five behavioral answers using examples from leading a seven-person shift team and coordinating with housekeeping, without presenting supervisory work as formal people management."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai entry-level analyst job search",
+      "description": "Apply to junior and career-changer opportunities in Dubai that value hospitality domain knowledge, while tailoring evidence of SQL and Power BI skills to each role.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Prepare targeted applications",
+          "items": [
+            "Create an analyst-focused CV that leads with the hospitality project and lists SQL, Power BI, and Excel only at the level you can demonstrate.",
+            "Update LinkedIn with a clear junior data analyst target, Dubai location, and a link to the case study.",
+            "Find 10-15 Dubai openings through LinkedIn Jobs, Bayt, GulfTalent, or Naukrigulf; prioritize junior data analyst, reporting analyst, and hospitality or travel analytics roles over internships."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Apply, network, and iterate",
+          "items": [
+            "Submit 5-8 tailored applications to relevant Dubai entry-level or career-changer roles and track them in a spreadsheet.",
+            "Contact three Dubai hospitality, travel, or analytics professionals with a concise note asking for feedback or an informational conversation.",
+            "Rehearse a 90-second career-pivot explanation and project walkthrough; refine the CV or portfolio based on recruiter responses."
+          ]
+        }
+      ]
+    }
+  ]
+}

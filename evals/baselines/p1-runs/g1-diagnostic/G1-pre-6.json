@@ -1,0 +1,160 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note gives an extended 8–12+ year timeline and names promotions and likely job changes. The roadmap understates the beginner-level gap by rating skills as “good” and presenting a portfolio project and interview practice as the main gaps, despite only four months of data-engineering internship experience.",
+  "votes": [
+    false,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note gives an extended 8–12+ year timeline and names promotions and likely job changes. The roadmap understates the beginner-level gap by rating skills as “good” and presenting a portfolio project and interview practice as the main gaps, despite only four months of data-engineering internship experience."
+    },
+    "paths": [
+      {
+        "title": "Junior Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "This is your closest match: you completed a 4-month Data Engineering internship at Quill Analytics and already list Python, SQL, Airflow, dbt, and Snowflake. It’s an individual-contributor role, so it conflicts with your wish to skip that work, but it gives you the strongest evidence-based start in engineering.",
+        "salaryRange": "Indicative U.S. range: $75,000–$105,000 per year",
+        "upskills": [
+          "Build and document an end-to-end pipeline using Airflow, dbt, and a warehouse",
+          "Practice data modeling, testing, and production-quality SQL",
+          "Prepare examples of debugging pipeline failures and explaining trade-offs"
+        ],
+        "firstMove": "This month, turn one internship or capstone pipeline into a concise public case study, then use it to apply to junior data engineering roles.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond the evidence you have today; expect roughly 8–12+ years, typically moving through senior or lead engineer, engineering manager, and director, with several promotions and likely job changes."
+        }
+      },
+      {
+        "title": "Technical Project Coordinator, Engineering",
+        "tier": "realistic",
+        "fitRationale": "This is a more direct way to avoid a software-development IC role. Your internships at Quill Analytics and Marblewood Health gave you exposure to both data pipelines and frontend delivery, which can help you coordinate technical work, though your profile doesn’t yet show project ownership.",
+        "salaryRange": "Indicative U.S. range: $60,000–$85,000 per year",
+        "upskills": [
+          "Learn practical project planning, dependency tracking, and risk management",
+          "Get comfortable with Jira or Linear and concise status reporting",
+          "Create a project plan for a technical project, including milestones and risks"
+        ],
+        "firstMove": "This month, write a one-page delivery plan for a project you worked on, showing milestones, dependencies, risks, and how you would keep the team informed.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP of Engineering role in 12 months isn’t realistic from a recent-graduate profile; this route would more commonly take 10–15+ years and require moves into technical program management, engineering operations leadership, and director-level scope, with several promotions or role changes."
+        }
+      },
+      {
+        "title": "Associate Product Manager, B2B Data Tools",
+        "tier": "ambitious",
+        "fitRationale": "Your exposure to B2B data tooling at Quill Analytics and your mix of frontend and data skills give you useful technical context for product work. You haven’t listed product discovery, roadmap ownership, or customer research experience, so this is a bigger stretch—and product management is not a direct route to leading engineering.",
+        "salaryRange": "Indicative U.S. range: $80,000–$120,000 per year",
+        "upskills": [
+          "Practice customer interviews and turn findings into clear product requirements",
+          "Build a short product case study with a problem statement, trade-offs, and success metrics",
+          "Learn prioritization methods and basic product analytics"
+        ],
+        "firstMove": "This month, choose a data-tooling problem you observed during your internship and write a two-page product proposal with a target user, proposed solution, and measurable outcome.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is not supported by your current experience, and product management does not naturally lead there; reaching that level would likely require 10+ years, a deliberate move into engineering leadership, and multiple promotions or job changes."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "You have strong overlap for a Junior Data Engineer role: your 4-month Data Engineering internship at Quill Analytics and listed Python, SQL, Airflow, dbt, and Snowflake skills cover the core tools. The main gap is proving those skills through a polished, production-minded portfolio project and interview practice.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a portfolio-grade end-to-end data pipeline",
+          "description": "Create a reproducible pipeline that demonstrates ingestion, modeling, testing, orchestration, and clear documentation using tools relevant to U.S. junior data engineering roles.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the pipeline and establish a reliable development environment",
+              "items": [
+                "Choose a public dataset with a realistic business use case; document the source, data grain, and intended users.",
+                "Create a GitHub repository with a README, Python environment, configuration approach, and local PostgreSQL or Snowflake setup.",
+                "Write a simple Python ingestion job and persist raw data with run timestamps and source metadata."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Design warehouse tables and transform data with dbt",
+              "items": [
+                "Define staging and analytics-layer models, documenting primary keys, grain, and important assumptions.",
+                "Implement dbt models with readable SQL, incremental logic where useful, and clear naming conventions.",
+                "Add dbt schema tests for uniqueness, non-null values, relationships, and accepted values."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Orchestrate, validate, and present the finished pipeline",
+              "items": [
+                "Build an Airflow DAG with sensible task boundaries, retries, schedules, and failure visibility.",
+                "Add a data-quality check and a recovery or backfill procedure; test a deliberate task failure.",
+                "Publish setup instructions, an architecture diagram, sample outputs, and a short case study explaining trade-offs and limitations."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate Junior Data Engineer interviews and on-the-job work",
+          "description": "Practice the SQL, debugging, and communication tasks commonly used to evaluate early-career data engineering candidates.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Timed SQL and pipeline troubleshooting",
+              "items": [
+                "Complete two 45-minute SQL practice sessions using joins, window functions, aggregations, and deduplication; review errors afterward.",
+                "Run a simulated incident: diagnose a failed Airflow task, identify the cause from logs, and describe safe recovery steps.",
+                "Deliver a five-minute walkthrough of the portfolio pipeline, including one design trade-off and one limitation."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. junior data engineering roles",
+          "description": "Use the project and internship experience to pursue entry-level full-time roles while tracking applications and adapting materials to each posting.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Prepare targeted materials and begin applications",
+              "items": [
+                "Update your résumé to foreground the Quill Analytics Data Engineering Intern experience and quantify pipeline work where supportable.",
+                "Add the case study and GitHub repository to your résumé and LinkedIn; tailor keywords to each role without overstating experience.",
+                "Apply to 6-8 U.S. junior or entry-level data engineering roles through company career pages and LinkedIn Jobs."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Sustain the search and strengthen referrals",
+              "items": [
+                "Apply to 6-8 additional well-matched roles, prioritizing postings mentioning Python, SQL, Airflow, dbt, or Snowflake.",
+                "Ask 3-5 alumni, former colleagues, or Austin-area data professionals for brief informational conversations or referrals.",
+                "Review response rates and refine résumé bullets or project explanations based on recruiter and interview feedback."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

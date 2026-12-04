@@ -13,3 +13,6 @@
 {"at":"2026-12-04T11:28:40.023Z","label":"p1-change2-heldout","runId":"2026-12-04-11-17","commit":"493c2db","reps":2,"fixtures":12,"coachUsd":0.05779,"judgeUsd":0,"totalUsd":0.05779,"judgeCalls":0}
 {"at": "2026-12-04T11:35:00.000Z", "label": "p1-change2-evals", "runId": "C3/E1/F6/G1 live", "coachUsd": 0.00607, "judgeUsd": 0.00756, "totalUsd": 0.01363, "note": "judge estimated: 4 judged evals x 3 votes"}
 {"at": "2026-12-04T11:50:00.000Z", "label": "g1-diagnostic", "runId": "G1 x3 HEAD + G1 x3 pre-change", "coachUsd": 0.01083, "judgeUsd": 0.01134, "totalUsd": 0.02217, "note": "G1 flakiness diagnostic after the change-2 G1 failure; judge estimated: 6 runs x 3 votes"}
+{"at":"2026-12-04T14:04:18.814Z","label":"p1-change1b","runId":"2026-12-04-13-57","commit":"5db8da6","reps":2,"fixtures":5,"coachUsd":0.02748,"judgeUsd":0.01495,"totalUsd":0.04243,"judgeCalls":30}
+{"at": "2026-12-04T14:10:00.000Z", "label": "g1-narrowed", "runId": "G1 x5 with original basic wording restored", "coachUsd": 0.00903, "judgeUsd": 0.00945, "totalUsd": 0.01848, "note": "estimated from the g1-diagnostic run (6 runs = $0.02217); 5 runs x 3 votes"}
+{"at": "2026-12-04T14:40:00.000Z", "label": "g1-pre4", "runId": "G1 x4 on pre-change coach.ts (ef59587~1)", "coachUsd": 0.00722, "judgeUsd": 0.00756, "totalUsd": 0.01478, "note": "estimated from the g1-diagnostic run; 4 runs x 3 votes"}

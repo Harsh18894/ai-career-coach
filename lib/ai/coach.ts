@@ -860,7 +860,7 @@ ${feedback ? `\nThe candidate already saw an earlier version of this roadmap and
 
 Step 1: Classify the candidate's "skillLevel" for THIS SPECIFIC PATH (not their general seniority). Compare their existing skills/domains/roleHistory against what the chosen path's title and upskills demand. Use exactly one of:
 - "beginner": Little to no overlap (e.g. <1-2 years total, or pivoting into a domain with no background). This includes someone with years of work in a DIFFERENT field who has never done the core work of this path: transferable strengths from another field (stakeholder work, spreadsheets, domain knowledge, leading a team) change the pace and the project choice, not the level.
-- "basic": Has already done some of the core work this path demands (in a job, projects or study), but is missing the advanced skills.
+- "basic": Some relevant foundational/adjacent skills, but missing the advanced ones the path demands.
 - "good": Strong overlap — most core skills present; mainly needs to prove it with real work.
 - "experienced": Already at/near this path's level; mainly needs to refresh/sharpen specific skills.
 
