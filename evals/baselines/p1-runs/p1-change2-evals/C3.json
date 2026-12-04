@@ -1,0 +1,93 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    false,
+    true,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “leading a three-person workstream” and “owning a board-meeting revenue dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “Advanced from Revenue Operations Analyst to Senior Analyst at the same fintech company” and “Mentors junior analysts and leads a workstream.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile skills include “forecasting” and “financial modeling”; the profile also cites “owning a board-meeting revenue dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite specific profile facts, fit the constraint to grow in the current company, and list concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Team Lead",
+        "tier": "conservative",
+        "fitRationale": "You already lead a three-person workstream, mentor junior analysts, and own a board-meeting revenue dashboard at Ledgerly. A formal team-lead remit would recognize that scope while keeping you in your current company.",
+        "salaryRange": "Indicative: CAD $100,000–$130,000 per year",
+        "upskills": [
+          "Document how you delegate work and coach analysts, with examples of outcomes",
+          "Build a lightweight team capacity and prioritization plan",
+          "Practice presenting operational recommendations to executives"
+        ],
+        "firstMove": "Ask your manager this month to define a formal team-lead scope around the workstream you already lead, including decision rights and a review date.",
+        "ambitionCheck": {
+          "verdict": "too_low",
+          "note": "A team-lead title may undersell your evidence: you already lead a three-person workstream and own board-level reporting, so push for explicit team leadership and broader decision authority."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You advanced from Revenue Operations Analyst to Senior Analyst at Ledgerly and have held the senior role for three years, with executive-facing dashboard ownership and workstream leadership. That is credible evidence to pursue your first formal people-management role internally.",
+        "salaryRange": "Indicative: CAD $120,000–$155,000 per year",
+        "upskills": [
+          "Draft a first-year team plan with goals, operating rhythms, and measures of success",
+          "Prepare examples of coaching, delegation, and resolving stakeholder conflicts",
+          "Strengthen your case for headcount planning and performance management responsibilities"
+        ],
+        "firstMove": "Set up a promotion conversation with your manager this month and bring a one-page proposal for a Revenue Operations Manager role, including the team and outcomes you would own.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A first manager role matches your stated interest in managing people and is supported by your workstream leadership and mentoring, though formal people management would be a new responsibility."
+        }
+      },
+      {
+        "title": "GTM Finance Manager",
+        "tier": "ambitious",
+        "fitRationale": "Your forecasting and financial modeling experience, plus your ownership of revenue reporting for Ledgerly’s board meetings, gives you a credible bridge into finance partnership for go-to-market teams while staying at the company. You would need to deepen finance planning experience before taking on a manager remit.",
+        "salaryRange": "Indicative: CAD $130,000–$170,000 per year",
+        "upskills": [
+          "Build proficiency in budgeting, variance analysis, and headcount planning",
+          "Partner with Finance on a quarterly revenue forecast and explain key variances",
+          "Develop a GTM planning model that connects pipeline, bookings, commissions, and cash"
+        ],
+        "firstMove": "Ask Ledgerly’s Finance lead this month to co-own one upcoming GTM forecast or budget cycle and agree on a deliverable you can present to leadership.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a meaningful stretch because your profile shows forecasting and modeling, but not ownership of budgeting or formal finance management; expect 12–18 months and likely an intermediate GTM finance or FP&A assignment before a manager promotion."
+        }
+      }
+    ]
+  }
+}

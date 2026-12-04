@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Senior Backend Engineer, Platform Enablement",
+    "tier": "conservative",
+    "fitRationale": "You spent 5 years as a Backend Developer at Hoshizora Logistics, where you delivered a high-volume shipment tracking API and automated deployments. This is a bridge into platform work: owning deployment pipelines and service foundations makes a later move into platform engineering easier.",
+    "salaryRange": "Indicative: ¥7–10 million per year",
+    "upskills": [
+      "Infrastructure as code with Terraform",
+      "AWS deployment and networking fundamentals",
+      "Production observability with metrics, logs, and tracing"
+    ],
+    "firstMove": "This month, document the deployment automation you built at Hoshizora and propose one improvement to its reliability or repeatability.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "This is a measured step toward more senior scope, supported by your API delivery and deployment automation experience."
+    }
+  },
+  {
+    "title": "DevOps Engineer, AWS and CI/CD",
+    "tier": "realistic",
+    "fitRationale": "Your GitHub Actions and Docker skills, plus experience automating deployments at Hoshizora Logistics, give you a credible starting point for DevOps work. Your AWS experience is currently described as basic, so this is a realistic stretch rather than a direct lateral move.",
+    "salaryRange": "Indicative: ¥7–10 million per year",
+    "upskills": [
+      "Build and deploy a small AWS environment using Terraform",
+      "Practice Linux operations, networking, and IAM in AWS",
+      "Add automated monitoring and rollback to a CI/CD pipeline"
+    ],
+    "firstMove": "This month, build a small Java service deployment on AWS with Terraform and GitHub Actions, then publish the architecture and operational choices in a short project write-up.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "DevOps matches your stated interest, and your deployment automation is relevant evidence, while your basic AWS experience makes the stretch real."
+    }
+  },
+  {
+    "title": "Site Reliability Engineer",
+    "tier": "ambitious",
+    "fitRationale": "The high-volume shipment tracking API you delivered at Hoshizora Logistics gives you production-service experience, and your Linux and Docker skills are relevant to reliability work. SRE is a more substantial step because your profile does not yet show infrastructure ownership, incident response, or deep cloud experience.",
+    "salaryRange": "Indicative: ¥8–12 million per year",
+    "upskills": [
+      "Set service-level objectives and error budgets for a sample service",
+      "Practice incident response, root-cause analysis, and runbook writing",
+      "Develop AWS operations and infrastructure-as-code depth",
+      "Implement observability with metrics, logs, and distributed tracing"
+    ],
+    "firstMove": "This month, create a reliability plan for a sample shipment-tracking service, including service-level objectives, dashboards, and an incident runbook.",
+    "ambitionCheck": {
+      "verdict": "too_high",
+      "note": "This will take more-than-average effort over 6–8 months; a move into a DevOps or platform role first is likely the clearest intermediate step before targeting SRE."
+    }
+  }
+]

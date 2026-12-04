@@ -1,0 +1,164 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    true,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition check explicitly says the goal would take many years and several promotions. The roadmap treats frontend as an entry-level path, builds on relevant internship experience, and includes portfolio, interview, and application work without claiming she is already ready for a senior role."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Frontend Software Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering Internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the clearest existing evidence for an entry-level frontend role.",
+        "salaryRange": "Indicative U.S. range: $75,000–$105,000 per year",
+        "upskills": [
+          "Build and deploy a polished React and TypeScript application with accessible, responsive interfaces",
+          "Add component and integration tests with Jest",
+          "Practice frontend interview problems and explain your design decisions clearly"
+        ],
+        "firstMove": "This month, turn one project into a deployed portfolio piece: document its users, key technical choices, and tests, then ask a former Marblewood teammate to review it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months while skipping individual-contributor work is far beyond what your internship experience supports; plan for an entry-level IC role first, then several promotions through senior engineering, technical leadership or engineering management, and director-level scope—likely over many years."
+        }
+      },
+      {
+        "title": "Junior Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering Internship at Quill Analytics and experience with Python, SQL, Airflow, dbt, and Snowflake make this a grounded first-role target, even though you have not yet established a full-time specialization.",
+        "salaryRange": "Indicative U.S. range: $80,000–$115,000 per year",
+        "upskills": [
+          "Create a complete batch data pipeline with validation, retries, and clear documentation",
+          "Practice advanced SQL, including window functions and query optimization",
+          "Show data modeling and testing in dbt, using a small public dataset"
+        ],
+        "firstMove": "This month, publish a small end-to-end pipeline project using Python, Airflow, dbt, and a warehouse, with a README that explains the data flow and how you handle failures.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role in 12 months and avoiding IC work are not supported by your current record, which includes internships but no full-time role; expect to start as an IC and build toward senior, lead or management, and director responsibilities through several promotions over a long horizon."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your full-stack backend capstone, plus Python, Node.js, PostgreSQL, and TypeScript, provide a credible foundation for backend work; this is a bigger stretch because your professional internships were in frontend and data engineering rather than backend.",
+        "salaryRange": "Indicative U.S. range: $85,000–$120,000 per year",
+        "upskills": [
+          "Deploy a production-style API with authentication, input validation, and logging",
+          "Demonstrate database schema design, indexing, and migrations in PostgreSQL",
+          "Add automated API tests and document service behavior and trade-offs"
+        ],
+        "firstMove": "This month, extend your backend capstone with a deployed API, database migrations, and automated tests, then use it as the centerpiece of applications to entry-level backend roles.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Your goal of VP of Engineering within 12 months, especially while skipping IC work, is a major leap from internship and capstone evidence; start with an entry-level IC role and expect several promotions—through senior engineer, technical lead or engineering management, and director—before VP scope is realistic."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your 4-month Frontend Engineering Internship at Marblewood Health and existing React, TypeScript, and JavaScript skills provide strong overlap with this entry-level path; the main gap is proving those skills with a polished, tested portfolio project. This roadmap prepares you for an entry-level individual-contributor role, a realistic first step before any longer-term engineering leadership goal.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and deploy a portfolio-grade frontend application",
+          "description": "Create an industry-realistic React and TypeScript application that demonstrates responsive, accessible UI, thoughtful engineering choices, and meaningful automated tests.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Define the product and establish the application foundation",
+              "items": [
+                "Choose a focused use case and write a one-page brief covering target users, core workflows, and success criteria.",
+                "Create a React and TypeScript app with a clear component structure, linting, and a GitHub repository with a useful README.",
+                "Sketch responsive layouts and identify keyboard, screen-reader, and color-contrast requirements before implementation."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Implement the core responsive experience",
+              "items": [
+                "Build the primary user workflow with reusable React components and typed props.",
+                "Add responsive layouts and accessible form controls, labels, focus states, and keyboard interactions.",
+                "Handle loading, empty, error, and success states; use realistic sample data or a suitable public API."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Test, polish, and publish the project",
+              "items": [
+                "Write Jest and React Testing Library component and integration tests for the main workflow and important edge cases.",
+                "Check the interface at mobile and desktop sizes; fix accessibility issues found with keyboard navigation and an automated accessibility check.",
+                "Deploy the app using a platform such as Vercel or Netlify, then update the README with setup steps, design decisions, tests, and the live link.",
+                "Ask a former Marblewood teammate to review the project and make at least one improvement based on their feedback."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate entry-level frontend interviews and on-the-job work",
+          "description": "Practice interview tasks specific to frontend engineering; this phase is for timed exercises, mock interviews, and explanation—not more coursework or project building.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Practice timed frontend problem-solving and project discussion",
+              "items": [
+                "Complete two 45-minute JavaScript or TypeScript exercises involving arrays, objects, data transformation, or UI state.",
+                "Run a 45-minute simulated frontend task: implement a small responsive component from a prompt, then explain trade-offs and accessibility decisions.",
+                "Practice a 30-minute project walkthrough covering users, architecture, testing strategy, challenges, and lessons learned.",
+                "Ask a peer, mentor, or former teammate to conduct one mock behavioral interview and give specific feedback."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to entry-level frontend roles and improve from feedback",
+          "description": "Target U.S. entry-level frontend software engineering roles, prioritizing Austin and remote-friendly opportunities while tracking applications and interview outcomes.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Launch a focused application and referral sprint",
+              "items": [
+                "Tailor your resume to foreground the Marblewood internship, React and TypeScript work, measurable impact, and the deployed portfolio project.",
+                "Apply to 8-10 relevant entry-level or new-grad frontend roles through company career pages and reputable U.S. listings such as LinkedIn Jobs and Built In Austin.",
+                "Contact 3-5 former colleagues, alumni, or Austin-area software professionals with a concise request for feedback or a referral where appropriate.",
+                "Track each application, role requirements, contact, and follow-up date in a simple spreadsheet."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Continue applications and use market feedback",
+              "items": [
+                "Apply to another 8-10 well-matched roles, including Austin employers and U.S. remote positions that accept candidates in Texas.",
+                "Follow up professionally on prior applications and referral conversations where timing is appropriate.",
+                "Review recruiter and interview feedback; revise resume bullets, project explanations, or interview responses to address recurring gaps.",
+                "Complete one additional timed frontend mock interview and set next-week application targets based on response rates."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

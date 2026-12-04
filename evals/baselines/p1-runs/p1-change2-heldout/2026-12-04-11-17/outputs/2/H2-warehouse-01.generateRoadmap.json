@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Basic fit: Marcus already tracks pick accuracy and quality metrics and uses Manhattan WMS, but his profile does not show cycle counting, inventory variance analysis, or direct planning work. The 14-week plan builds those skills and evidence within the typical 3–4-month timeline.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced Excel and inventory-control methods",
+      "description": "Focus on practical skills for analyst work: Excel reporting, cycle-count approaches, variance investigation, and WMS inventory reporting.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Excel tables, formulas, and clean data",
+          "items": [
+            "Practice sorting, filtering, formatting as tables, and removing duplicates with a sample inventory dataset.",
+            "Use SUMIFS, COUNTIFS, IFERROR, and basic date formulas to summarize on-hand quantities and errors.",
+            "Create a short data dictionary for fields such as SKU, location, count quantity, system quantity, and transaction date."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Pivot tables and lookups",
+          "items": [
+            "Build pivot tables by SKU, location, and reason code to summarize count and pick discrepancies.",
+            "Practice XLOOKUP or INDEX/MATCH to compare physical counts with system quantities.",
+            "Make a one-page report with a pivot chart and a brief written interpretation."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Cycle counts and variance root causes",
+          "items": [
+            "Study ABC classification and how count frequency can be prioritized by value, movement, or risk.",
+            "Learn common variance causes: receiving errors, mis-picks, location errors, damage, and delayed transactions.",
+            "Draft a count procedure covering preparation, recount thresholds, documentation, and escalation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Inventory accuracy and variance analysis portfolio project",
+      "description": "Create a portfolio-grade analysis using public, synthetic, or employer-approved data. Do not include confidential company or customer information.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the analysis and prepare data",
+          "items": [
+            "Choose an approved or synthetic dataset with SKU, location, system quantity, physical count, and transaction or error details.",
+            "Write a brief project question, such as which locations or SKUs account for the largest inventory discrepancies.",
+            "Clean the data in Excel and document assumptions and any missing fields."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Calculate inventory accuracy",
+          "items": [
+            "Calculate unit variance and absolute variance by SKU and location.",
+            "Create an inventory accuracy measure and explain its denominator and limitations.",
+            "Check formulas against at least five manually verified records."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Build an actionable cycle-count view",
+          "items": [
+            "Use ABC or movement-based segments to propose a count priority and frequency.",
+            "Create a pivot-table view of discrepancies by SKU, location, and reason.",
+            "Identify the highest-priority count areas and state why they matter."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Investigate root causes",
+          "items": [
+            "Use a Pareto view to identify the error types associated with the largest share of variance.",
+            "Separate confirmed evidence from hypotheses and note data limitations.",
+            "Write a concise root-cause summary with two questions to validate on the warehouse floor."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Recommend corrective actions",
+          "items": [
+            "Propose one operational corrective action tied to the leading cause, such as a scan-point check or receiving verification.",
+            "Define an owner, measure, and review interval for the action.",
+            "Estimate how success would be measured without claiming unverified savings."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Package and present the work",
+          "items": [
+            "Create a clean Excel workbook with a summary tab, calculations, and supporting pivots.",
+            "Write a one-page findings brief with the problem, evidence, recommendation, and next steps.",
+            "Prepare a five-minute walkthrough and a redacted or synthetic-data portfolio version."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Inventory Control Analyst simulations and interview practice",
+      "description": "Use timed, role-specific exercises to rehearse analysis and communication rather than adding more coursework or building the project.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Timed inventory variance case",
+          "items": [
+            "Complete a 45-minute mock case comparing system and physical quantities across a small SKU dataset.",
+            "Explain the three largest discrepancies and what you would investigate first.",
+            "Review accuracy, prioritization, and clarity against a written checklist."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Simulated cycle-count investigation",
+          "items": [
+            "Run a 30-minute scenario involving a repeated location variance and outline recount and transaction checks.",
+            "Practice explaining how you would document findings and escalate unresolved discrepancies.",
+            "Record a five-minute answer to a behavioral question about improving pick accuracy or training a new hire."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Inventory Control Analyst job search",
+      "description": "Apply for full-time, relevant roles in the Columbus, Ohio market, prioritizing day-shift opportunities and employers where warehouse operations experience is valuable.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the experience for analyst roles",
+          "items": [
+            "Revise the resume to connect pick accuracy, quality metrics, Manhattan WMS, scanner systems, and team leadership to inventory accuracy outcomes.",
+            "Add the project as a clearly labeled portfolio project and include its methods and recommendation without presenting simulated results as workplace results.",
+            "Set job alerts on LinkedIn, Indeed, and employer career sites for Inventory Control Analyst, Inventory Control Specialist, and Inventory Analyst roles in Columbus."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Begin focused applications and networking",
+          "items": [
+            "Apply to 4–6 well-matched full-time roles, checking shift requirements and prioritizing day schedules.",
+            "Search Columbus-area distribution, retail, manufacturing, and third-party logistics employers for inventory-control openings.",
+            "Contact two local operations or supply-chain professionals through LinkedIn with a concise request for informational conversations."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview follow-through and pipeline review",
+          "items": [
+            "Apply to another 4–6 matched roles and follow up on applications from the prior week where appropriate.",
+            "Complete one mock interview covering discrepancy investigation, Excel reporting, WMS experience, and a corrective action example.",
+            "Review response rates, refine role and schedule filters, and update the resume or project brief based on recurring job requirements."
+          ]
+        }
+      ]
+    }
+  ]
+}

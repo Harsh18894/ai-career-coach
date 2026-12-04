@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your PhD and postdoctoral work, including single-cell RNA-seq analysis with R and Python, provide strong overlap with the analytical core of a HealthTech Data Scientist role. The main gaps are proving industry-facing impact through a portfolio project, SQL, deployment and monitoring, and concise stakeholder recommendations.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a healthtech portfolio project",
+      "description": "Create a portfolio-grade project with a public health dataset, reproducible SQL and Python workflow, a simple model, and a decision-focused recommendation for a non-technical stakeholder.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a dataset and define the decision",
+          "items": [
+            "Compare Australian Institute of Health and Welfare (AIHW) data with a suitable public dataset from Kaggle or data.gov.au.",
+            "Write a one-paragraph problem statement naming the health decision, intended user, and measurable outcome.",
+            "Record dataset provenance, limitations, privacy considerations, and likely sources of bias."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Design the analysis and data workflow",
+          "items": [
+            "Sketch a simple schema and identify the tables and joins needed to answer the decision question.",
+            "Create a GitHub repository with a README, environment file, and clearly separated SQL and analysis folders.",
+            "Define a baseline metric and an evaluation strategy before modeling."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Query and validate the data with SQL",
+          "items": [
+            "Load the dataset into SQLite or DuckDB and write SQL for filtering, joins, aggregation, and cohort summaries.",
+            "Add checks for missing values, duplicate records, invalid ranges, and inconsistent categories.",
+            "Save reproducible query outputs and explain key assumptions in the README."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Explore the data and identify useful signals",
+          "items": [
+            "Use pandas to inspect distributions, missingness, outcome prevalence, and subgroup differences.",
+            "Create two clear visualisations that help a healthtech stakeholder understand the problem.",
+            "Write a short findings note that distinguishes descriptive patterns from causal claims."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build a defensible baseline model",
+          "items": [
+            "Train a simple logistic regression or tree-based baseline using scikit-learn.",
+            "Use a split strategy appropriate to the data and check for leakage before evaluating.",
+            "Report suitable metrics, such as precision and recall alongside ROC-AUC, with a plain-language interpretation."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Check model reliability and fairness",
+          "items": [
+            "Compare performance across relevant demographic or clinical subgroups where the data supports it.",
+            "Use calibration or threshold analysis to show how different decision thresholds change errors.",
+            "Document limitations, potential harms, and what additional data or clinical review would be needed."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Make the workflow reproducible",
+          "items": [
+            "Refactor the analysis into a small, rerunnable pipeline with clear inputs and outputs.",
+            "Add a lightweight test or validation script for key data and output assumptions.",
+            "Ask a research or data-science peer to follow the README and note where the workflow is unclear."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Package results for a stakeholder",
+          "items": [
+            "Write a one-page recommendation describing the decision, evidence, trade-offs, and proposed next step.",
+            "Create a concise chart or slide that communicates the result without technical jargon.",
+            "Update the GitHub README with the project question, SQL workflow, model results, limitations, and recommendation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate HealthTech data science work",
+      "description": "Practice timed, role-specific cases and stakeholder communication using the completed portfolio project; this phase focuses on simulation, not additional project building.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed SQL and analytical case",
+          "items": [
+            "Complete a 45-minute SQL exercise involving healthcare-style records, joins, cohorts, and aggregate metrics.",
+            "Talk through how you would check data quality before trusting an analysis.",
+            "Review errors and prepare a concise explanation of the query logic."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Model and product case interview",
+          "items": [
+            "Run a 60-minute mock case on defining a product metric and evaluating a predictive model for a healthtech use case.",
+            "Explain metric choice, leakage risks, subgroup checks, and operational trade-offs aloud.",
+            "Practice answering a stakeholder challenge to your recommendation in a three-minute response."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target HealthTech Data Scientist roles",
+      "description": "Apply to relevant full-time roles in Melbourne or remote across Australia, positioning research expertise alongside evidence of SQL, product judgment, and stakeholder communication.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare a targeted application package",
+          "items": [
+            "Rewrite the CV summary and selected experience bullets to connect research analysis to decisions, outcomes, and collaboration.",
+            "Add the portfolio project and a direct GitHub or portfolio link to the CV and LinkedIn profile.",
+            "Build a shortlist of Melbourne and Australia-wide remote roles using SEEK, LinkedIn Jobs, and EthicalJobs where relevant."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start focused applications and networking",
+          "items": [
+            "Apply to three well-matched HealthTech Data Scientist or health data scientist roles, tailoring the opening and evidence to each.",
+            "Contact two Melbourne healthtech or digital-health professionals for short informational conversations.",
+            "Join or attend one relevant Australian data, digital health, or health-informatics community event."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Strengthen interview readiness and follow-through",
+          "items": [
+            "Apply to three additional suitable roles, including remote Australian roles where the requirements match.",
+            "Prepare STAR examples on independent learning, research collaboration, handling uncertainty, and communicating findings.",
+            "Practice a five-minute walkthrough of the portfolio recommendation for a non-technical interviewer."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review responses and sustain the pipeline",
+          "items": [
+            "Follow up appropriately on active applications and record outcomes, contacts, and interview feedback.",
+            "Complete one mock interview covering SQL, model evaluation, stakeholder communication, and responsible health data use.",
+            "Use feedback to refine the CV, portfolio explanation, and role shortlist, then identify the next three targeted applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

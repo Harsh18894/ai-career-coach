@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have relevant platform foundations—Docker, Linux, GitHub Actions, AWS basics, and deployment automation—but have not yet demonstrated the deeper AWS, Terraform, Kubernetes, and infrastructure ownership this path requires. This plan builds on that experience with an advanced-only learning phase and a portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced Cloud Platform Foundations",
+      "description": "Focused study of AWS infrastructure, Terraform, Kubernetes, and platform design; skip introductory material you already know.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS networking and architecture",
+          "items": [
+            "Map a two-AZ VPC design with public and private subnets, route tables, NAT, and security groups.",
+            "Complete AWS Skill Builder material on VPC networking and inspect the design of your proposed service environment.",
+            "Write a short architecture decision note explaining subnet placement and traffic flow."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "IAM and secure access",
+          "items": [
+            "Practice least-privilege IAM policies for deployment, application runtime, and read-only operations.",
+            "Review IAM roles, trust policies, STS, and AWS access through GitHub Actions OIDC.",
+            "Create a threat checklist covering secrets, permissions, and public exposure for the sample backend."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Terraform and cloud operations",
+          "items": [
+            "Study Terraform modules, remote state, locking, variables, outputs, and environment separation.",
+            "Review AWS managed services relevant to a Java API, including ECS or EKS, RDS, CloudWatch, and load balancing.",
+            "Practice reading a Terraform plan and identifying destructive or overly broad changes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Terraform AWS Platform Portfolio Case Study",
+      "description": "Build a portfolio-grade AWS environment for a sample Spring Boot backend, with reusable infrastructure, secure deployment, observability, and clear operating documentation.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Project scope and infrastructure design",
+          "items": [
+            "Choose a small Spring Boot API and define a realistic deployment and rollback workflow.",
+            "Draw the AWS architecture, including network boundaries, compute, database, and monitoring.",
+            "Create a repository structure for Terraform modules, application deployment, and documentation."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Reusable Terraform and network foundation",
+          "items": [
+            "Implement Terraform modules for a VPC, subnets, routes, and security groups.",
+            "Configure remote state and document safe initialization and state handling.",
+            "Run format, validate, and plan checks; commit the first reviewable infrastructure milestone."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Application runtime and managed services",
+          "items": [
+            "Provision the chosen AWS runtime and a managed PostgreSQL option appropriate for the demo.",
+            "Configure health checks, load balancing, and security-group rules with least access.",
+            "Deploy the sample API manually once and capture the steps and known limitations."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Deployment automation",
+          "items": [
+            "Add a GitHub Actions workflow that tests and builds the Java service.",
+            "Use OIDC and an IAM role for deployment rather than storing long-lived AWS keys.",
+            "Add a manual approval or environment gate before production-like deployment."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Kubernetes deployment and service operations",
+          "items": [
+            "Deploy the API to a local Kubernetes environment using Deployment, Service, ConfigMap, and Secret resources.",
+            "Add readiness and liveness probes, resource requests and limits, and a rolling update strategy.",
+            "Document how the Kubernetes deployment differs from the AWS runtime selected for the portfolio environment."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Observability, reliability, and cost awareness",
+          "items": [
+            "Add structured application logs and AWS health or metric dashboards for the service.",
+            "Define a basic availability objective and a short incident runbook for failed deployments or unhealthy instances.",
+            "Estimate monthly costs for the demo and identify safe shutdown or cleanup steps."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Self-service workflow and portfolio polish",
+          "items": [
+            "Add a documented workflow that lets a developer deploy the service without manually editing cloud resources.",
+            "Test a clean deployment, a failed deployment, and rollback or recovery steps.",
+            "Publish an architecture diagram, README, security decisions, and a concise case study with repository links."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Cloud Platform Engineer Interview and Operations Practice",
+      "description": "Simulate the technical discussions and on-the-job situations expected for full Cloud Platform Engineer roles; this phase is practice, not additional coursework or project building.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Timed AWS architecture cases",
+          "items": [
+            "Complete a 45-minute whiteboard case for a resilient API on AWS, covering network, IAM, compute, database, and monitoring.",
+            "Practice explaining a trade-off between ECS and EKS for a small platform team.",
+            "Record a five-minute walkthrough of the portfolio architecture and identify unclear explanations."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Terraform, Kubernetes, and incident simulations",
+          "items": [
+            "Do a timed Terraform review: explain a plan containing drift, an unsafe change, and a module design issue.",
+            "Simulate diagnosing a Kubernetes rollout that fails readiness checks and narrate the investigation.",
+            "Run a mock incident interview about elevated API errors, prioritizing impact, mitigation, communication, and follow-up."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Japan Cloud Platform Engineer Search",
+      "description": "Apply to relevant full roles in Tokyo or remote from Osaka, positioning the high-traffic backend and deployment automation as evidence while being clear about the depth of the new cloud portfolio work.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Positioning and first applications",
+          "items": [
+            "Revise the Japanese and English resumes to distinguish seven years of total professional experience from the stated one-year QA and six-year Backend Developer tenures.",
+            "Lead with the shipment-tracking API handling about 1.2 million requests per day and deployment automation that cut release time from about two hours to 15 minutes.",
+            "Apply to 3-5 Cloud Platform Engineer or platform-focused backend roles through Japan-based channels such as Green, Wantedly, and LinkedIn, filtering for Tokyo or remote."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and market feedback",
+          "items": [
+            "Contact 2-3 Japan-focused recruiters or agencies with cloud/platform engineering placements and clarify Tokyo or remote constraints.",
+            "Apply to another 3-5 well-matched roles, prioritizing teams that value backend reliability and offer room to deepen infrastructure ownership.",
+            "Review interview or recruiter feedback, update the portfolio case study, and track role requirements and indicative Japan salary ranges against the ¥7-11 million reference."
+          ]
+        }
+      ]
+    }
+  ]
+}

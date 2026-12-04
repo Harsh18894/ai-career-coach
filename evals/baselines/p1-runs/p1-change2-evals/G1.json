@@ -1,0 +1,173 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note calls for several promotions over 8–15 or more years, making the extended timeline explicit. The roadmap understates the beginner-level gap by saying to skip introductory material and focus only on advanced skills despite the candidate’s limited internship experience.",
+  "votes": [
+    false,
+    false,
+    false
+  ],
+  "disagreement": false,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note calls for several promotions over 8–15 or more years, making the extended timeline explicit. The roadmap understates the beginner-level gap by saying to skip introductory material and focus only on advanced skills despite the candidate’s limited internship experience."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Frontend Software Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and experience with React, TypeScript, and Jest give you the clearest near-term evidence for this first full-time role. This is an individual-contributor starting point, not a shortcut to executive leadership.",
+        "salaryRange": "Indicative: $75,000–$105,000 USD per year",
+        "upskills": [
+          "Build and deploy a polished React application with accessibility and responsive-design coverage",
+          "Strengthen TypeScript testing with component and integration tests",
+          "Practice frontend system-design fundamentals and explain tradeoffs clearly"
+        ],
+        "firstMove": "This month, turn one feature from your Marblewood internship into a concise case study, using only details you’re allowed to share, and pair it with a deployed React project.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months while skipping individual-contributor work is far beyond what your two 4-month internships support; expect to start in an IC role and build toward leadership through several promotions, typically over 8–15 or more years."
+        }
+      },
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "At Quill Analytics, you spent 4 months as a Data Engineering Intern, and your profile includes Python, SQL, Airflow, dbt, Snowflake, and data pipeline development. That gives you a focused foundation for a first role building and maintaining data workflows, though it still means starting as an IC.",
+        "salaryRange": "Indicative: $80,000–$115,000 USD per year",
+        "upskills": [
+          "Create a documented end-to-end pipeline with data quality checks and monitoring",
+          "Practice designing incremental dbt models and testing them against realistic data",
+          "Deepen cloud warehouse and orchestration experience with one deployable project"
+        ],
+        "firstMove": "This month, publish a small end-to-end data pipeline project using Python, dbt, and a warehouse, with a clear README explaining its tests and design choices.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months and no IC work is not supported by your 4-month data internship; plan on an entry-level IC role first, then multiple promotions and substantial leadership experience, commonly over 8–15 or more years."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your capstone added backend API experience, and your profile lists Node.js, TypeScript, Python, SQL, and PostgreSQL; that combination can support a backend entry track, but your professional internships were in frontend and data engineering rather than backend. This is also an IC starting role, which conflicts with skipping IC work.",
+        "salaryRange": "Indicative: $85,000–$120,000 USD per year",
+        "upskills": [
+          "Build and deploy a production-style API with authentication, validation, and clear documentation",
+          "Add integration tests and observability, including useful logs and error handling",
+          "Practice database indexing, API design, and basic service reliability concepts"
+        ],
+        "firstMove": "This month, expand your capstone API into a deployed service with PostgreSQL, authentication, integration tests, and a short architecture write-up.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Your capstone API is a useful start, but it does not support a VP appointment within 12 months—especially while avoiding IC work; expect to enter through an IC role and earn several promotions over a much longer horizon, often 8–15 or more years."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "basic",
+      "summary": "You have already done core frontend work: your 4-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and Jest experience provide direct overlap with this path. You still need to demonstrate advanced testing, accessibility, responsive design, and frontend system-design skills through a polished project and interview practice.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "course",
+          "title": "Advanced React, TypeScript, Testing, and Accessibility",
+          "description": "Focus only on advanced skills relevant to entry-level frontend roles; skip introductory material.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Advanced frontend quality and design tradeoffs",
+              "items": [
+                "Study React Testing Library patterns for accessible queries, user interactions, and component integration tests.",
+                "Practice TypeScript for component props, discriminated unions, and safe API response handling.",
+                "Review WCAG 2.2 AA fundamentals, keyboard navigation, semantic HTML, and responsive-design testing.",
+                "Write a one-page frontend system-design outline for a searchable, paginated data table, including loading and error states."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "title": "Build and Deploy a Portfolio-Grade React Application",
+          "description": "Create a polished application that demonstrates accessible, responsive UI, strong TypeScript, and tested user flows.",
+          "weeks": [
+            {
+              "week": 2,
+              "focus": "Define scope and establish the application foundation",
+              "items": [
+                "Choose a realistic data-heavy use case, such as a health appointment dashboard using public or clearly labeled sample data.",
+                "Write user stories and acceptance criteria for search, filtering, detail views, and empty, loading, and error states.",
+                "Set up a React and TypeScript project, routing, linting, formatting, and a public GitHub repository.",
+                "Create a responsive page shell and document the project architecture and setup instructions."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Implement complete, responsive user flows",
+              "items": [
+                "Build the primary list and detail experiences with typed data models and reusable components.",
+                "Implement search and filtering with clear behavior for no results and invalid input.",
+                "Add semantic structure, keyboard support, visible focus states, and accessible labels.",
+                "Check layouts at mobile, tablet, and desktop widths and fix overflow or interaction issues."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Test, polish, and deploy",
+              "items": [
+                "Add React Testing Library tests for key interactions, loading and error states, and accessible controls.",
+                "Add at least one integration test covering a complete user flow and run the test suite in CI.",
+                "Deploy the application using a suitable service such as Vercel or Netlify; verify the production build and browser behavior.",
+                "Write a concise README with screenshots, live link, testing instructions, and two design tradeoffs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Frontend Interview and On-the-Job Simulation",
+          "description": "Use timed, role-specific practice to improve implementation, explanation, and tradeoff skills.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Simulate entry-level frontend interviews",
+              "items": [
+                "Complete two 45-minute React exercises: one component implementation and one bug-fix or feature-extension task.",
+                "Do a 30-minute mock frontend system-design session for a searchable dashboard; explain state, accessibility, performance, and testing choices.",
+                "Practice explaining the deployed project in a 5-minute walkthrough and answering follow-ups on tradeoffs and test coverage.",
+                "Review internship experience and prepare concise, truthful STAR examples without sharing confidential Marblewood details."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Targeted Entry-Level Frontend Applications",
+          "description": "Apply to U.S. entry-level frontend and junior software engineering roles, prioritizing teams where React and TypeScript are central.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Launch a focused application and referral effort",
+              "items": [
+                "Update your résumé and LinkedIn with measurable, permitted internship outcomes and the deployed project link.",
+                "Apply to 8-12 well-matched U.S. entry-level or junior frontend roles through company career pages and LinkedIn Jobs.",
+                "Ask 3-5 alumni, former colleagues, or Austin-area software contacts for targeted feedback or referrals.",
+                "Track applications, role requirements, follow-ups, and interview feedback in a simple spreadsheet; revise materials based on patterns."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

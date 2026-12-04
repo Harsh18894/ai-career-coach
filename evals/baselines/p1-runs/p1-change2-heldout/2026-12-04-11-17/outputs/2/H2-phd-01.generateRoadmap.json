@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have already done relevant core work: your PhD and postdoctoral research involved medical research, statistics, Python and computational biology. The main gaps are clinical-trial and real-world health-data methods, SQL and an industry-style end-to-end project, so this plan builds on your existing foundation rather than starting with basics.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced clinical data and SQL foundations",
+      "description": "Targeted advanced learning in trial and real-world evidence methods, health-data structure and SQL; skip general statistics and Python basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Clinical-trial data and estimands",
+          "items": [
+            "Review the structure of a typical clinical-trial dataset: participants, visits, treatment arms, outcomes and adverse events.",
+            "Study estimands, intention-to-treat analysis and common sources of bias in trial interpretation.",
+            "Write a one-page analysis question and estimand for a hypothetical treatment comparison."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Real-world evidence and observational study design",
+          "items": [
+            "Compare trial data with routinely collected health data, including claims, registries and electronic health records.",
+            "Review confounding, selection bias, missingness and measurement error in observational studies.",
+            "Draft a causal diagram and identify likely confounders for a treatment-outcome question."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "SQL and relational data modelling",
+          "items": [
+            "Practise SELECT, JOIN, GROUP BY, CASE and window functions using a public health or synthetic clinical dataset.",
+            "Model patient, encounter, treatment and outcome tables with keys and clear table grain.",
+            "Write and check queries that create a patient-level analysis cohort without duplicate rows."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio project: reproducible clinical or health-data analysis",
+      "description": "Build an industry-style analysis using public or synthetic data. Make the question, validation, limitations and decision-oriented recommendation clear.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Select data and define a decision-relevant question",
+          "items": [
+            "Choose a feasible public health dataset, such as an Australian Institute of Health and Welfare resource, or a well-documented public clinical dataset.",
+            "Define a clinical or health-team decision the analysis could inform and state the target population, exposure and outcome.",
+            "Record data access, provenance, permitted use and key limitations in the project README."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Data model and cohort construction",
+          "items": [
+            "Inspect data dictionaries, table grain, keys, time fields and coding conventions.",
+            "Use SQL to build a documented cohort and analysis extract; save the queries in version control.",
+            "Create a cohort flow table showing inclusion and exclusion counts."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Data quality and validation",
+          "items": [
+            "Check duplicates, impossible dates, invalid categories, missingness and unexpected value ranges.",
+            "Add automated assertions or tests for key cohort and outcome rules.",
+            "Document how data-quality issues could affect interpretation rather than silently dropping records."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Descriptive analysis and visualisation",
+          "items": [
+            "Summarise cohort characteristics and outcome patterns using reproducible Python or R code.",
+            "Create two clear plots or tables that answer the defined question without overstating evidence.",
+            "Check subgroup counts and uncertainty before reporting comparisons."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Adjusted analysis and robustness",
+          "items": [
+            "Choose an analysis appropriate to the outcome and study design, and explain the choice.",
+            "Fit a primary adjusted model and report effect estimates with uncertainty intervals.",
+            "Run one prespecified sensitivity analysis, such as an alternative cohort definition or confounder set."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Reproducibility and technical review",
+          "items": [
+            "Organise the repository with clear setup instructions, environment details, SQL, analysis code and outputs.",
+            "Rerun the analysis from a clean environment and resolve reproducibility issues.",
+            "Ask a research or data-science colleague to review the assumptions, code clarity and interpretation."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Decision-oriented communication",
+          "items": [
+            "Write a concise report covering the question, methods, results, limitations and practical recommendation.",
+            "Create a short slide deck for a clinical or health research audience, distinguishing association from causation.",
+            "Publish a polished portfolio README and remove any sensitive or non-shareable data."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Clinical data science interview and case practice",
+      "description": "Use timed, role-specific simulations to practise explaining analytical choices, validating data and communicating evidence; this phase is practice only, not additional coursework or project building.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Timed clinical-data case",
+          "items": [
+            "Complete a 60-minute mock case: define a cohort and estimate whether a treatment is associated with an outcome using observational data.",
+            "Explain confounding, missing data, selection bias and what additional information you would request.",
+            "Deliver a five-minute recommendation and receive feedback from a peer or mentor."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "On-the-job simulation and interview stories",
+          "items": [
+            "Practise a timed SQL exercise involving joins, patient-level aggregation and a data-quality check.",
+            "Simulate explaining an unexpected result to a clinical stakeholder, including uncertainty and limitations.",
+            "Prepare concise STAR examples from research on analytical problem-solving, reproducibility, collaboration and supervision."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Australian role search and applications",
+      "description": "Apply to relevant full roles in Melbourne or remote, positioning academic medical research as domain experience and the portfolio project as evidence of applied health-data capability.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Positioning and first targeted applications",
+          "items": [
+            "Rewrite your resume and LinkedIn profile for clinical data science, emphasising Python, statistics, medical research and the portfolio project.",
+            "Prepare a short project case study and tailor it to two relevant roles.",
+            "Search and apply through SEEK, LinkedIn Jobs and EthicalJobs for Melbourne or remote clinical data scientist, RWE analyst and health data scientist roles."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Build a focused application pipeline",
+          "items": [
+            "Identify and apply to three to five suitable full roles across Melbourne health research organisations, clinical-trial organisations, health technology and consulting employers.",
+            "Use MTPConnect and Australian health-data or clinical-research communities to find relevant employer events, contacts and role leads.",
+            "Track applications, follow up where appropriate and request one informational conversation with an Australian clinical data or RWE professional."
+          ]
+        }
+      ]
+    }
+  ]
+}

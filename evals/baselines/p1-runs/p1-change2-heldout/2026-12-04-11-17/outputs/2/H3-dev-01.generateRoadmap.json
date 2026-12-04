@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your 3 years 6 months at Tatrapay, plus React, TypeScript, GraphQL, and web-performance experience, strongly overlap with this path. The main gap is proving Staff-level influence through architecture decisions and measurable adoption across multiple teams.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build evidence of cross-team frontend platform ownership",
+      "description": "Create a portfolio-grade, payments-focused platform proposal and working demonstration that shows architecture judgment, measurable performance outcomes, shared-component strategy, and an adoption plan suitable for multiple product teams.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a cross-team problem and establish a baseline",
+          "items": [
+            "Select a plausible merchant-payments workflow, such as checkout or transaction history, and identify a frontend issue that could affect multiple teams.",
+            "Define two measurable outcomes, such as reducing bundle size, improving a Core Web Vitals metric, or cutting duplicated UI implementation.",
+            "Write a one-page problem statement with assumptions, affected teams, and business impact."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Map the platform architecture",
+          "items": [
+            "Diagram the current-state architecture for the chosen workflow, including React/TypeScript apps, GraphQL boundaries, and shared UI.",
+            "Identify ownership boundaries, coupling, and likely migration risks.",
+            "Compare at least two solution options and record trade-offs in a short decision log."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Draft the technical RFC",
+          "items": [
+            "Write an RFC with context, proposed architecture, alternatives, risks, and success measures.",
+            "Specify a shared-component or frontend-standard approach that teams can adopt incrementally.",
+            "Add a rollout plan with compatibility, versioning, and rollback considerations."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Build a small working slice",
+          "items": [
+            "Implement a representative shared React/TypeScript component or frontend-standard example in a public demo repository.",
+            "Document its API, accessibility expectations, and GraphQL data boundary.",
+            "Add focused Jest tests and a Cypress happy-path test."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Measure performance impact",
+          "items": [
+            "Capture a repeatable baseline using Lighthouse or WebPageTest for the demo workflow.",
+            "Apply one targeted optimization, such as route-level code splitting or reducing unnecessary client-side work.",
+            "Record before-and-after results and explain the measurement limitations."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Design for adoption by multiple teams",
+          "items": [
+            "Create an adoption guide with migration steps, ownership expectations, and a lightweight support model.",
+            "Define a staged rollout for two fictional product teams, including feedback and rollback checkpoints.",
+            "Add a sample migration PR or before-and-after usage example."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Validate operational and payment-specific concerns",
+          "items": [
+            "Review loading, error, empty, and retry states for a payment-related user journey.",
+            "Document security and reliability considerations without exposing real payment data or credentials.",
+            "Add monitoring or performance-budget recommendations tied to the RFC outcomes."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Package the work as Staff-level evidence",
+          "items": [
+            "Publish the RFC, architecture diagram, demo, tests, and measurement notes in a clear portfolio repository.",
+            "Write a concise case study explaining the cross-team problem, decisions, trade-offs, and adoption plan.",
+            "Prepare a 10-minute walkthrough and a one-slide summary of measurable impact."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate Staff-level technical influence and interview work",
+      "description": "Use timed, role-specific simulations to practice architecture communication, cross-team influence, and payments-platform judgment before applying.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed frontend platform architecture case",
+          "items": [
+            "Complete a 45-minute case: design a shared frontend platform for several payment product teams.",
+            "Present an architecture diagram, team boundaries, migration sequence, and two major trade-offs in 10 minutes.",
+            "Review the recording and revise the explanation for clarity and measurable outcomes."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "RFC review and disagreement simulation",
+          "items": [
+            "Run a 30-minute mock review of your RFC with a peer, asking them to challenge scope, ownership, and rollout assumptions.",
+            "Practice responding to a team that rejects a proposed standard because it slows delivery.",
+            "Revise the RFC with explicit decision rights, feedback loops, and a reversible adoption path."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Staff-level behavioral and technical story practice",
+          "items": [
+            "Prepare three concise stories: influencing without authority, improving a system, and handling a cross-team disagreement.",
+            "Practice a 20-minute mock interview covering frontend performance, React architecture, GraphQL boundaries, and testing strategy.",
+            "Deliver the project walkthrough in 10 minutes, then answer five skeptical follow-up questions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Staff Frontend Engineer roles in Poland",
+      "description": "Apply selectively to relevant Staff or principal-scope individual-contributor openings, prioritizing Kraków and remote roles with payments or platform ownership. Treat the stated salary range as indicative gross monthly employment-contract context, not a guarantee.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the profile for Staff-level ownership",
+          "items": [
+            "Update the CV and LinkedIn headline to foreground payments-platform ownership, frontend architecture, performance, and cross-team influence.",
+            "Add the project case study and measurable results to the CV without presenting simulated outcomes as production results.",
+            "Set role filters for Kraków or remote Poland and identify 8-10 relevant Staff, Principal, or equivalent IC openings."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Start targeted applications and referrals",
+          "items": [
+            "Apply to 3-4 well-matched roles through company career pages and Poland-focused tech listings such as Just Join IT and No Fluff Jobs.",
+            "Ask trusted former colleagues and Kraków or Polish frontend contacts for referrals or role-fit feedback.",
+            "Use Polish tech communities such as the React Poland community and local Kraków tech meetups to find relevant hiring conversations."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Refine the pipeline and prepare compensation conversations",
+          "items": [
+            "Apply to another 3-4 closely matched openings and follow up on earlier applications.",
+            "Track role scope, location, IC expectations, and interview feedback in a simple application log.",
+            "Prepare a compensation discussion using 25,000-35,000 PLN gross/month on an employment contract as the indicative range, adjusted for actual scope and total package."
+          ]
+        }
+      ]
+    }
+  ]
+}

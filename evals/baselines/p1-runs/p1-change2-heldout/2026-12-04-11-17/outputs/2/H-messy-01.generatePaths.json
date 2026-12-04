@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Backend Infrastructure Engineer, Developer Productivity",
+    "tier": "conservative",
+    "fitRationale": "This is the closest bridge into platform work: you spent six years as a Backend Developer at Hoshizora Logistics and cut deployments from about two hours to 15 minutes with GitHub Actions. That gives you a concrete foundation for improving the tools and delivery workflows used by engineering teams.",
+    "salaryRange": "Indicative: ¥6–9 million per year in Japan",
+    "upskills": [
+      "Build a small AWS environment with Terraform and document the deployment process",
+      "Add monitoring and alerting to a service you deploy",
+      "Learn container orchestration fundamentals with Kubernetes"
+    ],
+    "firstMove": "This month, build and publish a small AWS deployment pipeline using Terraform, Docker, and GitHub Actions, with a short write-up of the design and trade-offs.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "A platform-leaning infrastructure role is a measured step from your backend experience and proven deployment automation, without assuming people-management experience."
+    }
+  },
+  {
+    "title": "Cloud Platform Engineer",
+    "tier": "realistic",
+    "fitRationale": "Your shipment-tracking API handled about 1.2 million requests per day, and you already have Docker, Linux, GitHub Actions, and AWS basics. Those experiences transfer well to building reliable cloud platforms; strengthening your infrastructure-as-code and cloud design skills would make this a credible move toward the platform work you want.",
+    "salaryRange": "Indicative: ¥7–11 million per year in Japan",
+    "upskills": [
+      "Gain hands-on AWS depth in networking, IAM, and managed services",
+      "Use Terraform to build reusable infrastructure modules",
+      "Develop Kubernetes skills, including deployment and service operations",
+      "Practice platform design around security, reliability, and developer self-service"
+    ],
+    "firstMove": "This month, create a Terraform-based AWS environment for a sample backend service and add a self-service deployment workflow; use it as a portfolio case study for platform roles.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "This is a balanced stretch: your high-traffic backend and deployment automation are relevant evidence, while deeper cloud and infrastructure ownership are the gaps to close."
+    }
+  },
+  {
+    "title": "Site Reliability Engineer",
+    "tier": "ambitious",
+    "fitRationale": "Your high-volume shipment-tracking API and experience automating deployments give you a sound starting point for reliability work, and your earlier QA experience adds a testing mindset. But your profile lists AWS basics rather than substantial production operations or incident-response ownership, so this is a bigger move toward platform and operations work than the other paths.",
+    "salaryRange": "Indicative: ¥8–12 million per year in Japan",
+    "upskills": [
+      "Learn service-level objectives, error budgets, and reliability engineering practices",
+      "Build hands-on observability with metrics, logs, traces, and alert design",
+      "Practice incident response and write postmortems for realistic failure scenarios",
+      "Deepen cloud and networking skills through production-like AWS projects"
+    ],
+    "firstMove": "This month, instrument a sample service with metrics, logs, and alerts, then run a failure exercise and write a blameless incident review with specific reliability improvements.",
+    "ambitionCheck": {
+      "verdict": "too_high",
+      "note": "You have relevant scale and delivery experience, but no stated ownership of production operations or incident response; expect 6–8 months of focused preparation and likely one intermediate platform or infrastructure role before a strong SRE move."
+    }
+  }
+]

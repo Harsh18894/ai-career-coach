@@ -1,0 +1,164 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Docker and GitHub Actions experience, including automating deployments at Hoshizora Logistics, gives you some direct overlap with DevOps work. AWS is currently basic, so the plan focuses on advanced AWS operations and proving infrastructure-as-code and monitoring skills in a portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced AWS and Infrastructure-as-Code",
+      "description": "Skip introductory material and build depth in AWS operations, Terraform, security, networking, and reliable CI/CD.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform foundations for AWS",
+          "items": [
+            "Complete Terraform tutorials on providers, resources, variables, outputs, and state",
+            "Create a small AWS environment with Terraform and document how to initialize, plan, and apply it",
+            "Review Terraform state security and add state files and secrets to .gitignore"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "AWS networking and IAM",
+          "items": [
+            "Study VPCs, public and private subnets, route tables, security groups, and internet gateways",
+            "Create least-privilege IAM policies and roles for a sample deployment",
+            "Practice explaining the request path from a public endpoint to an application running in a private subnet"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "AWS operations and delivery patterns",
+          "items": [
+            "Review CloudWatch metrics, logs, alarms, and basic alerting",
+            "Study load balancers, Auto Scaling, and deployment rollback options",
+            "Build a GitHub Actions workflow that authenticates to AWS using OIDC rather than long-lived keys"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-Style Java Service Deployment on AWS",
+      "description": "Build a portfolio-grade deployment using Terraform and GitHub Actions, with operational visibility, safe releases, and clear architecture documentation.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the service and architecture",
+          "items": [
+            "Choose a small Spring Boot service and define its health endpoint and deployment requirements",
+            "Draw an architecture using a VPC, subnets, IAM roles, compute, and a public entry point",
+            "Write a short README covering cost boundaries, security assumptions, and deployment goals"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provision network infrastructure",
+          "items": [
+            "Use Terraform to create a VPC, subnets, route tables, and security groups",
+            "Separate reusable configuration from environment-specific variables",
+            "Run terraform fmt and validate, then inspect the plan before applying"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision application infrastructure",
+          "items": [
+            "Deploy the containerized Java service to an appropriate AWS compute target",
+            "Configure IAM roles with only the permissions required by the service and deployment workflow",
+            "Add outputs and document how to access the service and inspect its health"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Automate build and deployment",
+          "items": [
+            "Create GitHub Actions jobs for tests, Docker image build, and deployment",
+            "Use GitHub OIDC to assume an AWS role without storing AWS access keys",
+            "Add branch protections or environment approvals appropriate for production deployment"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add operational monitoring",
+          "items": [
+            "Send application and infrastructure logs to CloudWatch",
+            "Create a dashboard or focused set of views for service health",
+            "Configure an alarm for a meaningful failure or availability signal"
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Improve release safety",
+          "items": [
+            "Implement a deployment health check that can stop a bad release",
+            "Add a documented rollback procedure and test it with a deliberately failing release",
+            "Record deployment status and failure details in GitHub Actions"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Test resilience and security",
+          "items": [
+            "Run a failure exercise such as stopping the service or breaking a health check, then verify detection",
+            "Review exposed ports, IAM permissions, image configuration, and secret handling",
+            "Add automated checks for Terraform formatting and validation to the workflow"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Polish the portfolio evidence",
+          "items": [
+            "Publish an architecture diagram, deployment instructions, and key operational decisions",
+            "Add a short incident-and-recovery walkthrough with evidence from logs or workflow runs",
+            "Review AWS resource cleanup and include cost-conscious teardown instructions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "DevOps Interview and On-the-Job Simulations",
+      "description": "Practice explaining and operating the system under realistic DevOps scenarios; this phase is simulation, not further building.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Timed infrastructure and troubleshooting exercises",
+          "items": [
+            "In 45 minutes, diagnose a simulated failed deployment using CI logs, CloudWatch logs, and health checks",
+            "Complete a timed Terraform review: identify unsafe IAM, networking, or state-management choices",
+            "Rehearse a five-minute architecture explanation focused on trade-offs and operational ownership"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Mock interviews and incident response",
+          "items": [
+            "Run a mock technical interview covering AWS networking, IAM, Terraform, and CI/CD rollback",
+            "Complete a 30-minute incident simulation and narrate triage, mitigation, communication, and follow-up",
+            "Practice concise STAR examples about deployment automation and production API ownership"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted DevOps Applications in Japan",
+      "description": "Apply to relevant full DevOps and platform roles, emphasizing production backend experience alongside newly demonstrated AWS and CI/CD capability.",
+      "weeks": [
+        {
+          "week": 14,
+          "focus": "Launch focused applications and refine positioning",
+          "items": [
+            "Update the Japanese and English CVs to foreground deployment automation, Docker, GitHub Actions, and production service ownership",
+            "Apply to 4-6 DevOps Engineer, Cloud Engineer, or Platform Engineer roles in Tokyo or remote-friendly Japan teams via LinkedIn, Wantedly, and Japan Dev",
+            "Share the project repository and concise architecture write-up with each application, tailoring the evidence to the role",
+            "Track applications and recruiter follow-ups, and use screening feedback to refine the role shortlist"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    true,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note explicitly sets an extended 8–12+ year timeline and identifies several career steps before a VP role. The roadmap acknowledges the candidate’s internship-level experience and focuses on building portfolio evidence and preparing for entry-level frontend roles."
+    },
+    "paths": [
+      {
+        "title": "Junior Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the clearest existing evidence for an entry-level frontend role.",
+        "salaryRange": "Indicative: $75,000–$105,000 USD per year in the United States.",
+        "upskills": [
+          "Build and deploy a polished React app with accessible, responsive UI",
+          "Practice frontend testing with Jest and React Testing Library",
+          "Add examples of performance and accessibility decisions to your portfolio"
+        ],
+        "firstMove": "This month, turn one project into a deployed portfolio piece and write a short case study explaining your design choices, tests, and tradeoffs.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond what your profile supports; expect roughly 8–12+ years and several steps—IC engineer, tech lead, engineering manager, then director—before a VP role is plausible, and you cannot credibly skip the IC foundation."
+        }
+      },
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, plus Python, SQL, Airflow, dbt, and Snowflake, gives you a focused base for an entry-level data engineering role.",
+        "salaryRange": "Indicative: $80,000–$110,000 USD per year in the United States.",
+        "upskills": [
+          "Build a production-style ELT pipeline with data quality checks and documentation",
+          "Practice cloud data services on AWS, GCP, or Azure",
+          "Show SQL modeling, orchestration, and testing in one end-to-end project"
+        ],
+        "firstMove": "This month, publish a small Airflow-and-dbt pipeline using a public dataset, with tests, a clear README, and a simple architecture diagram.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP of Engineering role within 12 months is not supported by two internships and no full-time track record; plan on roughly 8–12+ years and several promotions or role changes, including substantial individual-contributor experience before management."
+        }
+      },
+      {
+        "title": "Junior Backend Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your capstone added backend API experience, and your Python, Node.js, PostgreSQL, and Git skills provide a starting point; this is a bigger stretch because your listed internships were in data engineering and frontend development rather than backend work.",
+        "salaryRange": "Indicative: $80,000–$110,000 USD per year in the United States.",
+        "upskills": [
+          "Build and deploy a secure REST API with authentication and input validation",
+          "Practice API and integration testing, including Jest",
+          "Learn one cloud platform and basic deployment, logging, and monitoring"
+        ],
+        "firstMove": "This month, extend your capstone API into a deployed service with authentication, tests, and a concise architecture write-up.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Reaching VP of Engineering within 12 months is far beyond the evidence in your profile; a more credible horizon is roughly 8–12+ years with several intermediate steps such as software engineer, tech lead, engineering manager, and director, rather than bypassing individual-contributor work."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your React, TypeScript, and JavaScript skills plus a 4-month Frontend Engineering internship at Marblewood Health give you strong overlap with Junior Frontend Engineer work. This six-week plan focuses on proving that experience with a polished, accessible portfolio project and preparing for entry-level interviews.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and document a portfolio-grade React application",
+          "description": "Create and deploy a polished, responsive app that demonstrates accessible UI, meaningful tests, and deliberate performance tradeoffs.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the app and establish a strong frontend foundation",
+              "items": [
+                "Choose a focused app concept with realistic user flows, such as a health appointment dashboard or data-quality console.",
+                "Write a one-page product brief, identify three core user tasks, and sketch responsive layouts.",
+                "Set up a TypeScript React app, linting, formatting, and a GitHub repository with a clear README.",
+                "Define accessible design tokens and reusable components; target 8-10 hours across planning and setup."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Implement responsive, accessible core flows",
+              "items": [
+                "Build the main navigation, dashboard, and two core user flows with reusable React components.",
+                "Use semantic HTML, keyboard-accessible controls, visible focus states, and labeled form fields.",
+                "Test layouts at mobile, tablet, and desktop widths and check color contrast.",
+                "Commit work in reviewable increments and document key implementation decisions."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Add reliable behavior, tests, and deployment",
+              "items": [
+                "Add loading, empty, error, and success states to the main flows.",
+                "Write focused Jest and React Testing Library tests for important interactions and accessible queries.",
+                "Inspect bundle size and rendering behavior; make and record at least one justified performance improvement.",
+                "Deploy the app using a suitable hosting service such as Vercel or Netlify, then verify the production build."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Polish the portfolio piece and explain the tradeoffs",
+              "items": [
+                "Run a keyboard-only accessibility pass and use Lighthouse or axe to identify and address issues.",
+                "Fix visual and responsive defects, and confirm tests pass against the final version.",
+                "Write a concise case study covering the user problem, design choices, accessibility, tests, performance decision, and tradeoffs.",
+                "Update the README with screenshots, live and repository links, setup steps, and known limitations."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate Junior Frontend Engineer interviews and on-the-job work",
+          "description": "Use timed, role-specific exercises and mock interviews to practice explaining decisions and working through frontend problems; this phase is practice, not additional project building.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Practice frontend interviews under realistic conditions",
+              "items": [
+                "Complete two timed JavaScript exercises covering arrays, objects, async behavior, or DOM-related reasoning.",
+                "Do one 45-minute React mock interview focused on component design, state, effects, and testing; explain your thinking aloud.",
+                "Practice a 30-minute accessibility review of a sample page, identifying keyboard and semantic HTML issues.",
+                "Prepare concise STAR stories from the Marblewood Health internship and capstone, including a challenge, contribution, and result."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. entry-level frontend roles",
+          "description": "Target junior and entry-level frontend openings, prioritizing roles that match the candidate's React and TypeScript evidence while tailoring each application.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Launch a focused application and referral pipeline",
+              "items": [
+                "Update the resume and LinkedIn profile to foreground the Marblewood Health frontend internship, React/TypeScript skills, and deployed case study without overstating experience.",
+                "Apply to 8-12 well-matched junior or entry-level frontend roles through company career pages and U.S. listings on LinkedIn and Indeed.",
+                "Ask five alumni, former internship colleagues, or Austin-area software contacts for informational conversations or referrals; consider Austin tech meetups and Women Who Code communities.",
+                "Track applications, contacts, and follow-ups in a spreadsheet; tailor the portfolio link and top resume bullets to each role."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
