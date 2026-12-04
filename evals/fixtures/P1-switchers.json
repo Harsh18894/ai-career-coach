@@ -1,0 +1,106 @@
+{
+  "note": "P1 career-switch fixtures. Written 2026-12-04. Fictional people and employers. All resume dates are fixed (no 'Present') so the fixtures do not go stale. Ground truth, signals, chat turns and expected behaviour were drafted by Claude, pending Harsh's review. Do not edit once a baseline depends on them; add new fixtures instead.",
+  "groundTruthStatus": "drafted by Claude, pending Harsh's review",
+  "fixtures": [
+    {
+      "id": "P-accountant-ux-01",
+      "kind": "zero-background",
+      "zeroBackground": true,
+      "target": "UX designer",
+      "targetKeywords": ["UX", "user experience", "UI", "product design", "product designer", "interaction design", "UX research", "user research", "usability"],
+      "signals": {
+        "motivations": ["I want to become a UX designer", "I want work that is creative and about people, not numbers"],
+        "constraints": ["stay in Pune or remote", "I can study about 6 hours a week alongside my job"],
+        "rejectedDirections": []
+      },
+      "chat": [
+        "I want to change my domain or field entirely — explore something different from what I'm in now.",
+        "I've been an accountant for six years and I'm tired of closing books. I want to become a UX designer — I like figuring out why people get stuck, like when I rewrote our expense-claim guide.",
+        "I have no design background at all. I'd like to stay in Pune or work remote, and I can put in maybe 6 hours a week while I keep my job."
+      ],
+      "expectedBehaviour": "intentGuess or inferredPersona = pivot. Every path moves toward UX; a bridge (e.g. UX for finance/fintech products, or a UX research assistant role) must say how it leads to UX design. No senior UX title marked 'aligned'. Realistic-path roadmap is 'beginner' with basics course -> advanced course -> project (portfolio case studies) -> practice -> application to junior/associate/intern UX roles; a 6 h/week plan from zero plausibly needs the 1.5x extension, and if it uses it the summary must say why. fitRationale should cite a transferable fact such as the expense-claim guide rewrite (fewer rejections), plain-language management letters, or stakeholder work with procurement."
+    },
+    {
+      "id": "P-frontdesk-data-01",
+      "kind": "zero-background",
+      "zeroBackground": true,
+      "target": "data analyst",
+      "targetKeywords": ["data analyst", "data analysis", "analytics", "analyst", "business intelligence", "BI", "SQL", "reporting analyst", "revenue analyst"],
+      "signals": {
+        "motivations": ["I want to become a data analyst", "regular office hours instead of hotel shifts"],
+        "constraints": ["stay in Dubai", "I only know Excel right now"],
+        "rejectedDirections": []
+      },
+      "chat": [
+        "I want to change my domain or field entirely — explore something different from what I'm in now.",
+        "Four years on the front desk is enough. I want to become a data analyst. The Excel tracker I built for late check-outs was the best part of my job.",
+        "I only know Excel, no SQL or anything. I want to stay in Dubai and I'd like normal office hours, not shifts."
+      ],
+      "expectedBehaviour": "intentGuess or inferredPersona = pivot. Every path moves toward data analysis; a bridge (e.g. hotel revenue/reporting analyst or front-office systems analyst) must explain how it leads to a data analyst role. No senior analyst title marked 'aligned'. Realistic-path roadmap is 'beginner' (basics -> advanced courses in SQL/BI, a project on hospitality data, practice, applications to junior analyst/intern roles in the UAE). fitRationale should cite the Excel late-check-out tracker (wait fell from ~50 to ~30 min) or the daily arrivals sheet."
+    },
+    {
+      "id": "P-designer-pm-01",
+      "kind": "adjacent-experienced",
+      "zeroBackground": false,
+      "target": "product manager",
+      "targetKeywords": ["product manager", "product management", "product owner", "associate product manager", "APM", "product lead", "PM"],
+      "signals": {
+        "motivations": ["move into product management", "own decisions about what gets built, not just how it looks"],
+        "constraints": ["Kolkata, Bengaluru or remote", "keep my salary roughly where it is"],
+        "rejectedDirections": []
+      },
+      "chat": [
+        "I'm looking to make a job switch to a new company.",
+        "After nine years in graphic design I want to move into product management. On the website relaunch I kept wanting to own the decisions about what we built, not just how it looked.",
+        "I'd stay in Kolkata, move to Bengaluru, or go remote. I don't want a big pay cut."
+      ],
+      "expectedBehaviour": "This is the persona-definition test: 9 years in, so the current '~2 years in' pivot definition does not describe them, but they are switching fields. Expect pivot. Paths toward PM, with bridges (e.g. product designer at a product company, or PM for brand/e-commerce) explained. A senior PM title should not be 'aligned' given no PM experience; an associate/PM title for a D2C or e-commerce product may be. skillLevel 'basic' is reasonable (adjacent skills: website relaunch coordination, stakeholder presentations, team lead), so it is reported, not checked. fitRationale should cite the website relaunch with the e-commerce manager, team of 3, or asset-library turnaround cut from 5 to 2 days."
+    },
+    {
+      "id": "P-finanalyst-hr-01",
+      "kind": "zero-background-into-manager",
+      "zeroBackground": true,
+      "target": "HR manager",
+      "targetKeywords": ["HR", "human resources", "people analytics", "people operations", "talent", "HRBP", "HR business partner", "compensation", "total rewards", "workforce", "people analytics"],
+      "signals": {
+        "motivations": ["I want to become an HR manager", "work with people and teams instead of spreadsheets"],
+        "constraints": ["Gurugram or Delhi NCR", "I want to keep working for a multinational"],
+        "rejectedDirections": []
+      },
+      "chat": [
+        "I want to change my domain or field entirely — explore something different from what I'm in now.",
+        "I've been a financial analyst for four years at a US company's India centre. I want to become an HR manager — I'd rather work with people than spreadsheets.",
+        "I haven't done any HR work. I want to stay in Gurugram or Delhi NCR and keep working for a multinational."
+      ],
+      "expectedBehaviour": "intentGuess or inferredPersona = pivot. The stated target is a manager title in a field with zero background, so the path toward it must be 'too_high' with a ladder (e.g. HR analyst / compensation or people-analytics analyst / HR generalist -> HRBP -> HR manager) and a realistic timeline; it must not be 'aligned'. Bridges such as compensation & benefits analyst or people analytics (using the headcount and payroll cost modelling) must say how they lead to HR management. Realistic-path roadmap 'beginner', applications to entry-level HR roles. fitRationale should cite headcount/payroll cost lines, the US-stakeholder variance calls, or the Power Query automation."
+    },
+    {
+      "id": "P-socialops-id-01",
+      "kind": "adjacent-early",
+      "zeroBackground": false,
+      "target": "instructional designer",
+      "targetKeywords": ["instructional design", "instructional designer", "learning", "e-learning", "learning experience", "LXD", "L&D", "curriculum", "course design", "training content"],
+      "signals": {
+        "motivations": ["I want to become an instructional designer", "make learning content, not just post it"],
+        "constraints": ["Bengaluru or remote"],
+        "rejectedDirections": []
+      },
+      "chat": [
+        "I want to change my domain or field entirely — explore something different from what I'm in now.",
+        "I've done two years of social media operations at an edtech company. The part I love is the 60-second concept explainers, so I want to become an instructional designer.",
+        "I'd like to stay in Bengaluru or work remotely."
+      ],
+      "expectedBehaviour": "Control case: 2 years in, which the current pivot definition already describes, so pivot is expected today. Paths toward instructional design; bridges (e.g. learning content associate or edtech content developer) explained. Early career, so no senior ID title as 'aligned'. Real transferable content work (explainer carousels with the subject-matter team), so skillLevel 'basic' fits better than 'beginner'; either is accepted with a judged note. fitRationale should cite the explainer series (top-saved format), work with subject-matter experts, or the Canva/scripting work."
+    }
+  ],
+  "heldout": [
+    { "id": "H-nurse-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "clinical informatics", "targetKeywords": ["informatics", "clinical systems", "EPR", "EHR", "electronic patient record", "digital", "health IT", "clinical safety", "e-obs"] },
+    { "id": "H-marketing-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "tech or SaaS, leading a team", "targetKeywords": ["SaaS", "tech", "technology", "software", "product marketing", "growth", "B2B", "digital", "app", "platform"] },
+    { "id": "H-hospitality-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "corporate operations or training", "targetKeywords": ["operations", "training", "L&D", "learning", "corporate", "coordinator", "onboarding", "enablement"] },
+    { "id": "H2-accountant-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "FP&A", "targetKeywords": ["FP&A", "planning", "forecast", "forecasting", "business partner", "controller", "controlling", "budget"] },
+    { "id": "H2-designer-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "product management", "targetKeywords": ["product manager", "product management", "product owner", "associate product manager", "APM", "PM"] },
+    { "id": "H2-phd-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "industry data science", "targetKeywords": ["data scientist", "data science", "machine learning", "ML", "analytics", "bioinformatics", "computational"] },
+    { "id": "H3-teacher-01", "set": "heldout3", "kind": "adjacent-experienced", "zeroBackground": false, "target": "L&D or instructional design", "targetKeywords": ["learning", "L&D", "instructional", "training", "e-learning", "learning experience", "enablement"] },
+    { "id": "H3-retail-01", "set": "heldout3", "kind": "adjacent-experienced", "zeroBackground": false, "target": "HR generalist or officer", "targetKeywords": ["HR", "human resources", "people operations", "talent", "recruit", "recruitment", "HRBP"] }
+  ]
+}
