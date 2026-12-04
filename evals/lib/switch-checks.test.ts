@@ -177,3 +177,26 @@ describe('checkRealisticTarget', () => {
     expect(checkRealisticTarget([path({})], rm(''), HR).na).toBe(true);
   });
 });
+
+describe('held-out live set', () => {
+  it('loads 8 switchers + 4 guards with frozen signals and existing resumes', async () => {
+    const { loadHeldoutLive } = await import('./switch-checks');
+    const { existsSync } = await import('node:fs');
+    const all = loadHeldoutLive();
+    expect(all).toHaveLength(12);
+    expect(all.filter((f) => f.guard).map((f) => f.id)).toEqual(['H-messy-01', 'H2-warehouse-01', 'H3-ops-01', 'H3-dev-01']);
+    for (const f of all) {
+      expect(existsSync(f.resumePath!)).toBe(true);
+      expect(f.chat?.[0]).toMatch(/^What I want next: /);
+    }
+  });
+  it('checks a guard on the resume persona alone', async () => {
+    const { checkPersona } = await import('./switch-checks');
+    const guard = { ...HR, guard: true, personaAccept: ['grow'] };
+    const p = (inferredPersona: Profile['inferredPersona']) => ({ inferredPersona }) as Profile;
+    expect(checkPersona(p('grow'), 'pivot', guard).pass).toBe(true);
+    expect(checkPersona(p('pivot'), 'grow', guard).pass).toBe(false);
+    // A switcher passes if either the resume or the conversation saw the switch.
+    expect(checkPersona(p('grow'), 'pivot', HR).pass).toBe(true);
+  });
+});

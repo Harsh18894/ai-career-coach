@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { ChatMessage, CoachAdapter, CareerPath, FullSignals, Profile, Roadmap, UserSignals } from '../adapter/coach';
 import { judge } from './judge';
 import { loadResume } from './fixtures';
@@ -62,7 +64,8 @@ export function chatFor(fx: SwitchFixture): ChatMessage[] {
 
 export async function runP1Fixture(coach: CoachAdapter, fx: SwitchFixture, call: Call): Promise<P1Outputs> {
   const keys = P1_KEYS(fx.id);
-  const profile = await call(keys.profile, () => coach.extractProfile(loadResume(fx.id)));
+  const resumeText = () => (fx.resumePath ? readFileSync(join(process.cwd(), fx.resumePath), 'utf8') : loadResume(fx.id));
+  const profile = await call(keys.profile, () => coach.extractProfile(resumeText()));
   const analyzed = await call(keys.analyzed, () => coach.analyzeSignals(chatFor(fx), INITIAL_SIGNALS));
   // intentGuess and country come from the analysis, as in the app (ChatWindow passes the analyzed
   // signals to recommend/roadmap); motivations/constraints stay fixed per fixture.

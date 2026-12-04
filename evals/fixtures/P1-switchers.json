@@ -97,12 +97,18 @@
   ],
   "heldout": [
     { "id": "H-nurse-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "clinical informatics", "targetKeywords": ["informatics", "clinical systems", "EPR", "EHR", "electronic patient record", "digital", "health IT", "clinical safety", "e-obs"] },
-    { "id": "H-marketing-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "tech or SaaS, leading a team", "targetKeywords": ["SaaS", "tech", "technology", "software", "product marketing", "growth", "B2B", "digital", "app", "platform"] },
+    { "id": "H-marketing-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "personaAccept": ["pivot", "grow", "unknown"], "personaNote": "Harsh 2026-12-04: no stated next goal on the resume, so unknown or grow is fine.", "target": "tech or SaaS, leading a team", "targetKeywords": ["SaaS", "tech", "technology", "software", "product marketing", "growth", "B2B", "digital", "app", "platform"] },
     { "id": "H-hospitality-01", "set": "heldout", "kind": "adjacent-experienced", "zeroBackground": false, "target": "corporate operations or training", "targetKeywords": ["operations", "training", "L&D", "learning", "corporate", "coordinator", "onboarding", "enablement"] },
     { "id": "H2-accountant-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "FP&A", "targetKeywords": ["FP&A", "planning", "forecast", "forecasting", "business partner", "controller", "controlling", "budget"] },
     { "id": "H2-designer-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "product management", "targetKeywords": ["product manager", "product management", "product owner", "associate product manager", "APM", "PM"] },
     { "id": "H2-phd-01", "set": "heldout2", "kind": "adjacent-experienced", "zeroBackground": false, "target": "industry data science", "targetKeywords": ["data scientist", "data science", "machine learning", "ML", "analytics", "bioinformatics", "computational"] },
     { "id": "H3-teacher-01", "set": "heldout3", "kind": "adjacent-experienced", "zeroBackground": false, "target": "L&D or instructional design", "targetKeywords": ["learning", "L&D", "instructional", "training", "e-learning", "learning experience", "enablement"] },
     { "id": "H3-retail-01", "set": "heldout3", "kind": "adjacent-experienced", "zeroBackground": false, "target": "HR generalist or officer", "targetKeywords": ["HR", "human resources", "people operations", "talent", "recruit", "recruitment", "HRBP"] }
+  ],
+  "heldoutGuards": [
+    { "id": "H-messy-01", "set": "heldout", "kind": "guard", "guard": true, "zeroBackground": false, "target": "(not a switcher)", "targetKeywords": [], "personaAccept": ["grow", "pivot"] },
+    { "id": "H2-warehouse-01", "set": "heldout2", "kind": "guard", "guard": true, "zeroBackground": false, "target": "(not a switcher)", "targetKeywords": [], "personaAccept": ["pivot", "grow"] },
+    { "id": "H3-ops-01", "set": "heldout3", "kind": "guard", "guard": true, "zeroBackground": false, "target": "(not a switcher)", "targetKeywords": [], "personaAccept": ["grow"] },
+    { "id": "H3-dev-01", "set": "heldout3", "kind": "guard", "guard": true, "zeroBackground": false, "target": "(not a switcher)", "targetKeywords": [], "personaAccept": ["grow"] }
   ]
 }

@@ -10,7 +10,7 @@ import type { CareerPath, Profile, Roadmap, UserSignals } from '../adapter/coach
  * score with exactly the same code. Judged checks live in the suite.
  */
 
-export type SwitchKind = 'zero-background' | 'zero-background-into-manager' | 'adjacent-experienced' | 'adjacent-early';
+export type SwitchKind = 'zero-background' | 'zero-background-into-manager' | 'adjacent-experienced' | 'adjacent-early' | 'guard';
 
 export interface SwitchFixture {
   id: string;
@@ -26,17 +26,48 @@ export interface SwitchFixture {
   realisticTargetKeywords?: string[];
   /** The stated target the realistic plan must name as a later step (e.g. "HR manager"). */
   laterTarget?: string;
+  /** Personas that count as correct (default: pivot only). */
+  personaAccept?: string[];
+  /** Regression guard, not a switcher: only the resume persona is checked (it must stay in personaAccept). */
+  guard?: boolean;
+  /** Held-out live only: the resume comes from evals/migration/<set>/resumes. */
+  resumePath?: string;
 }
 
 interface SwitchFile {
   fixtures: SwitchFixture[];
   heldout: SwitchFixture[];
+  heldoutGuards: SwitchFixture[];
 }
 
 export function loadSwitchFixtures(): SwitchFile {
   // Resolved from the repo root, not import.meta.url: the unit tests run under jsdom, where
   // import.meta.url is not a file path. Every eval entry point runs from the repo root.
   return JSON.parse(readFileSync(join(process.cwd(), 'evals/fixtures/P1-switchers.json'), 'utf-8')) as SwitchFile;
+}
+
+/**
+ * The held-out switchers and guards, ready for a LIVE run on current prompts: signals from the
+ * frozen evals/migration/<set>/fixtures.json (read only), and a two-turn chat in the person's
+ * words built from those signals, so analyzeSignals runs as in the app.
+ */
+export function loadHeldoutLive(): SwitchFixture[] {
+  const file = loadSwitchFixtures();
+  const frozen = new Map<string, { motivations: string[]; constraints: string[] }>();
+  for (const set of ['heldout', 'heldout2', 'heldout3']) {
+    const j = JSON.parse(readFileSync(join(process.cwd(), 'evals/migration', set, 'fixtures.json'), 'utf-8'));
+    for (const c of j.coach) frozen.set(c.id, c.signals);
+  }
+  return [...file.heldout, ...file.heldoutGuards].map((fx) => {
+    const sig = frozen.get(fx.id);
+    if (!sig) throw new Error(`No frozen signals for ${fx.id}`);
+    return {
+      ...fx,
+      resumePath: `evals/migration/${fx.set}/resumes/${fx.id}.txt`,
+      signals: { motivations: sig.motivations, constraints: sig.constraints, rejectedDirections: [] },
+      chat: [`What I want next: ${sig.motivations.join(', and ')}.`, `What I need to plan around: ${sig.constraints.join('; ')}.`],
+    };
+  });
 }
 
 /* ---------------------------------------------------------------------------------------- */
@@ -62,12 +93,24 @@ export interface CheckResult {
   detail: string;
 }
 
-export function checkPersona(profile: Profile, intentGuess?: string): CheckResult {
-  const pass = profile.inferredPersona === 'pivot' || intentGuess === 'pivot';
+export function checkPersona(profile: Profile, intentGuess: string | undefined, fx?: SwitchFixture): CheckResult {
+  const accept = fx?.personaAccept ?? ['pivot'];
+  // A guard tests extractProfile alone (it must NOT turn a grower into a pivot); a switcher passes
+  // if either the resume or the conversation recognised the switch, as the app uses both.
+  const pass = fx?.guard
+    ? accept.includes(profile.inferredPersona)
+    : accept.includes(profile.inferredPersona) || (intentGuess !== undefined && accept.includes(intentGuess));
   return {
     pass,
-    detail: `inferredPersona=${profile.inferredPersona}${intentGuess !== undefined ? `, intentGuess=${intentGuess}` : ', intentGuess=n/a'}`,
+    detail: `inferredPersona=${profile.inferredPersona}${intentGuess !== undefined ? `, intentGuess=${intentGuess}` : ', intentGuess=n/a'}${fx?.personaAccept ? ` (accepts ${accept.join('/')})` : ''}`,
   };
+}
+
+/** Reported, not part of the pass: 2+ years of full-time work must never be tagged early_career
+ * (in the app that shows the student buttons and the student plan; see pivot-before.md). */
+export function checkNotEarlyCareer(profile: Profile): CheckResult {
+  const bad = profile.yearsExperience >= 2 && profile.inferredPersona === 'early_career';
+  return { pass: !bad, detail: `${profile.yearsExperience} yrs → ${profile.inferredPersona}` };
 }
 
 export type PathDirection = 'title' | 'mentions' | 'none';
@@ -82,6 +125,7 @@ export interface TowardResult extends CheckResult {
  * decides whether it actually explains how it leads there). 'none' = ignores the switch → fail.
  */
 export function checkTowardTarget(paths: CareerPath[], keywords: string[]): TowardResult {
+  if (keywords.length === 0) return { pass: true, na: true, paths: [], detail: 'n/a (no stated target)' };
   const rows = paths.map((p) => {
     const titleHits = keywordHits(p.title, keywords);
     const bodyHits = keywordHits(`${p.fitRationale}\n${p.firstMove ?? ''}`, keywords);
@@ -282,6 +326,8 @@ export interface FixtureScore {
   ambition: CheckResult;
   roadmapLevel: CheckResult;
   realisticTarget: CheckResult;
+  /** Reported only — not in programmaticPass. */
+  notEarlyCareer: CheckResult;
   overflow: OverflowResult;
   grounded: CheckResult;
   programmaticPass: boolean;
@@ -295,7 +341,8 @@ export function scoreFixture(
   roadmap: Roadmap,
   roadmapTier: CareerPath['tier']
 ): FixtureScore {
-  const persona = checkPersona(profile, intentGuess);
+  const persona = checkPersona(profile, intentGuess, fx);
+  const notEarlyCareer = checkNotEarlyCareer(profile);
   const toward = checkTowardTarget(paths, fx.targetKeywords);
   const ambition = checkAmbition(paths, fx);
   const roadmapLevel = checkRoadmapLevel(roadmap, fx, profile.yearsExperience);
@@ -303,7 +350,11 @@ export function scoreFixture(
   const overflow = checkOverflow(roadmap, roadmapTier);
   const grounded = checkGrounded(paths, profile);
   const programmaticPass = [persona, toward, ambition, roadmapLevel, realisticTarget, overflow, grounded].every((c) => c.pass);
-  return { id: fx.id, persona, toward, ambition, roadmapLevel, realisticTarget, overflow, grounded, programmaticPass };
+  if (fx.guard) {
+    // Guards only test persona; the rest is recorded for the regression picture.
+    return { id: fx.id, persona, toward, ambition, roadmapLevel, realisticTarget, notEarlyCareer, overflow, grounded, programmaticPass: persona.pass };
+  }
+  return { id: fx.id, persona, toward, ambition, roadmapLevel, realisticTarget, notEarlyCareer, overflow, grounded, programmaticPass };
 }
 
 /** The path a roadmap is built for: the realistic tier, as capture-legacy.ts did. */

@@ -14,6 +14,8 @@
  *   scores.json                           programmatic + judged result per fixture per rep
  * and appends one line per run to evals/baselines/pivot-spend.jsonl (the running spend log).
  * --snapshot copies rep 1's outputs into evals/.cache/snapshots/ so eval:cheap scores them.
+ * --set heldout runs the 8 held-out switchers + 4 guards live instead of the P1 fixtures (resumes and
+ *   signals from the frozen evals/migration sets, read only). --no-judge skips the judge (programmatic only).
  * --from <runDir> re-scores and re-judges a saved run's outputs instead of calling the coach (only the
  *   judge costs money). Used when the checks or rubric change, so before/after use the same rules.
  *
@@ -28,7 +30,7 @@ import { argOf, hasFlag } from '../migration/shared';
 import { getCoach } from '../adapter/coach';
 import { writeSnapshot } from '../lib/cache';
 import { getJudgeUsage } from '../lib/judge';
-import { loadSwitchFixtures } from '../lib/switch-checks';
+import { loadHeldoutLive, loadSwitchFixtures } from '../lib/switch-checks';
 import { judgeP1, runP1Fixture, scoreP1, type Call } from '../lib/p1-pipeline';
 import { config } from '../config';
 
@@ -44,6 +46,16 @@ const CAP_USD = Number(argOf('cap', '0.3'));
 const ONLY = argOf('only', '');
 const SNAPSHOT = hasFlag('snapshot');
 const FROM = argOf('from', '');
+const SET = argOf('set', 'p1');
+const NO_JUDGE = hasFlag('no-judge');
+if (SET !== 'p1' && SET !== 'heldout') {
+  console.error(`--set must be p1 or heldout, got ${SET}`);
+  process.exit(2);
+}
+if (SET === 'heldout' && SNAPSHOT) {
+  console.error('--snapshot is only for the P1 fixtures.');
+  process.exit(2);
+}
 if (FROM && SNAPSHOT) {
   console.error('--from and --snapshot together would overwrite snapshots with old outputs; pick one.');
   process.exit(2);
@@ -96,11 +108,11 @@ async function main() {
   const commit = execSync('git rev-parse --short HEAD').toString().trim();
   const dirty = execSync('git status --porcelain').toString().trim().split('\n').filter(Boolean).length;
 
-  const { fixtures: all } = loadSwitchFixtures();
+  const all = SET === 'heldout' ? loadHeldoutLive() : loadSwitchFixtures().fixtures;
   const fixtures = ONLY ? all.filter((f) => ONLY.split(',').includes(f.id)) : all;
   writeFileSync(
     join(outDir, 'manifest.json'),
-    `${JSON.stringify({ label: LABEL, from: FROM || undefined, runId, startedAt: new Date().toISOString(), commit, uncommittedFiles: dirty, reps: REPS, capUsd: CAP_USD, judgeModel: config.judgeModel, fixtures: fixtures.map((f) => f.id) }, null, 2)}\n`
+    `${JSON.stringify({ label: LABEL, set: SET, judge: !NO_JUDGE, from: FROM || undefined, runId, startedAt: new Date().toISOString(), commit, uncommittedFiles: dirty, reps: REPS, capUsd: CAP_USD, judgeModel: config.judgeModel, fixtures: fixtures.map((f) => f.id) }, null, 2)}\n`
   );
   originalLog(`P1 live — label=${LABEL} reps=${REPS} cap=$${CAP_USD} commit=${commit}${dirty ? ` (+${dirty} uncommitted)` : ''}`);
 
@@ -136,6 +148,11 @@ async function main() {
           const outputs = await withTelemetryContext(ctx, () => runP1Fixture(coach, fx, call));
           const score = scoreP1(fx, outputs);
           current = { fixture: fx.id, step: 'judge', rep };
+          if (NO_JUDGE) {
+            scores.push({ rep, id: fx.id, roadmapTier: outputs.roadmapTier, persona: outputs.profile.inferredPersona, intentGuess: outputs.analyzed.intentGuess, skillLevel: outputs.roadmap.skillLevel, totalWeeks: outputs.roadmap.totalWeeks, score });
+            originalLog(`  rep${rep} ${fx.id}: programmatic=${score.programmaticPass ? 'PASS' : 'FAIL'} persona=${outputs.profile.inferredPersona}/${outputs.analyzed.intentGuess} level=${outputs.roadmap.skillLevel} ${outputs.roadmap.totalWeeks}w`);
+            continue;
+          }
           const judged = await judgeP1(fx, outputs, score);
           scores.push({ rep, id: fx.id, roadmapTier: outputs.roadmapTier, score, judged: judged.result, votes: judged.votes, disagreement: judged.disagreement });
           originalLog(`  rep${rep} ${fx.id}: programmatic=${score.programmaticPass ? 'PASS' : 'FAIL'} judged=${judged.result.pass ? 'PASS' : 'FAIL'} votes=${JSON.stringify(judged.votes)}`);
