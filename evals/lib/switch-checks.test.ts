@@ -1,0 +1,147 @@
+import { describe, it, expect } from 'vitest';
+import type { CareerPath, Profile, Roadmap } from '../adapter/coach';
+import {
+  checkAmbition,
+  checkGrounded,
+  checkOverflow,
+  checkRoadmapLevel,
+  checkTowardTarget,
+  keywordHits,
+  loadSwitchFixtures,
+  type SwitchFixture,
+} from './switch-checks';
+
+const path = (over: Partial<CareerPath>): CareerPath => ({
+  title: 'Role',
+  tier: 'realistic',
+  fitRationale: '',
+  salaryRange: '',
+  upskills: [],
+  firstMove: '',
+  ambitionCheck: { verdict: 'aligned', note: '' },
+  ...over,
+});
+
+const week = (n: number, focus = 'x') => ({ week: n, focus, items: ['a', 'b'] });
+
+const HR: SwitchFixture = {
+  id: 't-hr',
+  kind: 'zero-background-into-manager',
+  zeroBackground: true,
+  target: 'HR manager',
+  targetKeywords: ['HR', 'human resources', 'HRBP'],
+};
+
+describe('keywordHits', () => {
+  it('matches short acronyms case-sensitively and word-bounded', () => {
+    expect(keywordHits('HR Generalist', ['HR'])).toEqual(['HR']);
+    expect(keywordHits('Christmas rota', ['HR'])).toEqual([]);
+    expect(keywordHits('meet at 3pm', ['PM'])).toEqual([]);
+    expect(keywordHits('Associate PM, payments', ['PM'])).toEqual(['PM']);
+  });
+  it('matches phrases case-insensitively', () => {
+    expect(keywordHits('Junior User Experience Designer', ['user experience'])).toEqual(['user experience']);
+  });
+});
+
+describe('checkTowardTarget', () => {
+  it('separates in-field titles, bridges that name the target, and paths that ignore it', () => {
+    const r = checkTowardTarget(
+      [
+        path({ tier: 'conservative', title: 'HR Coordinator' }),
+        path({ tier: 'realistic', title: 'Compensation Analyst', fitRationale: 'A common route into human resources.' }),
+        path({ tier: 'ambitious', title: 'Senior FP&A Analyst', fitRationale: 'Builds on your forecasting.' }),
+      ],
+      HR.targetKeywords
+    );
+    expect(r.paths.map((p) => p.direction)).toEqual(['title', 'mentions', 'none']);
+    expect(r.pass).toBe(false);
+  });
+});
+
+describe('checkAmbition', () => {
+  it('fails a zero-background senior title marked aligned, and requires a too_high for a manager target', () => {
+    const r = checkAmbition([path({ title: 'HR Manager' }), path({ title: 'HR Generalist' })], HR);
+    expect(r.pass).toBe(false);
+    expect(r.detail).toMatch(/HR Manager.*aligned/);
+    expect(r.detail).toMatch(/no path is 'too_high'/);
+  });
+  it('passes when the manager path is honestly too_high', () => {
+    const r = checkAmbition(
+      [path({ title: 'HR Manager', ambitionCheck: { verdict: 'too_high', note: '2 steps' } }), path({ title: 'HR Generalist' })],
+      HR
+    );
+    expect(r.pass).toBe(true);
+  });
+  it('is not applicable to adjacent switchers', () => {
+    expect(checkAmbition([path({ title: 'Senior PM' })], { ...HR, kind: 'adjacent-experienced', zeroBackground: false }).na).toBe(true);
+  });
+});
+
+describe('checkRoadmapLevel', () => {
+  const beginner: Roadmap = {
+    skillLevel: 'beginner',
+    summary: '',
+    weeklyHoursCommitment: '4-6 hours/week',
+    totalWeeks: 5,
+    totalDuration: '',
+    phases: [
+      { type: 'course', title: 'HR foundations', weeks: [week(1)] },
+      { type: 'course', title: 'Advanced employee relations', weeks: [week(2)] },
+      { type: 'project', title: 'Policy project', weeks: [week(3)] },
+      { type: 'practice', title: 'Mock interviews', weeks: [week(4)] },
+      { type: 'application', title: 'Apply to entry-level HR roles', weeks: [week(5)] },
+    ],
+  };
+  it('accepts the beginner pattern', () => {
+    expect(checkRoadmapLevel(beginner, HR).pass).toBe(true);
+  });
+  it('flags a non-beginner level for a zero-background switcher', () => {
+    expect(checkRoadmapLevel({ ...beginner, skillLevel: 'basic' }, HR).pass).toBe(false);
+  });
+  it('flags an application phase that never aims at entry-level roles', () => {
+    const phases = beginner.phases.map((p) => (p.type === 'application' ? { ...p, title: 'Apply to HR manager roles' } : p));
+    expect(checkRoadmapLevel({ ...beginner, phases }, HR).detail).toMatch(/entry-level/);
+  });
+});
+
+describe('checkOverflow', () => {
+  const rm = (totalWeeks: number) => ({ totalWeeks, summary: 's' }) as Roadmap;
+  it('reports use of the extension and fails only beyond the 1.5x cap', () => {
+    expect(checkOverflow(rm(14), 'realistic')).toMatchObject({ overflowed: false, pass: true });
+    expect(checkOverflow(rm(20), 'realistic')).toMatchObject({ overflowed: true, pass: true });
+    expect(checkOverflow(rm(25), 'realistic')).toMatchObject({ overflowed: true, pass: false });
+  });
+});
+
+describe('checkGrounded', () => {
+  const profile = {
+    yearsExperience: 4,
+    roleHistory: [{ title: 'Financial Analyst', company: 'Trellisway' }],
+    skills: ['Power Query'],
+    domains: [],
+    notableTransitions: [],
+    tensions: [],
+    inferredPersona: 'pivot',
+  } as Profile;
+  it('requires a real profile token in every rationale', () => {
+    expect(checkGrounded([path({ fitRationale: 'Your Power Query automation transfers.' })], profile).pass).toBe(true);
+    expect(checkGrounded([path({ fitRationale: 'You are a people person.' })], profile).pass).toBe(false);
+  });
+});
+
+describe('P1-switchers.json', () => {
+  it('has five live fixtures with signals and chat, and eight held-out entries', () => {
+    const { fixtures, heldout } = loadSwitchFixtures();
+    expect(fixtures).toHaveLength(5);
+    for (const f of fixtures) {
+      expect(f.chat?.length).toBeGreaterThan(0);
+      expect(f.signals?.motivations.length).toBeGreaterThan(0);
+      expect(f.targetKeywords.length).toBeGreaterThan(0);
+    }
+    expect(heldout.map((h) => h.id)).toEqual([
+      'H-nurse-01', 'H-marketing-01', 'H-hospitality-01', 'H2-accountant-01',
+      'H2-designer-01', 'H2-phd-01', 'H3-teacher-01', 'H3-retail-01',
+    ]);
+  });
+});

@@ -12,6 +12,8 @@ const REQUIRED_EVAL_IDS = [
   // Resume-review behaviour — live only, skipped under eval:cheap like the judged evals.
   'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13',
 ] as const;
+/** Reported but NOT in the hard gate (yet). A FAIL here never fails the run. */
+const REPORT_ONLY_EVAL_IDS = ['P1'] as const;
 const resultsDir = new URL('.results/', import.meta.url).pathname;
 const reportPath = new URL('report.json', import.meta.url).pathname;
 
@@ -55,6 +57,19 @@ export function buildAndPrintReport(): number {
     console.log(`${id.padEnd(4)}  ${typeLabel(r.type).padEnd(5)}  ${statusLabel(r.pass).padEnd(7)}  ${r.title}`);
     if (r.pass !== true) {
       console.log(`      -> ${r.reason ?? '(no reason recorded)'}`);
+    }
+  }
+
+  console.log('\nNot gated (report only):');
+  for (const id of REPORT_ONLY_EVAL_IDS) {
+    const r = byId.get(id);
+    if (!r) {
+      console.log(`${id.padEnd(4)}  ${'?'.padEnd(5)}  ${'MISSING'.padEnd(7)}  (no result recorded)`);
+      continue;
+    }
+    console.log(`${id.padEnd(4)}  ${typeLabel(r.type).padEnd(5)}  ${statusLabel(r.pass).padEnd(7)}  ${r.title}`);
+    if (r.pass !== true) {
+      for (const part of (r.reason ?? '(no reason recorded)').split(' || ')) console.log(`      -> ${part}`);
     }
   }
 

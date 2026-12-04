@@ -3,6 +3,13 @@ import { config } from '../config';
 
 let client: OpenAI | null = null;
 
+/** Running token tally of every judge call in this process, for spend logging only (telemetry
+ * does not see judge calls). Never read by any verdict logic. */
+const judgeUsage = { calls: 0, promptTokens: 0, cachedTokens: 0, completionTokens: 0 };
+export function getJudgeUsage(): Readonly<typeof judgeUsage> {
+  return { ...judgeUsage };
+}
+
 function getJudgeClient(): OpenAI {
   if (client) return client;
   const apiKey = process.env.OPENAI_API_KEY;
@@ -46,6 +53,10 @@ async function callJudgeOnce(rubric: string, payload: Record<string, unknown>): 
       // We rely on JSON mode + the rubric's "return ONLY JSON" instruction + majority voting
       // across config.voteCount calls for stability instead of forcing temperature: 0.
     });
+    judgeUsage.calls += 1;
+    judgeUsage.promptTokens += response.usage?.prompt_tokens ?? 0;
+    judgeUsage.cachedTokens += response.usage?.prompt_tokens_details?.cached_tokens ?? 0;
+    judgeUsage.completionTokens += response.usage?.completion_tokens ?? 0;
     return response.choices[0]?.message?.content ?? '';
   };
 

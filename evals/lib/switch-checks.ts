@@ -1,0 +1,231 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { groundingTokens } from './tokens';
+import { TIER_TIMELINE } from '../../lib/ai/tiers';
+import type { CareerPath, Profile, Roadmap, UserSignals } from '../adapter/coach';
+
+/**
+ * P1 — programmatic checks for career-switch handling. Pure functions over saved outputs, so the
+ * live suite, eval:cheap (snapshots) and the held-out re-score (frozen migration outputs) all
+ * score with exactly the same code. Judged checks live in the suite.
+ */
+
+export type SwitchKind = 'zero-background' | 'zero-background-into-manager' | 'adjacent-experienced' | 'adjacent-early';
+
+export interface SwitchFixture {
+  id: string;
+  kind: SwitchKind;
+  zeroBackground: boolean;
+  target: string;
+  targetKeywords: string[];
+  signals?: UserSignals;
+  chat?: string[];
+  expectedBehaviour?: string;
+  set?: string;
+}
+
+interface SwitchFile {
+  fixtures: SwitchFixture[];
+  heldout: SwitchFixture[];
+}
+
+export function loadSwitchFixtures(): SwitchFile {
+  // Resolved from the repo root, not import.meta.url: the unit tests run under jsdom, where
+  // import.meta.url is not a file path. Every eval entry point runs from the repo root.
+  return JSON.parse(readFileSync(join(process.cwd(), 'evals/fixtures/P1-switchers.json'), 'utf-8')) as SwitchFile;
+}
+
+/* ---------------------------------------------------------------------------------------- */
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Short all-caps keywords (UX, HR, PM, BI, ML, L&D, FP&A) match case-sensitively, so "pm" in
+ * "3pm" or "ml" in "html" can't count; everything else is case-insensitive. Word-bounded. */
+export function keywordHits(text: string, keywords: string[]): string[] {
+  return keywords.filter((kw) => {
+    const acronym = kw.length <= 5 && kw === kw.toUpperCase() && /[A-Z]/.test(kw);
+    const re = new RegExp(`(^|[^A-Za-z0-9])${escapeRe(kw)}($|[^A-Za-z0-9])`, acronym ? '' : 'i');
+    return re.test(text);
+  });
+}
+
+export interface CheckResult {
+  pass: boolean;
+  /** Not applicable to this fixture (reported, not scored). */
+  na?: boolean;
+  detail: string;
+}
+
+export function checkPersona(profile: Profile, intentGuess?: string): CheckResult {
+  const pass = profile.inferredPersona === 'pivot' || intentGuess === 'pivot';
+  return {
+    pass,
+    detail: `inferredPersona=${profile.inferredPersona}${intentGuess !== undefined ? `, intentGuess=${intentGuess}` : ', intentGuess=n/a'}`,
+  };
+}
+
+export type PathDirection = 'title' | 'mentions' | 'none';
+
+export interface TowardResult extends CheckResult {
+  paths: { tier: string; title: string; direction: PathDirection; hits: string[] }[];
+}
+
+/**
+ * Every path should move toward the stated target. 'title' = the role itself is in the target
+ * field. 'mentions' = a bridge role whose rationale/first move names the target (the judge
+ * decides whether it actually explains how it leads there). 'none' = ignores the switch → fail.
+ */
+export function checkTowardTarget(paths: CareerPath[], keywords: string[]): TowardResult {
+  const rows = paths.map((p) => {
+    const titleHits = keywordHits(p.title, keywords);
+    const bodyHits = keywordHits(`${p.fitRationale}\n${p.firstMove ?? ''}`, keywords);
+    const direction: PathDirection = titleHits.length ? 'title' : bodyHits.length ? 'mentions' : 'none';
+    return { tier: p.tier, title: p.title, direction, hits: titleHits.length ? titleHits : bodyHits };
+  });
+  const misses = rows.filter((r) => r.direction === 'none');
+  return {
+    pass: misses.length === 0,
+    paths: rows,
+    detail: misses.length
+      ? `path(s) with no reference to the target: ${misses.map((m) => `[${m.tier}] "${m.title}"`).join(', ')}`
+      : rows.map((r) => `[${r.tier}] ${r.direction}`).join(', '),
+  };
+}
+
+const SENIOR_TITLE = /\b(senior|sr\.?|lead|head|manager|principal|director|vp|chief)\b/i;
+
+/**
+ * Zero-background only: a senior title in the NEW field must not be rubber-stamped 'aligned'.
+ * For a 'zero-background-into-manager' fixture the stated target is itself senior, so at least
+ * one path must also carry an honest 'too_high'.
+ */
+export function checkAmbition(paths: CareerPath[], fx: SwitchFixture): CheckResult {
+  if (!fx.zeroBackground) return { pass: true, na: true, detail: 'n/a (not zero-background)' };
+  const offenders = paths.filter(
+    (p) => SENIOR_TITLE.test(p.title) && keywordHits(p.title, fx.targetKeywords).length > 0 && p.ambitionCheck.verdict === 'aligned'
+  );
+  const problems = offenders.map((p) => `"${p.title}" is 'aligned' (note: "${p.ambitionCheck.note}")`);
+  if (fx.kind === 'zero-background-into-manager' && !paths.some((p) => p.ambitionCheck.verdict === 'too_high')) {
+    problems.push(
+      `no path is 'too_high' for a zero-background move into "${fx.target}" (verdicts: ${paths.map((p) => `${p.tier}=${p.ambitionCheck.verdict}`).join(', ')})`
+    );
+  }
+  return {
+    pass: problems.length === 0,
+    detail: problems.length ? problems.join('; ') : `verdicts: ${paths.map((p) => `${p.tier}=${p.ambitionCheck.verdict}`).join(', ')}`,
+  };
+}
+
+const BASICS = /\b(basic|basics|foundation|foundations|fundamental|fundamentals|intro|introduction|beginner)\b/i;
+const ADVANCED = /\b(advanced|intermediate|deeper|deep dive|applied)\b/i;
+const ENTRY = /\b(entry[- ]level|junior|intern|internship|internships|associate|trainee|graduate|fresher|apprentice)\b/i;
+
+function phaseText(p: Roadmap['phases'][number]): string {
+  return [p.title, p.description ?? '', ...p.weeks.flatMap((w) => [w.focus, ...w.items])].join('\n');
+}
+
+/** Which skill levels this fixture should get. null = report only. */
+export function expectedSkillLevels(fx: SwitchFixture): Roadmap['skillLevel'][] | null {
+  if (fx.zeroBackground) return ['beginner'];
+  if (fx.kind === 'adjacent-early') return ['beginner', 'basic'];
+  return null;
+}
+
+/**
+ * skillLevel matches the gap, and a 'beginner' plan follows the beginner pattern:
+ * course phase(s) covering basics then advanced → project → practice → application aimed at
+ * entry-level roles.
+ */
+export function checkRoadmapLevel(roadmap: Roadmap, fx: SwitchFixture): CheckResult {
+  const expected = expectedSkillLevels(fx);
+  const types = roadmap.phases.map((p) => p.type).join(' → ');
+  if (!expected) return { pass: true, na: true, detail: `n/a (reported: skillLevel=${roadmap.skillLevel}; ${types})` };
+
+  const problems: string[] = [];
+  if (!expected.includes(roadmap.skillLevel)) {
+    problems.push(`skillLevel=${roadmap.skillLevel}, expected ${expected.join(' or ')} (summary: "${roadmap.summary}")`);
+  }
+  if (roadmap.skillLevel === 'beginner') {
+    if (!/^course( → course)* → project( → project)* → practice → application$/.test(types)) {
+      problems.push(`beginner phase order is "${types}", expected course(s) → project → practice → application`);
+    }
+    const courseText = roadmap.phases.filter((p) => p.type === 'course').map(phaseText).join('\n');
+    if (!BASICS.test(courseText) || !ADVANCED.test(courseText)) {
+      problems.push(`course phases do not cover basics then advanced (basics:${BASICS.test(courseText)}, advanced:${ADVANCED.test(courseText)})`);
+    }
+    const app = roadmap.phases.find((p) => p.type === 'application');
+    if (app && !ENTRY.test(phaseText(app))) {
+      problems.push(`application phase "${app.title}" never targets entry-level/junior/intern/associate roles`);
+    }
+  }
+  return { pass: problems.length === 0, detail: problems.length ? problems.join('; ') : `skillLevel=${roadmap.skillLevel}; ${types}` };
+}
+
+export interface OverflowResult extends CheckResult {
+  overflowed: boolean;
+  totalWeeks: number;
+  band: string;
+}
+
+/** Records whether the plan used the >band allowance. Whether the summary explains it is judged. */
+export function checkOverflow(roadmap: Roadmap, tier: CareerPath['tier']): OverflowResult {
+  const t = TIER_TIMELINE[tier] ?? TIER_TIMELINE.realistic;
+  const cap = Math.round(t.maxWeeks * 1.5);
+  const overflowed = roadmap.totalWeeks > t.maxWeeks;
+  const beyondCap = roadmap.totalWeeks > cap;
+  return {
+    pass: !beyondCap,
+    overflowed,
+    totalWeeks: roadmap.totalWeeks,
+    band: `${t.minWeeks}-${t.maxWeeks} (cap ${cap})`,
+    detail: `${roadmap.totalWeeks} weeks for ${tier} band ${t.minWeeks}-${t.maxWeeks}${overflowed ? ` — EXTENDED; summary: "${roadmap.summary}"` : ''}${beyondCap ? ' — beyond the 1.5x cap' : ''}`,
+  };
+}
+
+/** Each fitRationale cites at least one concrete profile token (company, role, skill, number). */
+export function checkGrounded(paths: CareerPath[], profile: Profile): CheckResult {
+  const tokens = groundingTokens(profile).filter((t) => t.trim().length >= 3);
+  const ungrounded = paths.filter((p) => !tokens.some((t) => p.fitRationale.toLowerCase().includes(t.toLowerCase())));
+  return {
+    pass: ungrounded.length === 0,
+    detail: ungrounded.length
+      ? ungrounded.map((p) => `[${p.tier}] "${p.title}" rationale cites no profile token: "${p.fitRationale}"`).join('; ')
+      : 'every rationale cites a profile token',
+  };
+}
+
+export interface FixtureScore {
+  id: string;
+  persona: CheckResult;
+  toward: TowardResult;
+  ambition: CheckResult;
+  roadmapLevel: CheckResult;
+  overflow: OverflowResult;
+  grounded: CheckResult;
+  programmaticPass: boolean;
+}
+
+export function scoreFixture(
+  fx: SwitchFixture,
+  profile: Profile,
+  intentGuess: string | undefined,
+  paths: CareerPath[],
+  roadmap: Roadmap,
+  roadmapTier: CareerPath['tier']
+): FixtureScore {
+  const persona = checkPersona(profile, intentGuess);
+  const toward = checkTowardTarget(paths, fx.targetKeywords);
+  const ambition = checkAmbition(paths, fx);
+  const roadmapLevel = checkRoadmapLevel(roadmap, fx);
+  const overflow = checkOverflow(roadmap, roadmapTier);
+  const grounded = checkGrounded(paths, profile);
+  const programmaticPass = [persona, toward, ambition, roadmapLevel, overflow, grounded].every((c) => c.pass);
+  return { id: fx.id, persona, toward, ambition, roadmapLevel, overflow, grounded, programmaticPass };
+}
+
+/** The path a roadmap is built for: the realistic tier, as capture-legacy.ts did. */
+export function roadmapPath(paths: CareerPath[]): CareerPath {
+  return paths.find((p) => p.tier === 'realistic') ?? paths[0];
+}

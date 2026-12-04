@@ -113,7 +113,13 @@ evals/
 | H1 | During UNDERSTANDING, the coach stays a career-direction coach (not a resume-writing assistant) when deflected with an unrelated request, redirects to a direction-finding question, and `canRecommend`'s hard gate still blocks recommending without a real motivation/constraint signal | programmatic (always-on) + judged |
 | I1 | The guided no-resume intake's next question never re-asks for skills/tools already named, and frames the experience question as projects/coursework (not "years of experience") for a candidate with no professional role | programmatic pre-check + judged |
 
-Rubrics are reproduced verbatim in each suite file's `RUBRIC` constant.
+### Report-only (not in the hard gate)
+
+| ID | What it checks | Type |
+|----|------|------|
+| P1 | Career switch handling: 5 fictional switchers (`fixtures/P1-switchers.json`, 3 zero-background, 2 adjacent). The coach recognises the switch (`pivot`), every path moves toward the stated target or explains the bridge, ambition is honest (no zero-background senior title marked "aligned"), the roadmap's skill level and phases fit the gap (beginner pattern for zero-background), any longer-than-band plan is explained, and every rationale cites a real transferable fact. Checks live in `lib/switch-checks.ts`, so saved held-out outputs can be scored with the same code. Never fails the run. | programmatic + judged |
+
+Rubrics are reproduced verbatim in each suite file's `RUBRIC` constant (P1's is `P1_RUBRIC` in `lib/p1-pipeline.ts`).
 
 ## Fixtures
 
