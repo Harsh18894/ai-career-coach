@@ -1,0 +1,165 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have relevant platform foundations: you automated deployments with GitHub Actions and have experience with Docker and AWS basics. Terraform, deeper AWS infrastructure, orchestration, and platform ownership are still gaps, so this plan builds evidence for a realistic stretch into Senior Platform Engineer roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced AWS and Infrastructure as Code",
+      "description": "Focus on the advanced skills needed to provision and operate a secure, production-like AWS environment; skip introductory cloud material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform foundations for AWS",
+          "items": [
+            "Study Terraform providers, resources, variables, outputs, and dependency graphs using HashiCorp tutorials.",
+            "Practice remote state concepts and state locking; document why state must be protected.",
+            "Review Terraform plan and apply workflows, including safe handling of destructive changes."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "AWS identity and networking",
+          "items": [
+            "Study IAM roles, policies, least privilege, and workload identity for CI/CD.",
+            "Review VPCs, public and private subnets, route tables, security groups, and NAT.",
+            "Sketch a network design for a small internet-facing service and explain its security boundaries."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Compute, monitoring, and operations",
+          "items": [
+            "Compare ECS Fargate and EKS for a small production service; identify operational tradeoffs.",
+            "Study CloudWatch metrics, logs, alarms, and basic service-level indicators.",
+            "Review deployment health checks, rollback patterns, and AWS Well-Architected reliability guidance."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-like AWS Platform Portfolio Project",
+      "description": "Build and document a small, reproducible AWS environment that demonstrates secure infrastructure, deployment automation, service health, and rollback choices.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Architecture and project scope",
+          "items": [
+            "Choose a small Java Spring Boot service or existing API as the workload.",
+            "Draw an architecture with VPC boundaries, compute, deployment flow, monitoring, and rollback path.",
+            "Create a README with scope, cost guardrails, assumptions, and operational risks."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Terraform state and foundational resources",
+          "items": [
+            "Create a Terraform repository with formatting, validation, and a clear module or directory structure.",
+            "Provision foundational AWS resources with a remote state approach or document a safe local-state limitation.",
+            "Add input validation and outputs; run fmt, validate, and plan checks."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Network and identity security",
+          "items": [
+            "Provision a VPC and appropriately segmented subnets for the selected compute option.",
+            "Configure least-privilege IAM roles for deployment and runtime access.",
+            "Document ingress, egress, secrets handling, and the security rationale in the README."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Containerized service deployment",
+          "items": [
+            "Containerize the service and publish an image to Amazon ECR.",
+            "Deploy to ECS Fargate or a small EKS setup, choosing one and explaining why.",
+            "Configure an application health endpoint and a deployment health check."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "GitHub Actions delivery pipeline",
+          "items": [
+            "Build a GitHub Actions workflow for tests, image build, and deployment.",
+            "Use short-lived AWS credentials through GitHub OIDC rather than long-lived access keys.",
+            "Add environment protection or a manual approval step before production-like deployment."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Monitoring and deployment safety",
+          "items": [
+            "Add CloudWatch logs, a key service metric, and an actionable alarm.",
+            "Implement a deployment health gate and a documented rollback procedure.",
+            "Capture a sample deployment and rollback walkthrough in the project documentation."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Reliability, cost, and portfolio polish",
+          "items": [
+            "Test failure scenarios such as a failing health check or unavailable dependency and record expected behavior.",
+            "Add resource cleanup and cost-control instructions; verify resources can be removed safely.",
+            "Publish an architecture diagram, concise setup guide, and security and rollback decision notes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Senior Platform Engineer Interview and On-the-Job Simulation",
+      "description": "Practice explaining and operating platform decisions under realistic interview and incident conditions; do not add course work or new project-building tasks.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Platform design and tradeoff interviews",
+          "items": [
+            "Complete a timed 45-minute design interview for a deployment platform supporting multiple backend services.",
+            "Explain ECS versus EKS, network isolation, IAM boundaries, and cost-reliability tradeoffs aloud.",
+            "Practice a concise walkthrough of the AWS portfolio architecture and its key decisions."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Incident response and senior-level communication",
+          "items": [
+            "Run a 30-minute mock incident: deployment health checks fail and service availability drops.",
+            "Practice prioritizing containment, diagnosis, rollback, stakeholder updates, and follow-up actions.",
+            "Answer behavioral prompts about the GitHub Actions change that reduced deployment time from about two hours to 15 minutes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Japan Platform Engineering Job Search",
+      "description": "Target full platform, cloud infrastructure, and DevOps roles in Tokyo or remote-friendly Japan teams; present the transition as a credible stretch backed by deployed work.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Positioning and first targeted applications",
+          "items": [
+            "Update the Japanese and English resume versions to highlight the 1.2-million-requests-per-day API and deployment automation impact.",
+            "Add the portfolio repository and architecture summary to LinkedIn and relevant Japan-facing profiles such as Findy or Green.",
+            "Identify 8-10 Tokyo or remote-friendly platform engineering roles and tailor applications to their AWS and IaC requirements.",
+            "Contact two platform engineers or recruiters in Japan for informational conversations and role calibration."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and application iteration",
+          "items": [
+            "Apply to 5-8 well-matched full roles through company career pages, Findy, Green, or BizReach.",
+            "Use LinkedIn and Japan Dev to identify additional English-friendly or remote-friendly Japan opportunities.",
+            "Review recruiter and interview feedback, then refine the resume, project explanation, and target-role criteria.",
+            "Prepare a clear discussion of location preferences: Tokyo or remote, with Osaka as the current base."
+          ]
+        }
+      ]
+    }
+  ]
+}

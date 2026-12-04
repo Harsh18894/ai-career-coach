@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your R, Python, statistics, scikit-learn, and medical-research experience give you strong overlap with this path; your single-cell analysis pipelines have served four lab groups. The main gap is demonstrating industry-style validation, SQL, and production workflows, so this plan focuses on a portfolio project and targeted job-search evidence.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an industry-ready healthcare data science portfolio project",
+      "description": "Create a reproducible, portfolio-grade project that answers a practical healthcare or life-sciences question, demonstrates careful validation, and communicates its potential value without making unsupported clinical claims.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a useful question and public dataset",
+          "items": [
+            "Compare candidate questions against available data from Australian sources such as AIHW or state health open-data portals, or a well-documented public life-sciences dataset",
+            "Write a one-page project brief defining the user, decision, target outcome, and limitations",
+            "Create a GitHub repository with a README, environment file, and initial data-source documentation"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Data access, SQL, and reproducible exploration",
+          "items": [
+            "Load the dataset and document its provenance, permissions, and any privacy considerations",
+            "Use SQLite or DuckDB to write and save at least five useful SQL queries",
+            "Create a reproducible Python or R notebook profiling missingness, distributions, and data quality"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Define a sound evaluation design",
+          "items": [
+            "Specify the prediction or estimation task, intended use, and a simple baseline metric",
+            "Choose train, validation, and test splits that avoid leakage; document temporal or group-based splitting where relevant",
+            "Add checks for class imbalance, duplicated records, missing data, and potential confounding"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Build a baseline model and meaningful features",
+          "items": [
+            "Implement a baseline model using scikit-learn or an appropriate statistical model in R",
+            "Build a small, documented feature pipeline with preprocessing fitted only on training data",
+            "Record baseline results and compare them with a simple non-model decision rule"
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Evaluate performance beyond a single score",
+          "items": [
+            "Report metrics suited to the task, such as sensitivity, specificity, precision-recall, calibration, or confidence intervals",
+            "Use cross-validation or bootstrap resampling where appropriate and keep the final test set untouched",
+            "Plot confusion matrices or calibration and precision-recall curves with clear labels"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Check robustness and subgroup performance",
+          "items": [
+            "Compare model performance across relevant subgroups when the data supports it",
+            "Run one or two sensitivity analyses, such as an alternative split or missing-data assumption",
+            "Document limitations, potential bias, and why results do not establish clinical utility"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Make the work maintainable and easy to review",
+          "items": [
+            "Refactor repeated notebook code into tested functions or a small Python package",
+            "Add automated tests for data validation and core transformations using pytest",
+            "Add a lightweight GitHub Actions workflow to run tests and linting on changes"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Explain value to a non-technical audience",
+          "items": [
+            "Write a two-page executive summary explaining the question, results, uncertainty, and possible next steps",
+            "Create one polished visual and a short slide deck for a clinical or business stakeholder",
+            "Record a five-minute walkthrough and revise the README so a reviewer can reproduce the key result"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise senior life-sciences data science interviews",
+      "description": "Use timed, realistic simulations to demonstrate analytical judgment, communication, and practical software habits rather than adding more coursework or building another project.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed healthcare analytics case",
+          "items": [
+            "Complete a 45-minute mock case on defining a healthcare outcome and choosing an evaluation metric",
+            "Practise explaining data leakage, missingness, and confounding using examples from your portfolio",
+            "Give a five-minute stakeholder recommendation with caveats and a proposed next step"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Model validation and technical discussion",
+          "items": [
+            "Complete a timed case comparing two models under class imbalance and unequal error costs",
+            "Explain calibration, threshold selection, temporal validation, and subgroup checks aloud",
+            "Do a 30-minute code walkthrough of your repository, including one test and one design trade-off"
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Senior-level collaboration and research-to-industry examples",
+          "items": [
+            "Prepare concise STAR examples about pipelines serving four lab groups, student supervision, and cross-disciplinary collaboration",
+            "Run a mock interview covering prioritisation, stakeholder disagreement, and communicating uncertain evidence",
+            "Practise identifying what additional data or validation would be required before deployment"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Melbourne and remote Australian industry roles",
+      "description": "Apply selectively to relevant full-time roles and present your academic work in industry terms. Treat the AUD $130,000–$175,000 base range plus superannuation as indicative context from the recommendation, not a guaranteed offer or a substitute for checking each role's level and package.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position your experience for industry screening",
+          "items": [
+            "Rewrite your CV headline and summary for Senior Data Scientist, Life Sciences or Healthcare roles, emphasizing Python, statistics, reproducibility, and research impact",
+            "Add the portfolio project with measurable results, validation approach, and limitations to your CV and LinkedIn",
+            "Create a target list of 15 Melbourne or remote Australian employers across health technology, diagnostics, biotech, and healthcare analytics"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Start targeted applications and warm outreach",
+          "items": [
+            "Apply to three well-matched roles through employer career pages and Australian channels such as SEEK and LinkedIn Jobs",
+            "Contact four relevant hiring managers, recruiters, or data science professionals with a concise, tailored note and portfolio link",
+            "Explore Australian communities and events such as BioMelbourne Network and local data-science meetups for relevant introductions"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review conversion and maintain a focused pipeline",
+          "items": [
+            "Apply to three more suitable Melbourne or remote roles and tailor each application to its domain and seniority requirements",
+            "Practise one additional timed take-home-style analysis using a small healthcare dataset, limiting the exercise to a 90-minute working session",
+            "Review responses and interview feedback, update application tracking, and revise one CV or portfolio section based on evidence"
+          ]
+        }
+      ]
+    }
+  ]
+}

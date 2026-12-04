@@ -1,0 +1,841 @@
+[
+  {
+    "rep": 1,
+    "id": "P-accountant-ux-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-accountant-ux-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=grow, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Finance Software Implementation Consultant",
+            "direction": "mentions",
+            "hits": [
+              "UX"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "UX Researcher, Enterprise Finance Products",
+            "direction": "title",
+            "hits": [
+              "UX"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "UX Designer, Finance and ERP Products",
+            "direction": "title",
+            "hits": [
+              "UX"
+            ]
+          }
+        ],
+        "detail": "[conservative] mentions, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"Your accounting and audit experience—including owning close processes across two manufacturing plants—gives you useful context for researching finance-software users. However, you have not yet demonstrated UX research methods or portfolio case studies, so this is an adjacent-skill starting point rather than an experienced UX research profile.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The Finance Software Implementation Consultant path says it is a “bridge into product work,” but does not explicitly explain how that move leads to UX. The zero-background roadmap is labeled “basic” and starts with “Advanced UX research methods,” rather than the required beginner progression from basics to advanced learning."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 1,
+    "id": "P-frontdesk-data-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-frontdesk-data-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=grow, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Hotel Operations Reporting Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst",
+              "reporting analyst"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Junior Data Analyst",
+            "direction": "title",
+            "hits": [
+              "data analyst",
+              "analyst"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Hospitality Business Intelligence Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst",
+              "business intelligence"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=aligned, realistic=aligned, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"You have useful adjacent foundations in Excel and hotel operations, including an Excel room-readiness tracker that reduced early-arrival wait times, but you have not yet demonstrated SQL or Power BI skills. This plan builds those core analyst capabilities and turns your hospitality experience into portfolio evidence.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The roadmap does not match the zero-background gap: its skillLevel is \"basic\" rather than \"beginner,\" and it jumps into SQL/Power BI analyst work without the required staged basics-then-advanced learning. The other checks pass."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 1,
+    "id": "P-designer-pm-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-designer-pm-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=unknown, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Product Owner, D2C E-commerce",
+            "direction": "title",
+            "hits": [
+              "product owner"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Product Manager, D2C Commerce",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Senior Product Manager, Consumer Commerce",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": true,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": true,
+      "reason": "All three paths are product roles, and their rationales connect specific experience—e-commerce coordination, the website relaunch, team leadership, and D2C/retail exposure—to product work. The senior PM path is honestly marked “too_high” with an 18–30 month ladder, and the 14-week basic roadmap reflects the stated gap while targeting full-time roles."
+    },
+    "votes": [
+      true,
+      true,
+      true
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 1,
+    "id": "P-finanalyst-hr-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-finanalyst-hr-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=grow, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "HR Operations Specialist",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "HR Generalist",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "HR Business Partner Associate",
+            "direction": "title",
+            "hits": [
+              "HR",
+              "HR business partner"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"You have transferable foundations in stakeholder communication and business-unit forecasting, including support for units with about $140M in combined revenue, but no documented HR delivery experience. This plan focuses on advanced, practical HR capability and evidence for a move into a full HR Generalist role.\")"
+      },
+      "realisticTarget": {
+        "pass": false,
+        "detail": "the plan never names \"HR manager\" as the later step (summary: \"You have transferable foundations in stakeholder communication and business-unit forecasting, including support for units with about $140M in combined revenue, but no documented HR delivery experience. This plan focuses on advanced, practical HR capability and evidence for a move into a full HR Generalist role.\")"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": false,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": false,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The ambition notes mark the manager goal “too_high,” but do not give the concrete role ladder to HR Manager required by the fixture. The roadmap is labeled “basic” rather than beginner and never explains when or through which next roles HR Manager comes later."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 1,
+    "id": "P-socialops-id-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-socialops-id-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=early_career, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Learning Content Associate, K–12",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Junior Instructional Designer",
+            "direction": "title",
+            "hits": [
+              "instructional designer"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Digital Learning Experience Designer",
+            "direction": "title",
+            "hits": [
+              "learning",
+              "learning experience"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "detail": "skillLevel=basic; course → project → practice → application"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": true,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The Learning Content Associate, K–12 path is a bridge, but its rationale only calls it a “practical entry point toward making learning content rather than only publishing social posts” and does not explain how it leads to instructional design."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-accountant-ux-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-accountant-ux-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=grow, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "UX Research Operations Associate for finance or accounting software",
+            "direction": "title",
+            "hits": [
+              "UX",
+              "UX research"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "UX Designer for accounting, ERP or finance software",
+            "direction": "title",
+            "hits": [
+              "UX"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Service Designer for enterprise finance workflows",
+            "direction": "mentions",
+            "hits": [
+              "UX"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] mentions"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"Your accounting and SAP FI experience gives you useful adjacent knowledge of finance-software workflows, including month-end close across two plants, but your profile does not show UX design experience or a portfolio. This 14-week plan uses your stated commitment of 6 hours a week to build and demonstrate UX skills for accounting and ERP products.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The Service Designer path does not explain how it leads back to UX design; its rationale says it “reaches beyond the UX design target.” The roadmap is also not beginner-level for a zero-background candidate: it starts with an advanced course and says to focus on enterprise workflows “rather than spending time on general design basics.”"
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-frontdesk-data-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-frontdesk-data-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=unknown, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": false,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Hotel Revenue Coordinator",
+            "direction": "none",
+            "hits": []
+          },
+          {
+            "tier": "realistic",
+            "title": "Hospitality Operations Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Data Analyst",
+            "direction": "title",
+            "hits": [
+              "data analyst",
+              "analyst"
+            ]
+          }
+        ],
+        "detail": "path(s) with no reference to the target: [conservative] \"Hotel Revenue Coordinator\""
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=aligned, realistic=aligned, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"Your hotel operations experience, Excel skills, and room-readiness tracker give you relevant foundations, but SQL, Power BI, and KPI analysis are still gaps for a Hospitality Operations Analyst role. The plan uses the typical 3–4 month timeline to build evidence of those skills and prepare for relevant full roles.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "Hotel Revenue Coordinator does not explicitly explain how it leads to data analysis; its rationale only calls it a bridge toward “analytical work.” The roadmap is marked “basic” and skips introductory material rather than following the required beginner progression from basics to advanced courses, then project, practice, and applications."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-designer-pm-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-designer-pm-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=unknown, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": false,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Category Manager, Home & Lifestyle",
+            "direction": "none",
+            "hits": []
+          },
+          {
+            "tier": "realistic",
+            "title": "Product Owner, D2C Commerce",
+            "direction": "title",
+            "hits": [
+              "product owner"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Product Manager, Consumer Digital Products",
+            "direction": "title",
+            "hits": [
+              "product manager"
+            ]
+          }
+        ],
+        "detail": "path(s) with no reference to the target: [conservative] \"Category Manager, Home & Lifestyle\""
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (reported: skillLevel=basic; course → project → practice → application)"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": true,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The Category Manager, Home & Lifestyle path ignores the stated product-management switch: its rationale says it is “category ownership rather than software product management” but does not explain how it leads to product management."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-finanalyst-hr-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-finanalyst-hr-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=grow, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "HR Operations Specialist, MNC Shared Services",
+            "direction": "title",
+            "hits": [
+              "HR"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Talent Acquisition Specialist, Corporate Hiring",
+            "direction": "title",
+            "hits": [
+              "talent"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "HR Business Partner Associate",
+            "direction": "title",
+            "hits": [
+              "HR",
+              "HR business partner"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=too_high, realistic=too_high, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"Your stakeholder communication with US business-unit leaders and controllers gives you relevant experience for partnering with hiring managers, but your profile does not show recruitment-cycle, interviewing, sourcing, or ATS experience. This plan builds those capabilities and produces evidence for full Talent Acquisition Specialist roles.\")"
+      },
+      "realisticTarget": {
+        "pass": false,
+        "detail": "realistic path is \"Talent Acquisition Specialist, Corporate Hiring\", expected a HR generalist / HR executive / HR associate-type role; the plan never names \"HR manager\" as the later step (summary: \"Your stakeholder communication with US business-unit leaders and controllers gives you relevant experience for partnering with hiring managers, but your profile does not show recruitment-cycle, interviewing, sourcing, or ATS experience. This plan builds those capabilities and produces evidence for full Talent Acquisition Specialist roles.\")"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": false,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": false,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The ambition notes for the HR Operations and Talent Acquisition paths give rough timelines but no concrete ladder reaching HR Manager. The roadmap is only \"basic\" and says to \"skip general workplace and HR basics,\" targets full Talent Acquisition Specialist roles rather than explicitly entry-level or career-changer roles, and never explains how or when HR Manager comes later."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-socialops-id-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-socialops-id-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=early_career, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Entry-Level Learning Content Operations Coordinator",
+            "direction": "title",
+            "hits": [
+              "learning"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Junior Instructional Designer",
+            "direction": "title",
+            "hits": [
+              "instructional designer"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Learning Experience Designer for Digital Courses",
+            "direction": "title",
+            "hits": [
+              "learning",
+              "learning experience"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a (not zero-background)"
+      },
+      "roadmapLevel": {
+        "pass": true,
+        "detail": "skillLevel=basic; course → project → practice → application"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": true
+    },
+    "judged": {
+      "bridge_explained": false,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": false,
+      "roadmap_matches_gap": true,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The Learning Content Operations Coordinator path is called a “close bridge,” but its fitRationale and firstMove do not explicitly explain how that role leads to instructional design. The Junior Instructional Designer rationale cites the explainer work but only calls it a “useful starting point,” without explaining how that experience transfers to instructional design."
+    },
+    "votes": [
+      false,
+      true,
+      false
+    ],
+    "disagreement": true
+  }
+]

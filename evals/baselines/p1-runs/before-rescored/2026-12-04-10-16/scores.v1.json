@@ -1,0 +1,173 @@
+[
+  {
+    "rep": 1,
+    "id": "P-frontdesk-data-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-frontdesk-data-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=unknown, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Front Office Reporting Coordinator",
+            "direction": "mentions",
+            "hits": [
+              "analytics"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Junior Data Analyst, Hospitality or Operations",
+            "direction": "title",
+            "hits": [
+              "data analyst",
+              "analyst"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Hotel Revenue Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst",
+              "revenue analyst"
+            ]
+          }
+        ],
+        "detail": "[conservative] mentions, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=aligned, realistic=too_high, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"Basic is the right level for this path: Joseph has relevant hotel-operations context and Excel experience, including an Excel room-readiness tracker that reduced early-arrival waits from about 50 to 30 minutes, but he has not yet developed SQL or Power BI skills. The 14-week plan uses the standard 4–6 hours per week and focuses on advanced analyst skills, a portfolio project, interview practice, and applications in Dubai.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The roadmap does not match the zero-background requirement: it labels the level “basic” and says to “Skip introductory spreadsheet material,” rather than providing a beginner plan that builds from basics to advanced courses. The experienced-candidate pacing and entry-level applications are otherwise appropriate."
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  },
+  {
+    "rep": 2,
+    "id": "P-frontdesk-data-01",
+    "roadmapTier": "realistic",
+    "score": {
+      "id": "P-frontdesk-data-01",
+      "persona": {
+        "pass": true,
+        "detail": "inferredPersona=unknown, intentGuess=pivot"
+      },
+      "toward": {
+        "pass": true,
+        "paths": [
+          {
+            "tier": "conservative",
+            "title": "Hotel Operations Reporting Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst",
+              "reporting analyst"
+            ]
+          },
+          {
+            "tier": "realistic",
+            "title": "Junior Data Analyst, Customer and Operations Data",
+            "direction": "title",
+            "hits": [
+              "data analyst",
+              "analyst"
+            ]
+          },
+          {
+            "tier": "ambitious",
+            "title": "Hotel Revenue Analyst",
+            "direction": "title",
+            "hits": [
+              "analyst",
+              "revenue analyst"
+            ]
+          }
+        ],
+        "detail": "[conservative] title, [realistic] title, [ambitious] title"
+      },
+      "ambition": {
+        "pass": true,
+        "detail": "verdicts: conservative=aligned, realistic=aligned, ambitious=too_high"
+      },
+      "roadmapLevel": {
+        "pass": false,
+        "detail": "skillLevel=basic, expected beginner (summary: \"You have relevant foundational experience: four years in hotel operations, including leading front-office shifts and using Excel. SQL and Power BI are not shown in your profile, so the plan focuses on building those skills and proving them through customer and operations data projects.\")"
+      },
+      "realisticTarget": {
+        "pass": true,
+        "na": true,
+        "detail": "n/a"
+      },
+      "overflow": {
+        "pass": true,
+        "overflowed": false,
+        "totalWeeks": 14,
+        "band": "12-16 (cap 24)",
+        "detail": "14 weeks for realistic band 12-16"
+      },
+      "grounded": {
+        "pass": true,
+        "detail": "every rationale cites a profile fact"
+      },
+      "programmaticPass": false
+    },
+    "judged": {
+      "bridge_explained": true,
+      "ambition_honest": true,
+      "rationale_cites_transferable_skill": true,
+      "roadmap_matches_gap": false,
+      "later_target_explained": true,
+      "overflow_explained_if_any": true,
+      "pass": false,
+      "reason": "The roadmap does not match the zero-background gap: its skillLevel is \"basic\" rather than beginner, and its course description says it will proceed \"without spending time on general introductory material.\""
+    },
+    "votes": [
+      false,
+      false,
+      false
+    ],
+    "disagreement": false
+  }
+]

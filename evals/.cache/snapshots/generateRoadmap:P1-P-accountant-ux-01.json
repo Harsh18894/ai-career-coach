@@ -1,160 +1,167 @@
 {
-  "skillLevel": "basic",
-  "summary": "Your statutory audit, in-house accounting, SAP FI, and team-supervision experience gives you strong subject-matter knowledge for finance-software learning content. You have not shown instructional-design, UX-writing, or product-tutorial work yet, so this plan builds those skills and proves them through a portfolio.",
+  "skillLevel": "beginner",
+  "summary": "You are a beginner in service design: your accounting and audit experience gives you useful knowledge of finance workflows, but your profile does not show direct user research, journey mapping, or service-design work. This 14-week plan uses your stated 6 hours/week to build fundamentals, portfolio evidence, and readiness for entry-level or career-changer roles.",
   "weeklyHoursCommitment": "6 hours/week",
   "totalWeeks": 14,
   "totalDuration": "14 weeks (~3.5 months)",
   "phases": [
     {
       "type": "course",
-      "title": "Advanced instructional design and product education",
-      "description": "Learn applied learning-experience design and concise product content for software users; skip general accounting and design fundamentals.",
+      "title": "Service design and UX foundations",
+      "description": "Build a compact foundation in human-centred design and research, using familiar finance workflows as examples.",
       "weeks": [
         {
           "week": 1,
-          "focus": "Structure task-based learning",
+          "focus": "Understand service design",
           "items": [
-            "Study task analysis and learning objectives using a reputable instructional-design resource such as the ATD instructional design articles.",
-            "Choose a finance-software task and write one observable learning objective for a first-time user.",
-            "Map the task into prerequisites, steps, decision points, and a completion check."
+            "Study the differences between UX design, service design, and product design using introductory material from IDEO U or the Interaction Design Foundation.",
+            "Map one familiar vendor-payment process from request to reconciliation, noting users and handoffs.",
+            "Start a learning log with design questions and assumptions about that process."
           ]
         },
         {
           "week": 2,
-          "focus": "Write clear product instructions",
+          "focus": "Human-centred design and problem framing",
           "items": [
-            "Review Microsoft Writing Style Guide guidance on voice, UI text, and procedural content.",
-            "Rewrite a sample reconciliation instruction in plain language, using consistent labels and one action per step.",
-            "Compare text, screenshots, and short video as formats for teaching the same task; note accessibility and maintenance trade-offs."
+            "Learn the discover-define-develop-deliver cycle and basic problem-framing methods.",
+            "Write three neutral research questions about friction in a finance or vendor workflow.",
+            "Practice turning a process problem into a user-centred “How might we?” question."
           ]
         },
         {
           "week": 3,
-          "focus": "Design practice and feedback",
+          "focus": "Interview and observation basics",
           "items": [
-            "Study formative assessment, worked examples, and feedback for procedural learning.",
-            "Draft a short knowledge check for a finance-software workflow, including plausible error choices and explanatory feedback.",
-            "Create a simple storyboard template for a tutorial with objective, steps, visuals, narration, and check for understanding."
+            "Study consent, open questions, follow-up probes, and avoiding leading questions.",
+            "Draft a 30-minute interview guide for people who use a finance or vendor process.",
+            "Conduct two short exploratory interviews and record observations without identifying details."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "course",
+      "title": "Applied research, journey mapping, and service blueprints",
+      "description": "Move into the advanced topics needed to make research useful to service and operations teams.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Synthesize research evidence",
+          "items": [
+            "Learn affinity mapping and distinguish observed evidence from interpretation.",
+            "Cluster notes from the exploratory interviews into needs, pain points, and workarounds.",
+            "Write a concise problem statement backed by interview evidence."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Journey mapping",
+          "items": [
+            "Study journey-map stages, user goals, touchpoints, emotions, and pain points.",
+            "Sketch a current-state journey for a finance or vendor process based on interviews.",
+            "Mark assumptions and evidence gaps directly on the map."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Service blueprinting",
+          "items": [
+            "Learn customer actions, frontstage interactions, backstage actions, support processes, and lines of visibility.",
+            "Create a simple blueprint that shows handoffs, systems, and failure points in the chosen workflow.",
+            "Compare the blueprint with the journey map to identify one high-impact opportunity."
           ]
         }
       ]
     },
     {
       "type": "project",
-      "title": "Build a portfolio-ready reconciliation learning experience",
-      "description": "Create and test a realistic tutorial for a finance-software workflow, using your accounting experience while demonstrating learner-centered product education craft.",
+      "title": "Portfolio case study: improve a finance workflow",
+      "description": "Create an evidence-based service-design case study around a real, non-confidential finance or vendor workflow. Do not share employer-sensitive information.",
       "weeks": [
         {
-          "week": 4,
-          "focus": "Select the learner and workflow",
-          "items": [
-            "Define a new-to-accounting-software learner and the context in which they need to reconcile transactions.",
-            "Choose a system you know, such as SAP FI or Tally Prime, and document which screens or details are based on your experience versus illustrative assumptions.",
-            "List three likely learner errors and the business impact of each."
-          ]
-        },
-        {
-          "week": 5,
-          "focus": "Map the task and success criteria",
-          "items": [
-            "Break reconciliation into prerequisites, actions, decisions, exceptions, and a clear finish state.",
-            "Write one learning objective and three observable success criteria.",
-            "Create a five-question interview guide and speak with one non-accountant about their assumptions and confusing terms."
-          ]
-        },
-        {
-          "week": 6,
-          "focus": "Draft the tutorial",
-          "items": [
-            "Write a concise step-by-step walkthrough with a specific task title, prerequisites, numbered actions, and expected results.",
-            "Add callouts for two common errors and how to recover without losing work.",
-            "Check the draft for unexplained accounting jargon and inconsistent interface labels."
-          ]
-        },
-        {
           "week": 7,
-          "focus": "Create supporting learning assets",
+          "focus": "Scope and recruit research participants",
           "items": [
-            "Build a low-fidelity screen walkthrough in Figma, Google Slides, or annotated screenshots using a fictional dataset.",
-            "Add a short knowledge check with feedback for both correct and incorrect answers.",
-            "Write a short introduction and completion message that explains the task's purpose without overloading the learner."
+            "Choose a bounded workflow, such as invoice submission, vendor onboarding, or payment-status enquiries.",
+            "Recruit five people who use or support the process, including at least two perspectives such as requester, vendor, or finance operations.",
+            "Prepare a consent script and interview guide; avoid collecting confidential company or personal data."
           ]
         },
         {
           "week": 8,
-          "focus": "Test usability and comprehension",
+          "focus": "Conduct user interviews",
           "items": [
-            "Ask two non-accountants to complete the walkthrough independently and observe where they hesitate or make errors.",
-            "Record task completion, questions, and confusing terms without coaching during the attempt.",
-            "Revise the tutorial based on observed evidence and keep a brief before-and-after change log."
+            "Conduct three 25-30 minute interviews focused on recent real examples.",
+            "Ask about goals, steps, handoffs, delays, workarounds, and what information users lack.",
+            "Summarize each interview in anonymized notes and flag unanswered questions."
           ]
         },
         {
           "week": 9,
-          "focus": "Package the portfolio case study",
+          "focus": "Complete research and synthesize",
           "items": [
-            "Publish the tutorial and supporting assets in a tidy portfolio page or PDF.",
-            "Write a case study covering learner, problem, design choices, testing observations, revisions, and limitations.",
-            "Add a short sample of product microcopy, such as an error message and recovery instruction, consistent with the tutorial."
+            "Conduct the remaining two interviews.",
+            "Create an affinity map and identify recurring needs and friction points.",
+            "Write two or three evidence-backed insights and one focused design opportunity."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Map the current service",
+          "items": [
+            "Create a current-state journey map showing user goals, steps, pain points, and workarounds.",
+            "Build a service blueprint with frontstage, backstage, systems, and handoffs.",
+            "Validate the maps with one participant and revise any inaccurate assumptions."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Develop and test service improvements",
+          "items": [
+            "Generate three potential service changes, such as clearer status communication or a simpler handoff.",
+            "Select one concept and sketch the revised journey and blueprint.",
+            "Run two lightweight feedback sessions using a scenario, and record what users understand or question."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Package portfolio evidence",
+          "items": [
+            "Create a concise case study covering context, research, insights, current-state maps, proposed changes, and feedback.",
+            "Explain how your accounting and audit experience helped you understand backstage controls without assuming every user shares that perspective.",
+            "Redact sensitive details and publish the case study in a portfolio page or a shareable PDF."
           ]
         }
       ]
     },
     {
       "type": "practice",
-      "title": "Simulated product-education work and interview practice",
-      "description": "Rehearse realistic job tasks and interviews for product education roles; this phase is practice, not additional training or portfolio building.",
+      "title": "Service-design interview and case practice",
+      "description": "Simulate role-specific interview tasks and on-the-job work; use the project as evidence rather than adding another portfolio build.",
       "weeks": [
         {
-          "week": 10,
-          "focus": "Timed content-design exercise",
+          "week": 13,
+          "focus": "Timed service-design case and portfolio walkthrough",
           "items": [
-            "In 60 minutes, turn a fictional invoice-matching workflow into a learner objective, five-step outline, and one knowledge check.",
-            "In 30 minutes, edit a deliberately jargon-heavy help article for clarity, consistency, and scannability.",
-            "Score both exercises against accuracy, usability, learner fit, and concise writing."
-          ]
-        },
-        {
-          "week": 11,
-          "focus": "Simulated stakeholder and user review",
-          "items": [
-            "Run a 30-minute mock review with a peer acting as a product manager who challenges scope and terminology.",
-            "Explain how you would verify accounting accuracy while avoiding unsupported claims about a specific product interface.",
-            "Practice responding to one user-research finding that conflicts with your preferred tutorial format."
+            "Complete a 60-minute timed case: map a fictional vendor-onboarding journey, identify a research gap, and propose a blueprint-level improvement.",
+            "Give a 10-minute walkthrough of your case study, followed by 20 minutes of self-recorded challenge questions.",
+            "Practice explaining trade-offs between user needs, controls, operational feasibility, and measurable outcomes."
           ]
         }
       ]
     },
     {
       "type": "application",
-      "title": "Target product education roles in India",
-      "description": "Apply to relevant full-time roles with your portfolio, prioritizing accounting, ERP, fintech, and business-software companies hiring in Pune or remotely.",
+      "title": "Target entry-level and career-changer opportunities",
+      "description": "Apply to junior or associate service-design and adjacent roles in Pune or remote India, emphasizing transferable finance-workflow expertise and newly demonstrated design practice.",
       "weeks": [
         {
-          "week": 12,
-          "focus": "Position your transition",
-          "items": [
-            "Rewrite your résumé headline and summary for product education or instructional design, linking accounting workflow expertise to learner outcomes.",
-            "Update LinkedIn with the portfolio case study and a concise post describing what user testing changed.",
-            "Identify 12 suitable roles using LinkedIn Jobs, Naukri, and company career pages; include titles such as Product Education Designer, Instructional Designer, and Learning Experience Designer."
-          ]
-        },
-        {
-          "week": 13,
-          "focus": "Submit targeted applications",
-          "items": [
-            "Apply to at least four well-matched Pune or remote India roles at accounting, ERP, fintech, or business-software companies.",
-            "Tailor each application with one relevant portfolio link and a short explanation of your finance-workflow expertise.",
-            "Contact four product education, customer education, or instructional-design professionals on LinkedIn with a specific request for brief portfolio feedback."
-          ]
-        },
-        {
           "week": 14,
-          "focus": "Follow up and continue the search",
+          "focus": "Launch a focused application cycle",
           "items": [
-            "Apply to at least four additional relevant roles and track role, date, contact, portfolio version, and follow-up.",
-            "Send a polite follow-up on suitable earlier applications and respond promptly to recruiter or hiring-team questions.",
-            "Use any feedback received to make one targeted résumé or portfolio adjustment, then identify the next 10 relevant openings."
+            "Tailor a one-page resume and portfolio for Associate Service Designer, Junior Service Designer, UX Research Assistant, or service-design-adjacent roles in finance and enterprise services.",
+            "Set job alerts and apply to five suitable openings through LinkedIn, Naukri, and company career pages; prioritize Pune and remote India roles.",
+            "Ask two service-design or UX practitioners for portfolio feedback through LinkedIn or India-based design communities, then revise one section based on their feedback."
           ]
         }
       ]

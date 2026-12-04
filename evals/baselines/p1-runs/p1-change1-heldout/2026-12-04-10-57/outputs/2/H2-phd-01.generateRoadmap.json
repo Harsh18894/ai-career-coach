@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with this path: your postdoctoral work includes statistical analysis and single-cell RNA-seq, and your profile lists R, Python, pandas, and scikit-learn. The main gaps are demonstrated SQL, production delivery, and business-facing impact, so this plan focuses on proving those skills through an industry-realistic portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build a health data science portfolio project",
+      "description": "Create an end-to-end, portfolio-grade analysis using public health data, with SQL, a predictive or statistical analysis, a business-facing recommendation, and a lightweight cloud deployment.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a decision-oriented health problem and dataset",
+          "items": [
+            "Select a public dataset from an Australian source such as AIHW, ABS, or a relevant state health open-data portal; document its licensing and limitations.",
+            "Define a specific decision question for a health insurer, provider, or life-sciences team.",
+            "Write a one-page project brief with the intended stakeholder, outcome metric, and risks of misuse."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Set up a reproducible data workflow",
+          "items": [
+            "Create a GitHub repository with a clear README, environment file, and project structure.",
+            "Load the dataset into PostgreSQL or DuckDB and document its tables, keys, and grain.",
+            "Add basic data-quality checks for missingness, duplicates, and valid ranges."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Build SQL analysis skills against the project data",
+          "items": [
+            "Write joins and aggregations across at least two related tables or derived tables.",
+            "Use CTEs and window functions to calculate cohort trends or patient-level summaries.",
+            "Save the queries and explain how the analysis grain affects interpretation."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Explore data and define a defensible baseline",
+          "items": [
+            "Conduct exploratory analysis in Python or R, checking distributions, missingness, and potential leakage.",
+            "Create two clear visualisations that answer stakeholder-relevant questions.",
+            "Choose a simple statistical or predictive baseline and specify a holdout or cross-validation strategy."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Develop and evaluate the analysis",
+          "items": [
+            "Build a baseline model or statistical analysis using scikit-learn or an appropriate statistical method.",
+            "Compare performance with a simple benchmark and report uncertainty where feasible.",
+            "Assess subgroup performance and identify possible bias or clinical interpretation risks."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Translate results into a business recommendation",
+          "items": [
+            "Estimate the practical value of acting on the result, stating assumptions and limitations.",
+            "Draft a one-page executive recommendation with options, trade-offs, and a proposed next step.",
+            "Ask a research or data-science colleague to review whether the recommendation follows from the evidence."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Package and demonstrate the work",
+          "items": [
+            "Add a reproducible run path and a small automated test for key data or modelling logic.",
+            "Deploy a lightweight demo or report using an accessible cloud option such as Streamlit Community Cloud or a managed notebook service.",
+            "Publish the README, a short stakeholder summary, and a concise project walkthrough; remove sensitive or identifying data."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Senior health data scientist interview and delivery practice",
+      "description": "Rehearse the technical, stakeholder, and delivery situations expected in a senior individual-contributor role; this phase is simulation only, not more coursework or project building.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL and analytical case practice",
+          "items": [
+            "Complete a 45-minute SQL case using joins, CTEs, aggregation, and window functions on a health-style schema.",
+            "Complete a 30-minute metric-selection case for a health or life-sciences business decision.",
+            "Review errors and practise explaining assumptions aloud."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Model evaluation and trade-off interview",
+          "items": [
+            "Run a 45-minute mock case choosing evaluation metrics for an imbalanced health outcome.",
+            "Explain threshold selection, calibration, subgroup performance, and the cost of false positives and false negatives.",
+            "Practise answering a challenge to the model’s usefulness without overclaiming."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder communication and senior-level examples",
+          "items": [
+            "Deliver a five-minute version of the portfolio recommendation to a non-technical audience.",
+            "Practise a 20-minute mock stakeholder meeting where requirements change or data is incomplete.",
+            "Prepare STAR examples from research for influencing collaborators, handling uncertainty, and supervising student projects."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Australian industry applications",
+      "description": "Apply to relevant full-time senior individual-contributor roles in Melbourne or remote, tailoring research experience to industry outcomes and tracking feedback.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position the research experience for industry",
+          "items": [
+            "Rewrite the CV summary and experience bullets around analytical decisions, measurable outcomes, reproducibility, and collaboration.",
+            "Add the portfolio project and a short stakeholder-facing case study to LinkedIn and GitHub.",
+            "Identify 12-15 Melbourne or remote employers and roles across health, biotech, health insurance, and health technology."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start targeted applications and networking",
+          "items": [
+            "Apply to three well-matched Senior Data Scientist or closely related health/life-sciences roles, checking level expectations carefully.",
+            "Use Australian channels such as SEEK, LinkedIn Jobs, EthicalJobs, and company career pages to find relevant openings.",
+            "Contact three Melbourne health-data or biotech professionals with concise, specific questions about team needs and role fit."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Refine applications using market feedback",
+          "items": [
+            "Apply to three or four additional matched roles and tailor each application to its stated business problem.",
+            "Practise a recruiter screen covering the academic-to-industry transition, salary expectations, and Melbourne/remote preference.",
+            "Review any recruiter or peer feedback and revise the CV or project explanation accordingly."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Maintain a focused pipeline and prepare for interviews",
+          "items": [
+            "Apply to three or four further suitable roles through employer sites or Australian job boards.",
+            "Follow up politely on earlier applications and record role, contact, date, and next action in a simple tracker.",
+            "Rehearse a 10-minute portfolio presentation and prepare questions about deployment, stakeholder ownership, and success measures."
+          ]
+        }
+      ]
+    }
+  ]
+}

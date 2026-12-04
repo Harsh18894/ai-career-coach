@@ -97,6 +97,16 @@ describe('checkRoadmapLevel', () => {
   it('accepts the beginner pattern', () => {
     expect(checkRoadmapLevel(beginner, HR).pass).toBe(true);
   });
+  it('accepts two course phases in order when the first is the basics, whatever the second is called', () => {
+    const phases = beginner.phases.map((p) => (p.title === 'Advanced employee relations' ? { ...p, title: 'Core HR skills' } : p));
+    expect(checkRoadmapLevel({ ...beginner, phases }, HR).pass).toBe(true);
+    const noBasics = beginner.phases.map((p) => (p.title === 'HR foundations' ? { ...p, title: 'HR policy' } : p));
+    expect(checkRoadmapLevel({ ...beginner, phases: noBasics }, HR).detail).toMatch(/is not a basics phase/);
+  });
+  it('a single course phase must cover basics and advanced', () => {
+    const one = beginner.phases.filter((p) => p.title !== 'Advanced employee relations');
+    expect(checkRoadmapLevel({ ...beginner, phases: one }, HR).pass).toBe(false);
+  });
   it('flags a non-beginner level for a zero-background switcher', () => {
     expect(checkRoadmapLevel({ ...beginner, skillLevel: 'basic' }, HR).pass).toBe(false);
   });

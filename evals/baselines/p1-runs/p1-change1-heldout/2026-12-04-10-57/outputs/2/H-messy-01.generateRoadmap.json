@@ -1,0 +1,151 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Docker and GitHub Actions experience, AWS basics, and reduction of deployment time from roughly two hours to 15 minutes show relevant platform work, but Terraform, Kubernetes operations, and observability remain gaps. This plan builds those skills and evidence for full Platform Engineer, Developer Infrastructure roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced Platform Engineering Foundations",
+      "description": "Focus on the infrastructure skills missing from your current experience; skip introductory Docker and CI/CD material you already know.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform fundamentals and AWS foundations",
+          "items": [
+            "Complete Terraform AWS provider tutorials covering providers, resources, variables, and outputs.",
+            "Review AWS IAM, VPC, subnets, security groups, and S3 using the AWS Well-Architected Framework as a reference."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Reusable infrastructure and safe change management",
+          "items": [
+            "Study Terraform modules, remote state, locking, and environment separation.",
+            "Practice a pull-request workflow with terraform fmt, validate, and plan; document how you would prevent secrets from entering state or Git."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Kubernetes deployment operations",
+          "items": [
+            "Work through Kubernetes Deployments, Services, ConfigMaps, Secrets, probes, and resource requests using kind or minikube.",
+            "Practice kubectl rollout status, rollout undo, logs, describe, and troubleshooting a failing pod."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-Style AWS Developer Platform",
+      "description": "Build a portfolio-grade environment that connects Terraform, a containerized service, CI/CD, Kubernetes fundamentals, and observability. Include a concise case study of your real deployment-time improvement without exposing employer data.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Project design and infrastructure skeleton",
+          "items": [
+            "Choose a small Java Spring Boot service and define a README architecture diagram and deployment requirements.",
+            "Create Terraform configuration for an AWS VPC and least-privilege IAM roles; add formatting, validation, and a plan check to GitHub Actions."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provisioning and repeatable environments",
+          "items": [
+            "Add remote Terraform state and document safe state handling and teardown steps.",
+            "Separate development and staging configuration with reusable modules and environment-specific variables."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Container build and CI workflow",
+          "items": [
+            "Create a production-minded Docker image for the service and run its existing JUnit tests in GitHub Actions.",
+            "Add image tagging, vulnerability scanning, and a documented release workflow; avoid committing cloud credentials."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Kubernetes deployment and operations",
+          "items": [
+            "Deploy the service to a local Kubernetes cluster with Deployment, Service, ConfigMap, and readiness and liveness probes.",
+            "Add resource requests and limits, then rehearse a failed rollout and recovery using kubectl."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "AWS deployment path",
+          "items": [
+            "Choose a feasible AWS runtime for the demo and document the trade-off between a managed container service and EKS for this scope.",
+            "Implement the deployment workflow using short-lived AWS credentials via GitHub Actions OIDC where supported."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Observability and alerting",
+          "items": [
+            "Expose useful application metrics and add dashboards for request rate, errors, and latency using a practical Prometheus/Grafana setup.",
+            "Create a log and alerting plan for a service failure; include one actionable alert and a short runbook."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Reliability, cost, and portfolio polish",
+          "items": [
+            "Test a deployment failure and rollback, and record the steps and outcome in the runbook.",
+            "Estimate the demo's AWS costs, add cleanup instructions, and publish a short case study linking the project to your deployment-time improvement."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform Engineering Interview and On-the-Job Simulations",
+      "description": "Use timed, role-specific exercises to demonstrate operational judgment and explain infrastructure decisions; this phase is practice, not additional course work or project building.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Infrastructure design interview simulation",
+          "items": [
+            "Complete a 45-minute mock design prompt: propose a CI/CD platform for several Java services on AWS, covering security, deployments, and rollback.",
+            "Explain your Terraform state, module, and environment choices in a recorded 10-minute walkthrough."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Incident response and behavioral interviews",
+          "items": [
+            "Run a timed simulated incident: a deployment causes elevated errors; describe diagnosis, mitigation, communication, and follow-up.",
+            "Prepare STAR stories about the API handling about 1.2 million requests per day and reducing deployment time from roughly two hours to 15 minutes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Japan Platform Engineer Job Search",
+      "description": "Apply to relevant full roles, prioritizing Tokyo or remote positions open to candidates based in Osaka. Validate salary and work-location expectations against each employer's current posting.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Positioning and first targeted applications",
+          "items": [
+            "Update your Japanese and English CVs and LinkedIn profile to foreground CI/CD impact, production scale, Docker, and the new Terraform project.",
+            "Identify 8-10 Tokyo or remote Platform Engineer, Developer Infrastructure, and infrastructure-focused backend openings on Japan-facing channels such as LinkedIn, Green, and Forkwell Jobs.",
+            "Apply to 3-4 strong-fit roles and ask trusted former colleagues for referrals where appropriate."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and application iteration",
+          "items": [
+            "Apply to another 3-4 suitable roles and tailor each application to the listed cloud, Kubernetes, and observability requirements.",
+            "Contact Japan-focused recruiters or agencies such as JAC Recruitment or Robert Walters Japan for relevant platform openings and clarify Osaka-remote or Tokyo work expectations.",
+            "Review response rates, refine your case study and CV, and track each interview stage and follow-up."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -167,7 +167,7 @@ export function checkAmbition(paths: CareerPath[], fx: SwitchFixture): CheckResu
 }
 
 const BASICS = /\b(basic|basics|foundation|foundations|fundamental|fundamentals|intro|introduction|beginner)\b/i;
-const ADVANCED = /\b(advanced|intermediate|deeper|deep dive|applied)\b/i;
+const ADVANCED = /\b(advanced?|advancing|intermediate|deeper|deep dive|applied)\b/i;
 const ENTRY = /\b(entry[- ]level|junior|intern|internship|internships|associate|trainee|graduate|fresher|apprentice)\b/i;
 /** For experienced professionals switching fields: entry-level or career-changer roles, not internships. */
 const ENTRY_PRO = /\b(entry[- ]level|junior|associate|career[- ]changers?|career[- ]switch(?:ers?)?|returners?|returnships?|mid[- ]career|lateral)\b/i;
@@ -205,9 +205,19 @@ export function checkRoadmapLevel(roadmap: Roadmap, fx: SwitchFixture, yearsExpe
     if (!/^course( → course)* → project( → project)* → practice → application$/.test(types)) {
       problems.push(`beginner phase order is "${types}", expected course(s) → project → practice → application`);
     }
-    const courseText = roadmap.phases.filter((p) => p.type === 'course').map(phaseText).join('\n');
-    if (!BASICS.test(courseText) || !ADVANCED.test(courseText)) {
-      problems.push(`course phases do not cover basics then advanced (basics:${BASICS.test(courseText)}, advanced:${ADVANCED.test(courseText)})`);
+    // Two or more course phases in order ARE the basics-then-advanced sequence (models title the
+    // second "Core Skills" or "Advance from fundamentals…"); the first must still be the basics.
+    // A single course phase must cover both in its own text.
+    const courses = roadmap.phases.filter((p) => p.type === 'course');
+    const firstIsBasics = courses.length > 0 && BASICS.test(phaseText(courses[0]));
+    const allText = courses.map(phaseText).join('\n');
+    const ok = courses.length >= 2 ? firstIsBasics : BASICS.test(allText) && ADVANCED.test(allText);
+    if (!ok) {
+      problems.push(
+        courses.length >= 2
+          ? `first of ${courses.length} course phases ("${courses[0].title}") is not a basics phase`
+          : `the single course phase does not cover basics then advanced (basics:${BASICS.test(allText)}, advanced:${ADVANCED.test(allText)})`
+      );
     }
     const app = roadmap.phases.find((p) => p.type === 'application');
     if (app) {
