@@ -137,7 +137,7 @@ describe('ResumeUpload file selection', () => {
     renderUpload({ error: { code: 'UPSTREAM_ERROR', message: 'Something went wrong.' } });
 
     expect(screen.queryByLabelText(/paste your resume contents/i)).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /paste your resume text instead/i }));
+    await user.click(screen.getByRole('button', { name: /paste your resume text/i }));
 
     expect(screen.getByLabelText(/paste your resume contents/i)).toBeInTheDocument();
   });
