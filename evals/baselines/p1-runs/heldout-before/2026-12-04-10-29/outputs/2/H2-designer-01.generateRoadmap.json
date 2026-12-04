@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have strong adjacent foundations for consumer-fintech PM work: you have worked across personal loans and payments and already partner with a PM on discovery and roadmap planning. The gap is direct end-to-end product ownership, especially stronger analytical evidence and ownership of launch and post-launch outcomes.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced PM analytics and product decision-making",
+      "description": "Skip introductory PM material; focus on the analytical and decision-making skills needed to turn fintech customer problems into measurable product outcomes.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL for product funnels",
+          "items": [
+            "Practice SELECT, WHERE, GROUP BY, CASE, and date functions using a public or synthetic payments dataset.",
+            "Write queries for payment initiation, success, failure, and retry funnel steps.",
+            "Document metric definitions and assumptions in a one-page query note."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Cohort and retention analysis",
+          "items": [
+            "Practice joins, CTEs, and window functions on synthetic transaction and user tables.",
+            "Build a weekly cohort view for repeat payments or loan application progression.",
+            "Explain one cohort pattern and its limitations in a short written readout."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Experimentation and prioritization",
+          "items": [
+            "Review A/B test design, guardrail metrics, sample-ratio checks, and practical interpretation of results.",
+            "Create a simple impact-confidence-effort prioritization table for three fintech opportunities.",
+            "Write a decision memo stating what evidence would change your recommendation."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio-grade consumer fintech product case",
+      "description": "Build a credible, end-to-end case around a payments or lending problem, clearly separating your design contribution from the product decisions and outcomes you can substantiate.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Choose and frame the customer problem",
+          "items": [
+            "Select a payments or lending problem you have worked on; use only information you are permitted to share.",
+            "Write the customer, context, and problem statement, and identify the business goal.",
+            "List what you personally owned, what you influenced, and what the PM or team owned."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build the evidence base",
+          "items": [
+            "Review available research, usability findings, and permitted product evidence; anonymize all sensitive details.",
+            "Map the current customer journey and identify its highest-friction step.",
+            "Define one primary outcome metric and two guardrail metrics, with clear event definitions."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Analyze the funnel",
+          "items": [
+            "Use SQL or Metabase on an approved or synthetic dataset to describe the relevant funnel.",
+            "Break down one key step by a useful segment, such as new versus returning users.",
+            "State data gaps and avoid presenting simulated or unavailable results as company outcomes."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Prioritize and shape the solution",
+          "items": [
+            "Generate at least three solution options and compare customer value, business impact, risk, and effort.",
+            "Choose one option and explain the trade-offs and assumptions.",
+            "Create a concise scope and success-metric proposal suitable for a PM review."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Present the case and next decisions",
+          "items": [
+            "Assemble a 6-8 slide case covering problem, evidence, prioritization, solution, measurement, and your role.",
+            "Add a launch and post-launch plan covering monitoring, guardrails, and decision thresholds.",
+            "Get feedback from one trusted PM or product peer and revise the case."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Consumer-fintech PM interview and ownership simulations",
+      "description": "Rehearse PM-specific case work and on-the-job decisions; these are timed simulations, not additional courses or portfolio-building.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed product sense cases",
+          "items": [
+            "Complete two 30-minute cases on improving UPI payment success or reducing loan-application drop-off.",
+            "For each case, clarify the user, diagnose the problem, prioritize a solution, and define success metrics.",
+            "Record one practice answer and review it for structure, assumptions, and trade-offs."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Metrics and SQL interview drills",
+          "items": [
+            "Complete two timed exercises interpreting a payment funnel or lending conversion dashboard.",
+            "Write one SQL solution involving a funnel or cohort question within 30 minutes.",
+            "Practice explaining metric movement, possible causes, and the next analysis you would run."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Execution and behavioral simulations",
+          "items": [
+            "Run a mock cross-functional prioritization discussion involving design, engineering, and risk or compliance.",
+            "Practice a launch-readiness scenario with a worsening payment-success metric and a guardrail concern.",
+            "Prepare concise examples showing influence, disagreement, customer learning, and measurable impact without overstating PM ownership."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted India consumer-fintech PM applications",
+      "description": "Pursue relevant full-time PM roles, prioritizing Bengaluru consumer-app companies and using the case to make your adjacent experience and ownership boundaries clear.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Positioning and target list",
+          "items": [
+            "Rewrite your resume summary and experience bullets to emphasize product outcomes, discovery, analytics, and cross-functional decisions.",
+            "Build a shortlist of 12-15 Bengaluru or India-based consumer fintech and payments companies, checking current role requirements.",
+            "Update LinkedIn and your portfolio case; remove confidential company or customer information."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Focused applications and referrals",
+          "items": [
+            "Apply to 4-6 relevant Product Manager or Associate Product Manager openings that accept adjacent product experience.",
+            "Request warm introductions through former PM partners, colleagues, and Bengaluru product contacts.",
+            "Use LinkedIn, company career pages, and India-focused startup job boards such as Wellfound where suitable roles are actively listed."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and iteration",
+          "items": [
+            "Follow up on applications and track role, referral, response, and interview status in a simple tracker.",
+            "Complete one additional mock interview based on the role types receiving the strongest response.",
+            "Revise your resume or case narrative using recruiter and interviewer feedback, then submit 3-5 further targeted applications."
+          ]
+        }
+      ]
+    }
+  ]
+}

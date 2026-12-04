@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your R, Python, pandas, scikit-learn, statistics and single-cell RNA-seq experience provide strong overlap with health and life sciences data science; your postdoctoral research background also supports the domain fit. The main gaps are SQL, cloud deployment and evidence of business-facing delivery, so this plan prioritises one industry-realistic portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an end-to-end health or genomics data science portfolio project",
+      "description": "Create a documented, reproducible project using a public health or genomics dataset. Demonstrate SQL, sound model evaluation, a small cloud deployment, and recommendations framed for a clinical or commercial decision-maker.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Select a decision-focused dataset and define the use case",
+          "items": [
+            "Choose a public dataset from sources such as Australian Institute of Health and Welfare, Australian Genomics Health Alliance, or a suitable GEO study.",
+            "Write a one-page brief naming the intended stakeholder, decision, outcome, and limitations.",
+            "Create a GitHub repository with a README, project structure, and a data provenance note."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Set up a reproducible data workflow",
+          "items": [
+            "Document the dataset schema, missingness, and inclusion criteria in a data dictionary.",
+            "Create a Python environment and a reproducible notebook or script for initial validation.",
+            "Add Git commits for each milestone and record any privacy, consent, or licensing considerations."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Use SQL to extract and validate analytical data",
+          "items": [
+            "Load a suitably structured dataset into SQLite or PostgreSQL and write SELECT, JOIN, GROUP BY, and CTE queries.",
+            "Create SQL checks for duplicate records, missing values, and invalid ranges.",
+            "Save the key queries and explain how their outputs support the project question."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Explore data and establish a baseline",
+          "items": [
+            "Use pandas to examine class balance, feature distributions, and potential confounders.",
+            "Build a simple baseline model appropriate to the outcome and state its limitations.",
+            "Create two clear visualisations that help a non-technical stakeholder understand the data."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Design a robust evaluation strategy",
+          "items": [
+            "Choose a train-validation-test or cross-validation approach that avoids leakage.",
+            "Select metrics tied to the decision context, such as sensitivity and precision for a screening use case.",
+            "Write down the expected failure costs and how they affect threshold selection."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Develop and compare candidate models",
+          "items": [
+            "Compare the baseline with one or two scikit-learn models using a reproducible pipeline.",
+            "Tune only a small set of meaningful parameters within the available time.",
+            "Report uncertainty or variability across folds and retain a final untouched test set."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Check interpretability, subgroup performance, and limitations",
+          "items": [
+            "Inspect feature importance or another suitable interpretation method without implying causality.",
+            "Evaluate performance across relevant subgroups where the dataset supports it.",
+            "Document bias, generalisability, and data-quality limitations in plain language."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Package a small cloud deployment and stakeholder deliverables",
+          "items": [
+            "Expose a simple prediction workflow through a lightweight Streamlit app or API and deploy it using a free or low-cost AWS or Azure option.",
+            "Add input validation and a short runbook explaining setup, deployment, and known limits.",
+            "Write a one-page recommendation with the decision, evidence, risks, and next validation step; polish the GitHub README."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Senior health and life sciences data science interview practice",
+      "description": "Rehearse role-specific case work and stakeholder communication using the completed portfolio project; this phase is simulation and feedback, not further project building.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Timed analytical case practice",
+          "items": [
+            "Complete a 45-minute mock case on predicting an operational or clinical outcome, covering target definition, leakage, metrics, and trade-offs.",
+            "Practise explaining SQL choices and validation checks aloud in a 20-minute technical walkthrough.",
+            "Review answers against a checklist for clarity, assumptions, and decision relevance."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Senior-level stakeholder and technical interviews",
+          "items": [
+            "Run a mock interview presenting the portfolio project in five minutes, followed by questions on evaluation, bias, deployment, and limitations.",
+            "Practise a stakeholder scenario where a commercial or clinical lead challenges the model's usefulness.",
+            "Prepare concise STAR examples from research for influencing collaborators, handling ambiguity, and mentoring or supervising others."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Melbourne and remote Australian senior data science roles",
+      "description": "Apply selectively to health, biotech, diagnostics, and life sciences roles, tailoring evidence to each employer's business or clinical needs. Use Australian salary context and prioritise positions where research depth plus applied delivery is valued.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position the research experience for industry",
+          "items": [
+            "Rewrite the CV and LinkedIn headline around senior health or life sciences data science, translating research outcomes into decisions, scale, and measurable impact where supportable.",
+            "Feature SQL, model evaluation, deployment, and stakeholder recommendations through the portfolio project rather than claiming unverified production experience.",
+            "Set alerts on SEEK and LinkedIn for Melbourne or remote Australian roles in health data science, biotech, diagnostics, and genomics."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Build a focused employer and referral pipeline",
+          "items": [
+            "Identify 8-10 target employers, including Australian health, biotech, diagnostics, and research-commercialisation organisations.",
+            "Connect with relevant practitioners through BioMelbourne Network events or LinkedIn and request brief informational conversations.",
+            "Prepare a tailored application version for two priority roles, matching each role's domain and decision-making needs."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit targeted applications and follow up",
+          "items": [
+            "Submit 3-4 tailored applications through SEEK, LinkedIn, employer career pages, or relevant Australian specialist recruiters.",
+            "Include a concise portfolio link and a role-specific paragraph explaining the stakeholder value of the project.",
+            "Track applications, contacts, follow-ups, and interview feedback in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Review market response and refine the search",
+          "items": [
+            "Follow up on active applications and arrange one additional informational conversation with a Melbourne or Australia-based health data practitioner.",
+            "Review response rates and adjust role targeting, CV evidence, or salary expectations based on employer feedback.",
+            "Use the indicative A$130,000-A$175,000 base salary range, excluding superannuation, as context rather than a fixed expectation; assess scope and seniority in each role."
+          ]
+        }
+      ]
+    }
+  ]
+}

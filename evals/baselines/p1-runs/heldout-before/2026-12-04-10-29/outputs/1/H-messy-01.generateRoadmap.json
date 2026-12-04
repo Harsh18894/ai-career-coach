@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your Docker, AWS basics, and GitHub Actions deployment work—including reducing deploy time from about two hours to 15 minutes—give you a relevant foundation for Developer Enablement. Terraform, Kubernetes, and observability are still substantial gaps, so this plan builds those skills and demonstrates them in a portfolio project.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced platform foundations",
+      "description": "Focused learning on the cloud infrastructure and operations skills needed for platform engineering; skips general programming and DevOps basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform and AWS infrastructure as code",
+          "items": [
+            "Work through Terraform’s official AWS getting-started tutorial: providers, resources, variables, and outputs.",
+            "Practice remote state concepts and safe plan/apply workflows using a small AWS sandbox.",
+            "Review IAM roles and least-privilege permissions for deployment automation."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Kubernetes deployment and service networking",
+          "items": [
+            "Use Kubernetes’ official tutorials to deploy a containerized sample service locally with kind or minikube.",
+            "Practice Deployments, Services, ConfigMaps, Secrets, readiness probes, and resource requests.",
+            "Trace service-to-service traffic and explain ClusterIP, DNS discovery, and basic ingress."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Observability and platform delivery patterns",
+          "items": [
+            "Study the OpenTelemetry documentation for traces, metrics, and context propagation.",
+            "Review Prometheus metrics, Grafana dashboards, and structured application logs.",
+            "Read about deployment safety patterns: health checks, rollback, environment separation, and secrets handling."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio project: AWS developer delivery platform",
+      "description": "Create a reproducible platform slice for a small Java/Spring Boot service, demonstrating infrastructure automation, Kubernetes operations, observability, and a clear developer workflow.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the platform and repository structure",
+          "items": [
+            "Create a public GitHub repository with an architecture diagram and concise platform requirements.",
+            "Choose a small Spring Boot service and document its build, test, container, and deployment workflow.",
+            "Define cost limits and an AWS teardown procedure before creating resources."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provision AWS infrastructure with Terraform",
+          "items": [
+            "Write Terraform modules or clearly separated configuration for networking and the required compute environment.",
+            "Use variables and outputs so another developer can configure the environment without editing resource definitions.",
+            "Add formatting and validation checks; document how to plan and destroy the sandbox safely."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Add secure, repeatable infrastructure workflows",
+          "items": [
+            "Configure Terraform state handling appropriate to the sandbox and document state protection.",
+            "Add GitHub Actions checks for formatting, validation, and reviewable Terraform plans.",
+            "Use short-lived AWS credentials through GitHub Actions OIDC where feasible; avoid committed secrets."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Package and deploy the service",
+          "items": [
+            "Build a production-minded Docker image for the Spring Boot service and publish it to a container registry.",
+            "Deploy the service to Kubernetes with a Deployment and Service manifest or Helm chart.",
+            "Add configuration, health probes, and sensible resource requests and limits."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Create an end-to-end delivery pipeline",
+          "items": [
+            "Extend GitHub Actions to run tests, build the image, and deploy to the sandbox.",
+            "Add a manual approval or equivalent guard before production-like deployment steps.",
+            "Demonstrate a failed health check or bad rollout and document the rollback path."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Instrument, document, and validate the platform",
+          "items": [
+            "Add OpenTelemetry instrumentation or a credible integration for traces and expose useful service metrics.",
+            "Create a Grafana dashboard and a short runbook for common service and deployment failures.",
+            "Write a developer quick-start, architecture decisions, teardown instructions, and a short demo script."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform engineering interview and operations simulations",
+      "description": "Timed simulations and mock interviews specific to Developer Enablement; no additional courses or project-building tasks.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Infrastructure troubleshooting simulation",
+          "items": [
+            "Run a 45-minute timed exercise diagnosing a Terraform plan with a state drift or missing dependency.",
+            "Practice explaining a Kubernetes pod that is failing readiness checks using a structured troubleshooting approach.",
+            "Record a five-minute walkthrough of one project incident, its diagnosis, and the operational trade-offs."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Developer enablement and system design mock interviews",
+          "items": [
+            "Complete a mock interview designing a safe deployment platform for several backend teams.",
+            "Answer a scenario on secrets, permissions, rollback, and service ownership in a GitHub Actions pipeline.",
+            "Practice a concise project presentation and receive feedback from a peer or mentor."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Japan-market applications",
+      "description": "Apply to full platform or developer enablement roles, prioritizing Tokyo-based and remote-compatible opportunities in Japan.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare targeted materials and shortlist roles",
+          "items": [
+            "Update Japanese and English resume versions to emphasize the 1.2-million-requests-per-day API and deployment-time reduction.",
+            "Publish the project README, architecture diagram, demo, and operational trade-offs in a recruiter-friendly portfolio.",
+            "Shortlist Tokyo or remote Japan roles through LinkedIn, Green, Findy, and company career pages; verify location and work eligibility details."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit focused applications and activate referrals",
+          "items": [
+            "Apply to 3-5 well-matched Platform Engineer, Developer Enablement, or Platform/DevOps roles.",
+            "Contact former colleagues and relevant Japan-based engineering connections for role context or referrals.",
+            "Prepare role-specific examples showing how platform improvements help backend developers ship safely."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and iteration",
+          "items": [
+            "Follow up on applications and track role, location, referral, and interview status in a simple spreadsheet.",
+            "Complete one additional timed technical screen and refine answers based on any recruiter or interviewer feedback.",
+            "Use Japan-market compensation context of approximately ¥7–11 million annually as an indicative discussion range, adjusting for scope, location, and total compensation."
+          ]
+        }
+      ]
+    }
+  ]
+}

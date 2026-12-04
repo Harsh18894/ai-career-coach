@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Senior Backend Engineer, API Services",
+    "tier": "conservative",
+    "fitRationale": "You’ve spent 5 years as a Backend Developer at Hoshizora Logistics and own a shipment-tracking API handling about 1.2 million requests per day. That service scale supports a move into senior backend scope, even though your profile doesn’t yet show formal architecture ownership or mentoring.",
+    "salaryRange": "Indicative: ¥7–10 million per year",
+    "upskills": [
+      "Document and present a system-design case study from the shipment-tracking API",
+      "Build evidence of architecture decisions, such as trade-offs in scaling, resilience, and data modeling",
+      "Show technical leadership through design reviews or mentoring"
+    ],
+    "firstMove": "This month, write a one-page case study of the API’s scale, key design decisions, and reliability challenges, then use it to test your fit with senior backend openings in Tokyo or remote roles.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "A senior backend move matches your service ownership and measurable impact, while architecture and mentoring evidence are the main gaps to close."
+    }
+  },
+  {
+    "title": "Platform Engineer, Developer Enablement",
+    "tier": "realistic",
+    "fitRationale": "You automated deployments at Hoshizora Logistics with GitHub Actions, cutting deploy time from about two hours to 15 minutes, and you already use Docker with AWS basics. That’s a credible base for platform work, though deeper cloud and infrastructure experience is still needed.",
+    "salaryRange": "Indicative: ¥7–11 million per year",
+    "upskills": [
+      "Build and manage AWS infrastructure with Terraform",
+      "Gain hands-on Kubernetes experience, including deployments and service networking",
+      "Add observability to a sample service using metrics, logs, and traces"
+    ],
+    "firstMove": "This month, build a small AWS environment with Terraform and a GitHub Actions pipeline, then document how it improves deployment safety and developer workflow.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "Platform engineering matches your stated interest and deployment-automation results, with cloud infrastructure depth as the key stretch."
+    }
+  },
+  {
+    "title": "Site Reliability Engineer, Cloud Services",
+    "tier": "ambitious",
+    "fitRationale": "Your API’s roughly 1.2 million daily requests and your deployment-time reduction show useful reliability instincts. But your profile lists AWS basics rather than deeper infrastructure work, and it doesn’t yet show on-call, incident response, or service-level objectives.",
+    "salaryRange": "Indicative: ¥7–12 million per year",
+    "upskills": [
+      "Practice Kubernetes operations and infrastructure as code on AWS",
+      "Create service-level indicators and objectives, then track them with monitoring",
+      "Run incident simulations and write clear post-incident reviews"
+    ],
+    "firstMove": "This month, create a reliability project around a sample service: define service-level objectives, instrument it, and write a short incident review based on a simulated outage.",
+    "ambitionCheck": {
+      "verdict": "too_high",
+      "note": "This is a meaningful stretch because your profile lacks demonstrated on-call and infrastructure operations; plan on 6–8 months of focused preparation and likely one job move into an SRE or adjacent platform role before taking full SRE ownership."
+    }
+  }
+]

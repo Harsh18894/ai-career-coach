@@ -1,0 +1,161 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have relevant foundations for this path: you automated deployments with GitHub Actions and have AWS basics, alongside backend and Docker experience. Terraform, Kubernetes, and production observability are still significant gaps, so this plan builds those skills and demonstrates infrastructure ownership.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced cloud and platform foundations",
+      "description": "Focus on the missing platform-engineering skills rather than revisiting backend or CI basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform and AWS infrastructure as code",
+          "items": [
+            "Work through Terraform provider, resource, variable, output, and state fundamentals using AWS.",
+            "Create a small Terraform configuration for a VPC and one EC2 instance; destroy resources after testing.",
+            "Read about Terraform state storage and locking, and note the security risks of committing state."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "AWS networking, identity, and secure deployment",
+          "items": [
+            "Review IAM roles and least-privilege policies, VPC subnets, security groups, and routing.",
+            "Study AWS options for storing secrets and credentials; compare GitHub Actions OIDC with long-lived keys.",
+            "Practice diagnosing a deliberately misconfigured security group or IAM permission in a sandbox."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Kubernetes and production observability",
+          "items": [
+            "Study Kubernetes deployments, services, config maps, secrets, probes, and resource requests and limits.",
+            "Use kind or minikube to deploy a sample container and inspect its health and logs.",
+            "Learn metrics, logs, alerts, and service-level indicators; review an incident postmortem and its action items."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio project: production-minded AWS delivery platform",
+      "description": "Build and document a small, reproducible infrastructure and deployment path that demonstrates CI/CD, cloud, container, and operational judgment.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the platform design",
+          "items": [
+            "Choose a small Java Spring Boot service and define a deployment architecture, cost limits, and teardown plan.",
+            "Create a repository README with an architecture diagram, setup steps, and initial reliability and security goals."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provision AWS with Terraform",
+          "items": [
+            "Write Terraform for the minimum viable network and application runtime, keeping resources small and cost-conscious.",
+            "Use variables and outputs, validate the configuration, and document how to plan, apply, and destroy it."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Build a secure CI pipeline",
+          "items": [
+            "Add GitHub Actions checks for compilation, JUnit tests, and container image builds.",
+            "Configure AWS authentication with GitHub Actions OIDC and a narrowly scoped IAM role.",
+            "Add a manual approval or protected deployment step before changes reach the environment."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Deploy and operate a containerized service",
+          "items": [
+            "Deploy the service to the selected AWS runtime and document its endpoint and health check.",
+            "Add environment configuration and secrets handling without storing credentials in the repository.",
+            "Test a failed deployment and record how to identify and recover from it."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add Kubernetes deployment evidence",
+          "items": [
+            "Create Kubernetes manifests for the service, including deployment, service, probes, and resource limits.",
+            "Run the manifests locally with kind or minikube and capture the commands and expected results.",
+            "Document which parts would change for a production AWS Kubernetes deployment and why."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Add observability and recovery documentation",
+          "items": [
+            "Expose useful application health information and configure basic logs and metrics for the chosen runtime.",
+            "Define two actionable alerts and a simple service-level indicator for availability or latency.",
+            "Write a concise runbook for a failed health check, a bad release, and a suspected credential issue."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform engineering interview and incident simulations",
+      "description": "Rehearse role-specific interviews and operational tasks using the completed project; do not add new project features.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "CI/CD design and troubleshooting simulations",
+          "items": [
+            "Complete a timed 45-minute whiteboard exercise designing a secure CI/CD path for a Java service.",
+            "Debug a prepared pipeline failure, explain the likely cause, and describe a safe rollback.",
+            "Practice a concise walkthrough of how the project reduced deployment risk and how you would measure success."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Cloud, Kubernetes, and incident-response mock interviews",
+          "items": [
+            "Run a mock technical interview covering Terraform state, IAM, AWS networking, and Kubernetes probes.",
+            "Complete a 30-minute simulated incident: investigate elevated errors, communicate status, and propose recovery steps.",
+            "Rehearse explaining one monitoring choice and one alert you would tune to reduce noise."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Japan platform-engineering job search",
+      "description": "Target full Platform Engineer, CI/CD, and developer-infrastructure roles that value backend experience and deployment automation, including Tokyo-based and remote opportunities.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position the experience for platform roles",
+          "items": [
+            "Revise the Japanese and English resume to foreground the deployment reduction from about two hours to 15 minutes and state the scope accurately.",
+            "Add the project repository, architecture diagram, Terraform, pipeline, runbook, and a short English or Japanese project summary to GitHub or a portfolio.",
+            "Search Japan-based listings on LinkedIn, Japan Dev, and company career pages using Platform Engineer, SRE, CI/CD, and developer infrastructure keywords."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Start targeted applications and referrals",
+          "items": [
+            "Apply to 3-5 well-matched Tokyo or remote roles, checking each listing for cloud and infrastructure ownership expectations.",
+            "Contact 2-3 relevant recruiters or professional connections in Japan with a concise role-specific introduction and project link.",
+            "Use Japan-focused engineering communities such as connpass platform, SRE, or cloud events to identify companies and referral opportunities."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and application iteration",
+          "items": [
+            "Follow up on active applications and tailor the resume for the strongest-matching roles.",
+            "Review interview feedback and update the project explanation or resume evidence without overstating production infrastructure experience.",
+            "Compare offered compensation with the indicative ¥8–13 million annual range, using role scope, location, and total compensation as context."
+          ]
+        }
+      ]
+    }
+  ]
+}

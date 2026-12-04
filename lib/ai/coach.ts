@@ -858,13 +858,15 @@ Target market: ${country}. When you name application channels, communities, or s
 ${feedback ? `\nThe candidate already saw an earlier version of this roadmap and gave this feedback/preference update — revise the roadmap to honestly incorporate it (push back in "summary" if the feedback itself is unrealistic, but still produce the best honest plan): "${feedback}"\n` : ''}
 
 Step 1: Classify the candidate's "skillLevel" for THIS SPECIFIC PATH (not their general seniority). Compare their existing skills/domains/roleHistory against what the chosen path's title and upskills demand. Use exactly one of:
-- "beginner": Little to no overlap (e.g. <1-2 years total, or pivoting into a domain with no background).
-- "basic": Some relevant foundational/adjacent skills, but missing the advanced ones the path demands.
+- "beginner": Little to no overlap (e.g. <1-2 years total, or pivoting into a domain with no background). This includes someone with years of work in a DIFFERENT field who has never done the core work of this path: transferable strengths from another field (stakeholder work, spreadsheets, domain knowledge, leading a team) change the pace and the project choice, not the level.
+- "basic": Has already done some of the core work this path demands (in a job, projects or study), but is missing the advanced skills.
 - "good": Strong overlap — most core skills present; mainly needs to prove it with real work.
 - "experienced": Already at/near this path's level; mainly needs to refresh/sharpen specific skills.
 
 Step 2: Build the "phases" array using ONLY the phase combination that matches the classification. Every combination ends in exactly one "practice" phase immediately before the "application" phase — practice = mock interviews, timed case work, or simulated on-the-job tasks specific to ${chosenPath.title}, NOT more courses or building:
-- "beginner" → "course" phase(s) basics THEN advanced → "project" → "practice" → "application" targeting internships/entry-level roles.
+${band === 'fresh'
+  ? '- "beginner" → "course" phase(s) basics THEN advanced → "project" → "practice" → "application" targeting internships/entry-level roles.'
+  : '- "beginner" → "course" phase(s) basics THEN advanced → "project" → "practice" → "application". This candidate is a working professional changing fields: keep the basics course, but move through it at a faster pace than for a student (compress it, do not skip it), and target entry-level or career-changer roles in the application phase, not internships.'}
 - "basic" → one "course" phase advanced-only (skip basics) → "project" → "practice" → "application" targeting relevant full roles.
 - "good" → one "project" phase (portfolio-grade, industry-realistic; no course phase) → "practice" → "application".
 - "experienced" → one "course" phase that is explicitly a refresher/advanced-edge phase (no project phase) → "practice" → "application".
