@@ -64,7 +64,9 @@ export async function runP1Fixture(coach: CoachAdapter, fx: SwitchFixture, call:
   const keys = P1_KEYS(fx.id);
   const profile = await call(keys.profile, () => coach.extractProfile(loadResume(fx.id)));
   const analyzed = await call(keys.analyzed, () => coach.analyzeSignals(chatFor(fx), INITIAL_SIGNALS));
-  const signals: UserSignals = { ...(fx.signals as UserSignals), intentGuess: analyzed.intentGuess };
+  // intentGuess and country come from the analysis, as in the app (ChatWindow passes the analyzed
+  // signals to recommend/roadmap); motivations/constraints stay fixed per fixture.
+  const signals: UserSignals = { ...(fx.signals as UserSignals), intentGuess: analyzed.intentGuess, country: analyzed.country };
   const paths = await call(keys.paths, () => coach.generatePaths(profile, signals, []));
   const target = roadmapPath(paths);
   const roadmap = await call(keys.roadmap, () => coach.generateRoadmap(profile, target, signals));

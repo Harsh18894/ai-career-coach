@@ -37,6 +37,9 @@ export type UserSignals = {
   /** Optional: the intentGuess analyzeSignals produced for this conversation (P1 passes it, as
    * the app does). Absent → falls back to profile.inferredPersona, the original behaviour. */
   intentGuess?: Profile['inferredPersona'];
+  /** Optional: the market country analyzeSignals captured (the app passes it on the same way).
+   * Absent → resolveMarket falls back to the profile, the original behaviour. */
+  country?: string | null;
 };
 
 export type AmbitionCheck = {
@@ -224,6 +227,7 @@ const mockCoach: CoachAdapter = {
 function toFullSignals(profile: Profile, signals: UserSignals) {
   return {
     intentGuess: signals.intentGuess ?? profile.inferredPersona,
+    country: signals.country ?? undefined,
     motivations: signals.motivations,
     constraints: signals.constraints,
     rejectedDirections: signals.rejectedDirections,
