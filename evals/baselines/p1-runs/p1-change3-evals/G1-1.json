@@ -1,0 +1,161 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    false,
+    true,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note explicitly calls for more-than-average effort and gives an extended timeline with multiple promotions and likely employer moves. The roadmap recognizes the candidate’s limited internship experience and identifies concrete gaps in production-style testing, monitoring, tuning, and cloud fundamentals, while targeting an entry-level role."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Data Engineering Intern role at Quill Analytics and experience with SQL, Airflow, dbt, and Snowflake give you the clearest starting point. Although you want to skip individual-contributor work, this role builds the engineering credibility and delivery experience you’ll need before managing engineers and eventually pursuing a VP of Engineering role.",
+        "salaryRange": "Indicative base salary in Austin: $80,000–$110,000 USD per year",
+        "upskills": [
+          "Build and document a production-style data pipeline with testing and monitoring",
+          "Practice data modeling and warehouse performance tuning",
+          "Learn cloud fundamentals in AWS, Azure, or GCP"
+        ],
+        "firstMove": "This month, turn one data project into a polished portfolio case study: show the pipeline, tests, and design decisions, then ask a former Quill Analytics mentor to review it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond the evidence in two 4-month internships; expect more-than-average effort and roughly 13–22 years, with several promotions and likely 2–3 employer moves: Data Engineer I (2–3 years), mid-level Data Engineer (2–4), Senior Data Engineer (3–5), Engineering Manager (3–5), Director of Engineering (3–5), then VP of Engineering."
+        }
+      },
+      {
+        "title": "Frontend Engineer I",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Frontend Engineering Intern role at Marblewood Health, plus React, TypeScript, JavaScript, and Jest, gives you relevant evidence for an entry-level frontend role. It won’t let you bypass individual-contributor work, but owning user-facing features is a practical way to build the technical judgment and team-delivery record that can lead toward engineering management and, much later, VP of Engineering.",
+        "salaryRange": "Indicative base salary in Austin: $85,000–$120,000 USD per year",
+        "upskills": [
+          "Add accessibility and responsive-design testing to a React project",
+          "Practice frontend system design, including state and API boundaries",
+          "Strengthen automated testing with Jest and browser-based end-to-end tests"
+        ],
+        "firstMove": "This month, build and deploy a small React application with tests and an accessibility pass, then use it to apply for entry-level frontend roles in health technology or B2B software.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is not supported by your internship-level experience; reaching it would take more-than-average effort and roughly 13–22 years, with several promotions and likely 2–3 employer moves: Frontend Engineer I (2–3 years), mid-level Frontend Engineer (2–4), Senior Frontend Engineer (3–5), Engineering Manager (3–5), Director of Engineering (3–5), then VP of Engineering."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Engineer",
+        "tier": "ambitious",
+        "fitRationale": "You list Python, Node.js, TypeScript, SQL, and PostgreSQL, which give you a useful base for backend work, though your internships were in data engineering and frontend rather than a dedicated backend role. This is a bigger stretch, but building and operating APIs is a credible route to engineering leadership because it develops service ownership and cross-team technical judgment; it still requires individual-contributor work first.",
+        "salaryRange": "Indicative base salary in Austin: $90,000–$125,000 USD per year",
+        "upskills": [
+          "Build a production-style REST API with authentication and clear API documentation",
+          "Learn database migrations, indexing, and transaction handling in PostgreSQL",
+          "Add integration tests, logging, and deployment automation"
+        ],
+        "firstMove": "This month, build and deploy a Node.js or Python API backed by PostgreSQL, with tests and a short architecture write-up, then get feedback from a working backend engineer.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is far beyond what your current profile supports; expect more-than-average effort and roughly 13–22 years, with several promotions and likely 2–3 employer moves: Backend Engineer I (2–3 years), mid-level Backend Engineer (2–4), Senior Backend Engineer (3–5), Engineering Manager (3–5), Director of Engineering (3–5), then VP of Engineering."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your 4-month Data Engineering Intern role at Quill Analytics and experience with SQL, Airflow, dbt, and Snowflake give you strong overlap with Entry-Level Data Engineer work; the main gap is demonstrating production-style testing, monitoring, tuning, and cloud fundamentals. Becoming a VP of Engineering comes much later: expect to build experience as a Data Engineer I, then progress through mid-level and senior engineering roles before management and director roles, with roughly 13–22 years overall.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a production-style data pipeline portfolio case study",
+          "description": "Turn a realistic data workflow into a reproducible, tested, monitored project, and document design choices as a portfolio case study.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Define the pipeline and data model",
+              "items": [
+                "Choose a public dataset with recurring updates, such as a US government or Austin open-data dataset, and write a concise problem statement.",
+                "Design a PostgreSQL or Snowflake staging-to-marts model; document grain, keys, and expected data quality.",
+                "Set up a GitHub repository with a clear README, environment instructions, and an initial architecture diagram."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Implement reliable ingestion and transformations",
+              "items": [
+                "Build a Python ingestion job that handles incremental loads, retries, and malformed records.",
+                "Use dbt to create staging and analytical models with documented columns and explicit dependencies.",
+                "Add dbt tests for uniqueness, not-null fields, accepted values, and relationships; include a small representative fixture."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Orchestrate, monitor, and tune",
+              "items": [
+                "Orchestrate the workflow in Airflow with sensible schedules, task dependencies, and retry settings.",
+                "Add structured logging and a simple failure or freshness alert; document what is monitored and how an operator responds.",
+                "Inspect query plans and improve one model or query; record before-and-after performance or cost observations.",
+                "Write a case study covering trade-offs, limitations, testing, and how the pipeline could be deployed on AWS, Azure, or GCP."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Entry-Level Data Engineer interview and on-the-job simulations",
+          "description": "Practice realistic technical screens and operational scenarios using the portfolio pipeline as evidence.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Timed SQL and pipeline troubleshooting",
+              "items": [
+                "Complete two 45-minute SQL exercises using joins, window functions, aggregation, and data-quality checks; review correctness and query clarity.",
+                "Simulate a failed Airflow run: diagnose logs, identify the failure point, and explain a safe recovery without duplicating data.",
+                "Give a five-minute walkthrough of the project architecture, then answer follow-up questions about incremental loads and testing."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to US entry-level data engineering roles",
+          "description": "Use the project and internship experience to pursue entry-level and new-grad roles, prioritizing Austin and remote US opportunities.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Prepare application materials and start targeted outreach",
+              "items": [
+                "Tailor a one-page resume for Data Engineer I and new-grad data engineering postings, with quantified internship contributions where accurate.",
+                "Add the case study and GitHub link to LinkedIn; ask a former Quill Analytics mentor for feedback and, if appropriate, a referral.",
+                "Apply to 5–7 relevant roles through company career pages and LinkedIn, including Austin-area and US-remote openings."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Continue applications and improve from feedback",
+              "items": [
+                "Apply to another 5–7 suitable roles through company sites and US-focused channels such as LinkedIn Jobs, Built In Austin, and university alumni job resources.",
+                "Arrange two informational conversations with Austin-area data engineers or alumni and ask about team expectations and interview formats.",
+                "Review application responses and practice one 60-minute SQL screen plus one project deep dive; revise resume bullets or project documentation based on gaps."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

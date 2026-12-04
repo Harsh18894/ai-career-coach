@@ -1,164 +1,161 @@
 {
   "skillLevel": "basic",
-  "summary": "You have relevant e-commerce context from the website relaunch and product-page reviews at Chhaya Home Living, plus cross-functional leadership, but your profile does not yet show customer discovery, product analytics, prioritization, or roadmap ownership. This plan focuses on building and demonstrating those product-management skills for D2C and e-commerce roles.",
+  "summary": "Your product-page reviews and cross-functional launch work at Chhaya Home Living give you relevant e-commerce exposure, but your profile does not show direct backlog, roadmap, or product-metrics ownership. This plan builds those skills through an advanced-only learning phase and a portfolio case study before you apply.",
   "weeklyHoursCommitment": "4-6 hours/week",
   "totalWeeks": 14,
   "totalDuration": "14 weeks (~3.5 months)",
   "phases": [
     {
       "type": "course",
-      "title": "Advanced Product Management Foundations",
-      "description": "Skip introductory product concepts and build practical capability in discovery, prioritization, metrics, and analytics for consumer e-commerce.",
+      "title": "Advanced Product Ownership for Consumer E-commerce",
+      "description": "Skip general product-management basics; focus on the specific methods and evidence missing from your design-led experience.",
       "weeks": [
         {
           "week": 1,
-          "focus": "Customer discovery and evidence",
+          "focus": "Backlog and story quality",
           "items": [
-            "Study interview design and non-leading questions using Teresa Torres's continuous discovery methods.",
-            "Draft an interview guide for shoppers buying home furnishings online.",
-            "Conduct two short customer interviews and record needs, workarounds, and evidence."
+            "Study how product goals translate into epics, user stories, and acceptance criteria.",
+            "Write five stories for an e-commerce product-page improvement, including edge cases.",
+            "Review Scrum Guide sections on Product Owner accountability and backlog ordering."
           ]
         },
         {
           "week": 2,
-          "focus": "Requirements and product decisions",
+          "focus": "Prioritization and delivery",
           "items": [
-            "Practice converting interview evidence into problem statements and user stories.",
-            "Write acceptance criteria for a product-page improvement, including mobile behavior.",
-            "Review examples of PRDs and create a one-page brief with assumptions and open questions."
+            "Compare RICE and impact-versus-effort prioritization; note when each is useful.",
+            "Prioritize a sample backlog of 10 e-commerce improvements and explain the trade-offs.",
+            "Practice a short refinement agenda and define what is ready for a sprint."
           ]
         },
         {
           "week": 3,
-          "focus": "Metrics, funnels, and prioritization",
+          "focus": "Discovery and customer evidence",
           "items": [
-            "Map an e-commerce funnel from product-page visit to purchase and identify measurable drop-offs.",
-            "Learn event, conversion, and retention metric basics; define a North Star and supporting metrics.",
-            "Compare RICE and opportunity-solution trees, then score three plausible improvements.",
-            "Complete a beginner SQL lesson on SELECT, WHERE, GROUP BY, and COUNT using sample commerce data."
+            "Learn practical customer-interview and usability-testing techniques.",
+            "Draft a neutral interview guide for shoppers abandoning a product page.",
+            "Study how to turn interview observations into testable opportunity statements."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "E-commerce metrics and experiments",
+          "items": [
+            "Map a basic funnel: product-page view, add to cart, checkout, purchase, and repeat purchase.",
+            "Define a primary metric and guardrail metrics for a product-page change.",
+            "Write a simple A/B test hypothesis, success threshold, and decision rule."
           ]
         }
       ]
     },
     {
       "type": "project",
-      "title": "Portfolio Case Study: Improve a D2C Product Page",
-      "description": "Create an evidence-led case study based on a realistic home-furnishings e-commerce problem. Make clear what is known, what is assumed, and how success would be measured.",
+      "title": "Product Owner Case Study: Consumer E-commerce Product Page",
+      "description": "Create a portfolio-grade case study based on a product-page or website relaunch you contributed to. Clearly separate your design contribution from product decisions, and use only results you can substantiate.",
       "weeks": [
         {
-          "week": 4,
-          "focus": "Choose and frame the user problem",
-          "items": [
-            "Select one product-page or checkout problem relevant to home furnishings.",
-            "Review public product pages from three Indian D2C or retail brands and note friction points.",
-            "Write a problem statement, target user, business context, and assumptions."
-          ]
-        },
-        {
           "week": 5,
-          "focus": "Gather customer evidence",
+          "focus": "Choose and frame the case",
           "items": [
-            "Interview three target shoppers or conduct five structured usability reviews with participants.",
-            "Synthesize findings into themes, supporting quotes, and confidence levels.",
-            "Identify the highest-priority unmet need without jumping to a solution."
+            "Select a product-page or website relaunch with enough evidence to discuss the customer problem and launch context.",
+            "Write a one-page brief covering users, business context, your actual role, constraints, and known outcomes.",
+            "Mark any missing evidence explicitly rather than presenting assumptions as facts."
           ]
         },
         {
           "week": 6,
-          "focus": "Explore solutions",
+          "focus": "Customer problem and discovery",
           "items": [
-            "Generate at least three solution options for the validated problem.",
-            "Sketch a journey or low-fidelity flow for the leading option.",
-            "Check accessibility, mobile constraints, merchandising needs, and operational dependencies."
+            "Review available customer feedback, support themes, analytics, or stakeholder notes from the case.",
+            "If primary research is feasible, conduct two short shopper interviews or five moderated usability tasks.",
+            "Synthesize findings into three evidence-backed needs and one problem statement."
           ]
         },
         {
           "week": 7,
-          "focus": "Prioritize scope",
+          "focus": "Opportunity and product goals",
           "items": [
-            "Score solution options with RICE or an opportunity-solution tree and explain the trade-offs.",
-            "Define an MVP and list explicitly what is out of scope.",
-            "Create a dependency and risk list covering design, engineering, content, and analytics."
+            "Map the relevant shopping journey and identify its highest-friction moment.",
+            "Define a product outcome and measurable success metric without inventing historical results.",
+            "List assumptions and risks that would need validation before committing to a solution."
           ]
         },
         {
           "week": 8,
-          "focus": "Define success and instrumentation",
+          "focus": "Backlog construction",
           "items": [
-            "Set a primary outcome metric and two guardrail metrics for the proposed change.",
-            "Map required events and properties for a simple product-page funnel.",
-            "Use a sample dataset or spreadsheet to calculate a baseline and an illustrative target; label assumptions clearly."
+            "Draft an outcome-oriented epic and six user stories for the proposed improvement.",
+            "Add acceptance criteria, including mobile, accessibility, and error-state considerations.",
+            "Tag which items are proposals versus decisions actually made in the original launch."
           ]
         },
         {
           "week": 9,
-          "focus": "Build and present the case study",
+          "focus": "Prioritization and scope",
           "items": [
-            "Create a concise product brief with problem evidence, decision rationale, MVP, metrics, and risks.",
-            "Add annotated wireframes or a clickable Figma prototype that communicates behavior rather than visual polish alone.",
-            "Prepare a 5-minute presentation and a one-page portfolio version; ask one product or engineering peer for critique."
+            "Score the backlog using RICE or a clearly explained alternative, with assumptions visible.",
+            "Separate a minimum viable release from follow-on improvements.",
+            "Write a short rationale for what you would defer and what evidence could change the order."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Measurement and experiment plan",
+          "items": [
+            "Create a funnel metric tree connecting the proposed change to conversion and repeat purchase.",
+            "Specify event or analytics requirements and one guardrail metric.",
+            "Draft an experiment or post-launch evaluation plan with a decision rule."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Case-study presentation",
+          "items": [
+            "Build a concise 6-8 slide case study covering problem, evidence, backlog, trade-offs, and measurement.",
+            "Include a clear account of your design input, cross-functional work, and product-owner recommendations.",
+            "Ask one product or e-commerce colleague for feedback and revise the weakest section."
           ]
         }
       ]
     },
     {
       "type": "practice",
-      "title": "Product Manager Interview and Execution Practice",
-      "description": "Rehearse the decision-making and communication expected in D2C and e-commerce product roles through timed cases and simulated on-the-job work.",
+      "title": "Product Owner Interview and Work-Sample Rehearsal",
+      "description": "Simulate role-specific decision-making and interviews; use the case study as evidence, not as a substitute for hands-on practice.",
       "weeks": [
         {
-          "week": 10,
-          "focus": "Timed product sense cases",
+          "week": 12,
+          "focus": "Timed backlog and prioritization exercises",
           "items": [
-            "Complete two 25-minute cases: improve a product-page conversion rate and reduce checkout abandonment.",
-            "Practice clarifying the user, goal, constraints, and success metric before proposing solutions.",
-            "Review recordings or notes and identify one improvement in structure and one in evidence use."
+            "Complete a 45-minute timed exercise prioritizing a consumer e-commerce backlog; explain user and business trade-offs aloud.",
+            "Run a 30-minute simulated refinement: clarify a vague request, ask questions, and produce acceptance criteria.",
+            "Practice a 10-minute walkthrough of your case study, clearly separating verified outcomes from recommendations."
           ]
         },
         {
-          "week": 11,
-          "focus": "Analytics and execution simulation",
+          "week": 13,
+          "focus": "Discovery and behavioral mock interviews",
           "items": [
-            "Interpret a sample e-commerce funnel and explain where you would investigate a conversion decline.",
-            "Write a short SQL query using a provided sample table to group orders or sessions by device.",
-            "Run a simulated prioritization meeting: defend one roadmap choice and respond to a stakeholder requesting another feature."
+            "Complete a mock customer-discovery scenario and synthesize findings into a product opportunity.",
+            "Answer interview questions on stakeholder disagreement, launch trade-offs, and decisions you owned versus supported.",
+            "Practice a metrics case on declining product-page conversion, proposing diagnosis steps before solutions."
           ]
         }
       ]
     },
     {
       "type": "application",
-      "title": "Targeted India Product Manager Search",
-      "description": "Apply to relevant full-time Product Manager and Associate Product Manager roles in D2C or e-commerce, emphasizing your consumer-brand, design, and cross-functional experience without presenting design delivery as prior PM ownership.",
+      "title": "Targeted Product Owner Search in India",
+      "description": "Apply to relevant full-time Product Owner and associate-level product roles in consumer e-commerce, prioritizing Kolkata, Bengaluru, and remote options. Treat ₹12–24 LPA as indicative context, not a guaranteed target; compare offers with current compensation and role scope.",
       "weeks": [
         {
-          "week": 12,
-          "focus": "Positioning and targeted applications",
-          "items": [
-            "Rewrite your CV around customer problems, cross-functional decisions, website relaunch contributions, and any verifiable outcomes.",
-            "Publish the case study and add a clear portfolio link to your LinkedIn profile.",
-            "Build a list of 15 India-based D2C, retail, and e-commerce employers with Kolkata, Bengaluru, or remote options.",
-            "Apply to four well-matched full-time PM or APM roles through company career pages and LinkedIn."
-          ]
-        },
-        {
-          "week": 13,
-          "focus": "Networking and role-specific outreach",
-          "items": [
-            "Ask five product managers or founders in Indian consumer commerce for brief informational conversations.",
-            "Explore relevant product communities such as Product Folks and local Bengaluru or Kolkata product meetups.",
-            "Send three tailored recruiter or hiring-manager messages connecting your portfolio case to the role's product area.",
-            "Apply to four additional roles and track status, fit, and follow-up dates."
-          ]
-        },
-        {
           "week": 14,
-          "focus": "Interview pipeline and compensation fit",
+          "focus": "Launch applications and build a focused pipeline",
           "items": [
-            "Follow up on earlier applications and review response patterns to refine role targeting.",
-            "Complete one final mock interview covering product sense, metrics, prioritization, and stakeholder conflict.",
-            "Prepare a transparent transition narrative and examples of decisions you influenced at Chhaya Home Living.",
-            "Compare offers and salary discussions against the indicative ₹20–35 LPA range, validating expectations against role scope and current compensation."
+            "Update your CV and LinkedIn headline to emphasize e-commerce launches, cross-functional delivery, customer evidence, and backlog skills you can substantiate.",
+            "Apply to 6-8 well-matched Product Owner or associate product roles via LinkedIn Jobs, Naukri, Instahyre, and company career pages.",
+            "Ask 3-5 relevant product, design, or e-commerce contacts for referrals or informational conversations, including through ProductTank Bengaluru or local product communities.",
+            "Track role requirements, location and work mode, compensation range, referral status, and follow-up date in a simple application sheet."
           ]
         }
       ]

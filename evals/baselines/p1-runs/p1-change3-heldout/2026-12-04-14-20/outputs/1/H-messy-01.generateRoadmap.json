@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your five years as a Backend Developer at Hoshizora Logistics, Docker and AWS basics, and GitHub Actions deployment automation give you relevant foundations, but Terraform, deeper AWS infrastructure, and production observability are still gaps. DevOps Engineer is a step toward broader senior platform work; senior DevOps Engineer or SRE roles could follow after roughly 2–3 years of demonstrated infrastructure and operations ownership.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced AWS, IaC, and observability",
+      "description": "Focus on the infrastructure and operations skills beyond your existing backend, Docker, and deployment automation experience.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Terraform foundations and repeatable provisioning",
+          "items": [
+            "Work through Terraform configuration, providers, resources, variables, outputs, and state using AWS.",
+            "Create a small VPC and EC2 environment; document the plan and apply workflow.",
+            "Review Terraform state security and practice a safe destroy-and-recreate cycle."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Terraform modules and team workflows",
+          "items": [
+            "Learn modules, remote state, locking, and environment separation.",
+            "Add terraform fmt, validate, and plan checks to a GitHub Actions workflow.",
+            "Write a short review checklist for infrastructure pull requests."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "AWS networking, IAM, and managed compute",
+          "items": [
+            "Study VPC subnets, route tables, security groups, and network traffic flow.",
+            "Practice least-privilege IAM roles and policies for an application workload.",
+            "Compare EC2, ECS Fargate, and AWS Lambda for a small service."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Load balancing and production observability",
+          "items": [
+            "Learn Application Load Balancer health checks and target groups.",
+            "Set up CloudWatch metrics, logs, dashboards, and an alarm in a sandbox.",
+            "Review alert quality, incident severity, and basic on-call response practices."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-style AWS deployment portfolio",
+      "description": "Build the deployment, monitoring, and operational evidence from the recommended first move: extend a service with Terraform-based AWS deployment, monitoring, and a runbook.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Define the service and infrastructure design",
+          "items": [
+            "Choose a small Java Spring Boot API and document its health endpoint, dependencies, and deployment requirements.",
+            "Draw an AWS architecture using a VPC, load balancer, and ECS Fargate or EC2.",
+            "Create a repository README with scope, cost guardrails, and acceptance criteria."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision the network and access controls",
+          "items": [
+            "Use Terraform to create a VPC, public and private subnets, and security groups.",
+            "Add narrowly scoped IAM permissions for deployment and runtime access.",
+            "Run terraform plan and apply, then record how to safely tear down the environment."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Deploy the application behind a load balancer",
+          "items": [
+            "Containerize the Spring Boot API and configure a health check.",
+            "Provision the chosen compute service and Application Load Balancer with Terraform.",
+            "Verify healthy targets and test the API through the load balancer."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Automate build and deployment",
+          "items": [
+            "Extend GitHub Actions to run tests, build the image, and deploy on a controlled branch or release.",
+            "Store secrets outside the repository and document the workflow's permissions.",
+            "Add a rollback step or documented redeployment procedure."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Add logs, metrics, and alerting",
+          "items": [
+            "Send application and platform logs to CloudWatch with useful retention settings.",
+            "Create a dashboard for request volume, latency, errors, and compute health.",
+            "Configure an actionable alarm and test its notification path."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Test resilience and operational readiness",
+          "items": [
+            "Simulate an unhealthy application target and verify load-balancer recovery behavior.",
+            "Test a failed deployment and exercise the rollback procedure.",
+            "Write a concise runbook for deployment, common alerts, diagnosis, and recovery."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Polish evidence and explain tradeoffs",
+          "items": [
+            "Review Terraform for reusable modules, clear naming, and safe defaults.",
+            "Add an architecture diagram, deployment instructions, and monitoring screenshots to the repository.",
+            "Write a brief design note covering availability, security, and estimated AWS costs."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "DevOps interview and operations simulations",
+      "description": "Practice interview formats and simulated on-the-job tasks; use the project as evidence rather than adding new build work.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Infrastructure and troubleshooting interview practice",
+          "items": [
+            "Complete a timed 45-minute mock explaining the Terraform architecture and AWS networking choices.",
+            "Run a simulated incident: diagnose elevated API errors from logs, metrics, and an alarm, then explain recovery.",
+            "Practice concise answers on IAM least privilege, load balancing, and deployment rollback."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Operational scenario and behavioral practice",
+          "items": [
+            "Simulate a failed production deployment and give a 10-minute incident update followed by a recovery plan.",
+            "Practice a timed system-design discussion for deploying and monitoring a modestly scaled API on AWS.",
+            "Prepare examples of the 1.2-million-request-per-day API and deployment-time reduction, clearly separating personal contributions from team outcomes."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted DevOps Engineer applications in Japan",
+      "description": "Apply to relevant full DevOps Engineer roles, prioritizing Tokyo or remote positions that value backend production experience while offering room to deepen AWS operations.",
+      "weeks": [
+        {
+          "week": 14,
+          "focus": "Launch targeted applications and iterate",
+          "items": [
+            "Update your Japanese and English resumes to highlight the shipment API scale, GitHub Actions automation, and the Terraform portfolio project.",
+            "Apply to 4–6 suitable DevOps Engineer openings through Japan-based channels such as Green, Findy, LinkedIn, and company career pages; filter for Tokyo or remote.",
+            "Ask two Japan-based engineers or recruiters for feedback on role fit and resume clarity, then refine your application materials."
+          ]
+        }
+      ]
+    }
+  ]
+}

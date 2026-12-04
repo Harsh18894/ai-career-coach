@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Developer Productivity Engineer, CI/CD",
+    "tier": "conservative",
+    "fitRationale": "You cut deployment time at Hoshizora Logistics from about two hours to 15 minutes with GitHub Actions, so developer tooling is a direct way to build on your backend experience while moving toward platform work.",
+    "salaryRange": "Indicative: ¥5.5M–¥8.5M gross per year in Japan.",
+    "upskills": [
+      "Learn Terraform fundamentals and manage a small cloud environment as code.",
+      "Build stronger AWS skills around IAM, networking, and monitoring.",
+      "Practice measuring developer workflow improvements, not just pipeline speed."
+    ],
+    "firstMove": "This month, document the deployment workflow you improved, including the before-and-after times, and build a small Terraform project that provisions its supporting infrastructure.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "This is a credible bridge toward platform work because you already improved deployment automation, while keeping your backend and CI/CD strengths central."
+    }
+  },
+  {
+    "title": "DevOps Engineer",
+    "tier": "realistic",
+    "fitRationale": "Your five years as a Backend Developer at Hoshizora Logistics, AWS basics, Docker, and deployment automation give you a solid base for a DevOps move; the 1.2-million-request-per-day shipment API also gives you relevant production-scale context.",
+    "salaryRange": "Indicative: ¥6.5M–¥10M gross per year in Japan.",
+    "upskills": [
+      "Get hands-on with Terraform or AWS CDK for repeatable infrastructure provisioning.",
+      "Deepen AWS knowledge in VPCs, IAM, load balancing, and managed compute.",
+      "Add observability skills with metrics, logs, alerting, and incident response."
+    ],
+    "firstMove": "This month, extend a personal or work-adjacent service with Terraform-based AWS deployment, monitoring, and a short runbook; use it as evidence in DevOps applications.",
+    "ambitionCheck": {
+      "verdict": "aligned",
+      "note": "A DevOps move matches your stated interest and builds on real deployment automation, though deeper cloud and production-operations experience is still a gap."
+    }
+  },
+  {
+    "title": "Platform Engineer",
+    "tier": "ambitious",
+    "fitRationale": "You want to move toward platform work, and your API scale plus GitHub Actions deployment improvement are relevant foundations; however, your profile lists only AWS basics and does not yet show broader infrastructure or production-operations ownership.",
+    "salaryRange": "Indicative: ¥7.5M–¥12M gross per year in Japan.",
+    "upskills": [
+      "Build production-level Kubernetes skills, including workload deployment and troubleshooting.",
+      "Learn infrastructure as code and platform patterns using Terraform and AWS.",
+      "Develop observability, reliability, and incident-management practice.",
+      "Create a small internal developer platform feature with clear adoption or delivery-time measures."
+    ],
+    "firstMove": "This month, build a Kubernetes-based deployment template with Terraform and AWS, then document how it improves a developer’s path from code to production.",
+    "ambitionCheck": {
+      "verdict": "too_high",
+      "note": "This is a meaningful stretch because your profile shows deployment automation but limited cloud architecture and operations depth; plan on roughly 2–4 years, likely first moving into a DevOps Engineer role for 1–2 years, then taking on platform ownership before targeting Platform Engineer."
+    }
+  }
+]

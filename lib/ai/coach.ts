@@ -397,6 +397,7 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
    - firstMove: A concrete "first move this month" step.
 7. Calibrate ambition honestly via "ambitionCheck" on EVERY path — compare what the candidate is aiming for against what their profile supports:
    - "too_high": their target jumps further than their evidence supports. Set verdict "too_high" and in "note" say plainly they'll need more-than-average effort, with a concrete extended timeline and/or the realistic number of intermediate job-switches/promotions needed.
+     If that target is in a field the candidate has never worked in, the note must also name the ladder all the way up to the target they named: the intermediate role(s) in that field, in order, with a rough time in each. Do not stop at "earn a promotion" or "move into management later". The "realistic" path should then be the most attainable role inside that field.
    - "too_low": their target undersells demonstrated capability. Set verdict "too_low", cite the specific evidence, and push the title/scope above what they asked for.
    - "aligned": target roughly matches evidence. Fill "note" with a one-sentence honest confirmation citing why.
    Never fabricate "aligned" just to be agreeable.
@@ -882,7 +883,7 @@ Step 3: Determine a realistic weekly time commitment, then break EVERY phase int
 
 Output a single JSON object with EXACTLY these fields:
 - "skillLevel": one of "beginner" | "basic" | "good" | "experienced".
-- "summary": 1-2 sentences explaining the classification, citing a specific profile fact.
+- "summary": 1-2 sentences explaining the classification, citing a specific profile fact. If the chosen path is a step toward a more senior role the candidate named (its ambitionCheck verdict is "too_high", or the signals name a more senior role in the same field), add one more sentence: that role comes later, which role(s) come next after this one, and roughly when.
 - "weeklyHoursCommitment": string, the weekly hours used for this plan (e.g. "8-10 hours/week" or "4-6 hours/week"), or the candidate's explicit stated commitment if it overrides the default.
 - "totalWeeks": number, the highest "week" number used.
 - "totalDuration": string derived from totalWeeks (e.g. "14 weeks (~3.5 months)").

@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "Your R, Python, statistics, visualisation and medical-research experience give you strong overlap with healthcare or life-sciences data science; the main gap is evidence of an applied industry project with measurable impact. This plan focuses on proving that readiness and strengthening SQL, deployment and stakeholder communication.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an industry-ready healthcare data science project",
+      "description": "Create a portfolio project that answers a practical healthcare or life-sciences question, demonstrates a reproducible analytical workflow, and ends with an actionable recommendation and clearly documented evaluation.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a practical question and public dataset",
+          "items": [
+            "Compare public dataset options from AIHW, the Australian Bureau of Statistics, or Our World in Data; select one with a clear healthcare or life-sciences use case.",
+            "Write a one-page project brief defining the intended user, decision, outcome measure and limitations.",
+            "Create a GitHub repository with a README, project plan and reproducible environment."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Inspect data and define an evaluation plan",
+          "items": [
+            "Document the dataset's source, population, collection process, access conditions and relevant privacy considerations.",
+            "Use pandas or tidyverse to inspect schema, missingness, ranges and class balance; record data-quality issues.",
+            "Define a baseline method and suitable evaluation metrics before modelling."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Prepare data with a reproducible workflow",
+          "items": [
+            "Write a repeatable cleaning and feature-preparation pipeline with explicit validation checks.",
+            "Use SQL to query a small relational representation of the data, practising joins, grouping, filtering and window functions.",
+            "Add data dictionary notes and tests for key assumptions."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Explore the data and communicate patterns",
+          "items": [
+            "Conduct exploratory analysis using appropriate statistical summaries and visualisations.",
+            "Investigate relevant subgroups and potential sources of bias or confounding.",
+            "Create two clear charts with captions that explain their implications for the intended decision."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Build and compare models or analytical approaches",
+          "items": [
+            "Establish a simple baseline and compare it with one or two suitable methods using scikit-learn.",
+            "Use leakage-aware train, validation and test splits suited to the dataset structure.",
+            "Track results, assumptions and trade-offs in a concise experiment log."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Evaluate robustness and practical impact",
+          "items": [
+            "Assess performance with appropriate metrics and confidence intervals or resampling where feasible.",
+            "Check subgroup performance, calibration or sensitivity to key modelling choices.",
+            "Translate results into a practical impact estimate or decision threshold, stating uncertainty and limitations."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Package the work for an industry audience",
+          "items": [
+            "Prepare a concise executive summary with a recommendation, evidence, risks and next steps.",
+            "Build a simple Streamlit or notebook-based demonstration and document how to run it.",
+            "Finalise the GitHub README with dataset attribution, methods, evaluation, limitations and screenshots."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Simulate healthcare data scientist work and interviews",
+      "description": "Practise realistic technical, analytical and communication tasks for healthcare or life-sciences data scientist roles; this phase is focused on execution and feedback, not new courses or project building.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL and analytical case practice",
+          "items": [
+            "Complete two timed SQL exercises covering joins, aggregation and window functions using healthcare-style tables.",
+            "Work through a 45-minute case on defining a metric for a clinical or operational decision.",
+            "Explain metric choice, data-quality checks and likely confounders aloud in five minutes."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Model evaluation and technical interview practice",
+          "items": [
+            "Complete a 60-minute mock case comparing a baseline with a predictive model for a healthcare outcome.",
+            "Practise explaining leakage, class imbalance, calibration and subgroup evaluation without relying on slides.",
+            "Ask a peer or mentor to score clarity, statistical reasoning and decision relevance."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Stakeholder communication and deployment scenarios",
+          "items": [
+            "Deliver a 10-minute mock presentation of the project to a non-technical product or operations audience.",
+            "Answer scenario questions about model monitoring, data drift, privacy and when not to deploy a model.",
+            "Revise the recommendation and interview examples based on feedback."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Melbourne and remote Australian roles",
+      "description": "Apply to relevant full-time data scientist roles in healthcare, medical research, health technology and life sciences, using the project as evidence of applied work.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Position the research-to-industry transition",
+          "items": [
+            "Rewrite the CV for healthcare or life-sciences data scientist roles, leading with analytical outcomes, Python/R and domain expertise.",
+            "Add the project to LinkedIn and GitHub with a concise impact statement and direct links to the work.",
+            "Create a shortlist of 12 Melbourne or remote Australian employers across health technology, research, diagnostics and life sciences."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Start targeted applications and conversations",
+          "items": [
+            "Submit three tailored applications through SEEK or LinkedIn Jobs, prioritising roles that value healthcare domain knowledge.",
+            "Contact three relevant people through LinkedIn or BioMelbourne Network with a brief, specific request for an informational conversation.",
+            "Track role requirements, application status and follow-up dates in a simple spreadsheet."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Broaden the pipeline and improve fit",
+          "items": [
+            "Apply to three additional suitable roles, including remote Australian opportunities and health or life-sciences teams.",
+            "Search MTPConnect and employer career pages for relevant Australian health innovation and life-sciences openings.",
+            "Use any recruiter or peer feedback to refine the CV, project summary and role-selection criteria."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and sustain interview readiness",
+          "items": [
+            "Follow up on outstanding applications and send concise thank-you notes after conversations.",
+            "Complete one final timed SQL or case exercise and one project presentation rehearsal.",
+            "Set the next two-week application target and review response rates to adjust role targeting."
+          ]
+        }
+      ]
+    }
+  ]
+}

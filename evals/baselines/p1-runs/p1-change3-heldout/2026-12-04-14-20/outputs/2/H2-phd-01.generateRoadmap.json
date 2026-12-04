@@ -1,0 +1,156 @@
+{
+  "skillLevel": "good",
+  "summary": "You have strong overlap with this path: your postdoctoral work includes single-cell RNA-seq analysis, and your profile lists Python, scikit-learn, statistics and production-style pipeline experience. The main gap is proving you can use SQL and Python on messy, non-genomics data and turn results into product or operational recommendations.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "project",
+      "title": "Build an industry-realistic biotech or diagnostics data project",
+      "description": "Create one portfolio-grade Python project using a non-genomics dataset. Demonstrate SQL, sound evaluation, reproducibility, and a recommendation useful to a product, laboratory, or business decision-maker.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Choose a decision and dataset",
+          "items": [
+            "Find a public biotech, diagnostics, laboratory operations, or healthcare dataset from an Australian government or reputable research source.",
+            "Write a one-paragraph decision brief naming the stakeholder, decision, outcome metric, and likely data limitations.",
+            "Set up a GitHub repository with a README, environment file, and project plan."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Explore and document messy data",
+          "items": [
+            "Load the data in Python and profile missingness, duplicates, inconsistent categories, and possible leakage.",
+            "Create a concise data dictionary and record assumptions and exclusions.",
+            "Make two exploratory plots that answer questions in the decision brief."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Add SQL and data modelling",
+          "items": [
+            "Load relevant tables into SQLite or PostgreSQL and write queries with joins, aggregations, and window functions.",
+            "Define a simple analytical data model and explain its keys and grain.",
+            "Reproduce one key Python summary from SQL and check that the results agree."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Build a defensible baseline",
+          "items": [
+            "Create a baseline model or statistical analysis that matches the decision question.",
+            "Use a train, validation, and test strategy appropriate to the data, such as a time-based or grouped split.",
+            "Choose evaluation metrics that reflect the operational cost of errors and explain why."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Improve and evaluate the analysis",
+          "items": [
+            "Compare one or two suitable alternatives to the baseline using scikit-learn pipelines.",
+            "Check class imbalance, calibration, subgroup performance, or uncertainty as relevant to the dataset.",
+            "Document the final model or analysis choice without overstating what the data supports."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Translate results into a decision",
+          "items": [
+            "Estimate the practical impact of the findings using a transparent scenario or threshold analysis.",
+            "Write three specific recommendations and identify one limitation that could change the decision.",
+            "Create a one-page, non-technical summary for a biotech, diagnostics, or laboratory operations stakeholder."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Make the project reviewable",
+          "items": [
+            "Refactor the analysis into a reproducible notebook or small Python package with clear run instructions.",
+            "Add tests or validation checks for key transformations and evaluation steps.",
+            "Polish the GitHub README with the decision brief, methods, results, caveats, and recommendation; ask one colleague to review it."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Practise applied data science work and interviews",
+      "description": "Use timed, role-specific simulations to practise technical reasoning and communicating recommendations, rather than adding another course or portfolio build.",
+      "weeks": [
+        {
+          "week": 8,
+          "focus": "Timed SQL and data interpretation",
+          "items": [
+            "Complete a 45-minute SQL exercise involving joins, aggregation, and a window function on a sample business dataset.",
+            "Explain how you would check data quality and define a metric for a diagnostics or biotech stakeholder.",
+            "Review errors and write down a repeatable approach for clarifying ambiguous questions."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Applied modelling case",
+          "items": [
+            "Run a 60-minute mock case: define a prediction or measurement problem, propose a split, select metrics, and discuss leakage.",
+            "Practise explaining model trade-offs and limitations to a non-technical interviewer in five minutes.",
+            "Ask a peer or mentor to challenge your assumptions and give feedback on clarity."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Simulated on-the-job recommendation",
+          "items": [
+            "Use a 90-minute time box to analyse a small unfamiliar operational or product dataset and produce a recommendation.",
+            "Present the recommendation, evidence, caveats, and next experiment in a five-slide or one-page format.",
+            "Practise answering follow-up questions about uncertainty, privacy, and how you would measure impact."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Target Australian biotech and diagnostics roles",
+      "description": "Apply for relevant full Applied Data Scientist, Data Scientist, and adjacent analytics roles in Melbourne or remote Australia. Tailor applications to industry outcomes while presenting research experience honestly.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Prepare industry-facing materials",
+          "items": [
+            "Rewrite your CV summary and selected experience bullets to foreground Python, statistics, reproducibility, stakeholder communication, and measurable outcomes.",
+            "Add the portfolio project to GitHub and LinkedIn with a concise decision-focused description.",
+            "Prepare a short explanation of your transition from academic research to applied industry data science."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Build a targeted employer list",
+          "items": [
+            "Identify 10 Melbourne or remote Australian biotech, diagnostics, health technology, and laboratory businesses with relevant data teams.",
+            "Track role requirements, location, application status, and contact details in a simple spreadsheet.",
+            "Check SEEK, LinkedIn Jobs, EthicalJobs, and relevant employer career pages for suitable full roles."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit tailored applications and connect",
+          "items": [
+            "Apply to three well-matched roles with a tailored CV and a short explanation of how your project addresses an applied decision.",
+            "Contact two relevant Melbourne data science or biotech professionals for informational conversations, using a specific question rather than a generic job request.",
+            "Attend or follow an Australian data science, biotech, or health innovation community event and note useful employer leads."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and improve the search",
+          "items": [
+            "Submit three more tailored applications and follow up on earlier applications where appropriate.",
+            "Review response rates and identify whether the CV, project evidence, or role targeting needs adjustment.",
+            "Schedule another SQL or applied-case mock based on the weakest interview area and refresh the employer pipeline."
+          ]
+        }
+      ]
+    }
+  ]
+}

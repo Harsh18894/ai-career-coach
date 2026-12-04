@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Basic is the right fit: Kenji has relevant backend, Docker, GitHub Actions, and AWS fundamentals, including ownership of an API handling about 1.2 million requests per day, but lacks demonstrated depth in Terraform, Kubernetes, and cloud infrastructure. Senior platform or DevOps scope comes after this move; a likely progression is Platform Engineer to Senior Platform Engineer, roughly 2–4 years after building broader infrastructure ownership.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Advanced Cloud and Platform Foundations",
+      "description": "Focus on the advanced-only gaps most relevant to platform roles, using AWS documentation and hands-on labs rather than revisiting backend basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "AWS networking and account foundations",
+          "items": [
+            "Use AWS Skill Builder or AWS documentation to review VPCs, public and private subnets, route tables, NAT, and security groups.",
+            "Draw a network design for a small production web service and explain its traffic paths.",
+            "Review AWS Organizations and environment separation at a conceptual level."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "IAM and secure deployment",
+          "items": [
+            "Practice IAM roles, policies, least privilege, and trust relationships in a sandbox account.",
+            "Configure GitHub Actions access to AWS using OIDC rather than long-lived access keys.",
+            "Write a short threat checklist for CI/CD credentials and deployment permissions."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Containers, Kubernetes, and observability essentials",
+          "items": [
+            "Review Kubernetes deployments, services, ingress, probes, resource requests, and limits using Kubernetes' official tutorials.",
+            "Compare container orchestration responsibilities in ECS and EKS at a practical level.",
+            "Study CloudWatch metrics, logs, alarms, and basic service-level indicators for availability and latency."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Production-Style AWS Platform Slice",
+      "description": "Build a portfolio-grade, reusable environment for a small service, documenting how a developer deploys it and how an operator troubleshoots it.",
+      "weeks": [
+        {
+          "week": 4,
+          "focus": "Define the platform slice and repository",
+          "items": [
+            "Create a GitHub repository for a small containerized Java service or an existing sample API.",
+            "Write a one-page architecture brief covering users, deployment flow, reliability goals, and cost constraints.",
+            "Choose Terraform and define dev and production-like environments with separate configuration."
+          ]
+        },
+        {
+          "week": 5,
+          "focus": "Provision secure network infrastructure",
+          "items": [
+            "Use Terraform to create a VPC, subnets, routing, and security groups for the service.",
+            "Parameterize environment-specific values and keep secrets out of Terraform state and source control.",
+            "Run terraform fmt, validate, and plan through a local or CI workflow."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Provision identity and container runtime",
+          "items": [
+            "Create least-privilege IAM roles for deployment and runtime access.",
+            "Deploy the container using ECS Fargate or another AWS container service suited to the project scope.",
+            "Add health checks and document the service's startup, readiness, and failure behavior."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Automate deployment with GitHub Actions",
+          "items": [
+            "Build and test the container image in GitHub Actions.",
+            "Authenticate to AWS with GitHub OIDC and deploy only from an approved branch or release tag.",
+            "Add a manual approval or equivalent safety check before production-like deployment."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Add monitoring and operational signals",
+          "items": [
+            "Send application and infrastructure logs to CloudWatch with useful fields and retention settings.",
+            "Create alarms for service health and one meaningful latency or error-rate signal.",
+            "Add a dashboard or concise monitoring instructions that help an operator identify service health."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Test failure handling and infrastructure changes",
+          "items": [
+            "Test a failed deployment, unhealthy container, and a Terraform plan that changes live resources.",
+            "Add rollback or recovery steps and verify that the documented process is executable.",
+            "Review state management, drift risks, and how to keep future infrastructure changes reviewable."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Make the platform usable by another developer",
+          "items": [
+            "Write a README with prerequisites, deployment steps, common errors, and teardown instructions.",
+            "Add a short runbook for an alert, including diagnosis, mitigation, and escalation guidance.",
+            "Ask a developer peer to follow the setup instructions and record where they get stuck."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Platform Engineering Interview and Operations Practice",
+      "description": "Rehearse role-specific scenarios and communicate trade-offs using the completed platform project; this phase is simulation, not further project building.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "System design and infrastructure trade-offs",
+          "items": [
+            "Complete a timed 45-minute design exercise for a reliable deployment platform serving several backend teams.",
+            "Explain trade-offs among ECS, EKS, and managed platform services for a small-to-medium workload.",
+            "Practice describing network boundaries, IAM, deployment safety, and cost controls aloud."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Incident response and behavioral interviews",
+          "items": [
+            "Run a 30-minute simulated incident: elevated API errors after a deployment; narrate triage, mitigation, and communications.",
+            "Prepare STAR stories about the shipment-tracking API and reducing deployment time from about two hours to 15 minutes.",
+            "Do a mock interview with a peer or mentor focused on ownership, operational judgment, and platform customer experience."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Targeted Japan Platform Engineer Search",
+      "description": "Apply to relevant full-time platform and cloud-infrastructure roles in Japan, prioritizing Tokyo or remote positions and presenting the project as evidence of hands-on infrastructure capability.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Positioning and first applications",
+          "items": [
+            "Update the Japanese and English resume or 職務経歴書 to quantify API scale and deployment improvements without overstating AWS experience.",
+            "Publish the project repository with an architecture diagram, concise runbook, and clear setup instructions.",
+            "Search Tokyo and remote Platform Engineer, Cloud Platform Engineer, and DevOps roles on LinkedIn, Green, and Findy; apply to 3 well-matched openings."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Interview pipeline and market feedback",
+          "items": [
+            "Apply to 3–5 additional roles through company career pages and Japan-focused recruiters such as JAC Recruitment or Robert Walters Japan.",
+            "Ask two platform or DevOps practitioners in Japan for feedback on the portfolio and role fit through LinkedIn or a relevant local tech community.",
+            "Review responses and interview feedback, then refine the resume and target roles based on recurring requirements."
+          ]
+        }
+      ]
+    }
+  ]
+}

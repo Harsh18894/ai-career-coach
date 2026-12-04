@@ -1,0 +1,189 @@
+{
+  "skillLevel": "beginner",
+  "summary": "Beginner for this path: your Excel-based room-readiness improvement and hotel operations experience are useful foundations, but SQL, Power BI, and analyst-role experience are not established in your profile. This 16-week plan builds those skills and evidence; becoming a data analyst is likely a longer transition, with Operations Reporting Coordinator roles next (roughly 6–12 months) before Junior Data Analyst roles (another 6–12 months).",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 16,
+  "totalDuration": "16 weeks (~4 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Compressed analytics and SQL foundations",
+      "description": "Build practical foundations in analytical thinking, spreadsheets, and SQL, using hotel operations examples rather than skipping the basics.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "Frame an operations question",
+          "items": [
+            "Choose a room-readiness or early-arrival wait-time question and define the decision it could inform.",
+            "Review rows, columns, data types, measures, dimensions, and data quality using a small synthetic hotel dataset.",
+            "Write a one-page metric definition for wait time, including start point, end point, and exclusions."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Refresh Excel for analysis",
+          "items": [
+            "Practice sorting, filtering, tables, and data validation on synthetic arrivals and room-status records.",
+            "Use SUMIFS, COUNTIFS, IF, and XLOOKUP to summarize operational records.",
+            "Create a pivot table showing wait time by arrival hour and room-readiness status."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "SQL querying basics",
+          "items": [
+            "Install or access a beginner SQL environment such as SQLite or PostgreSQL and load sample operations tables.",
+            "Practice SELECT, aliases, WHERE, ORDER BY, and LIMIT.",
+            "Write five queries answering questions about arrivals, room status, and wait times."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "SQL aggregation and joins",
+          "items": [
+            "Practice GROUP BY, COUNT, SUM, AVG, and HAVING on operational data.",
+            "Join arrival records to room-status or staffing tables using appropriate keys.",
+            "Check query results against a small hand-calculated sample and document any assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "course",
+      "title": "Advanced SQL, Power BI, and analytical methods",
+      "description": "Learn the core tools and methods expected for entry-level operations analytics work, emphasizing clean data, useful measures, and understandable reporting.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "SQL for analyst workflows",
+          "items": [
+            "Practice CASE expressions, NULL handling, date functions, and calculated fields.",
+            "Use a common table expression or subquery to compare wait times across shifts.",
+            "Complete a timed 30-minute SQL exercise and review errors."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Data cleaning and basic statistics",
+          "items": [
+            "Identify duplicates, missing timestamps, inconsistent room statuses, and implausible durations.",
+            "Calculate median, range, and percentiles, and distinguish averages from medians for skewed wait times.",
+            "Write a short analysis plan that separates descriptive findings from possible causes."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Power BI essentials",
+          "items": [
+            "Load a CSV into Power BI Desktop and use Power Query to set types, rename fields, and remove or flag invalid records.",
+            "Create basic cards, bar charts, and a date or shift slicer.",
+            "Check that chart labels, units, and filters make the metrics interpretable."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Data modeling and measures",
+          "items": [
+            "Build a simple fact-and-dimension model for arrivals, rooms, dates, and shifts.",
+            "Create measures for arrival volume, average wait, median wait, and percentage ready at arrival.",
+            "Test relationships and filter behavior with several hand-checked records."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio projects: hotel operations and transferable operations analysis",
+      "description": "Create two portfolio-grade projects with public or synthetic data. Clearly disclose synthetic data and avoid sharing confidential employer or guest information.",
+      "weeks": [
+        {
+          "week": 9,
+          "focus": "Project 1: scope and dataset",
+          "items": [
+            "Define the room-readiness and guest-wait-time business question, audience, and success measures.",
+            "Create or source a synthetic dataset with arrival time, room-ready time, shift, room type, and readiness status.",
+            "Document field definitions, privacy considerations, and known limitations in a README."
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Project 1: SQL analysis",
+          "items": [
+            "Clean and validate the dataset, documenting handling of missing or invalid timestamps.",
+            "Use SQL joins and aggregations to compare wait time by hour, shift, and readiness status.",
+            "Write three evidence-based findings and distinguish association from causation."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Project 1: Power BI dashboard",
+          "items": [
+            "Build a Power BI dashboard with headline measures, time trends, and a breakdown by shift or arrival hour.",
+            "Add clear filters and titles that answer the operational question without clutter.",
+            "Validate totals and measures against SQL outputs and capture dashboard screenshots."
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Project 1: recommendations and publication",
+          "items": [
+            "Write a concise one-page summary with findings, operational recommendations, and limitations.",
+            "Publish the project files or sanitized screenshots and README in a portfolio repository.",
+            "Ask one hospitality or analytics contact to review whether the metrics and recommendations are actionable."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Project 2: broader operations reporting",
+          "items": [
+            "Select public or synthetic service-operations data and define a question such as workload, service-level performance, or backlog.",
+            "Create a data dictionary and a short list of decision-relevant metrics.",
+            "Use SQL to clean, join, and summarize the data, saving reproducible queries."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Project 2: dashboard and portfolio story",
+          "items": [
+            "Build a Power BI report with a trend, operational breakdown, and clear KPI definitions.",
+            "Check filters, model relationships, and calculations using independent spot checks.",
+            "Publish a short case study explaining the question, method, findings, and limitations."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Junior operations analyst simulations and interview practice",
+      "description": "Rehearse simulated on-the-job tasks and interviews specific to junior operations analytics; use feedback to improve clarity and accuracy.",
+      "weeks": [
+        {
+          "week": 15,
+          "focus": "Timed analysis and stakeholder communication",
+          "items": [
+            "Complete a 45-minute SQL case using unfamiliar operations data; explain the query and validate the result.",
+            "Give a 5-minute walkthrough of the room-readiness dashboard as if briefing a hotel operations manager.",
+            "Practice explaining a data limitation and a recommendation without overstating causality."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai career-changer applications",
+      "description": "Target entry-level and career-changer opportunities in Dubai, including reporting coordinator and junior operations analyst roles; do not target internships as the primary route.",
+      "weeks": [
+        {
+          "week": 16,
+          "focus": "Launch targeted applications",
+          "items": [
+            "Tailor a CV to highlight the Front Office Lead role at Al Wasl Grand Hotel (2 years 9 months), Excel-based room-readiness improvement, shift leadership, and portfolio projects.",
+            "Update LinkedIn and portfolio links, and search UAE-focused channels such as LinkedIn Jobs, Bayt, GulfTalent, and employer career pages for Operations Reporting Coordinator, Junior Operations Data Analyst, and junior reporting roles.",
+            "Submit 4-6 tailored applications and contact two Dubai hospitality, business-services, or analytics professionals for informational conversations.",
+            "Track applications and follow-ups in Excel; prioritize roles offering regular office hours and avoid overstating SQL or Power BI experience."
+          ]
+        }
+      ]
+    }
+  ]
+}

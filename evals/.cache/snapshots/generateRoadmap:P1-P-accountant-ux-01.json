@@ -1,168 +1,221 @@
 {
   "skillLevel": "beginner",
-  "summary": "You’re a beginner in UX because your experience is in accounting and audit, with no UX work or portfolio yet. Your SAP FI and expense-claim improvement experience gives you useful finance-workflow context; this 14-week plan uses your stated commitment of 6 hours a week to build UX foundations and two portfolio case studies.",
+  "summary": "You are a beginner in UX: your 3 years 6 months as a Senior Accountant and experience with SAP FI, Tally Prime, and reconciliation give you useful finance-workflow insight, but your profile shows no UX design experience. This 20-week plan is longer than the typical 3–4 months because you need to build design fundamentals and demonstrate them in two tested portfolio cases; after a Junior UX Designer role, UX Designer or Product Designer roles could follow after roughly 2–4 years of relevant experience.",
   "weeklyHoursCommitment": "6 hours/week",
-  "totalWeeks": 14,
-  "totalDuration": "14 weeks (~3.5 months)",
+  "totalWeeks": 20,
+  "totalDuration": "20 weeks (~5 months)",
   "phases": [
     {
       "type": "course",
-      "title": "UX Foundations: Fast-Track Basics",
-      "description": "Build a compact foundation in user-centred design, research, information architecture, and interaction design before moving into advanced finance-product work.",
+      "title": "UX and interaction-design foundations",
+      "description": "A compressed fundamentals course for a working professional changing fields: learn the end-to-end process and practice core methods on familiar finance workflows.",
       "weeks": [
         {
           "week": 1,
-          "focus": "UX process and user-centred design",
+          "focus": "Understand UX and the design process",
           "items": [
-            "Study the double-diamond process and core UX terms using the free Google UX Design Certificate course materials or equivalent lessons.",
-            "Map a familiar expense-claim workflow from employee submission to finance approval.",
-            "Write a short problem statement describing one user pain point without proposing a solution."
+            "Study the UX process: understand, define, explore, prototype, and test",
+            "Choose one frustrating finance-software workflow, such as invoice entry or reconciliation, to observe throughout the plan",
+            "Write a short problem statement based on the user's task, not a proposed feature"
           ]
         },
         {
           "week": 2,
-          "focus": "Research and usability fundamentals",
+          "focus": "Research users and their tasks",
           "items": [
-            "Learn open-ended interview questions, consent, note-taking, and how to avoid leading questions.",
-            "Review basic information architecture, user flows, wireframes, and usability-test principles.",
-            "Draft a five-question interview guide for finance-product users and identify three people to interview."
+            "Learn interview basics: open questions, neutral prompts, and consent",
+            "Interview two people who use accounting or finance software about one recurring task",
+            "Create a simple task flow and summarize the main friction points"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Information architecture and interaction patterns",
+          "items": [
+            "Study navigation, information hierarchy, affordances, and feedback",
+            "Sketch the current task flow and identify confusing steps or missing system feedback",
+            "Review two finance-product interfaces and note three useful interaction patterns"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Usability and accessibility fundamentals",
+          "items": [
+            "Learn usability principles, error prevention, and recovery",
+            "Review basic accessibility practices including contrast, labels, and keyboard focus",
+            "Use a short heuristic checklist to assess the chosen workflow"
           ]
         }
       ]
     },
     {
       "type": "course",
-      "title": "Advanced Foundations: Figma, Testing, and Accessibility",
-      "description": "Develop practical Figma skills and learn the research, accessibility, and product-collaboration techniques needed to produce credible finance UX case studies.",
+      "title": "Figma and applied interaction design",
+      "description": "Learn the design and prototyping skills needed to turn workflow findings into testable interfaces; focus on practical, entry-level portfolio work rather than tool mastery.",
       "weeks": [
         {
-          "week": 3,
+          "week": 5,
           "focus": "Figma essentials",
           "items": [
-            "Complete Figma practice on frames, auto layout, components, text styles, and constraints.",
-            "Recreate a simple expense-submission screen using neutral sample data.",
-            "Create a basic component set for buttons, fields, validation messages, and status labels."
+            "Practice frames, text, shapes, constraints, and reusable components in Figma",
+            "Recreate a small section of a finance interface for practice",
+            "Organize a file with clearly named pages and layers"
           ]
         },
         {
-          "week": 4,
-          "focus": "Prototyping and finance workflows",
+          "week": 6,
+          "focus": "Wireframes and form design",
           "items": [
-            "Build a clickable prototype for submitting and tracking an expense claim.",
-            "Map one exception path, such as a missing receipt or rejected claim, alongside the happy path.",
-            "Review common finance-software patterns in products such as Zoho Expense or SAP Concur and note three usability observations."
+            "Study form layout, field labels, validation, and error messages",
+            "Create low-fidelity wireframes for the selected finance task",
+            "Check the wireframes against the task flow and usability findings"
           ]
         },
         {
-          "week": 5,
-          "focus": "Usability testing and accessibility",
+          "week": 7,
+          "focus": "Prototyping and interaction states",
           "items": [
-            "Learn how to run a short moderated usability test and distinguish observed behaviour from interpretation.",
-            "Study WCAG basics for contrast, keyboard access, labels, error messages, and readable tables.",
-            "Test the prototype with one person and record task completion, confusion points, and follow-up questions."
+            "Build a clickable Figma prototype for the main task flow",
+            "Add loading, success, empty, and error states where relevant",
+            "Ask one person to complete the task using the prototype and record observed issues"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Visual hierarchy and responsive considerations",
+          "items": [
+            "Practice spacing, typography, contrast, and clear visual hierarchy",
+            "Refine the prototype for readability and consistent components",
+            "Review how the key flow could adapt to a smaller screen"
           ]
         }
       ]
     },
     {
       "type": "project",
-      "title": "Portfolio Projects: Finance UX Case Studies",
-      "description": "Create two portfolio-grade case studies grounded in research: an expense-claim workflow and a reconciliation or month-end close workflow. Clearly label assumptions and avoid sharing confidential employer information.",
+      "title": "Two portfolio-grade finance UX case studies",
+      "description": "Build and document two realistic case studies that show research, reasoning, iteration, and testing. Use original work and clearly distinguish observed evidence from assumptions.",
       "weeks": [
         {
-          "week": 6,
-          "focus": "Case study 1: user research",
-          "items": [
-            "Interview three finance or expense-claim users using your prepared guide; include people outside your current employer where possible.",
-            "Capture anonymised quotes and observations about submission, approval, and status-tracking pain points.",
-            "Summarise findings in an affinity map and identify two or three recurring needs."
-          ]
-        },
-        {
-          "week": 7,
-          "focus": "Case study 1: define and map",
-          "items": [
-            "Create a concise persona or user snapshot based on interview evidence, not assumptions.",
-            "Map the current expense-claim journey and mark friction points.",
-            "Write a focused problem statement and define one measurable usability goal."
-          ]
-        },
-        {
-          "week": 8,
-          "focus": "Case study 1: wireframes and prototype",
-          "items": [
-            "Sketch and select a revised flow for submitting, correcting, and tracking a claim.",
-            "Build low- to mid-fidelity Figma screens with clear status, receipt handling, and error recovery.",
-            "Link the primary flow into a clickable prototype and annotate key design decisions."
-          ]
-        },
-        {
           "week": 9,
-          "focus": "Case study 1: test and refine",
+          "focus": "Case study one: scope and research",
           "items": [
-            "Run two short usability sessions with realistic tasks and note where users hesitate or fail.",
-            "Make at least three evidence-based changes to the flow or screens.",
-            "Draft the case study narrative: context, research, findings, iterations, and limitations."
+            "Define a bounded problem in an accounting workflow, such as reconciling a bank transaction",
+            "Interview two relevant users or, if access is limited, document a clearly labeled assumption-based alternative",
+            "Create a concise research summary and task flow"
           ]
         },
         {
           "week": 10,
-          "focus": "Case study 2: reconciliation research and scope",
+          "focus": "Case study one: explore solutions",
           "items": [
-            "Interview two or three users familiar with reconciliation or month-end close; use a non-confidential, generic workflow.",
-            "Map how users identify, investigate, and resolve mismatches.",
-            "Choose one narrow opportunity, such as surfacing exceptions or clarifying reconciliation status."
+            "Sketch at least three alternative approaches to the workflow problem",
+            "Select one approach and explain the decision using research findings",
+            "Create low-fidelity screens for the end-to-end task"
           ]
         },
         {
           "week": 11,
-          "focus": "Case study 2: design and portfolio presentation",
+          "focus": "Case study one: prototype and test",
           "items": [
-            "Create a user flow and Figma prototype for the selected reconciliation task.",
-            "Check table readability, filtering, status labels, error states, and keyboard-accessible interactions.",
-            "Write the second case study and publish both projects in a simple portfolio page or Notion site."
+            "Build a Figma prototype with key interactions and error recovery",
+            "Run two short usability tests using realistic task prompts",
+            "Record observed problems and prioritize the top changes"
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Case study one: iterate and document",
+          "items": [
+            "Revise the prototype based on test evidence",
+            "Write a case study covering the problem, process, decisions, and limitations",
+            "Create a shareable Figma prototype and concise portfolio presentation"
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Case study two: choose a distinct problem",
+          "items": [
+            "Select a different finance workflow, such as invoice approval or vendor onboarding",
+            "Review the task and its likely users; identify assumptions to validate",
+            "Create a task flow and a short research or evidence summary"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Case study two: design and prototype",
+          "items": [
+            "Sketch alternative solutions and select one with a clear rationale",
+            "Build a Figma prototype covering the core flow and important states",
+            "Check the design for consistency, accessibility basics, and task completion clarity"
+          ]
+        },
+        {
+          "week": 15,
+          "focus": "Case study two: test and refine",
+          "items": [
+            "Run two usability tests with realistic finance-workflow tasks",
+            "Prioritize usability issues and make evidence-led revisions",
+            "Write the case study with clear notes on what was tested and what remains uncertain"
+          ]
+        },
+        {
+          "week": 16,
+          "focus": "Portfolio polish and storytelling",
+          "items": [
+            "Present both case studies in a simple portfolio page or shareable document",
+            "Add a short introduction linking your accounting experience to finance-product UX",
+            "Ask one designer or product professional for feedback and make the highest-impact revisions"
           ]
         }
       ]
     },
     {
       "type": "practice",
-      "title": "UX Interview and Case Exercise Practice",
-      "description": "Rehearse the work expected in entry-level or career-changer UX interviews, focusing on finance-product scenarios, clear rationale, and collaboration.",
+      "title": "Junior finance UX interview and work-sample practice",
+      "description": "Practice simulated junior UX Designer tasks, timed case work, and interviews; this phase is for rehearsal, not additional courses or portfolio-building.",
       "weeks": [
         {
-          "week": 12,
-          "focus": "Timed finance UX case and critique",
+          "week": 17,
+          "focus": "Timed UX case exercise",
           "items": [
-            "Complete a 60-minute simulated case: improve an invoice-matching or expense-approval workflow from prompt to proposed flow.",
-            "Present the reasoning in a 10-minute walkthrough, covering users, assumptions, trade-offs, and success measures.",
-            "Ask a UX peer or product colleague for critique and revise one portfolio presentation."
+            "Complete a 60-minute prompt to improve a finance-software task flow, from problem framing to rough sketches",
+            "Explain the user, task, constraints, and trade-offs aloud in a 10-minute walkthrough",
+            "Review the exercise for unsupported assumptions and unclear reasoning"
           ]
         },
         {
-          "week": 13,
-          "focus": "Portfolio walkthrough and collaboration simulation",
+          "week": 18,
+          "focus": "Portfolio walkthrough and interview simulation",
           "items": [
-            "Rehearse a 20-minute portfolio review explaining research evidence, iterations, and what you would test next.",
-            "Role-play a product-manager or engineer disagreement about scope, then explain a user-centred trade-off.",
-            "Prepare concise answers for questions about the accounting-to-UX pivot and the limits of your research."
+            "Rehearse a 10-minute walkthrough of each case study with a peer or recorded video",
+            "Practice answering questions about research limitations, feedback, and design decisions",
+            "Run a mock behavioral interview using examples from audit supervision and accounting work"
           ]
         }
       ]
     },
     {
       "type": "application",
-      "title": "Career-Changer Applications: India and Remote",
-      "description": "Apply to entry-level, associate, and career-changer UX roles where finance-domain knowledge is relevant; target Pune, hybrid Pune, and India-remote opportunities rather than internships.",
+      "title": "Apply for entry-level and career-changer UX roles",
+      "description": "Target junior UX Designer, associate UX Designer, and UX roles on finance or accounting products in Pune or remote India. Use India-relevant job channels and networking; do not target internships as the primary route.",
       "weeks": [
         {
-          "week": 14,
-          "focus": "Launch targeted applications",
+          "week": 19,
+          "focus": "Prepare targeted applications",
           "items": [
-            "Tailor a one-page resume and LinkedIn profile toward Associate UX Designer, Junior Product Designer, and UX Research/Design roles in fintech, accounting software, and ERP products.",
-            "Apply to 5 well-matched openings found through LinkedIn Jobs, Naukri, Instahyre, and company career pages; filter for Pune, hybrid, or India-remote.",
-            "Share one case study with relevant UX or product-design communities such as ADPList and DesignX, and request two portfolio reviews or informational conversations.",
-            "Track applications, referrals, and feedback in a simple spreadsheet; revise the portfolio pitch based on responses."
+            "Tailor your resume to connect finance-workflow knowledge with the two UX case studies",
+            "Update your LinkedIn profile and portfolio links; state clearly that you are transitioning into UX",
+            "Identify Pune or remote India openings through LinkedIn Jobs, Naukri, and company career pages, prioritizing fintech and accounting-software teams"
+          ]
+        },
+        {
+          "week": 20,
+          "focus": "Start applications and build connections",
+          "items": [
+            "Apply to 5–8 suitable junior or associate UX roles with a tailored note and relevant case study",
+            "Ask for informational conversations with UX designers in Pune or India-based fintech and SaaS communities",
+            "Track applications, follow up appropriately, and note recurring feedback to guide the next practice cycle"
           ]
         }
       ]
