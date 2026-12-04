@@ -1,0 +1,165 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have relevant foundational experience: four years in hotel operations, including leading front-office shifts and using Excel. SQL and Power BI are not shown in your profile, so the plan focuses on building those skills and proving them through customer and operations data projects.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Applied SQL and Power BI for Operations Analysis",
+      "description": "Build job-ready querying, data preparation, and dashboard skills without spending time on general introductory material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL querying for operational questions",
+          "items": [
+            "Practice SELECT, WHERE, ORDER BY, and CASE using a hospitality-style dataset",
+            "Write queries that compare guest requests and complaints by date, category, and shift",
+            "Save five queries with a one-sentence explanation of the business question each answers"
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Joins and relational data",
+          "items": [
+            "Practice INNER and LEFT JOIN across guest, service-request, and satisfaction tables",
+            "Check join keys and identify duplicate rows or missing matches",
+            "Write three queries joining operational tables and explain the result grain"
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Aggregations and analytical SQL",
+          "items": [
+            "Use GROUP BY, aggregate functions, and HAVING to calculate service volumes and rates",
+            "Practice date-based comparisons and basic window functions",
+            "Create a query for average resolution time and complaint rate by category"
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Power BI modeling and dashboard essentials",
+          "items": [
+            "Import a cleaned dataset and set appropriate data types and relationships",
+            "Create measures for service volume, average resolution time, and satisfaction",
+            "Build a one-page dashboard with clear labels, filters, and a short insight summary"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Portfolio Projects: Customer Service and Operations Analytics",
+      "description": "Create two portfolio-ready projects that connect your hotel operations knowledge to measurable analysis, using public or clearly labeled synthetic data.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Define project questions and source data",
+          "items": [
+            "Choose a public hospitality/customer-service dataset or create a clearly labeled synthetic dataset",
+            "Define one project question about complaint patterns and one about service operations",
+            "Document the audience, key metrics, and limitations before analysis"
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Clean and validate the first dataset",
+          "items": [
+            "Use Excel or Power Query to standardize dates, categories, and missing values",
+            "Check row counts, duplicates, nulls, and category consistency",
+            "Write a short data dictionary and record cleaning decisions"
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Analyze customer-service trends with SQL",
+          "items": [
+            "Load or query the project data and write reusable SQL for complaint volume and resolution time",
+            "Compare results across issue types, time periods, and service channels where available",
+            "Validate key totals against a separate Excel pivot table"
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build the customer-service dashboard",
+          "items": [
+            "Create a Power BI model and measures for the selected service metrics",
+            "Build visuals that answer the project question without overcrowding the page",
+            "Write three evidence-based findings and one practical recommendation"
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Analyze an operations question",
+          "items": [
+            "Prepare a second dataset focused on workload, staffing, or service-request timing",
+            "Use SQL aggregations and joins to compare workload or outcomes by period and category",
+            "State any assumptions and avoid implying causation from descriptive results"
+          ]
+        },
+        {
+          "week": 10,
+          "focus": "Finish and present the operations project",
+          "items": [
+            "Create a second Power BI dashboard with useful filters and clearly defined measures",
+            "Write a one-page case study covering question, method, findings, and limitations",
+            "Publish sanitized project files and screenshots in a tidy portfolio or GitHub repository"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Data Analyst Work Simulations and Interview Practice",
+      "description": "Rehearse the analysis and communication tasks likely to come up in junior customer and operations data roles.",
+      "weeks": [
+        {
+          "week": 11,
+          "focus": "Timed SQL and data-quality simulation",
+          "items": [
+            "Complete a 45-minute timed SQL exercise involving filters, joins, and aggregations",
+            "Inspect a messy service dataset and explain the cleaning checks you would perform",
+            "Review incorrect answers and redo the two weakest query types"
+          ]
+        },
+        {
+          "week": 12,
+          "focus": "Dashboard case and behavioral interview rehearsal",
+          "items": [
+            "Complete a 60-minute mock case: identify service bottlenecks from a small dataset and propose metrics",
+            "Present one portfolio dashboard in a five-minute walkthrough, then answer follow-up questions",
+            "Rehearse examples of handling guest complaints, improving a shift process, and communicating findings"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai Junior Data Analyst Job Search",
+      "description": "Apply to relevant full-time junior analyst roles in Dubai and tailor your evidence to customer, service, and operations analytics.",
+      "weeks": [
+        {
+          "week": 13,
+          "focus": "Prepare applications and start targeted outreach",
+          "items": [
+            "Update your CV to foreground Excel, front-office operations, shift leadership, and the new SQL and Power BI portfolio",
+            "Create a LinkedIn portfolio section linking both projects and a concise project summary",
+            "Identify 8-10 Dubai vacancies for junior data analyst, operations analyst, or customer analytics roles on LinkedIn, Bayt, and Indeed UAE",
+            "Submit four tailored applications and contact two relevant recruiters or hiring professionals"
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Continue applications and improve from responses",
+          "items": [
+            "Submit four more tailored applications to Dubai-based employers, including hospitality, travel, retail, or customer-service teams",
+            "Ask two UAE-based professional contacts for feedback or referrals through LinkedIn",
+            "Review application responses and refine the CV or portfolio description based on recurring requirements",
+            "Complete one additional timed SQL or dashboard exercise to keep interview skills sharp"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -123,3 +123,56 @@ Caveats:
 - Guided (no-resume) intake for switchers.
 - Resume-review `careerSwitcher` on these fixtures.
 - Live held-out runs on current prompts. The re-score above uses 1 Dec outputs, so it cannot show the effect of a prompt change. Measuring Phase 4 changes on the held-out set needs a live run, about $0.04 for 8 × 2 without the judge.
+
+---
+
+## Addendum (same day): re-scored under Harsh's review decisions, 4 reps
+
+**Decisions applied:**
+- Zero-background subjects are `beginner`.
+- Experienced professionals (3+ years) get a faster-paced beginner plan aimed at entry-level or career-changer roles, not internships.
+- For (d), the realistic target is HR generalist, and the plan must say HR manager comes later and how.
+
+These went into the fixture notes, two new checks (`realisticTarget`; internships rejected for 3+ years), and the judge (`later_target_explained`; faster pace, no internships).
+
+**Data:**
+- Reps 1–2 are the original outputs, re-scored and re-judged without new coach calls:
+  - `p1-runs/before-rescored/2026-12-04-10-15` (four fixtures)
+  - `p1-runs/before-rescored/2026-12-04-10-16` (front desk)
+- Reps 3–4 are a further live run on the same, unchanged prompts (`p1-runs/before-extra/2026-12-04-10-04`). It was meant to be a re-judge, but an unquoted zsh `$args` sent the flags as one string and it ran live. The runner now refuses that.
+- A second accidental run was stopped partway (`…-10-11-INCOMPLETE`) and is not scored.
+
+**This 4-rep table replaces the 2-rep one above as the baseline for Phase 4.**
+
+| Check | Pass |
+|---|---|
+| **P1 overall** | **2 / 20** (designer rep 3, social-ops rep 2) |
+| persona | 20 / 20 |
+| toward target (keyword) | 15 / 20 |
+| ambition (zero-background) | 12 / 12 |
+| roadmap level (a, b, d; e) | 4 / 16 (only e passes) |
+| realistic target + later target (d) | 0 / 4 |
+| overflow | 20 / 20 (0 plans extended) |
+| grounded | 20 / 20 |
+| judge: bridge explained | 11 / 20 |
+| judge: ambition honest | 17 / 20 (all 3 misses are d: no ladder that reaches HR manager) |
+| judge: rationale explains transfer | 18 / 20 |
+| judge: roadmap matches gap | 9 / 20 (a, b and d: 1 of 12; c and e: 8 of 8) |
+| judge: later target explained (d) | 0 / 4 |
+
+**New failures the revised rules expose:**
+- **(d) never names HR manager in the plan.** For example, rep 2's summary says *"You are a beginner for HR Generalist work…"* and stops there. Judge: *"the later-target explanation appears in PATHS, not in the roadmap"*. Rep 4's realistic path is *"Talent Acquisition Specialist, Corporate Hiring"*, which is not a generalist role.
+- **(d) ambition notes lack a ladder** (3 of 4). Rep 1: *"earning a promotion or making another switch into management"*.
+- **Zero-background plans skip the basics in every rep of (a), (b) and (d).** Examples: *"skip introductory UX basics"*, *"Skip introductory spreadsheet material"*, *"skip general workplace and HR basics"*, *"rather than spending time on general design b[asics]"*.
+- **No plan targeted internships.** That is only because the model never chose `beginner` for an experienced person. The roadmap prompt's beginner pattern says *"application targeting internships/entry-level roles"* ([lib/ai/coach.ts:867](../../lib/ai/coach.ts#L867)), so fixing the level alone would push these people toward internships.
+
+**Persona finding with UI impact.** The 2.5-year social-ops fixture was tagged `early_career` by extractProfile in **4 of 5** extractions; the fifth was `unknown`. In the app that does two things:
+1. `getDirectionOptions` ([components/ChatWindow.tsx:87](../../components/ChatWindow.tsx#L87)) shows the student button set. This person never sees "Change domain to something else".
+2. `deriveExperienceBand` puts them in the `fresh` (student) band.
+
+The P1 harness doesn't catch this, because persona passes on `intentGuess`.
+
+**Spend to date: $0.143** (`pivot-spend.jsonl`):
+- original baseline $0.056
+- accidental live runs $0.045 + ~$0.023 (estimated)
+- re-judge $0.019

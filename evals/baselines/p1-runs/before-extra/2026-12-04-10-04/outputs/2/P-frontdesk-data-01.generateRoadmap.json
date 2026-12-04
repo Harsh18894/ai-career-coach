@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "Your hotel operations experience, Excel skills, and room-readiness tracker give you relevant foundations, but SQL, Power BI, and KPI analysis are still gaps for a Hospitality Operations Analyst role. The plan uses the typical 3–4 month timeline to build evidence of those skills and prepare for relevant full roles.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "Applied SQL, Power BI, and operational metrics",
+      "description": "Focus on the advanced skills needed to analyze hotel workflows; skip introductory computer and spreadsheet material.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL for hotel operations data",
+          "items": [
+            "Practice SELECT, WHERE, ORDER BY, and aliases using sample reservations and room-status tables.",
+            "Write queries to filter arrivals by date, status, and room type.",
+            "Use SQLBolt lessons to reinforce query syntax."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "Joins and aggregation",
+          "items": [
+            "Practice INNER and LEFT JOIN across reservations, rooms, and guest-service tables.",
+            "Use GROUP BY and COUNT, AVG, and SUM to summarize arrivals and service events.",
+            "Write five queries answering operational questions, such as average wait by arrival hour."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Power BI data preparation and modeling",
+          "items": [
+            "Import CSV data and use Power Query to fix types, missing values, and inconsistent status labels.",
+            "Create relationships between date, reservation, and room tables.",
+            "Build measures for arrival volume, room readiness, and average wait."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Dashboard design and KPI interpretation",
+          "items": [
+            "Build a one-page Power BI report with trend, comparison, and detail views.",
+            "Define KPI formulas and document their limits, including how wait time is measured.",
+            "Practice explaining three findings and one recommended action in a two-minute summary."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Room-readiness analysis portfolio case study",
+      "description": "Turn the existing tracker improvement into a credible, privacy-safe hospitality operations analysis with transparent assumptions and a shareable dashboard.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Scope the case study and define metrics",
+          "items": [
+            "Write a one-page brief describing the early-arrival wait problem, the tracker intervention, and the reported change from about 50 to 30 minutes.",
+            "Define measures for wait time, room-ready-at-arrival rate, and early-arrival volume.",
+            "Separate documented results from proposed follow-up measures; do not imply the reported improvement proves causation."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Create a safe analysis dataset",
+          "items": [
+            "Build an anonymized or synthetic dataset with arrival time, room status, ready time, and wait duration.",
+            "Record assumptions and ensure no guest-identifying details are included.",
+            "Validate date, status, and duration fields in Excel or Power Query."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Query and analyze workflow patterns",
+          "items": [
+            "Use SQL to calculate average and median wait by arrival hour and room status.",
+            "Compare readiness rates across days or shifts using clearly labeled sample data.",
+            "Check for missing values and outliers, and document how they affect interpretation."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build the Power BI dashboard",
+          "items": [
+            "Create a dashboard showing arrival volume, wait-time distribution, and readiness trends.",
+            "Add filters for date, shift, and room type where the dataset supports them.",
+            "Use clear labels to distinguish simulated data from the candidate's reported workplace result."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Package and review the portfolio case",
+          "items": [
+            "Write a concise case study covering problem, tracker, reported outcome, analysis method, and next measurement step.",
+            "Add screenshots and a short dashboard walkthrough to a PDF or portfolio page.",
+            "Ask one hospitality colleague and one data-focused contact to review clarity and metric definitions."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Hospitality analyst simulations and interview practice",
+      "description": "Rehearse analyst work and explanations under realistic time limits; these weeks are for simulation, not additional courses or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Timed operational analysis case",
+          "items": [
+            "In 60 minutes, analyze a sample arrivals and room-readiness file and identify two bottlenecks.",
+            "Prepare a five-minute briefing with one chart, one caveat, and two practical recommendations.",
+            "Practice answering how you would verify whether a process change improved wait times."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "SQL and stakeholder interview rehearsal",
+          "items": [
+            "Complete a 30-minute timed SQL exercise using joins, aggregation, and date filters.",
+            "Run a mock interview explaining the room-readiness tracker and your individual contribution.",
+            "Rehearse responses to questions about data quality, KPI definitions, and working with front-office teams."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai Hospitality Operations Analyst job search",
+      "description": "Target relevant full roles in Dubai, tailoring applications to hospitality operations, process improvement, and evidence of analytical capability.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Prepare targeted application materials",
+          "items": [
+            "Rewrite the CV for Hospitality Operations Analyst, hotel operations analyst, and operations reporting roles.",
+            "Describe the room-readiness tracker with the reported wait change and clearly scoped personal contribution.",
+            "Add SQL, Power BI, and KPI skills only at the level demonstrated in the portfolio."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Start a focused Dubai application pipeline",
+          "items": [
+            "Set alerts on LinkedIn, Indeed UAE, and GulfTalent for Dubai hospitality analyst and operations reporting roles.",
+            "Apply to at least four well-matched openings and tailor each application to the listed hotel or operator needs.",
+            "Contact three Dubai hospitality or hotel-operations professionals for informational conversations."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and refine based on market feedback",
+          "items": [
+            "Apply to at least four additional relevant roles and track role, contact, date, and follow-up.",
+            "Follow up professionally on earlier applications and conversations.",
+            "Review responses and interview feedback; adjust CV keywords and practice the weakest interview topic."
+          ]
+        }
+      ]
+    }
+  ]
+}

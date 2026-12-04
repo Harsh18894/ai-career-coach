@@ -1,0 +1,163 @@
+{
+  "skillLevel": "basic",
+  "summary": "You have useful adjacent foundations in Excel and hotel operations, including an Excel room-readiness tracker that reduced early-arrival wait times, but you have not yet demonstrated SQL or Power BI skills. This plan builds those core analyst capabilities and turns your hospitality experience into portfolio evidence.",
+  "weeklyHoursCommitment": "4-6 hours/week",
+  "totalWeeks": 14,
+  "totalDuration": "14 weeks (~3.5 months)",
+  "phases": [
+    {
+      "type": "course",
+      "title": "SQL and Power BI for Analyst Work",
+      "description": "Focus on analyst-ready SQL and Power BI skills rather than introductory spreadsheet material. Practice with business and hospitality examples.",
+      "weeks": [
+        {
+          "week": 1,
+          "focus": "SQL filtering and aggregation",
+          "items": [
+            "Set up a SQL practice environment such as SQLBolt or a browser-based PostgreSQL sandbox.",
+            "Practice SELECT, WHERE, ORDER BY, and filtering dates and categories.",
+            "Write queries that calculate occupancy, average daily rate, and complaint counts from sample hotel tables."
+          ]
+        },
+        {
+          "week": 2,
+          "focus": "SQL joins and grouped analysis",
+          "items": [
+            "Practice INNER and LEFT JOINs across reservations, rooms, and guest-service tables.",
+            "Use GROUP BY, HAVING, COUNT, SUM, and AVG to answer operational questions.",
+            "Complete 8-10 timed SQL exercises and save the queries with plain-language explanations."
+          ]
+        },
+        {
+          "week": 3,
+          "focus": "Power BI data preparation and modeling",
+          "items": [
+            "Import a public hospitality dataset and clean column types, missing values, and inconsistent labels in Power Query.",
+            "Build a simple date table and relate it to the dataset using a clear star-schema structure.",
+            "Create measures for occupancy rate, average daily rate, and average wait time."
+          ]
+        },
+        {
+          "week": 4,
+          "focus": "Dashboard design and analytical communication",
+          "items": [
+            "Build Power BI visuals using filters, drill-through, and clear metric definitions.",
+            "Practice choosing visuals that answer specific operational questions rather than decorating a page.",
+            "Write a one-page summary of findings, limitations, and recommended next steps."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "title": "Hospitality Operations Analytics Portfolio Project",
+      "description": "Create an end-to-end portfolio case using a public hospitality dataset. Connect the work to your front-office experience while clearly distinguishing public-data findings from your own hotel results.",
+      "weeks": [
+        {
+          "week": 5,
+          "focus": "Select a dataset and define the business question",
+          "items": [
+            "Choose a public hotel bookings, occupancy, or customer-review dataset from Kaggle or another reputable public source.",
+            "Define one primary question, such as which booking or demand patterns are associated with cancellations or occupancy changes.",
+            "Document the audience, key measures, and limitations of the dataset."
+          ]
+        },
+        {
+          "week": 6,
+          "focus": "Clean and validate the data",
+          "items": [
+            "Profile missing values, duplicates, outliers, and inconsistent categories in Excel or Power Query.",
+            "Create a data dictionary and record cleaning decisions.",
+            "Check that totals and key rates are plausible before analysis."
+          ]
+        },
+        {
+          "week": 7,
+          "focus": "Analyze patterns with SQL",
+          "items": [
+            "Load or query the dataset in a SQL environment and produce grouped results for the chosen business question.",
+            "Use joins if the dataset has multiple tables, and document each query's purpose.",
+            "Compare SQL results with a small Excel cross-check to catch calculation errors."
+          ]
+        },
+        {
+          "week": 8,
+          "focus": "Build the Power BI dashboard",
+          "items": [
+            "Create a concise dashboard with three to five decision-useful metrics and appropriate filters.",
+            "Add a trend or segment comparison that directly supports the primary question.",
+            "Test that slicers and measures behave consistently across the report."
+          ]
+        },
+        {
+          "week": 9,
+          "focus": "Present and publish the case study",
+          "items": [
+            "Write a short case study covering the question, data preparation, analysis, findings, and limitations.",
+            "Prepare a three-minute walkthrough focused on business implications, not tool features.",
+            "Publish the SQL, dashboard screenshots or accessible report, and case study in a tidy GitHub or portfolio repository."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "practice",
+      "title": "Junior Data Analyst Interview and Work Simulations",
+      "description": "Simulate the analysis, communication, and interview tasks expected of a junior data analyst. This phase is for timed practice and feedback, not additional courses or project building.",
+      "weeks": [
+        {
+          "week": 10,
+          "focus": "Timed SQL and data interpretation",
+          "items": [
+            "Complete a 45-minute mock SQL screen covering joins, grouping, filtering, and null handling.",
+            "Explain the result of each query aloud in plain language.",
+            "Review mistakes and repeat the weakest question types under time limits."
+          ]
+        },
+        {
+          "week": 11,
+          "focus": "Analyst case and behavioral interview simulation",
+          "items": [
+            "Run a 60-minute simulated hotel-operations case: identify a metric problem, inspect supplied data, and recommend an action.",
+            "Practice presenting your dashboard in five minutes, followed by questions about assumptions and limitations.",
+            "Prepare concise STAR answers about your room-readiness tracker, team leadership, and handling escalated complaints."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "title": "Dubai Junior Data Analyst Applications",
+      "description": "Target relevant full-time junior analyst roles in Dubai, especially hospitality, travel, property, and service operations employers where your industry context is an advantage.",
+      "weeks": [
+        {
+          "week": 12,
+          "focus": "Position your transition for UAE employers",
+          "items": [
+            "Create a one-page CV that foregrounds Excel analysis, measurable process improvement, SQL, Power BI, and the portfolio link.",
+            "Update LinkedIn with a data analyst headline and a project description that does not overstate production experience.",
+            "Identify 15-20 Dubai-based junior data analyst, reporting analyst, or operations analyst vacancies on LinkedIn Jobs, Bayt, and employer career pages."
+          ]
+        },
+        {
+          "week": 13,
+          "focus": "Submit tailored applications and build connections",
+          "items": [
+            "Apply to at least five well-matched UAE roles, tailoring the CV to each posting's tools and business domain.",
+            "Contact five Dubai-based analysts or recruiters with a concise note and portfolio link.",
+            "Prioritize hospitality, travel, and hotel-group opportunities while also considering adjacent operations analytics roles."
+          ]
+        },
+        {
+          "week": 14,
+          "focus": "Follow up and improve conversion",
+          "items": [
+            "Submit five additional tailored applications through LinkedIn Jobs, Bayt, Naukrigulf, and direct UAE employer portals.",
+            "Follow up professionally on earlier applications and log role, date, contact, and response in a tracker.",
+            "Review any screening feedback, refine the CV or portfolio, and schedule another timed SQL or case simulation if interviews are pending."
+          ]
+        }
+      ]
+    }
+  ]
+}
