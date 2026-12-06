@@ -1,6 +1,7 @@
 import type { Profile } from './schemas';
 import type { ResumeDeferral } from '../state/conversation';
 import { findVerbatimSpan } from '../resume-review/post-validate';
+import { redactInline } from '../redact';
 
 /**
  * "It's in my resume" handling, decided in code.
@@ -115,6 +116,8 @@ export function mentionsResume(message: string): boolean {
   return RESUME_WORD.test(message);
 }
 
+/** `reason` is logged, so it never contains the candidate's or the model's text: a cited quote
+ * appears only as a length and fingerprint (lib/redact.ts). */
 export type ResumeClaimCheck = { ok: true } | { ok: false; reason: string };
 
 /**
@@ -129,7 +132,7 @@ export function checkResumeClaim(
   if (quote) {
     return findInProfile(profile, quote)
       ? { ok: true }
-      : { ok: false, reason: `cited resume text is not in the profile: "${quote.slice(0, 120)}"` };
+      : { ok: false, reason: `cited resume text is not in the profile: ${redactInline(quote)}` };
   }
   if (claimsResumeFinding(turn.message)) {
     return { ok: false, reason: 'reply says something was found in the resume but cites no profile text' };

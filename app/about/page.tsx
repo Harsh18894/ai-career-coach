@@ -57,7 +57,7 @@ export default function AboutPage() {
     },
     {
       title: '4. The understanding chat',
-      desc: "A handful of back and forth turns where the coach asks one sharp, natural question at a time, reacting to what you actually said. Almost every question comes with quick-pick buttons built fresh for that exact question (single choice or multi-select, whichever fits), plus a box for your own words if none of them fit. The coach will not move toward a recommendation until it has at least one real skill or domain from you, and a genuine sense of direction, whether that is growing in place, switching things up, or a constraint that matters to you.",
+      desc: "A handful of back and forth turns where the coach asks one sharp, natural question at a time, reacting to what you actually said. Almost every question comes with quick-pick buttons built fresh for that exact question (single choice or multi-select, whichever fits), plus a box for your own words if none of them fit. The coach will not move toward a recommendation until it has at least one real skill or domain from you, and a genuine sense of direction, whether that is growing in place, switching things up, or a constraint that matters to you. If you answer \"it's in my resume\", it checks what it picked up from your resume first: if the answer is there it says so in one line and moves on, and if not it says it couldn't find it and asks once more, more simply. Ask it to skip a question twice and it moves on. If you'd rather not engage, that is fine too: before any paths are shown, three answers in a row that add nothing new, or ten answers in total without enough to go on, end the session with an honest note instead of invented paths. Rudeness gets a calm reply and a simpler question.",
     },
     {
       title: '5. A quick market check, if needed',
@@ -65,7 +65,7 @@ export default function AboutPage() {
     },
     {
       title: '6. Three paths, clearly ranked',
-      desc: 'You get exactly three career paths per round: a concrete title, a fit rationale that points to something specific you said or that is in your profile, a salary range calibrated to your market, two to four skills worth picking up, and one concrete move for this month. Each path is also tagged Conservative, Realistic, or Ambitious, so you can see at a glance which one is the safe bet, which one you should actually aim for, and which one is the stretch goal.',
+      desc: 'You get exactly three career paths per round: a concrete title, a fit rationale that points to something specific you said or that is in your profile, a salary range calibrated to your market, two to four skills worth picking up, and one concrete move for this month. Each path is also tagged Conservative, Realistic, or Ambitious, so you can see at a glance which one is the safe bet, which one you should actually aim for, and which one is the stretch goal. If a target you named is too far from where you are, the path says so plainly, says it will take more than average effort, and lays out the ladder: the first role within reach, the steps after it with rough times, and when the target itself could realistically come. If you said you want to move into a new field, all three paths lead into it.',
     },
     {
       title: '7. Decline and refine',
@@ -73,7 +73,7 @@ export default function AboutPage() {
     },
     {
       title: '8. Lock in a path, get a roadmap',
-      desc: "Choosing a path does two things at once: the coach writes you a short, tailored closing note, and builds a full week-by-week roadmap (courses, projects, practice, then real applications) matched to your actual skill gap for that specific path. The timeline honors the tier you picked: roughly one to two months for a Conservative path, three to four for Realistic, and six to eight for Ambitious, paced around four to six hours a week for working professionals or eight to ten for students and recent grads, since breaking into an industry without a track record takes real time no matter how many hours you put in.",
+      desc: "Choosing a path does two things at once: the coach writes you a short, tailored closing note, and builds a full week-by-week roadmap (courses, projects, practice, then real applications) matched to your actual skill gap for that specific path. The timeline honors the tier you picked: roughly one to two months for a Conservative path, three to four for Realistic, and six to eight for Ambitious, paced around four to six hours a week for working professionals or eight to ten for students and recent grads, since breaking into an industry without a track record takes real time no matter how many hours you put in. If your gap is genuinely wider, the plan can run up to half as long again, and it says why. New graduates are never told to skip the basics: their plan starts with a short check of the fundamentals, and if their goal is far out of reach they are never rated as already good at it. The plan's total length is counted from its own weeks, not guessed.",
     },
     {
       title: '9. Stay and keep talking',
@@ -119,7 +119,7 @@ export default function AboutPage() {
     { stage: 'RECOMMENDING', label: 'Recommend', sub: 'Exactly 3 ranked paths', color: 'fuchsia' },
     { stage: 'ASK_PREFERENCES', label: 'Ask what to change', sub: 'After 2 declined rounds', color: 'pink' },
     { stage: 'ROADMAP', label: 'Roadmap', sub: 'Path chosen, plan in hand', color: 'emerald' },
-    { stage: 'CLOSED', label: 'Closed', sub: 'A tailored wrap-up', color: 'slate' },
+    { stage: 'CLOSED', label: 'Closed', sub: 'A tailored wrap-up, or an honest stop', color: 'slate' },
   ];
 
   /* One accent, used positionally.
@@ -163,12 +163,17 @@ export default function AboutPage() {
     {
       icon: Shield,
       title: 'Honest about difficulty',
-      desc: "When someone's stated ambition is a real stretch, the coach has to say so plainly, name the extra effort or time involved, and still build a roadmap that holds together week to week, rather than a flattering plan that quietly avoids the hard truth.",
+      desc: "When someone's stated ambition is a real stretch, the coach has to say so plainly, name the extra effort or time involved, lay out the realistic steps to get there and roughly when, and still build a roadmap that holds together week to week and starts from where they really are, rather than a flattering plan that quietly avoids the hard truth.",
+    },
+    {
+      icon: FileSearch,
+      title: 'Honest about your resume',
+      desc: 'If you answer a question with "it\'s in my resume", the coach has to check what it picked up from your resume, say what it found or honestly say it could not find it, and never claim something is there when it is not. It also will not turn into a document-writing assistant when asked to draft a bullet.',
     },
     {
       icon: MessageSquareOff,
       title: 'Stays on topic',
-      desc: 'If you ask the coach to write your resume, draft a bullet point, or hand the thinking back to it, it has to decline kindly and steer back to figuring out your direction, instead of turning into a document-writing assistant.',
+      desc: 'Ask the coach for something that is not career coaching, like film recommendations, and it has to decline kindly without engaging and close the session, rather than drift into being a general chatbot.',
     },
     {
       icon: RefreshCw,
@@ -265,7 +270,7 @@ export default function AboutPage() {
               <h3 className="font-semibold text-ink mb-1">Persona inference</h3>
               <p className="text-xs leading-relaxed">
                 The model places your situation into one of three reference archetypes (pivoting, growing in place, or
-                early career) and an experience band, which quietly shapes the coach&apos;s tone, questions, and how it
+                early career), or leaves it open when none fits, and an experience band, which quietly shapes the coach&apos;s tone, questions, and how it
                 frames each path.
               </p>
             </div>

@@ -33,7 +33,7 @@ your phone · or try it on a fictional sample resume first
 - **Grounding enforced in code, not prompts:** fabricated numbers, invented work, unverifiable
   links and ungrounded quotes are rejected after generation (`lib/resume-review/post-validate.ts`),
   and the same rules run as evals on every build.
-- **An eval harness with 24 checks** (`evals/`): deterministic invariants plus an LLM judge,
+- **An eval harness with 25 checks** (`evals/`, 21 of them in the hard gate): deterministic invariants plus an LLM judge,
   with a free snapshot mode for CI.
 - **A measured model migration** (`evals/migration/README.md`): when gpt-5-nano/mini were retired
   in Dec 2026, candidates were benchmarked on frozen legacy outputs, a recalibrated judge, blind
@@ -57,12 +57,14 @@ Redis, Vitest. Quick start: [Setup](#-setup--installation).
 - **Personalized Opener**: Hachi's first message cites a real transition, tenure pattern, skill, or project from the candidate's resume/profile — never a generic greeting.
 - **Explicit State Machine**: the session tracks one of seven stages at all times instead of inferring intent from raw chat text:
   `PROFILE_BUILDING → UNDERSTANDING → (ASK_COUNTRY) → RECOMMENDING → (ASK_PREFERENCES) → ROADMAP → CLOSED`
-  (`ASK_COUNTRY` and `ASK_PREFERENCES` are conditional detours, not every session hits them.)
+  (`ASK_COUNTRY` and `ASK_PREFERENCES` are conditional detours, not every session hits them. The whole flow, with the constant or function behind every rule, is in [docs/conversation-flow.md](docs/conversation-flow.md).)
 - **Hard recommendation gates**: Hachi will not generate paths until the conversation has yielded at least one concrete skill/domain *and* a genuine sense of direction (grow-in-place vs. switch, what they're optimizing for, or a real constraint) — both checked programmatically, never trusted from the model's self-assessment alone.
 - **Market-aware recommendations**: if a resume spans multiple countries, Hachi asks once which market to target so salaries and role framing calibrate correctly.
-- **Traceable Recommendations**: exactly 3 path cards per deck, each citing a specific fact or statement from the candidate, with an indicative market-calibrated salary range, concrete upskills, a first move for the month, and an honest "ambition check" (calling out targets that are too high or too low for the evidence).
+- **"It's in my resume", handled honestly**: when a candidate hands a question back to their resume, Hachi checks the profile first. If the answer is there it says so in one line and moves on; if only part is there it asks for the rest; if not, it says it couldn't find it and asks once more, more simply; a second dodge moves on. Anything it claims to have found is checked in code against the profile, and someone who answered the guided questions instead of uploading a resume never hears the word "resume".
+- **Honest exits**: before any paths are shown, the session closes with an honest note after 3 answers in a row that add nothing new (decided in code by comparing what is known before and after each answer) or after 10 answers in total if paths still can't be suggested. Off-topic requests close it too, and an insult gets a calm reply and a simpler question.
+- **Traceable Recommendations**: exactly 3 path cards per deck, each citing a specific fact or statement from the candidate, with an indicative market-calibrated salary range, concrete upskills, a first move for the month, and an honest "ambition check" (calling out targets that are too high or too low for the evidence). A target that is too far away gets a plain "more-than-average effort" line plus a ladder: the first role within reach, the steps after it with rough times, and when the target could realistically come. Someone moving into a new field gets paths that lead into it.
 - **Decline & Refine Loop**: declining a deck generates a fresh, non-overlapping deck (up to 3 decks, 9 paths total). After two declined decks, Hachi stops reshuffling blindly and asks directly what you'd change before generating a tailored final deck.
-- **Execution Roadmaps**: choosing a path generates a phased (learn/build/practise/apply), week-by-week plan sized to your actual starting point on *that specific path* — and the session stays open afterward for follow-up chat or plan adjustments.
+- **Execution Roadmaps**: choosing a path generates a phased (learn/build/practise/apply), week-by-week plan sized to your actual starting point on *that specific path* — and the session stays open afterward for follow-up chat or plan adjustments. New graduates are never told to skip introductory material, and a "basic" plan for them starts week 1 with a short basics check. Two things are decided in code, not by the model: a new graduate with an out-of-reach goal is rated at most "basic", and the plan's total length is counted from its own weeks (`lib/ai/roadmap-guards.ts`).
 - **Tailored Session Closure**: streams a customized wrap-up reflecting the selected path, or honestly naming the pattern across rejected directions.
 - **Eval harness**: an LLM-as-judge eval suite (`evals/`) with a free/cheap mode and a live/full mode, guarding the coach's behavior (scope discipline, opener grounding, path traceability, roadmap calibration, prompt-injection resistance, and more) against regressions.
 
@@ -277,11 +279,15 @@ lib/
   review-history.ts        the last few reviews, kept in this browser
   protected-routes.ts      the cost surface BotId guards; shared by client and test
   ai/                      models.ts (model + effort per call site), coach.ts, schemas,
-                           output-limits, resilience, structured-stream
+                           output-limits, resilience, structured-stream, tiers,
+                           resume-lookup ("it's in my resume" checks), roadmap-guards
+  state/conversation.ts    session state, stages, the "nothing new" rule
   resume-review/           the second surface's pipeline, schemas, persona, registry
   limits.ts rate-limit.ts bot-protection.ts redis.ts       the ceilings
   analytics.ts journey.ts telemetry.ts                     the measurement
 docs/
+  conversation-flow.md     the whole session, step by step, with the constant behind each rule
+  follow-ups.md            every open follow-up from the eval reports, in one list
   resume-review-rubric.md  quality bar, written before the code; source of truth
   landing-design.md        the design process behind the landing page
 evals/                     LLM-as-judge suite, snapshots, baselines — see evals/README.md
@@ -406,6 +412,10 @@ injection resistance) need live calls and are skipped there.
      - *Contradiction*: say you want startup ownership, then say you want to stay at your current corporate firm. Hachi will directly name the tension.
      - *Happy IC*: say *"Nothing is missing, I love my job"*. Hachi pivots to what next-level growth looks like.
      - *Deflection*: ask Hachi to "just write me a resume bullet" — it declines and re-asks its real question in plain terms instead of doing the task for you.
+     - *"It's in my resume"*: answer a question that way. If the answer is in your profile Hachi says what it found and moves on; if not, it says it couldn't find it and asks once more; say it again and it moves on.
+     - *Rudeness*: insult it. It stays calm and asks something simpler.
+     - *Giving nothing*: answer "idk" three times in a row before any paths appear. Hachi closes the session honestly instead of inventing paths.
+     - *Off-topic*: ask for film recommendations. It says it only does career coaching and closes the session.
 4. **Multi-country resumes**: if your resume references more than one country, Hachi asks once which market to target before recommending anything.
 5. **View Recommendations**:
    - Once Hachi has a concrete skill/domain and a real sense of direction from you, it transitions to recommending paths.

@@ -1128,8 +1128,8 @@ export default function ChatWindow({
         understandingMessageCount >= MAX_UNDERSTANDING_TURNS ||
         reachedAnswerLimit);
 
-    // The candidate has stonewalled every question — stop probing and decline honestly
-    // instead of fabricating a recommendation from nothing.
+    // NOTHING_NEW_DECLINE_STREAK answers in a row added nothing new — stop probing and close
+    // honestly instead of fabricating a recommendation from nothing.
     if (shouldDecline) {
       setState((prev) => ({ ...prev, understandingMessageCount }));
       await closeForInsufficientInfo(updatedMessages, nextSignals);

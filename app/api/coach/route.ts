@@ -105,7 +105,8 @@ export async function POST(request: NextRequest) {
         if (!parsed.ok) return parsed.response;
         const { profile, signals, shownPaths, rejectedDirections, changeRequests, stream } = parsed.data;
 
-        // Hard gate: never recommend without a concrete skill/domain + readiness.
+        // Hard gate (canRecommend): never recommend without a concrete skill/domain, a stated
+        // direction (a motivation or constraint) and the analysis's readiness flag.
         // The client should keep the conversation in UNDERSTANDING when this returns.
         if (!canRecommend(profile, signals)) {
           return NextResponse.json({ notReady: true });

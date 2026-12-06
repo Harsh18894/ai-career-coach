@@ -155,6 +155,8 @@ describe('generateRoadmap: readiness cap and plan length decided in code', () =>
 
     expect(roadmap.skillLevel).toBe('basic');
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('readiness capped: "good" -> "basic"'));
+    // The path title is logged as a length and fingerprint, never as text.
+    expect(warn.mock.calls.flat().join('\n')).not.toContain('Junior Frontend Engineer');
     // The prompt also says so, so the plan is written for that level.
     expect(promptOf()).toContain('at most "basic"');
   });

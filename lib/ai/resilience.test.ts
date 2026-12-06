@@ -212,6 +212,31 @@ describe('structuredCompletion', () => {
     expect(repairMessages[2].content).toContain('count');
   });
 
+  it('logs broken JSON as a length and fingerprint, never any part of the reply', async () => {
+    // JSON.parse quotes a snippet of the text in its error message ('Unexpected token…, "…"').
+    const BROKEN = '{"answer": Priya Raman led the Acme Health rollout}';
+    const STILL_BROKEN = '{"answer":"Priya Raman at Acme Health';
+    const create = vi
+      .fn()
+      .mockResolvedValueOnce(completionWith(BROKEN))
+      .mockResolvedValueOnce(completionWith(STILL_BROKEN));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(structuredCompletion(mockClient(create), PARAMS, { call: 'test', schema: Schema })).rejects.toThrow();
+
+    const logged = [...warn.mock.calls, ...error.mock.calls].flat().map(String).join('\n');
+    expect(logged).toContain('not valid JSON');
+    expect(logged).toMatch(/<\d+c\/\d+w#[0-9a-f]{8}>/);
+    for (const fragment of ['Priya', 'Raman', 'Acme', 'Health', 'rollout']) expect(logged).not.toContain(fragment);
+    // The repair prompt's description of the problem is clean too (the rejected answer itself is
+    // sent back to the model on purpose, as the assistant turn, and is never logged).
+    expect(create.mock.calls[1][0].messages[2].content).not.toContain('Priya');
+
+    warn.mockRestore();
+    error.mockRestore();
+  });
+
   it('re-asks one effort step lower, not "fix this", when the model returned nothing at all', async () => {
     // A reasoning runaway: the whole output budget spent thinking, no visible tokens.
     const create = vi

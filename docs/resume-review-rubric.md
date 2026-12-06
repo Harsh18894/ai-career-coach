@@ -338,6 +338,10 @@ when this was written, `gpt-6-luna` since Dec 2026), not a
 deterministic rule — there's no clean numeric threshold that reliably distinguishes a career
 switch from a lateral move within the same field.
 
+One floor is decided in code before the model is asked: with less than 12 months of full-time
+work the flag is always false, because there is no previous field to switch from
+(`MIN_MONTHS_TO_ASSESS_SWITCH` in `lib/resume-review/persona.ts`).
+
 ---
 
 ## 7. What this tool deliberately does not do

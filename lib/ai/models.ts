@@ -55,7 +55,9 @@ const luna = (reasoning_effort: ReasoningEffort): ModelChoice => ({ model: 'gpt-
  *
  * Two things to watch when changing an effort:
  *   - analyzeSignals feeds canRecommend(), the gate on recommending at all. A regression there
- *     shows up as recommending too early or never, not as worse prose (evals C3/E1/H1).
+ *     shows up as recommending too early or never, not as worse prose (evals C3/E1/H1). Its
+ *     signals also decide whether an answer added anything new (3 empty answers in a row close
+ *     the session) and carry the "it's in my resume" lookup (H1).
  *   - Conversational rules (scope discipline, injection resistance) live in the system prompt as
  *     instructions, not in deliberation, so lowering effort does not remove them (evals H1/L1).
  *

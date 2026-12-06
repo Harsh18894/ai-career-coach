@@ -80,6 +80,22 @@ describe('generateUnderstandingTurn: anything said to be found in the resume mus
     expect(result.resumeQuote).toBeNull();
   });
 
+  it('the log line for a rejected reply never contains the quoted text, only its length and fingerprint', async () => {
+    const INVENTED = 'launches reach thousands of learners at Northbridge';
+    structuredCompletion
+      .mockResolvedValueOnce(turn('Your resume says your launches reach thousands of learners. What next?', INVENTED))
+      .mockResolvedValueOnce(turn("I couldn't find a specific example in what I picked up from your resume. What changed?"));
+
+    await generateUnderstandingTurn(CHAT, PROFILE, { ...SIGNALS, resumeDeferral: { status: 'not_found', quote: null, missing: null } });
+
+    const logged = warn.mock.calls.flat().map(String).join('\n');
+    expect(logged).toContain('reply rejected');
+    expect(logged).toMatch(/<\d+c\/\d+w#[0-9a-f]{8}>/);
+    expect(logged).not.toContain(INVENTED);
+    expect(logged).not.toContain('thousands');
+    expect(logged).not.toContain('Northbridge');
+  });
+
   it('a reply that claims a finding without citing anything is treated the same way', async () => {
     structuredCompletion
       .mockResolvedValueOnce(turn('Your resume shows you led a 12-person team. What next?'))

@@ -1,5 +1,6 @@
 import type { Roadmap } from './schemas';
 import type { ExperienceBand } from './coach';
+import { redactInline } from '../redact';
 
 /**
  * Code checks on a generated roadmap, applied after the model answers (generateRoadmap). The
@@ -53,15 +54,16 @@ export interface RoadmapGuardContext {
 }
 
 /**
- * Applies both checks and logs whenever one changes the model's answer. `totalDuration` is kept
- * when the model's `totalWeeks` was right and its label starts with that number; otherwise it is
- * rebuilt from the computed weeks.
+ * Applies both checks and logs whenever one changes the model's answer. The log names the path by
+ * length and fingerprint only (lib/redact.ts), because a path title can echo the candidate's own
+ * words. `totalDuration` is kept when the model's `totalWeeks` was right and its label starts with
+ * that number; otherwise it is rebuilt from the computed weeks.
  */
 export function applyRoadmapGuards(roadmap: Roadmap, ctx: RoadmapGuardContext): Roadmap {
   const { level, cappedFrom } = capReadiness(roadmap.skillLevel, ctx.band, ctx.ambitionVerdict);
   if (cappedFrom) {
     console.warn(
-      `[generateRoadmap] readiness capped: "${cappedFrom}" -> "${level}" for a fresh candidate on a too_high path ("${ctx.pathTitle}").`
+      `[generateRoadmap] readiness capped: "${cappedFrom}" -> "${level}" for a fresh candidate on a too_high path (path ${redactInline(ctx.pathTitle)}).`
     );
   }
 
@@ -69,7 +71,7 @@ export function applyRoadmapGuards(roadmap: Roadmap, ctx: RoadmapGuardContext): 
   const weeksRight = roadmap.totalWeeks === totalWeeks;
   if (!weeksRight) {
     console.warn(
-      `[generateRoadmap] totalWeeks corrected: model said ${roadmap.totalWeeks}, the plan's weeks run to ${totalWeeks} ("${ctx.pathTitle}").`
+      `[generateRoadmap] totalWeeks corrected: model said ${roadmap.totalWeeks}, the plan's weeks run to ${totalWeeks} (path ${redactInline(ctx.pathTitle)}).`
     );
   }
   const durationMatches = weeksRight && new RegExp(`^\\s*${totalWeeks}\\s+weeks?\\b`, 'i').test(roadmap.totalDuration);

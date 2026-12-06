@@ -4,6 +4,7 @@ import { AppError, classifyUpstreamError, isRetryableUpstream, toAppError } from
 import { trackedCompletion, trackedStream } from '../telemetry';
 import { maxCompletionTokensFor } from './output-limits';
 import { zodResponseFormat } from 'openai/helpers/zod';
+import { redactInline } from '../redact';
 
 /* =====================================================================================
  * Timeout, one bounded retry, and one structured-output repair attempt.
@@ -322,7 +323,27 @@ type ParseResult<T> =
   | { ok: true; value: T; rawJson: unknown }
   | { ok: false; issues: string; rawJson: unknown | undefined };
 
-/** JSON.parse and schema validation share a failure path: both mean "unusable output". */
+/**
+ * Where JSON.parse gave up, without any of the text. Its error message can quote a few
+ * characters of the reply ('Unexpected token \'x\', "…" is not valid JSON'), so only the
+ * position (or "it ended early") is kept.
+ */
+function jsonFailurePoint(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  const position = /position (\d+)/.exec(message)?.[1];
+  if (position) return `parsing failed at character ${position}`;
+  if (/end of (JSON )?input|Unterminated/i.test(message)) return 'it ends before the JSON is complete';
+  return 'it could not be parsed';
+}
+
+/**
+ * JSON.parse and schema validation share a failure path: both mean "unusable output".
+ *
+ * `issues` is logged (resilience.ts, structured-stream.ts) and sent back in the repair prompt, so
+ * it never contains any of the model's reply, which can echo the resume: broken JSON is described
+ * by length, fingerprint and failure point (lib/redact.ts). Schema issues are field paths and
+ * zod's own messages.
+ */
 export function parseAndValidate<TSchema extends z.ZodType>(
   text: string,
   schema: TSchema
@@ -333,7 +354,7 @@ export function parseAndValidate<TSchema extends z.ZodType>(
   } catch (error) {
     return {
       ok: false,
-      issues: `Response was not valid JSON: ${error instanceof Error ? error.message : String(error)}`,
+      issues: `Response was not valid JSON ${redactInline(text)}: ${jsonFailurePoint(error)}.`,
       rawJson: undefined,
     };
   }

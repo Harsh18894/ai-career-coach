@@ -104,7 +104,7 @@ export const INITIAL_STATE: ConversationState = {
     country: null,
     notes: [],
     readyForRecommendation: false,
-    hasUsableInfo: true, // optimistic until the first analysis proves otherwise
+    hasUsableInfo: true, // unused: kept only because the schema still requires it (see UserSignals)
   },
   messages: [],
   deckCount: 0,

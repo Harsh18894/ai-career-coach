@@ -21,7 +21,7 @@
     - `working-tree-status.txt`
     - `working-tree.diff` (`git diff HEAD`)
     - `untracked-code/` (holds `roadmap-guards.ts` and its test, which the diff can't include
-      because they are untracked)
+      because they were untracked; saved as `.ts.txt` so the type check doesn't compile them)
 
 Labels: the 5-run labels scaled to 10 runs. **Reliable** = 10 of 10, **flaky** = 3 to 9 of 10,
 **failing** = 0 to 2 of 10.

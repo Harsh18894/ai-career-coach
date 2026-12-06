@@ -9,6 +9,7 @@ import { structuredCompletion, resilientStream, TIMEOUTS } from './resilience';
 import { drainStructured, streamStructured } from './structured-stream';
 import { getOpenAIClient } from './client';
 import { modelFor } from './models';
+import { redactInline } from '../redact';
 
 /** Goes next to every profileForPrompt() in a prompt: the tenure field means nothing without it. */
 export const TENURE_RULE =
@@ -58,8 +59,6 @@ export function tenureLabel(months: number): string {
   return rest === 0 ? part(years, 'year') : `${part(years, 'year')} ${part(rest, 'month')}`;
 }
 
-/** The profile as the prompts see it: each role with a known duration also carries its tenure in
- * words, which the prompts tell the model to use verbatim. The stored profile is unchanged. */
 /**
  * The signals as a prompt sees them. `resumeDeferral` is left out: it is a per-turn lookup that
  * round-trips through the browser, and generateUnderstandingTurn uses it only after re-checking its
@@ -71,6 +70,8 @@ export function signalsForPrompt(signals: UserSignals): Omit<UserSignals, 'resum
   return lasting;
 }
 
+/** The profile as the prompts see it: each role with a known duration also carries its tenure in
+ * words, which the prompts tell the model to use verbatim. The stored profile is unchanged. */
 export function profileForPrompt(profile: Profile, indent = 2): string {
   const roleHistory = profile.roleHistory.map((role) =>
     typeof role.durationMonths === 'number' ? { ...role, tenure: tenureLabel(role.durationMonths) } : role
@@ -300,12 +301,13 @@ If a required array has no items to report, output an empty array rather than om
 }
 
 /**
- * Streams the NEXT guided-onboarding question for a candidate with no resume, given the Q&A
+ * The NEXT guided-onboarding question for a candidate with no resume, given the Q&A
  * pairs so far. Turn-by-turn adaptive — unlike a fixed question script, this sees everything
  * already said and never re-asks or restates it (e.g. if skills were already named, it asks
  * how they've been applied, not for the skills again; if no professional role is evident, it
- * asks about projects/coursework built, not "years of experience"). Streamed (like
- * streamChatTurn) since it's read directly by the user, not parsed as structured data.
+ * asks about projects/coursework built, not "years of experience"). A structured call, not a
+ * stream: it returns the question with its quick-reply options and the off-topic flag, which
+ * the client reveals at a steady pace.
  */
 export async function nextGuidedProfileQuestion(
   answersSoFar: { question: string; answer: string }[]
@@ -449,14 +451,13 @@ export type CoachTurn =
   | { kind: 'understanding'; profileSource?: ProfileSource }
   | { kind: 'ask_country'; detectedCountries: string[] }
   | { kind: 'ask_preferences' }                       // after 2 declined decks, before a tailored 3rd
-  | { kind: 'insufficient_info' }                      // candidate never gave anything usable — give-up decline
+  | { kind: 'insufficient_info' }                      // closing when there is nothing to build paths from: 3 answers in a row with nothing new, or the 10-answer limit (ChatWindow)
   | { kind: 'rejected_all_final' }                     // declined every deck, including the tailored one
   | { kind: 'path_locked'; chosenPath: CareerPath }    // closing after selection
   | { kind: 'roadmap_followup'; chosenPath: CareerPath; roadmap: Roadmap };
 
-/** Wraps an OpenAI streaming completion into a chunked text Response. Shared by every
- * user-facing text generator that streams (currently streamChatTurn and
- * nextGuidedProfileQuestion) so the ReadableStream plumbing is written once. */
+/** Wraps an OpenAI streaming completion into a chunked text Response. Used by streamChatTurn,
+ * the only user-facing text generator that still streams plain text. */
 function toStreamingResponse(
   stream: AsyncIterable<OpenAI.Chat.Completions.ChatCompletionChunk>
 ): Response {
@@ -483,6 +484,21 @@ function toStreamingResponse(
       'Transfer-Encoding': 'chunked',
     },
   });
+}
+
+/** How many chat messages a chat turn sends to the model (streamChatTurn, generateUnderstandingTurn). */
+const HISTORY_WINDOW = 16;
+
+/**
+ * Caps the history sent to the model. Token cost grows with conversation length, and the durable
+ * facts (profile, signals) are already in the system instruction, so very old turns add cost
+ * without adding information. Keeps the first two messages (the personalized opener) for
+ * continuity, plus the most recent HISTORY_WINDOW - 2.
+ */
+function boundHistory(chatHistory: ChatMessage[]): ChatMessage[] {
+  return chatHistory.length > HISTORY_WINDOW
+    ? [...chatHistory.slice(0, 2), ...chatHistory.slice(-(HISTORY_WINDOW - 2))]
+    : chatHistory;
 }
 
 /** Shared preamble (persona prompt, profile/signals context, journey stage, market) every
@@ -654,15 +670,7 @@ Write the final closing: honestly name the pattern across their rejections in yo
       break;
   }
 
-  // Cap the history sent to the model — token cost grows with conversation length, and the
-  // durable facts (profile, signals) are already distilled into the system instruction above,
-  // so very old turns add cost without adding information. Always keep the first couple of
-  // messages (the personalized opener) for continuity, plus the most recent window.
-  const HISTORY_WINDOW = 16;
-  const boundedHistory =
-    chatHistory.length > HISTORY_WINDOW
-      ? [...chatHistory.slice(0, 2), ...chatHistory.slice(-(HISTORY_WINDOW - 2))]
-      : chatHistory;
+  const boundedHistory = boundHistory(chatHistory);
 
   const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
     { role: 'system', content: systemInstruction },
@@ -726,11 +734,7 @@ Output a single JSON object with EXACTLY these fields:
 - "offTopic": boolean, as described above.
 - "resumeQuote": if your message says something is in their resume, the exact text from the candidate profile you are relying on, copied character for character from ONE value in the profile; otherwise null.`;
 
-  const HISTORY_WINDOW = 16;
-  const boundedHistory =
-    chatHistory.length > HISTORY_WINDOW
-      ? [...chatHistory.slice(0, 2), ...chatHistory.slice(-(HISTORY_WINDOW - 2))]
-      : chatHistory;
+  const boundedHistory = boundHistory(chatHistory);
 
   const ask = (resumeNote: string) =>
     structuredCompletion(openai, {
@@ -899,8 +903,10 @@ Output a single JSON object with EXACTLY these fields:
 
 /**
  * Analyzes the chat history to extract and update career signals: concrete skills/domains,
- * motivations/constraints, an explicitly stated target country, and the readiness gates
- * (`readyForRecommendation`, `hasUsableInfo`) the orchestration uses to decide what's next.
+ * motivations/constraints, an explicitly stated target country, `readyForRecommendation` (one
+ * input to canRecommend), and `resumeDeferral` (the "it's in my resume" lookup, verified in code).
+ * The client compares the signals before and after each turn to decide whether the answer added
+ * anything new (addedSomethingNew). `hasUsableInfo` is still produced but nothing reads it.
  */
 export async function analyzeSignals(
   chatHistory: ChatMessage[],
@@ -1079,7 +1085,7 @@ Output a single JSON object with EXACTLY these fields:
   // a genuinely wide gap, so this only flags totalWeeks that fell outside even that allowance.
   if (roadmap.totalWeeks < minWeeks || roadmap.totalWeeks > Math.round(maxWeeks * 1.5)) {
     console.warn(
-      `generateRoadmap: totalWeeks (${roadmap.totalWeeks}) fell outside the "${chosenPath.tier}" tier's expected band (${minWeeks}-${Math.round(maxWeeks * 1.5)}) for path "${chosenPath.title}".`
+      `generateRoadmap: totalWeeks (${roadmap.totalWeeks}) fell outside the "${chosenPath.tier}" tier's expected band (${minWeeks}-${Math.round(maxWeeks * 1.5)}) for path ${redactInline(chosenPath.title)}.`
     );
   }
 
