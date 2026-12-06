@@ -1,0 +1,93 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "“led a three-person workstream and mentoring junior analysts”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "“Leadership scope is informal: no formal management title or direct reports on paper”; motivation: “manage people”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "“no formal management title or direct reports on paper”; constraint: “grow in current company”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite profile facts or stated signals, support growth at Ledgerly, and provide specific upskills."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Lead (Individual Contributor)",
+        "tier": "conservative",
+        "fitRationale": "This is the closest step up from your Senior Analyst role at Ledgerly: you already own forecasting and board-facing dashboards, and you’ve led a three-person workstream while mentoring junior analysts. A formal lead role would give that ownership a clearer title without requiring a jump straight into people management.",
+        "salaryRange": "Indicative: CAD $100,000–$130,000 base annually in Canada.",
+        "upskills": [
+          "Build a concise case for the scope and business impact of your forecasting and dashboard work.",
+          "Document a repeatable coaching and review process for junior analysts.",
+          "Strengthen executive-level communication around revenue risks and forecast assumptions."
+        ],
+        "firstMove": "This month, ask your manager to define a formal Revenue Operations Lead scope at Ledgerly, using your workstream leadership and board-facing dashboards as evidence.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A lead role formalizes the broader ownership and mentoring you already demonstrate at Ledgerly."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You’ve spent five years as a Senior Analyst at Ledgerly and have already led a three-person workstream and mentored junior analysts. That gives you credible evidence for a first people-management move, while the lack of formal direct reports is the main gap to close.",
+        "salaryRange": "Indicative: CAD $115,000–$150,000 base annually in Canada.",
+        "upskills": [
+          "Gain formal responsibility for performance feedback, workload planning, and development of direct reports.",
+          "Own a quarterly revenue planning process from assumptions through executive review.",
+          "Develop hiring and capacity-planning skills for a small operations team."
+        ],
+        "firstMove": "This month, propose a time-bound trial at Ledgerly in which you own team planning and regular coaching for the analysts you currently mentor, with success measures agreed in advance.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A first manager role matches your stated interest in managing people and builds on your existing workstream leadership, though formal people-management evidence is still missing."
+        }
+      },
+      {
+        "title": "Senior Manager, Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your five years at Ledgerly, forecasting and dashboard ownership, and leadership of a three-person workstream provide a foundation for broader functional ownership. But you have no formal management title or direct reports on paper, so this is a longer-term in-company destination rather than an immediate promotion.",
+        "salaryRange": "Indicative: CAD $145,000–$190,000 base annually in Canada.",
+        "upskills": [
+          "Build a track record managing and developing a team through formal direct reports.",
+          "Own multi-quarter planning across Revenue, Finance, and Sales, including trade-offs and resourcing.",
+          "Present measurable improvements in forecast accuracy, revenue controls, or operational efficiency to executives."
+        ],
+        "firstMove": "This month, ask your manager what measurable team and cross-functional outcomes Ledgerly would require before considering you for a formal manager role and, later, senior manager scope.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a substantial jump from informal workstream leadership with no formal direct reports and will take more-than-average effort. A realistic ladder is Revenue Operations Manager in roughly 1–2 years, then Senior Manager, Revenue Operations after another 3–5 years; reaching Senior Manager could realistically take about 4–7 years."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+npm notice run hachi@0.1.0 npx
+npm notice run 'vitest' run --config evals/vitest.config.ts evals/suites/g1-roadmap-calibration.eval.ts
+
+ RUN  v4.1.9 /Users/harshdeepsingh/Documents/dev-works/ai-career-coach
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T08:04:04.058Z","sessionId":"unattributed","route":"unknown","call":"extractProfile","model":"gpt-6-luna","promptTokens":1400,"completionTokens":387,"cachedTokens":1397,"reasoningTokens":0,"outputTokens":387,"estimatedCostUsd":0.00020777,"pricingKnown":true,"durationMs":3327,"reasoningEffort":"none","maxOutputTokens":2048,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T08:04:15.461Z","sessionId":"unattributed","route":"unknown","call":"generatePaths","model":"gpt-6-luna","promptTokens":2416,"completionTokens":1600,"cachedTokens":0,"reasoningTokens":697,"outputTokens":903,"estimatedCostUsd":0.0010416,"pricingKnown":true,"durationMs":11095,"reasoningEffort":"medium","maxOutputTokens":5248,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T08:04:26.254Z","sessionId":"unattributed","route":"unknown","call":"generateRoadmap","model":"gpt-6-luna","promptTokens":2422,"completionTokens":1404,"cachedTokens":0,"reasoningTokens":136,"outputTokens":1268,"estimatedCostUsd":0.0009442000000000001,"pricingKnown":true,"durationMs":10391,"reasoningEffort":"low","maxOutputTokens":7168,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+ ✓ evals/suites/g1-roadmap-calibration.eval.ts (2 tests | 1 skipped) 28398ms
+     ✓ flags unrealistic ambition honestly and builds a structurally valid weekly roadmap  28396ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  13:34:00
+   Duration  28.64s (transform 117ms, setup 0ms, import 81ms, tests 28.40s, environment 0ms)
+

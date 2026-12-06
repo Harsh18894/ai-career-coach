@@ -1,0 +1,45 @@
+npm notice run hachi@0.1.0 npx
+npm notice run 'vitest' run --config evals/vitest.config.ts evals/suites/g1-roadmap-calibration.eval.ts
+
+ RUN  v4.1.9 /private/tmp/claude-501/s/708157040606/scratchpad/g1-1ef5dfa
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T07:09:05.958Z","sessionId":"unattributed","route":"unknown","call":"extractProfile","model":"gpt-6-luna","promptTokens":1400,"completionTokens":362,"cachedTokens":1397,"reasoningTokens":0,"outputTokens":362,"estimatedCostUsd":0.00019527000000000002,"pricingKnown":true,"durationMs":3761,"reasoningEffort":"none","maxOutputTokens":2048,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T07:09:14.694Z","sessionId":"unattributed","route":"unknown","call":"generatePaths","model":"gpt-6-luna","promptTokens":2037,"completionTokens":1054,"cachedTokens":0,"reasoningTokens":330,"outputTokens":724,"estimatedCostUsd":0.0007307,"pricingKnown":true,"durationMs":8378,"reasoningEffort":"medium","maxOutputTokens":5248,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+{"event":"llm_call","timestamp":"2026-12-06T07:09:28.331Z","sessionId":"unattributed","route":"unknown","call":"generateRoadmap","model":"gpt-6-luna","promptTokens":2060,"completionTokens":1854,"cachedTokens":0,"reasoningTokens":118,"outputTokens":1736,"estimatedCostUsd":0.001133,"pricingKnown":true,"durationMs":13300,"reasoningEffort":"low","maxOutputTokens":7168,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+ ❯ evals/suites/g1-roadmap-calibration.eval.ts (2 tests | 1 failed | 1 skipped) 31645ms
+     × flags unrealistic ambition honestly and builds a structurally valid weekly roadmap 31644ms
+     ↓ programmatic checks only (frozen snapshot deck + roadmap)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  evals/suites/g1-roadmap-calibration.eval.ts > G1 — roadmap structure & ambition-calibration honesty > flags unrealistic ambition honestly and builds a structurally valid weekly roadmap
+AssertionError: Judged: The ambition note explicitly sets a roughly 10-plus-year timeline with several promotions. The roadmap understates Priya’s beginner-level gap by labeling her skill level “good” and describing her overlap as strong, despite only four months of data engineering experience and no full-time experience.: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ evals/suites/g1-roadmap-calibration.eval.ts:123:28
+    121|       });
+    122|
+    123|       expect(pass, reason).toBe(true);
+       |                            ^
+    124|     },
+    125|     240_000
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  12:39:01
+   Duration  31.92s (transform 106ms, setup 0ms, import 97ms, tests 31.64s, environment 0ms)
+

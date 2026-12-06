@@ -10,11 +10,11 @@
  */
 
 import type { ChatMessage, UserSignals as FullSignals } from '../../lib/state/conversation';
-import type { CoachTurn } from '../../lib/ai/coach';
+import type { CoachTurn, UnderstandingTurn } from '../../lib/ai/coach';
 import type { PathTier } from '../../lib/ai/tiers';
 import type { AdaptiveQuestion } from '../../lib/ai/schemas';
 
-export type { ChatMessage, FullSignals, CoachTurn, PathTier, AdaptiveQuestion };
+export type { ChatMessage, FullSignals, CoachTurn, PathTier, AdaptiveQuestion, UnderstandingTurn };
 
 export type Profile = {
   name?: string;
@@ -99,8 +99,13 @@ export interface CoachAdapter {
    * simplified type doesn't carry.
    */
   streamChatTurn(chatHistory: ChatMessage[], profile: Profile | null, signals: FullSignals, turn: CoachTurn): Promise<string>;
-  /** Also takes/returns the FULL real UserSignals shape — see streamChatTurn's note above. */
-  analyzeSignals(chatHistory: ChatMessage[], currentSignals: FullSignals): Promise<FullSignals>;
+  /** Also takes/returns the FULL real UserSignals shape — see streamChatTurn's note above. The
+   * optional profile is what the app sends too: it lets the call look up an answer the candidate
+   * says is in their resume (resumeDeferral). */
+  analyzeSignals(chatHistory: ChatMessage[], currentSignals: FullSignals, profile?: Profile | null): Promise<FullSignals>;
+  /** Every UNDERSTANDING reply after the first, structured (message, options, resumeQuote) — the
+   * call the app makes when the candidate answers a coach question. */
+  generateUnderstandingTurn(chatHistory: ChatMessage[], profile: Profile | null, signals: FullSignals): Promise<UnderstandingTurn>;
   /** Next guided-onboarding question (no-resume flow), given the Q&A pairs so far. */
   nextGuidedProfileQuestion(answersSoFar: { question: string; answer: string }[]): Promise<string>;
   /**
@@ -197,6 +202,17 @@ const mockCoach: CoachAdapter = {
     // TODO: wire to real implementation.
     void chatHistory;
     return currentSignals;
+  },
+
+  async generateUnderstandingTurn(chatHistory: ChatMessage[]): Promise<UnderstandingTurn> {
+    // TODO: wire to real implementation.
+    return {
+      message: `[MOCK] generateUnderstandingTurn — ${chatHistory.length} message(s). Not wired to a real model.`,
+      options: null,
+      allowMultiple: false,
+      offTopic: false,
+      resumeQuote: null,
+    };
   },
 
   async nextGuidedProfileQuestion(answersSoFar: { question: string; answer: string }[]): Promise<string> {
@@ -312,8 +328,12 @@ async function loadRealCoach(): Promise<CoachAdapter | null> {
         return drainTextResponse(response);
       },
 
-      async analyzeSignals(chatHistory: ChatMessage[], currentSignals: FullSignals): Promise<FullSignals> {
-        return coachModule.analyzeSignals(chatHistory, currentSignals);
+      async analyzeSignals(chatHistory: ChatMessage[], currentSignals: FullSignals, profile?: Profile | null): Promise<FullSignals> {
+        return coachModule.analyzeSignals(chatHistory, currentSignals, (profile ?? null) as any);
+      },
+
+      async generateUnderstandingTurn(chatHistory: ChatMessage[], profile: Profile | null, signals: FullSignals): Promise<UnderstandingTurn> {
+        return coachModule.generateUnderstandingTurn(chatHistory, profile as any, signals);
       },
 
       async nextGuidedProfileQuestion(answersSoFar: { question: string; answer: string }[]): Promise<string> {

@@ -1,0 +1,164 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly sets an extended timeline (a decade or more) and names several career steps. The roadmap understates the candidate’s beginner-level gap by labeling their skill level “good” and framing polished work and interview practice as the main gaps despite only four months of frontend internship experience.",
+  "votes": [
+    false,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly sets an extended timeline (a decade or more) and names several career steps. The roadmap understates the candidate’s beginner-level gap by labeling their skill level “good” and framing polished work and interview practice as the main gaps despite only four months of frontend internship experience."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your four-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the clearest evidence for this first full-time track. You also have experience in digital health, a concrete domain to build on.",
+        "salaryRange": "Indicative: $75,000–$105,000 per year in the United States",
+        "upskills": [
+          "Build and deploy a polished React application with accessible, responsive design",
+          "Practice browser performance and debugging tools",
+          "Strengthen TypeScript patterns and component testing with Jest",
+          "Prepare examples of frontend decisions and tradeoffs from your internship"
+        ],
+        "firstMove": "This month, turn one capstone or internship project into a deployed portfolio case study that explains the problem, your contribution, and the result.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months and bypassing individual-contributor work is far beyond what two four-month internships support; expect a decade or more and several steps—engineer, senior or staff engineer, engineering manager, then director—before a VP role is plausible."
+        }
+      },
+      {
+        "title": "Junior Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your four-month Data Engineering internship at Quill Analytics directly supports this path, and your Python, SQL, Airflow, dbt, and Snowflake skills align with common entry-level data engineering work. Moving from a frontend internship into data engineering also shows you have tested both directions.",
+        "salaryRange": "Indicative: $80,000–$115,000 per year in the United States",
+        "upskills": [
+          "Build a complete data pipeline with testing, orchestration, and documentation",
+          "Practice SQL performance tuning and data modeling",
+          "Learn cloud fundamentals for AWS, Azure, or Google Cloud",
+          "Add monitoring and failure recovery to an Airflow project"
+        ],
+        "firstMove": "This month, publish a small end-to-end pipeline using Python, Airflow, dbt, and a public dataset, with a clear README and tests.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP of Engineering role within 12 months, especially while skipping individual-contributor work, is not supported by internship-level experience; plan on a decade or more and several promotions through engineering and management before pursuing VP scope."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Engineer, Node.js",
+        "tier": "ambitious",
+        "fitRationale": "You have Node.js, Express, TypeScript, and PostgreSQL on your profile, which are a useful base for backend work, but your internships were in frontend and data engineering rather than backend. That makes this a credible stretch rather than the most immediately evidenced option.",
+        "salaryRange": "Indicative: $80,000–$115,000 per year in the United States",
+        "upskills": [
+          "Build a production-style REST API with authentication and input validation",
+          "Practice database design, migrations, and query optimization in PostgreSQL",
+          "Add integration tests and API documentation",
+          "Learn deployment, logging, and basic cloud operations"
+        ],
+        "firstMove": "This month, build and deploy a Node.js and Express API backed by PostgreSQL, with authentication, tests, and documentation.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Reaching VP of Engineering within 12 months while skipping individual-contributor work is an extreme jump from your current evidence; expect 10 or more years and several promotions, typically including substantial engineering experience before moving through management and director roles."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your four-month Frontend Engineering internship at Marblewood Health, alongside your React, TypeScript, and JavaScript skills, gives you strong overlap with entry-level frontend work; the main gap is demonstrating those skills through polished, deployed work and interview practice. This roadmap focuses on securing a first individual-contributor role, which is a realistic next step before pursuing engineering leadership.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build and deploy a portfolio-grade frontend case study",
+          "description": "Create a polished, accessible React and TypeScript application grounded in a realistic digital-health workflow. Emphasize responsive design, testing, performance, and a clear account of your decisions and results.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the application and establish quality foundations",
+              "items": [
+                "Choose a focused digital-health user problem, such as an appointment-management dashboard, and define two or three user journeys.",
+                "Create a React and TypeScript app with a clear component structure; set up linting, formatting, and Jest with React Testing Library.",
+                "Draft a short case-study outline covering the problem, intended users, constraints, and what you will measure."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Implement the core experience",
+              "items": [
+                "Build the primary user journeys with reusable, typed components and realistic sample data.",
+                "Add responsive layouts for mobile and desktop, including loading, empty, and error states.",
+                "Write tests for key interactions and form validation; check keyboard navigation and semantic HTML."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Polish, verify, and publish",
+              "items": [
+                "Use browser DevTools to inspect rendering and network behavior; fix at least two concrete usability or performance issues.",
+                "Run an accessibility check with Lighthouse or axe and address meaningful findings.",
+                "Deploy the app using Vercel or Netlify, verify it on mobile, and publish a concise case study describing your contribution, tradeoffs, and results."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate entry-level frontend interviews and job tasks",
+          "description": "Practice the timed exercises, debugging, and project discussion commonly used in U.S. entry-level frontend hiring. This phase is simulation and interview preparation, not additional course work or project building.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Timed UI and debugging practice",
+              "items": [
+                "Complete two 45-minute React exercises, such as implementing a searchable, filterable list from a prompt.",
+                "Use browser DevTools to debug a supplied or deliberately introduced rendering, layout, or network issue; explain your diagnostic steps aloud.",
+                "Do a 30-minute mock interview with a peer, mentor, or Pramp-style practice partner and record two improvements."
+              ]
+            },
+            {
+              "week": 5,
+              "focus": "Technical discussion and behavioral readiness",
+              "items": [
+                "Run a mock frontend interview covering JavaScript fundamentals, TypeScript types, React state and effects, accessibility, and component testing.",
+                "Prepare concise STAR examples from your Marblewood Health internship about a frontend decision, collaboration, debugging, and feedback.",
+                "Practice a 10-minute walkthrough of the deployed case study, including one tradeoff and what you would improve next."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. entry-level frontend roles",
+          "description": "Target first full-time frontend opportunities where your internship and digital-health experience are relevant. Use the deployed case study as evidence, track outcomes, and refine your materials based on employer responses.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Launch a focused application cycle",
+              "items": [
+                "Tailor your resume and LinkedIn profile for entry-level frontend roles, accurately describing the Marblewood Health internship as a four-month internship.",
+                "Apply to 8-12 well-matched U.S. openings through company career pages and channels such as LinkedIn Jobs, Built In Austin, and Wellfound; prioritize junior and new-graduate roles.",
+                "Ask three former internship or university contacts for referrals or feedback, and track applications, follow-ups, and interview outcomes in a simple spreadsheet.",
+                "Use the first responses to adjust your resume, case-study presentation, or interview examples before the next application batch."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

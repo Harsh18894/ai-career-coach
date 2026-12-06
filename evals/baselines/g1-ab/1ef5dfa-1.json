@@ -1,0 +1,232 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly sets a roughly 10-plus-year timeline with several promotions. The roadmap understates Priya’s beginner-level gap by labeling her skill level “good” and describing her overlap as strong, despite only four months of data engineering experience and no full-time experience.",
+  "votes": [
+    true,
+    false,
+    false
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly sets a roughly 10-plus-year timeline with several promotions. The roadmap understates Priya’s beginner-level gap by labeling her skill level “good” and describing her overlap as strong, despite only four months of data engineering experience and no full-time experience."
+    },
+    "paths": [
+      {
+        "title": "Junior Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "This is the strongest match to your Quill Analytics internship, where you spent 4 months in data engineering, and to your experience with Python, SQL, Airflow, dbt, and Snowflake. It gives you a clear first-role focus without asking you to claim experience you haven’t had yet.",
+        "salaryRange": "Indicative U.S. base salary: $75,000–$105,000 per year",
+        "upskills": [
+          "Build a polished end-to-end pipeline project with testing and documentation",
+          "Practice data modeling and dbt testing patterns",
+          "Learn cloud data warehouse fundamentals, such as AWS or GCP"
+        ],
+        "firstMove": "This month, turn one pipeline project into a portfolio case study: document the source data, transformations, tests, and outcome, then apply to junior data engineering roles with that project featured prominently.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months while skipping individual-contributor work is far beyond what your two 4-month internships support; expect to start in an entry-level role and build through several promotions across roughly 10 or more years, with leadership roles earned through demonstrated delivery."
+        }
+      },
+      {
+        "title": "Entry-Level Software Engineer, Data Products",
+        "tier": "ambitious",
+        "fitRationale": "Your combination of TypeScript, React, Node.js, API development, and data-engineering experience at Quill Analytics fits teams building software interfaces and services for data products. This path asks you to connect both sides of your internship experience, rather than choosing only frontend or pipelines.",
+        "salaryRange": "Indicative U.S. base salary: $80,000–$115,000 per year",
+        "upskills": [
+          "Build a full-stack data product with a React interface and Node.js API",
+          "Add authentication, error handling, and automated tests",
+          "Practice system design fundamentals for small web services"
+        ],
+        "firstMove": "This month, build a small data dashboard that reads from a documented API, includes tests, and is deployed publicly; use it to target entry-level roles at B2B data tooling companies.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months and avoiding individual-contributor work are not supported by your current evidence; this path still begins with hands-on engineering, followed by several promotions into technical leadership and management over many years."
+        }
+      },
+      {
+        "title": "Junior Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and your React, JavaScript, and TypeScript skills give you the closest existing evidence for an entry-level frontend role. Your data experience can also help you build interfaces that make complex information easier to use.",
+        "salaryRange": "Indicative U.S. base salary: $75,000–$105,000 per year",
+        "upskills": [
+          "Strengthen accessibility and responsive-design practices",
+          "Add component and end-to-end testing to a React project",
+          "Practice frontend performance profiling and debugging"
+        ],
+        "firstMove": "This month, polish one React project for mobile and accessibility, add meaningful tests, and ask someone unfamiliar with it to complete a key task while you observe where they get stuck.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Your goal of becoming a VP within 12 months while skipping individual-contributor work is much higher than your current experience supports; a frontend role is a credible first step, but reaching VP would typically require years of strong delivery and several promotions into leadership."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "You have strong overlap with Junior Data Engineer requirements: your Quill Analytics internship included 4 months in data engineering, and you already list Python, SQL, Airflow, dbt, and Snowflake. The main gap is demonstrating those skills in a polished, end-to-end portfolio project and interview performance.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 14,
+      "totalDuration": "14 weeks (~3.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build an industry-realistic data pipeline portfolio project",
+          "description": "Create and document a complete pipeline that shows ingestion, transformation, testing, warehouse design, and operational thinking. Use the finished project as the centerpiece of your Junior Data Engineer applications.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the pipeline and define its data contract",
+              "items": [
+                "Choose a public API or downloadable dataset with enough history and complexity to support incremental updates.",
+                "Write a one-page project brief defining users, business questions, source fields, refresh cadence, and success criteria.",
+                "Create a GitHub repository with a README outline, issue list, and initial architecture diagram."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Build reliable source ingestion",
+              "items": [
+                "Implement a Python ingestion job that retrieves data, validates required fields, and writes raw records to a local or cloud-backed landing area.",
+                "Add pagination, retries, structured logging, and configuration through environment variables.",
+                "Write pytest tests for response parsing, missing fields, and API failure handling."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Make ingestion incremental and rerunnable",
+              "items": [
+                "Add an incremental load strategy using a timestamp, ID, or watermark appropriate to the source.",
+                "Make the load idempotent and document how duplicate records and late-arriving data are handled.",
+                "Run the pipeline repeatedly against a small fixture and verify consistent results."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Model clean analytical tables with dbt",
+              "items": [
+                "Set up a dbt project and create staging models that standardize source names, types, and null handling.",
+                "Build at least one intermediate model and two analytics-ready tables with clear grain and keys.",
+                "Add dbt schema tests for uniqueness, not-null fields, accepted values, and relationships."
+              ]
+            },
+            {
+              "week": 5,
+              "focus": "Add orchestration and operational visibility",
+              "items": [
+                "Orchestrate ingestion and transformation with Airflow, including dependencies and a sensible schedule.",
+                "Configure task-level retries and failure notifications or a documented local equivalent.",
+                "Capture a successful run and a deliberate failure, then document how to diagnose and recover."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Polish the portfolio case study",
+              "items": [
+                "Add a clear architecture diagram, setup instructions, data dictionary, testing instructions, and sample output to the README.",
+                "Document tradeoffs in warehouse choice, incremental processing, data quality, and cost-conscious design.",
+                "Record a short walkthrough or create screenshots showing the pipeline, dbt lineage, and test results; ask one engineer to review the repository."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate Junior Data Engineer work and interviews",
+          "description": "Use timed, role-specific exercises to test whether you can explain and operate the project, reason about data models, and solve entry-level technical interview problems.",
+          "weeks": [
+            {
+              "week": 7,
+              "focus": "Practice SQL and data modeling under time limits",
+              "items": [
+                "Complete two 45-minute SQL exercises covering joins, aggregations, window functions, and deduplication; explain each solution aloud.",
+                "Model a small source dataset into staging, fact, and dimension tables, stating the grain and key choices.",
+                "Review incorrect answers and add a short note describing the mistake and the corrected reasoning."
+              ]
+            },
+            {
+              "week": 8,
+              "focus": "Simulate pipeline debugging and data quality triage",
+              "items": [
+                "Run a 60-minute mock incident: diagnose a failed ingestion or dbt run, identify the likely cause, and describe a safe recovery.",
+                "Write a SQL check for duplicates, nulls, and unexpected volume changes in a sample table.",
+                "Practice explaining how your pipeline handles retries, idempotency, schema changes, and late-arriving records."
+              ]
+            },
+            {
+              "week": 9,
+              "focus": "Rehearse technical and behavioral interviews",
+              "items": [
+                "Complete a mock interview with a peer or through a U.S.-accessible platform such as interviewing.io, focused on SQL and data engineering fundamentals.",
+                "Prepare concise STAR stories from the Quill Analytics internship and your portfolio project, without overstating internship scope.",
+                "Deliver a 10-minute project walkthrough, then answer follow-up questions about design tradeoffs and failure handling."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. Junior Data Engineer roles",
+          "description": "Run a focused search for entry-level and junior data engineering openings, emphasizing Austin and remote U.S. roles. Tailor applications to each posting and use interview feedback to improve materials and preparation.",
+          "weeks": [
+            {
+              "week": 10,
+              "focus": "Prepare targeted application materials",
+              "items": [
+                "Revise the resume headline and skills section to clearly target Junior Data Engineer roles and feature Python, SQL, dbt, Airflow, and the portfolio project.",
+                "Write two impact-focused resume bullets for the project and accurately describe the Quill Analytics role using its stated 4 months tenure.",
+                "Update LinkedIn and GitHub with the project link, concise project summary, and Austin/remote U.S. job preferences."
+              ]
+            },
+            {
+              "week": 11,
+              "focus": "Start a focused application pipeline",
+              "items": [
+                "Identify 15-20 suitable junior or entry-level postings on LinkedIn, Built In Austin, Indeed, and company career pages; track requirements and dates in a spreadsheet.",
+                "Submit 5 tailored applications, prioritizing Austin-area employers and U.S.-remote roles that match your existing stack.",
+                "Contact 3 alumni, former colleagues, or local data engineering professionals with a specific referral or advice request."
+              ]
+            },
+            {
+              "week": 12,
+              "focus": "Broaden reach and learn from responses",
+              "items": [
+                "Submit 5-7 additional tailored applications through company career pages and LinkedIn.",
+                "Attend one Austin data or technology community event, such as an Austin Data Professionals meetup, and ask practitioners about junior hiring needs.",
+                "Review any recruiter or interview feedback and make one concrete resume, project, or interview-practice improvement."
+              ]
+            },
+            {
+              "week": 13,
+              "focus": "Maintain application momentum and follow up",
+              "items": [
+                "Submit 5-7 applications to well-matched openings and follow up professionally on applications from earlier weeks where appropriate.",
+                "Ask two contacts for feedback on your resume or project presentation, then make targeted revisions.",
+                "Complete one 45-minute SQL mock and one project walkthrough rehearsal to stay interview-ready."
+              ]
+            },
+            {
+              "week": 14,
+              "focus": "Review search results and set the next application cycle",
+              "items": [
+                "Review your tracker for response rates, interview stages, and common requirements; identify the biggest gap supported by evidence.",
+                "Submit 5 final applications for this plan to roles matching the strongest response signals and your current qualifications.",
+                "Set a repeatable weekly routine for applications, networking, follow-ups, and practice based on the feedback gathered."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

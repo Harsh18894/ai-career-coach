@@ -95,8 +95,8 @@ export async function POST(request: NextRequest) {
       if (action === 'analyze') {
         const parsed = parseBody(CoachAnalyzeBodySchema, body, action);
         if (!parsed.ok) return parsed.response;
-        const { messages, signals } = parsed.data;
-        const updatedSignals = await analyzeSignals(messages, signals);
+        const { messages, signals, profile, profileSource } = parsed.data;
+        const updatedSignals = await analyzeSignals(messages, signals, profile ?? null, profileSource ?? 'resume');
         return NextResponse.json({ signals: updatedSignals });
       }
 
@@ -209,8 +209,8 @@ export async function POST(request: NextRequest) {
       if (action === 'understanding-turn') {
         const parsed = parseBody(CoachUnderstandingTurnBodySchema, body, action);
         if (!parsed.ok) return parsed.response;
-        const { messages, profile, signals } = parsed.data;
-        const turn = await generateUnderstandingTurn(messages, profile ?? null, signals);
+        const { messages, profile, signals, profileSource } = parsed.data;
+        const turn = await generateUnderstandingTurn(messages, profile ?? null, signals, profileSource ?? 'resume');
         return NextResponse.json(turn);
       }
 

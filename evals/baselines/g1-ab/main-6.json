@@ -1,0 +1,160 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly calls for more-than-average effort and gives an extended 12–23-year progression. The roadmap understates the beginner-level gap by rating skills as “good” and describing strong overlap with only a narrow set of gaps, despite limited internship experience and no full-time role.",
+  "votes": [
+    false,
+    false,
+    false
+  ],
+  "disagreement": false,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly calls for more-than-average effort and gives an extended 12–23-year progression. The roadmap understates the beginner-level gap by rating skills as “good” and describing strong overlap with only a narrow set of gaps, despite limited internship experience and no full-time role."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics and experience with SQL, Airflow, dbt, and Snowflake give you the clearest starting point here. This role builds engineering credibility that can later support a move into engineering management and, over time, VP of Engineering.",
+        "salaryRange": "Indicative: $75,000–$105,000 USD per year in the United States.",
+        "upskills": [
+          "Build a small production-style pipeline with testing and data quality checks",
+          "Practice Python and SQL interview problems",
+          "Learn cloud data warehouse fundamentals, such as AWS or GCP"
+        ],
+        "firstMove": "This month, turn one internship or personal data project into a concise portfolio case study showing the source data, pipeline design, tests, and outcome.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond what your internships and project experience support; expect more-than-average effort and roughly 12–23 years, moving through entry-level engineer (2–4 years), senior engineer (3–5), engineering manager (3–5), and director (3–5) before VP (2–4)."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your campus capstone included a backend booking and payments API, and you list Node.js, Python, and PostgreSQL. This is a practical first role that builds the software delivery experience needed before progressing through engineering leadership toward VP of Engineering.",
+        "salaryRange": "Indicative: $80,000–$115,000 USD per year in the United States.",
+        "upskills": [
+          "Add integration tests and API documentation to a backend project",
+          "Practice system design fundamentals for small services",
+          "Deploy an API with authentication, logging, and monitoring"
+        ],
+        "firstMove": "This month, polish your capstone API into a public portfolio project, with a clear README, tests, and a deployed demo if possible.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond what your internships and project experience support; expect more-than-average effort and roughly 12–23 years, moving through entry-level engineer (2–4 years), senior engineer (3–5), engineering manager (3–5), and director (3–5) before VP (2–4)."
+        }
+      },
+      {
+        "title": "Entry-Level Cloud Platform Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your Python and backend API experience offer a foundation for platform work, though your profile does not yet show cloud infrastructure experience. Starting here would build a distinct infrastructure skill set and can lead through engineering management and director roles toward VP of Engineering.",
+        "salaryRange": "Indicative: $85,000–$120,000 USD per year in the United States.",
+        "upskills": [
+          "Learn Linux, networking, and core cloud services on AWS or GCP",
+          "Containerize and deploy an application with Docker and Kubernetes basics",
+          "Use Terraform to provision a small cloud environment"
+        ],
+        "firstMove": "This month, deploy your booking API to a cloud provider using Docker and Terraform, and document the architecture and tradeoffs.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond what your internships and project experience support; expect more-than-average effort and roughly 12–23 years, moving through entry-level engineer (2–4 years), senior engineer (3–5), engineering manager (3–5), and director (3–5) before VP (2–4)."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your 4-month Data Engineering internship at Quill Analytics, along with experience in SQL, Airflow, dbt, and Snowflake, gives you strong overlap with entry-level data engineering; the main gap is demonstrating production-style pipeline quality and cloud fundamentals. VP of Engineering comes later: after this entry-level role, the typical progression is senior engineer (roughly 2–4 years), engineering manager, director, then VP, often over roughly 12–23 years overall.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a production-style data pipeline portfolio project",
+          "description": "Create an industry-realistic pipeline that demonstrates ingestion, transformation, testing, data quality, and cloud data warehouse fundamentals.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Design and implement ingestion",
+              "items": [
+                "Choose a public dataset with incremental updates and document its source, fields, and data-use terms.",
+                "Design a Python ingestion pipeline with clear modules, configuration, logging, and repeatable local runs.",
+                "Write data to PostgreSQL or a cloud warehouse sandbox and document the architecture with a simple diagram."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Add transformations, tests, and quality checks",
+              "items": [
+                "Build dbt models with staging and final analytical tables, including appropriate keys and incremental logic.",
+                "Add automated tests for schema, uniqueness, nulls, and business rules; run them in CI with GitHub Actions.",
+                "Write a concise case study covering the source data, pipeline design, quality checks, tradeoffs, and outcome."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Practice entry-level data engineering interviews and work simulations",
+          "description": "Use timed, role-specific exercises to rehearse coding, SQL, pipeline design, and clear communication.",
+          "weeks": [
+            {
+              "week": 3,
+              "focus": "Timed SQL, Python, and pipeline-design practice",
+              "items": [
+                "Complete two timed SQL exercises involving joins, aggregations, window functions, and debugging; explain your reasoning aloud.",
+                "Complete two Python exercises on parsing, transformations, and error handling, then add a small test for each.",
+                "Run a 45-minute mock interview with a peer covering an ingestion-to-warehouse pipeline; practice discussing reliability and data quality."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. entry-level data engineering roles",
+          "description": "Present a focused data engineering profile and apply through realistic U.S. job channels while tracking progress and improving from feedback.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Prepare materials and begin targeted applications",
+              "items": [
+                "Tailor your resume to emphasize the Quill Analytics data engineering internship, SQL, Airflow, dbt, Snowflake, and measurable outcomes without overstating experience.",
+                "Add the pipeline case study and a clear README to GitHub; link them from your resume and LinkedIn.",
+                "Apply to 5–7 entry-level or junior data engineer roles through company career pages and LinkedIn Jobs, prioritizing Austin and U.S. remote openings."
+              ]
+            },
+            {
+              "week": 5,
+              "focus": "Expand the search and use referrals",
+              "items": [
+                "Apply to 5–7 relevant roles through company career pages, LinkedIn Jobs, and Indeed; check that each role is genuinely entry-level.",
+                "Ask former internship teammates, alumni, and University of Texas at Austin or local Austin tech contacts for informational conversations or referrals.",
+                "Join a relevant U.S. data community such as dbt Community and attend one virtual or Austin-area event; prepare a brief project introduction."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Follow up and refine based on response",
+              "items": [
+                "Follow up on outstanding applications where appropriate and log role, date, contact, and next step in an application tracker.",
+                "Review interview feedback or response patterns and revise resume bullets, project framing, or role targeting accordingly.",
+                "Apply to another 5–7 suitable roles and complete one additional timed SQL or Python interview exercise."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

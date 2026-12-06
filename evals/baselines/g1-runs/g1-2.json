@@ -1,0 +1,172 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note says the target requires more-than-average effort and gives an ordered ladder with rough timelines. The roadmap puts VP later, treats Junior Frontend Engineer as the first step, names subsequent roles, and estimates 14–22 years. But despite labeling the skill level basic and saying Priya is not yet ready, the phases call the gaps advanced and skip introductory React and JavaScript material, understating the beginner-level gap.",
+  "votes": [
+    false,
+    false,
+    true
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "realistic_outcome": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note says the target requires more-than-average effort and gives an ordered ladder with rough timelines. The roadmap puts VP later, treats Junior Frontend Engineer as the first step, names subsequent roles, and estimates 14–22 years. But despite labeling the skill level basic and saying Priya is not yet ready, the phases call the gaps advanced and skip introductory React and JavaScript material, understating the beginner-level gap."
+    },
+    "paths": [
+      {
+        "title": "Junior Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the clearest immediate starting point. This is an individual-contributor role, so it conflicts with wanting to skip that stage—but building technical judgment and earning team trust are important foundations for leading engineering later.",
+        "salaryRange": "Indicative U.S. range: $75,000–$105,000 per year",
+        "upskills": [
+          "Build and deploy a polished React and TypeScript application with accessibility and responsive design",
+          "Practice component testing with Jest and React Testing Library",
+          "Prepare examples of code review, debugging, and collaboration from your internship or projects"
+        ],
+        "firstMove": "This month, turn one frontend project into a deployed portfolio piece and ask a former Marblewood mentor to review it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming VP of Engineering within 12 months is far beyond what a recent graduate with two 4-month internships can support; it will take more-than-average effort, a longer timeline, and several promotions or job moves. A realistic ladder is junior frontend engineer for 2–4 years, senior engineer for 3–5, engineering manager for 3–5, director for 3–5, then VP of Engineering; the VP role could be realistic roughly 14–22 years from now."
+        }
+      },
+      {
+        "title": "Junior Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, plus Python, SQL, Airflow, dbt, and Snowflake, gives you a strong base for this path. It is still an individual-contributor start, despite your wish to skip that work; leading engineering teams later usually requires a record of delivering and understanding technical work.",
+        "salaryRange": "Indicative U.S. range: $80,000–$115,000 per year",
+        "upskills": [
+          "Build an end-to-end data pipeline using Python, Airflow, dbt, and a cloud warehouse",
+          "Learn data quality testing, orchestration monitoring, and pipeline recovery practices",
+          "Get hands-on with one cloud platform, such as AWS or GCP"
+        ],
+        "firstMove": "This month, publish a small, documented pipeline project that ingests public data, transforms it with dbt, and runs on a schedule.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "VP of Engineering within 12 months is too far from a recent graduate with a 4-month data engineering internship; getting there will take more-than-average effort, a longer timeline, and multiple promotions or job moves. A realistic ladder is junior data engineer for 2–4 years, senior data engineer for 3–5, engineering manager for 3–5, director for 3–5, then VP of Engineering; the VP role could be realistic roughly 14–22 years from now."
+        }
+      },
+      {
+        "title": "Junior Software Test Automation Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your Python and TypeScript skills, along with Jest, give you a starting point for test automation, while your frontend and data internships expose you to two kinds of software systems. This remains hands-on engineering work rather than a shortcut around individual contribution; it can lead toward engineering leadership if you build a track record improving quality across teams.",
+        "salaryRange": "Indicative U.S. range: $70,000–$100,000 per year",
+        "upskills": [
+          "Learn Playwright or Cypress for browser-based end-to-end testing",
+          "Practice API testing and test automation in a continuous-integration pipeline",
+          "Create a test strategy for a sample application, including what to automate and why"
+        ],
+        "firstMove": "This month, add a Playwright end-to-end test suite to a portfolio app and document how it runs in continuous integration.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Reaching VP of Engineering within 12 months is far beyond the evidence of a recent graduate with internship experience; it will require more-than-average effort, a longer timeline, and several promotions or job moves. A realistic ladder is junior test automation engineer for 2–4 years, senior software development engineer in test for 3–5, engineering manager for 3–5, director for 3–5, then VP of Engineering; the VP role could be realistic roughly 14–22 years from now."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "basic",
+      "summary": "You have relevant foundations, including a 4-month Frontend Engineering internship at Marblewood Health and React, TypeScript, and JavaScript skills, but still need to demonstrate polished, accessible work and stronger testing practice; you are not yet ready for a Junior Frontend Engineer role. Becoming VP of Engineering within 12 months is too far away: this role is a first step, followed typically by senior engineer, engineering manager, and director, with VP potentially realistic roughly 14–22 years from now.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "course",
+          "title": "Advanced Frontend Readiness",
+          "description": "Target the advanced gaps for junior frontend work; skip introductory React and JavaScript material.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Accessibility, responsive UI, and component testing",
+              "items": [
+                "Work through the React Testing Library guiding principles and practice user-focused tests for forms, loading states, and error states.",
+                "Review WCAG 2.2 AA basics; audit keyboard navigation, labels, focus visibility, and contrast in an existing React project.",
+                "Study responsive layout patterns and test a small page at mobile, tablet, and desktop widths."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "title": "Build and Deploy a Portfolio-Grade React App",
+          "description": "Create one realistic, polished application that proves accessible UI implementation, TypeScript fluency, testing, and deployment.",
+          "weeks": [
+            {
+              "week": 2,
+              "focus": "Scope and implement the core experience",
+              "items": [
+                "Choose a focused product use case, such as a searchable directory or analytics dashboard, and write a short user story and acceptance criteria.",
+                "Set up a React and TypeScript app with Vite, routing, linting, and a clear component structure.",
+                "Implement the main responsive screen with realistic sample data, loading and empty states, and keyboard-operable controls."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Quality, accessibility, and deployment",
+              "items": [
+                "Add React Testing Library and Jest tests for key user flows, validation, and at least one error state.",
+                "Run a keyboard and screen-reader accessibility check; fix semantic HTML, labels, focus behavior, and responsive issues.",
+                "Deploy the app using Vercel or Netlify, add a concise README with setup and design decisions, and capture screenshots.",
+                "Ask a former Marblewood mentor or another frontend engineer for a focused code and usability review; apply the highest-impact feedback."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Junior Frontend Interview and Work Simulations",
+          "description": "Practice timed, role-specific tasks and clear explanations before applying.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Simulate frontend work and interviews",
+              "items": [
+                "Complete a 60-minute timed React task: build a searchable, filterable list with responsive layout and accessible controls.",
+                "Do a mock code review of a small React component; identify bugs, accessibility concerns, and maintainability improvements aloud.",
+                "Practice debugging a broken UI using browser devtools and explain the diagnosis and fix.",
+                "Rehearse concise STAR examples about collaboration, feedback, debugging, and code review from the Marblewood internship or projects."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Targeted U.S. Junior Frontend Applications",
+          "description": "Apply to relevant full-time roles and use feedback to improve materials and interview readiness.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Launch a focused application pipeline",
+              "items": [
+                "Update your resume and LinkedIn for Junior Frontend Engineer roles, linking the deployed project and stating measurable internship contributions accurately.",
+                "Ask your former Marblewood mentor for a referral or introduction and request feedback on your resume and portfolio.",
+                "Apply to 5–7 well-matched U.S. junior frontend roles through company career pages and LinkedIn Jobs; prioritize Austin and remote-eligible roles.",
+                "Attend one Austin frontend or JavaScript meetup, or participate in a relevant online community, and request one informational conversation."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Sustain applications and improve from feedback",
+              "items": [
+                "Apply to another 5–7 suitable entry-level frontend roles through company sites, LinkedIn Jobs, and Indeed.",
+                "Tailor project highlights and resume bullets to each role's React, TypeScript, testing, and accessibility requirements.",
+                "Complete one additional timed frontend exercise and review any mistakes against a written checklist.",
+                "Follow up professionally on prior applications and record applications, referrals, interview stages, and lessons in a tracker."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

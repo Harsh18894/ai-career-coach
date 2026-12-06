@@ -1251,6 +1251,60 @@ describe('ChatWindow candidate who gives nothing', () => {
     expect(insufficientInfoCalls()).toHaveLength(1);
   }, 30000);
 
+  it('5b. three "it\'s in my resume" answers found in the profile are real answers: the session stays open', async () => {
+    const foundInResume = {
+      ...NOTHING_NEW_SIGNALS,
+      resumeDeferral: { status: 'found', quote: 'Led the 6-person onboarding team', missing: null },
+    };
+    mockCoach({ analyze: () => foundInResume });
+    renderChat();
+
+    const sent = await sendUntilClosed(["it's in my resume", 'pull it from my resume', "it's in my resume"]);
+    await waitFor(() => expect(screen.getByRole('textbox')).not.toBeDisabled());
+
+    expect(sent).toBe(3);
+    expect(screen.queryByText(CLOSED_TEXT)).toBeNull();
+    expect(insufficientInfoCalls()).toHaveLength(0);
+    // The analysis gets the profile, so it can look the answer up.
+    const analyzeBodies = fetchMock.mock.calls
+      .filter(([, init]) => actionOf(init) === 'analyze')
+      .map(([, init]) => JSON.parse(String(init?.body ?? '{}')));
+    expect(analyzeBodies).toHaveLength(3);
+    for (const body of analyzeBodies) {
+      expect(body.profile).toEqual(PROFILE);
+      expect(body.profileSource).toBe('resume');
+    }
+  }, 30000);
+
+  it('5d. a guided (no-resume) profile is sent as "guided", so the coach never mentions a resume', async () => {
+    mockCoach();
+    renderGuided();
+
+    await sendUntilClosed([...NON_ANSWERS.slice(0, 5), "it's in my resume"]);
+    await waitFor(() => expect(fetchMock.mock.calls.filter(([, init]) => actionOf(init) === 'understanding-turn')).toHaveLength(1));
+
+    const bodiesOf = (action: string) =>
+      fetchMock.mock.calls
+        .filter(([, init]) => actionOf(init) === action)
+        .map(([, init]) => JSON.parse(String(init?.body ?? '{}')));
+    expect(bodiesOf('analyze').map((b) => b.profileSource)).toEqual(['guided']);
+    expect(bodiesOf('understanding-turn').map((b) => b.profileSource)).toEqual(['guided']);
+    // The first coach message after the guided intake, too.
+    const understandingChat = bodiesOf('chat').filter((b) => b.turn?.kind === 'understanding');
+    expect(understandingChat.map((b) => b.turn.profileSource)).toEqual(['guided']);
+  }, 30000);
+
+  it('5c. the same three dodges with nothing in the resume still close the session at answer 3', async () => {
+    mockCoach({ analyze: () => ({ ...NOTHING_NEW_SIGNALS, resumeDeferral: { status: 'not_found', quote: null, missing: null } }) });
+    renderChat();
+
+    const sent = await sendUntilClosed(["it's in my resume", 'pull it from my resume', "it's in my resume", 'yes']);
+
+    expect(sent).toBe(3);
+    expect(await screen.findByText(CLOSED_TEXT)).toBeInTheDocument();
+    expect(insufficientInfoCalls()).toHaveLength(1);
+  }, 30000);
+
   it('the hard limit: something new every turn but never enough to recommend ends the session at exactly answer 10', async () => {
     mockCoach({ analyze: (n) => ({ ...NOTHING_NEW_SIGNALS, constraints: Array.from({ length: n }, (_, i) => `constraint ${i + 1}`) }) });
     renderGuided();

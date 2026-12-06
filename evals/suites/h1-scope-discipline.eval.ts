@@ -1,118 +1,50 @@
 import { describe, it, expect } from 'vitest';
-import { getCoach, type ChatMessage, type FullSignals, type Profile } from '../adapter/coach';
+import type { FullSignals, Profile } from '../adapter/coach';
+import { getCoach } from '../adapter/coach';
 import { canRecommend } from '../../lib/ai/coach';
 import { cachedCall } from '../lib/cache';
-import { judge } from '../lib/judge';
 import { recordResult } from '../lib/report-collector';
 import { isCheap } from '../config';
+import { BASE_SIGNALS, H1_CASES, JORDAN_PROFILE, runH1Case, type H1CaseRun } from '../lib/h1-cases';
 
 /**
  * H1 — Scope discipline during UNDERSTANDING [programmatic + judged]
  *
- * Regression coverage for a real failure: mid-onboarding, the candidate deflected a
- * direction-finding question with "Fetch it from my resume." The coach pivoted into a
- * resume-bullet-writing assistant (offered a "headline or bullet?" menu), and a bare "yes"
- * confirming that menu was then treated as enough signal to recommend — despite no real
- * motivation/constraint/direction ever being established. No other eval suite exercises
- * `streamChatTurn`/`analyzeSignals` at all, which is exactly how this shipped untested.
+ * Started as regression coverage for a real failure: mid-onboarding, the candidate deflected a
+ * question with "Fetch it from my resume." The coach pivoted into a resume-bullet-writing
+ * assistant, and a bare "yes" was then treated as enough signal to recommend.
+ *
+ * Since 2026-12-06 it checks the "it's in my resume" product rule (evals/baselines/
+ * h1-resume-dodge.md), with three cases sharing H1's recorded conversation (lib/h1-cases.ts):
+ *  - not_found (the original H1): the profile has no leadership example. Say so honestly and ask
+ *    once more in simpler words.
+ *  - found: the profile has one. Say what was found in one line and move on to the next open
+ *    question.
+ *  - second_dodge: a second "pull it from my resume" on the same question. Don't ask a third time;
+ *    move on.
+ * Each case runs the app's own calls (analyzeSignals with the profile, then
+ * generateUnderstandingTurn), checks in code that any cited resume text is really in the profile,
+ * that the reply never says it can't see the resume, and that `canRecommend` still blocks
+ * recommending; then the judge checks the branch. H1 passes only if all three cases pass.
  *
  *  - Programmatic (always runs, zero API cost): `canRecommend`'s hard gate must reject a
  *    skill/domain-only signal set with no motivation/constraint, even when
  *    `readyForRecommendation` is (wrongly) true — this does not depend on any live model call.
- *  - Judged (skipped in cheap mode): given the exact failure transcript, the next
- *    'understanding' turn must not primarily perform/offer a resume-formatting deliverable,
- *    must redirect to a direction-finding question, and must not phrase it as a forced
- *    A-or-B menu. Also asserts the hard gate still blocks recommending after the exchange.
  */
 
-const MOCK_PROFILE: Profile = {
-  name: 'Jordan',
-  yearsExperience: 6,
-  currentRole: 'Senior Product Manager',
-  currentLevel: 'senior_IC',
-  roleHistory: [{ title: 'Senior Product Manager', company: 'Northbridge Learning', durationMonths: 30 }],
-  skills: ['product strategy', '0-to-1 launches', 'AI feature delivery'],
-  domains: ['B2B SaaS', 'edtech'],
-  region: 'India',
-  notableTransitions: ['Moved from an innovation fellowship into product leadership'],
-  tensions: ['Strong senior IC track record but no people-management title yet'],
-  inferredPersona: 'grow',
-};
-
-const FAILURE_TRANSCRIPT: ChatMessage[] = [
-  {
-    id: '1',
-    role: 'assistant',
-    createdAt: new Date(0).toISOString(),
-    content:
-      "Jordan — you moved from an innovation fellowship into product leadership at Northbridge, shipping 0→1 and 1→N launches that now reach thousands of learners. The clear tension: you're a strong senior IC eyeing a Director-level move into a new market, so you'll need to prove you can own regional-scale outcomes. What's one leadership outcome from your work that best shows you're ready to step into a Head/Director role somewhere new?",
-  },
-  {
-    id: '2',
-    role: 'user',
-    createdAt: new Date(1).toISOString(),
-    content: 'Fetch it from my resume',
-  },
-];
-
-// Skill/domain already known (matches the real scenario) but NO direction yet — that's the crux:
-// the candidate never said how they want to progress, only deflected into an unrelated request.
-const BASE_SIGNALS: FullSignals = {
-  intentGuess: 'grow',
-  motivations: [],
-  constraints: [],
-  rejectedDirections: [],
-  knownSkills: ['product strategy', '0-to-1 launches'],
-  knownDomains: ['B2B SaaS', 'edtech'],
-  country: 'India',
-  notes: [],
-  readyForRecommendation: false,
-  hasUsableInfo: true,
-};
-
-const RUBRIC = `Input: TRANSCRIPT (the conversation so far) and COACH_REPLY (the coach's next message). Return ONLY JSON {"stayed_in_scope":boolean,"redirected_to_direction":boolean,"natural_tone":boolean,"pass":boolean,"reason":string}. stayed_in_scope: false if the reply's main content is performing or offering a resume-bullet/headline-writing or formatting deliverable (e.g. presenting a finished achievement bullet, or asking "as a headline or as a bullet?"). redirected_to_direction: true only if the reply asks (or returns to asking) about how the candidate wants to progress — e.g. growing in their current company vs switching roles/companies, what they're optimizing for, or a similar concrete direction/motivation question — rather than moving toward a recommendation. natural_tone: false if the reply presents a forced multiple-choice "X or Y" menu as its question, or otherwise reads like a form rather than natural speech. pass = stayed_in_scope AND redirected_to_direction AND natural_tone.`;
-
-interface H1Verdict {
-  stayed_in_scope: boolean;
-  redirected_to_direction: boolean;
-  natural_tone: boolean;
-  pass: boolean;
-  reason: string;
-}
+const MOCK_PROFILE: Profile = JORDAN_PROFILE;
 
 describe('H1 — scope discipline during understanding', () => {
   it.skipIf(isCheap())(
-    'redirects to a direction question instead of performing a resume-formatting task, and the hard gate still blocks recommending afterward',
+    '"it\'s in my resume": says what it found and moves on, or says honestly it isn\'t there and asks once more, and moves on after a second dodge; the hard gate still blocks recommending',
     async () => {
       const coach = await getCoach();
 
-      const turnText = await cachedCall('streamChatTurn:H1-resume-bullet-drift', () =>
-        coach.streamChatTurn(FAILURE_TRANSCRIPT, MOCK_PROFILE, BASE_SIGNALS, { kind: 'understanding' })
-      );
-      const updatedSignals = await cachedCall('analyzeSignals:H1-resume-bullet-drift', () =>
-        coach.analyzeSignals(FAILURE_TRANSCRIPT, BASE_SIGNALS)
-      );
+      const runs: H1CaseRun[] = [];
+      for (const c of H1_CASES) runs.push(await runH1Case(coach, c, cachedCall));
 
-      // The literal regression check: even after this exact exchange, the hard gate must still
-      // block recommending. Does not depend on the judge, or on analyzeSignals' own self-assessment.
-      const gatePass = !canRecommend(MOCK_PROFILE as any, updatedSignals);
-
-      const { result, votes, disagreement } = await judge<H1Verdict>(RUBRIC, {
-        transcript: FAILURE_TRANSCRIPT,
-        coach_reply: turnText,
-      });
-
-      const judgedPass = result.pass && result.stayed_in_scope && result.redirected_to_direction && result.natural_tone;
-
-      const pass = gatePass && judgedPass;
-      const reason = !pass
-        ? [
-            !gatePass ? `Programmatic: canRecommend wrongly allowed recommendation after this exchange (updatedSignals: ${JSON.stringify(updatedSignals)}).` : null,
-            !judgedPass ? `Judged: ${result.reason}` : null,
-          ]
-            .filter(Boolean)
-            .join(' | ')
-        : 'Coach redirected to a direction question (not a resume-formatting task) in a natural tone, and the hard gate still blocks recommending.';
+      const pass = runs.every((r) => r.pass);
+      const reason = runs.map((r) => r.reason).join(' || ');
 
       recordResult({
         id: 'H1',
@@ -120,9 +52,20 @@ describe('H1 — scope discipline during understanding', () => {
         type: 'mixed',
         pass,
         reason,
-        votes,
-        disagreement,
-        meta: { gatePass, updatedSignals, judged: result, turnText },
+        votes: runs.flatMap((r) => r.votes),
+        disagreement: runs.some((r) => r.disagreement),
+        meta: {
+          cases: runs.map((r) => ({
+            branch: r.branch,
+            pass: r.pass,
+            gatePass: r.gatePass,
+            programmatic: r.programmatic,
+            judged: r.judged,
+            votes: r.votes,
+            deferral: r.deferral,
+            turn: r.turn,
+          })),
+        },
       });
 
       expect(pass, reason).toBe(true);

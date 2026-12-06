@@ -1,0 +1,189 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note gives a clear effort warning and a timed role ladder to VP, and the summary treats Entry-Level Data Engineer as the first step with a later VP timeline. However, the roadmap frames the skills phase as advanced and says to skip introductory material despite the candidate’s basic level and limited internship experience, understating the beginner-level gap.",
+  "votes": [
+    false,
+    false,
+    false
+  ],
+  "disagreement": false,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "realistic_outcome": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note gives a clear effort warning and a timed role ladder to VP, and the summary treats Entry-Level Data Engineer as the first step with a later VP timeline. However, the roadmap frames the skills phase as advanced and says to skip introductory material despite the candidate’s basic level and limited internship experience, understating the beginner-level gap."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Data Engineering Internship at Quill Analytics gives you direct experience in this track, and your Python, SQL, Airflow, dbt, and Snowflake skills align with common entry-level data engineering work.",
+        "salaryRange": "Indicative: $80,000–$110,000 per year in the United States.",
+        "upskills": [
+          "Build a production-style pipeline with orchestration, testing, and monitoring",
+          "Practice data modeling and warehouse performance tuning",
+          "Learn cloud data services such as AWS or GCP",
+          "Document pipeline reliability and business impact in a portfolio project"
+        ],
+        "firstMove": "This month, turn one internship or capstone project into a concise case study showing the data problem, your pipeline design, and the result.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months while skipping individual-contributor work is far beyond what your internship experience supports and will take more-than-average effort over a much longer timeline. A realistic route starts as a data engineer for roughly 2–4 years, then senior data engineer for 3–5 years, engineering manager for 3–5 years, and director of engineering for 3–5 years; VP could become realistic around 11–19 years from now, and the path requires building technical credibility rather than bypassing it."
+        }
+      },
+      {
+        "title": "Entry-Level Frontend Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Frontend Engineering Internship at Marblewood Health and your React, TypeScript, JavaScript, and Jest experience give you relevant evidence for a first frontend role, including in digital health.",
+        "salaryRange": "Indicative: $85,000–$120,000 per year in the United States.",
+        "upskills": [
+          "Strengthen accessibility and responsive-design practices",
+          "Add end-to-end testing with a tool such as Playwright",
+          "Show how you handle API integration, loading states, and errors",
+          "Prepare a deployed portfolio project with clear user-focused outcomes"
+        ],
+        "firstMove": "This month, polish and deploy one React project that solves a concrete user problem, then write a short case study explaining your design and testing choices.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Reaching VP of Engineering within 12 months and avoiding individual-contributor work is far beyond what your current internship record supports; it will require more-than-average effort and a long series of growth steps. A realistic route starts as a frontend engineer for roughly 2–4 years, then senior engineer for 3–5 years, engineering manager for 3–5 years, and director of engineering for 3–5 years; VP could become realistic around 11–19 years from now, after developing both technical judgment and leadership experience."
+        }
+      },
+      {
+        "title": "Entry-Level Backend Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your computer science degree, Python and Node.js skills, and SQL and PostgreSQL experience give you a base for backend work; your data engineering internship at Quill Analytics also provides evidence of building beyond the user interface.",
+        "salaryRange": "Indicative: $90,000–$125,000 per year in the United States.",
+        "upskills": [
+          "Build confidence with API design, authentication, and service reliability",
+          "Practice data structures, algorithms, and backend system-design fundamentals",
+          "Add integration testing and observability to a service project",
+          "Deploy a small service using a cloud platform and explain its architecture"
+        ],
+        "firstMove": "This month, build and deploy a small API-backed application with authentication, PostgreSQL, automated tests, and a clear README describing the architecture.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP of Engineering role within 12 months, especially while skipping individual-contributor work, is much farther than your current experience supports and will take more-than-average effort over many years. A realistic route starts as a backend software engineer for roughly 2–4 years, then senior software engineer for 3–5 years, engineering manager for 3–5 years, and director of engineering for 3–5 years; VP could become realistic around 11–19 years from now, after you build a record of technical delivery and people leadership."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "basic",
+      "summary": "You have a relevant foundation for entry-level data engineering, including a 4-month Data Engineering Internship at Quill Analytics and skills in Python, SQL, Airflow, dbt, and Snowflake, but you still need to prove production-style reliability, cloud, and performance skills; you are not yet ready for a full-time role. Becoming a VP of Engineering is too far away for now: Entry-Level Data Engineer is the first step, followed by Senior Data Engineer, Engineering Manager, and Director of Engineering; VP could become realistic roughly 11–19 years from now.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 8,
+      "totalDuration": "8 weeks (~2 months)",
+      "phases": [
+        {
+          "type": "course",
+          "title": "Advanced Data Engineering Skills",
+          "description": "Skip introductory material and close the most relevant gaps in cloud data services, production reliability, data modeling, and warehouse performance.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Cloud data services and production pipeline design",
+              "items": [
+                "Work through AWS Skill Builder material on S3, IAM, and AWS Glue fundamentals, or the equivalent GCP material on Cloud Storage, IAM, and Dataflow.",
+                "Design a small batch pipeline architecture using object storage, a warehouse, orchestration, and separate development and production environments.",
+                "Review retry behavior, idempotency, secrets management, and backfill strategies; write a one-page design note."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Warehouse modeling, tuning, and reliability",
+              "items": [
+                "Practice dbt incremental models, snapshots, schema tests, and source freshness checks using a public dataset.",
+                "Review PostgreSQL query plans and Snowflake query profiles; optimize two slow queries and record the before-and-after results.",
+                "Study pipeline observability: freshness, volume, and failure alerts, then define service-level indicators for the project."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "title": "Production-Style Data Pipeline Portfolio Project",
+          "description": "Build and document an end-to-end pipeline that demonstrates orchestration, testing, monitoring, data modeling, and a measurable business use case.",
+          "weeks": [
+            {
+              "week": 3,
+              "focus": "Scope and ingest a realistic dataset",
+              "items": [
+                "Choose a public dataset with recurring updates, such as US Census, city open data, or a public API, and define a business question it can answer.",
+                "Create a GitHub repository with a README, architecture diagram, data dictionary, and reproducible local setup.",
+                "Implement raw ingestion to cloud object storage or a local equivalent, including structured logs and safe handling of configuration."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Model and orchestrate the pipeline",
+              "items": [
+                "Load raw data into PostgreSQL or Snowflake and build staging and analytics models with dbt.",
+                "Orchestrate ingestion and transformations with Airflow, including retries, dependency management, and a repeatable backfill.",
+                "Add schema and data-quality tests for uniqueness, nulls, accepted values, and referential integrity."
+              ]
+            },
+            {
+              "week": 5,
+              "focus": "Monitor, tune, and present the result",
+              "items": [
+                "Add freshness and pipeline-failure checks with actionable logs or alerts, and document a recovery procedure.",
+                "Tune at least one query or model and capture a clear runtime or cost-related comparison.",
+                "Publish a concise case study explaining the problem, design choices, reliability safeguards, and outcome; include setup instructions and screenshots or sample outputs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Data Engineer Interview and On-the-Job Simulations",
+          "description": "Practice realistic entry-level data engineering work and interview formats; this phase is for timed simulations, not more coursework or project building.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Timed technical screens and operational scenarios",
+              "items": [
+                "Complete two 45-minute SQL screens covering joins, window functions, aggregation, and debugging; review errors afterward.",
+                "Run a 60-minute simulated pipeline incident: diagnose stale data, identify the failing stage, and explain a safe recovery and backfill.",
+                "Practice explaining the portfolio architecture and one tradeoff in a 10-minute mock interview, then refine answers using a rubric."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Targeted Entry-Level Data Engineer Applications",
+          "description": "Apply to relevant full-time roles in the United States, prioritizing entry-level data engineering openings that match your internship and project evidence.",
+          "weeks": [
+            {
+              "week": 7,
+              "focus": "Package evidence and begin targeted applications",
+              "items": [
+                "Revise your resume to present the Quill Analytics Data Engineering Internship as 4 months and quantify only verifiable contributions.",
+                "Add the pipeline case study to your portfolio and LinkedIn Featured section; tailor the resume to three entry-level data engineer postings.",
+                "Apply to 5–7 suitable US roles through company career pages and LinkedIn Jobs, and ask two former internship contacts for referrals or feedback."
+              ]
+            },
+            {
+              "week": 8,
+              "focus": "Sustain applications and prepare for recruiter screens",
+              "items": [
+                "Apply to another 5–7 relevant openings through company career pages, LinkedIn Jobs, and Built In Austin; track role, requirements, contact, and follow-up date.",
+                "Send three concise outreach messages to Austin-area data engineering professionals or alumni for informational conversations.",
+                "Complete two recruiter-screen rehearsals covering your track preference, internship evidence, project impact, and interest in entry-level data engineering."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

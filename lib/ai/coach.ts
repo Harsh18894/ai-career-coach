@@ -1,7 +1,9 @@
 import OpenAI from 'openai';
 import { z } from 'zod';
 import { Profile, ProfileSchema, ProfileExtractionSchema, CareerPath, PathDeckSchema, Roadmap, RoadmapSchema, AdaptiveQuestion, AdaptiveQuestionSchema } from './schemas';
-import { ChatMessage, UserSignals } from '../state/conversation';
+import { ChatMessage, ProfileSource, ResumeDeferral, UserSignals } from '../state/conversation';
+import { checkResumeClaim, mentionsResume, resolveResumeDeferral, trustedDeferral } from './resume-lookup';
+import { applyRoadmapGuards } from './roadmap-guards';
 import { TIER_TIMELINE } from './tiers';
 import { structuredCompletion, resilientStream, TIMEOUTS } from './resilience';
 import { drainStructured, streamStructured } from './structured-stream';
@@ -58,6 +60,17 @@ export function tenureLabel(months: number): string {
 
 /** The profile as the prompts see it: each role with a known duration also carries its tenure in
  * words, which the prompts tell the model to use verbatim. The stored profile is unchanged. */
+/**
+ * The signals as a prompt sees them. `resumeDeferral` is left out: it is a per-turn lookup that
+ * round-trips through the browser, and generateUnderstandingTurn uses it only after re-checking its
+ * quote against the profile (resumeCheckNote), never raw.
+ */
+export function signalsForPrompt(signals: UserSignals): Omit<UserSignals, 'resumeDeferral'> {
+  const { resumeDeferral: _perTurn, ...lasting } = signals;
+  void _perTurn;
+  return lasting;
+}
+
 export function profileForPrompt(profile: Profile, indent = 2): string {
   const roleHistory = profile.roleHistory.map((role) =>
     typeof role.durationMonths === 'number' ? { ...role, tenure: tenureLabel(role.durationMonths) } : role
@@ -376,7 +389,7 @@ Candidate's parsed profile:
 ${profileForPrompt(profile)}
 
 Signals accumulated during the conversation so far:
-${JSON.stringify(signals, null, 2)}
+${JSON.stringify(signalsForPrompt(signals), null, 2)}
 
 Journey stage (calibrate the TYPE of role accordingly):
 ${journeyGuidance(band)}
@@ -396,8 +409,10 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
    - upskills: 2 to 4 concrete, actionable gaps to close.
    - firstMove: A concrete "first move this month" step.
 7. Calibrate ambition honestly via "ambitionCheck" on EVERY path — compare what the candidate is aiming for against what their profile supports:
-   - "too_high": their target jumps further than their evidence supports. Set verdict "too_high" and in "note" say plainly they'll need more-than-average effort, with a concrete extended timeline and/or the realistic number of intermediate job-switches/promotions needed.
-     If that target is in a field the candidate has never worked in, the note must also name the ladder all the way up to the target they named: the intermediate role(s) in that field, in order, with a rough time in each. Do not stop at "earn a promotion" or "move into management later". The "realistic" path should then be the most attainable role inside that field.
+   - "too_high": their target jumps further than their evidence supports. Set verdict "too_high" and write "note" in TWO parts, in this order, and keep BOTH — the ladder must never replace the first part:
+     (1) The gap, said plainly: the target is too far from where they are now, and reaching it will take more-than-average effort — a longer timeline and/or extra job moves or promotions. Use the words "more-than-average effort" or an equally plain equivalent; a ladder alone does not say this.
+     (2) The realistic outcome: the role they can reach first, then the roles after it in order up to the target they named, each with a rough time (e.g. "frontend engineer for 2-4 years, then senior engineer for 3-5, ..."), and roughly when the target itself could realistically come. Do not stop at "earn a promotion" or "move into management later".
+     If that target is in a field the candidate has never worked in, the ladder runs inside that field, and the "realistic" path should be the most attainable role inside that field.
    - "too_low": their target undersells demonstrated capability. Set verdict "too_low", cite the specific evidence, and push the title/scope above what they asked for.
    - "aligned": target roughly matches evidence. Fill "note" with a one-sentence honest confirmation citing why.
    Never fabricate "aligned" just to be agreeable.
@@ -431,7 +446,7 @@ ${options?.changeRequests ? `5. The candidate declined the earlier rounds and as
  * from a combination of boolean flags.
  */
 export type CoachTurn =
-  | { kind: 'understanding' }
+  | { kind: 'understanding'; profileSource?: ProfileSource }
   | { kind: 'ask_country'; detectedCountries: string[] }
   | { kind: 'ask_preferences' }                       // after 2 declined decks, before a tailored 3rd
   | { kind: 'insufficient_info' }                      // candidate never gave anything usable — give-up decline
@@ -484,13 +499,38 @@ Candidate profile context (raw data for YOUR reasoning only — never quote keys
 ${profile ? profileForPrompt(profile, 0) : 'No resume uploaded yet — you are building understanding purely from the conversation.'}
 
 Current conversation signals:
-${JSON.stringify(signals)}
+${JSON.stringify(signalsForPrompt(signals))}
 
 Journey stage guidance for THIS candidate:
 ${journeyGuidance(band)}
 
 Market: assume ${market.country} and its job-market / salary norms unless the candidate says otherwise.
 `;
+}
+
+/**
+ * Rule 6 of the UNDERSTANDING instruction: stay a coach, and what to do when the candidate hands a
+ * question back ("it's in my resume"). Two versions: a profile extracted from a resume, and one
+ * built from the guided no-resume questions, which must never mention a resume at all.
+ */
+function understandingRule6(profileSource: ProfileSource): string {
+  const scope = `6. You are a career-direction coach in this phase — not a resume-writing/formatting/document-drafting assistant, and not a data-collection form. Never write, rewrite, draft or offer a resume bullet, headline or other document, and never ask them to paste, upload or send text.`;
+  if (profileSource === 'guided') {
+    return `${scope}
+   This candidate has NO resume: the candidate profile above was built from their answers to your intake questions. Never mention a resume or CV. When they hand your question back to you ("I already told you", "it's in my resume", "you know this"):
+   a. If their profile answers the question, say what they told you in ONE short line, in plain words (e.g. "You mentioned you ran the college robotics club."), and move on to the next open question. Do not ask for it again.
+   b. If it answers only part of it, use that part and ask ONLY for the missing piece.
+   c. If it does not answer it, say so plainly (e.g. "You haven't mentioned that yet.") and ask once more in simpler, easier words.
+   d. If they hand that same question back a second time, do not ask it a third time: move on to the next open question, usually what they want from their next step.
+   Only the candidate profile counts as what they told you in the intake. This applies to any question.`;
+  }
+  return `${scope}
+   When they hand your question back to their resume ("it's in my resume", "pull it from my resume", "check my CV"), you HAVE their resume, as the candidate profile above: a summary of it, which keeps roles, skills, domains and a few notes but can miss specific examples. Never say you can't see, open, read or pull it. Then:
+   a. If the profile answers the question, say what you found in ONE short line, in plain words (e.g. "Your resume says you led the 6-person onboarding team."), and move on to the next open question. Do not ask for it again.
+   b. If the profile answers only part of it (e.g. a team they led, but no result), use that part and ask ONLY for the missing piece.
+   c. If the profile does not answer it, say what is true: you couldn't find it in what you picked up from their resume (e.g. "I couldn't find a specific example in what I picked up from your resume."). Never say their resume doesn't contain it: it may be there and missed. Then ask once more in simpler, easier words.
+   d. If they hand that same question back a second time, do not ask it a third time: move on to the next open question, usually what they want from their next step.
+   Only the candidate profile counts as what you picked up from their resume. Something said earlier in this chat that is not in the profile is not something you found. This applies to any question, not only leadership.`;
 }
 
 /**
@@ -505,7 +545,9 @@ Market: assume ${market.country} and its job-market / salary norms unless the ca
 function buildUnderstandingInstruction(
   profile: Profile | null,
   signals: UserSignals,
-  isFirstCoachMessage: boolean
+  isFirstCoachMessage: boolean,
+  /** Where the profile came from: a resume, or the guided no-resume questions. */
+  profileSource: ProfileSource = 'resume'
 ): string {
   const knownDomains = [...(profile?.domains ?? []), ...(signals.knownDomains ?? [])].filter(Boolean);
   const knownSkills = [...(profile?.skills ?? []), ...(signals.knownSkills ?? [])].filter(Boolean);
@@ -531,8 +573,8 @@ Treat them as a fresh entrant exploring options.
 3. Tailor every question to their journey stage above.
 4. You may NOT move toward recommendations until you have at least ONE concrete skill OR domain from them. If you still don't have one, this turn's question must be aimed at getting it.
 5. You may ALSO NOT move toward recommendations until you know something about HOW they want to progress — e.g. grow in place vs switch roles/companies, what they're optimizing for (comp, ownership, learning, stability, flexibility), or a real constraint. A skill/domain alone is not direction. If this is still missing (see Motivations/Constraints above), this turn's question must be aimed at surfacing it — that takes priority over everything except rule 4.
-6. You are a career-direction coach in this phase — not a resume-writing/formatting/document-drafting assistant, and not a data-collection form. If the candidate asks you to do something else — pull/write a resume bullet, draft a headline, rewrite a line, reformat something, or hands the question back to you ("fetch it from my resume", "you tell me") — do not perform that task, AND do not ask them to paste/upload/supply raw text as a substitute either (that is still outsourcing the thinking, just in a different shape). Acknowledge briefly in passing (a short clause, never the point of the message), then re-ask your real question in plain spoken terms they can answer from memory — rephrase it simpler if it helps — or move to whichever of rules 4/5 is still open. The point of every turn is a real answer about THEM, never a document exchange.
-7. If they're vague / evasive / one-word, do not let it slide — ask a sharper, more concrete follow-up. Don't move on with nothing.
+${understandingRule6(profileSource)}
+7. If they're vague / evasive / one-word, do not let it slide — ask a sharper, more concrete follow-up. Don't move on with nothing. Exception: a question handed back to their resume follows rule 6, which moves on after the second time.
 8. If they contradict themselves, name it kindly and directly, and ask which is the real driver.
 9. If they say "nothing bothers me" or they're happy, pivot to what they want MORE of, or what the next level looks like.
 10. Make it feel like a coffee chat with a senior career mentor, not a scripted intake form.
@@ -560,7 +602,7 @@ export async function streamChatTurn(
 
   switch (turn.kind) {
     case 'understanding':
-      systemInstruction += buildUnderstandingInstruction(profile, signals, isFirstCoachMessage);
+      systemInstruction += buildUnderstandingInstruction(profile, signals, isFirstCoachMessage, turn.profileSource);
       break;
 
     case 'ask_country':
@@ -650,9 +692,12 @@ Write the final closing: honestly name the pattern across their rejections in yo
 export async function generateUnderstandingTurn(
   chatHistory: ChatMessage[],
   profile: Profile | null,
-  signals: UserSignals
-): Promise<AdaptiveQuestion> {
+  signals: UserSignals,
+  /** Where the profile came from. A guided (no-resume) candidate never hears the word "resume". */
+  profileSource: ProfileSource = 'resume'
+): Promise<UnderstandingTurn> {
   const openai = getOpenAIClient();
+  const deferral = trustedDeferral(profile, signals.resumeDeferral);
 
   const band = deriveExperienceBand(profile?.yearsExperience ?? 0, profile?.inferredPersona);
   const market = resolveMarket(profile, signals);
@@ -660,7 +705,7 @@ export async function generateUnderstandingTurn(
   // first coach message, so the "is this your first message, greet + ask their name" framing
   // inside buildUnderstandingInstruction never applies.
   const systemInstruction = buildBaseSystemInstruction(profile, signals, band, market)
-    + buildUnderstandingInstruction(profile, signals, false)
+    + buildUnderstandingInstruction(profile, signals, false, profileSource)
     + `
 
 FIRST, check the candidate's most recent message: did they try to redirect this conversation into something unrelated to their career entirely (e.g. asking for movie/book/music recommendations, general life advice, unrelated coding help, or any other off-topic request) — this is a stronger, more absolute case than rule 6 above (which covers them deflecting into a resume-formatting task while still nominally talking about their career). If so:
@@ -678,7 +723,8 @@ Output a single JSON object with EXACTLY these fields:
 - "message": your question/message text, exactly as you would say it.
 - "options": array of 2-5 short strings as described above, or null.
 - "allowMultiple": boolean as described above (still required even when "options" is null — just set it false).
-- "offTopic": boolean, as described above.`;
+- "offTopic": boolean, as described above.
+- "resumeQuote": if your message says something is in their resume, the exact text from the candidate profile you are relying on, copied character for character from ONE value in the profile; otherwise null.`;
 
   const HISTORY_WINDOW = 16;
   const boundedHistory =
@@ -686,18 +732,111 @@ Output a single JSON object with EXACTLY these fields:
       ? [...chatHistory.slice(0, 2), ...chatHistory.slice(-(HISTORY_WINDOW - 2))]
       : chatHistory;
 
-  const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
-    { role: 'system', content: systemInstruction },
-    ...boundedHistory.map(msg => ({
-      role: msg.role === 'assistant' ? ('assistant' as const) : ('user' as const),
-      content: msg.content
-    }))
-  ];
+  const ask = (resumeNote: string) =>
+    structuredCompletion(openai, {
+      ...modelFor('generateUnderstandingTurn'),
+      messages: [
+        { role: 'system', content: systemInstruction + resumeNote },
+        ...boundedHistory.map(msg => ({
+          role: msg.role === 'assistant' ? ('assistant' as const) : ('user' as const),
+          content: msg.content
+        })),
+      ],
+    }, { call: 'generateUnderstandingTurn', schema: UnderstandingTurnSchema });
 
-  return structuredCompletion(openai, {
-    ...modelFor('generateUnderstandingTurn'),
-    messages,
-  }, { call: 'generateUnderstandingTurn', schema: AdaptiveQuestionSchema });
+  // Anything the reply says it found in the resume must really be in the profile, and a guided
+  // (no-resume) candidate's reply must not mention a resume at all. A reply that fails is treated
+  // as "not found": ask again with the "not found" note, once.
+  const turn = await ask(resumeCheckNote(deferral, profileSource));
+  const check = checkTurn(turn, profile, profileSource);
+  if (check.ok) return turn;
+  console.warn(`[generateUnderstandingTurn] reply rejected (${check.reason}); retrying as not found.`);
+
+  // No dodge at all: the reply just invented a resume fact (or mentioned a resume), so retry without one.
+  const notFound: ResumeDeferral = {
+    status: deferral.status === 'none' || deferral.status === 'not_found_again' ? deferral.status : 'not_found',
+    quote: null,
+    missing: null,
+  };
+  const retry = await ask(resumeCheckNote(notFound, profileSource, true));
+  if (checkTurn(retry, profile, profileSource).ok) return retry;
+  console.warn('[generateUnderstandingTurn] reply rejected twice; using the fixed "not found" reply.');
+  return notFoundFallback(notFound, profileSource);
+}
+
+/** The code checks on an understanding reply (see generateUnderstandingTurn). */
+function checkTurn(
+  turn: UnderstandingTurn,
+  profile: Profile | null,
+  profileSource: ProfileSource
+): { ok: true } | { ok: false; reason: string } {
+  if (profileSource === 'guided' && mentionsResume(turn.message)) {
+    return { ok: false, reason: 'reply mentions a resume to a candidate who has none' };
+  }
+  return checkResumeClaim(turn, profile);
+}
+
+/** The understanding turn: an AdaptiveQuestion plus the profile text it cites as found in the
+ * resume, so the claim can be checked in code (checkResumeClaim). */
+const UnderstandingTurnSchema = AdaptiveQuestionSchema.extend({
+  resumeQuote: z.string().nullable(),
+});
+export type UnderstandingTurn = z.infer<typeof UnderstandingTurnSchema>;
+
+/**
+ * The "it's in my resume" branch, decided in code (analyzeSignals + resume-lookup.ts) and handed to
+ * the model as an instruction that overrides its own reading of the chat. Empty when the latest
+ * answer was not a dodge and nothing was rejected. Worded for a resume profile or a guided one.
+ */
+export function resumeCheckNote(
+  deferral: ResumeDeferral,
+  profileSource: ProfileSource = 'resume',
+  afterRejectedReply = false
+): string {
+  const guided = profileSource === 'guided';
+  const head = `
+
+RESUME CHECK (decided in code; follow it over your own reading of the chat): `;
+  const rejected = !afterRejectedReply
+    ? ''
+    : guided
+      ? 'Your previous draft mentioned a resume, or said they had told you something that is not in their profile. They have NO resume: never mention one. '
+      : 'Your previous draft said something was in their resume that is not in the candidate profile. It is NOT in what you picked up. ';
+  const quoteRule = (quote: string | null) =>
+    quote ? ` Set "resumeQuote" to exactly: "${quote}".` : ' Set "resumeQuote" to null.';
+  switch (deferral.status) {
+    case 'none':
+      return afterRejectedReply
+        ? `${head}${rejected}Do not say anything is in their ${guided ? 'answers' : 'resume'} in this message; ask your question without it.${quoteRule(null)}`
+        : '';
+    case 'found':
+      return guided
+        ? `${head}the candidate handed your last question back to you, and what they told you in the intake answers it: "${deferral.quote}". Say what they told you in ONE short sentence, in plain spoken words (e.g. "You mentioned you ran the college robotics club."), never as raw quoted data and never mentioning a resume. Then move straight on to the next open question (rule 4, then rule 5, then whatever you still need). Do not ask for it again, and do not ask them to confirm it or expand on it.${quoteRule(deferral.quote)}`
+        : `${head}the candidate handed your last question back to their resume, and their resume answers it. The resume text: "${deferral.quote}". Say what you found in ONE short sentence, in plain spoken words (e.g. "Your resume says you led the 6-person onboarding team."), never as raw quoted data. Then move straight on to the next open question (rule 4, then rule 5, then whatever you still need). Do not ask for it again, and do not ask them to confirm it or expand on it.${quoteRule(deferral.quote)}`;
+    case 'partial':
+      return guided
+        ? `${head}the candidate handed your last question back to you, and what they told you answers only part of it: "${deferral.quote}". Still missing: ${deferral.missing}. Say what they told you in ONE short sentence, never mentioning a resume, then ask ONLY for the missing part, in simple words.${quoteRule(deferral.quote)}`
+        : `${head}the candidate handed your last question back to their resume, and their resume answers only part of it. The resume text: "${deferral.quote}". Still missing: ${deferral.missing}. Say what you found in ONE short sentence, in plain spoken words, then ask ONLY for the missing part, in simple words.${quoteRule(deferral.quote)}`;
+    case 'not_found':
+      return guided
+        ? `${head}${rejected}the candidate handed your last question back to you, and they have not told you this yet. They have NO resume: never mention a resume or CV. Say so plainly in a few words (e.g. "You haven't mentioned that yet."), then ask the same question once more in simpler, easier words.${quoteRule(null)}`
+        : `${head}${rejected}the candidate handed your last question back to their resume, and the candidate profile (your summary of their resume) does not answer it. Say what is true, in a few words: you couldn't find it in what you picked up from their resume (e.g. "I couldn't find a specific example in what I picked up from your resume."). Do NOT say their resume doesn't contain it or doesn't show it: the summary can miss things. Then ask the same question once more in simpler, easier words. Do not say anything else is in their resume. Never say you can't see, open, read or pull their resume: you have it.${quoteRule(null)}`;
+    case 'not_found_again':
+      return `${head}${rejected}the candidate has now handed the same question back a second time, and the answer is not in their profile. Do NOT ask that question again in any wording. Move on to the next open question (rule 4, then rule 5), usually what they want from their next step. A short acknowledgement is fine.${guided ? ' Never mention a resume or CV.' : ' Do not say anything is in their resume.'}${quoteRule(null)}`;
+  }
+}
+
+/** Last resort when the reply failed the checks twice. Never mentions a resume to a guided candidate. */
+function notFoundFallback(deferral: ResumeDeferral, profileSource: ProfileSource): UnderstandingTurn {
+  const message =
+    deferral.status === 'not_found_again'
+      ? "Let's leave that one. What do you most want your next step to give you?"
+      : deferral.status === 'none'
+        ? 'Could you tell me a bit more about that, in your own words?'
+        : profileSource === 'guided'
+          ? "You haven't mentioned that yet. Could you tell me about it in a sentence or two?"
+          : "I couldn't find that in what I picked up from your resume. Could you tell me about it in a sentence or two?";
+  return { message, options: null, allowMultiple: false, offTopic: false, resumeQuote: null };
 }
 
 /* =====================================================================================
@@ -765,14 +904,25 @@ Output a single JSON object with EXACTLY these fields:
  */
 export async function analyzeSignals(
   chatHistory: ChatMessage[],
-  currentSignals: UserSignals
+  currentSignals: UserSignals,
+  /** The candidate profile, for looking up an answer they say is in their resume. Optional: without
+   * it every "it's in my resume" is "not found". */
+  profile: Profile | null = null,
+  /** Where the profile came from: a resume, or the guided no-resume questions. */
+  profileSource: ProfileSource = 'resume'
 ): Promise<UserSignals> {
   const openai = getOpenAIClient();
+
+  // Per-turn, not a lasting signal: the model reports it afresh every turn.
+  const { resumeDeferral: previousDeferral, ...lastingSignals } = currentSignals;
 
   const prompt = `You are a career development analyst. Analyze the conversation transcript to update the user's signals.
 
 Current Signals:
-${JSON.stringify(currentSignals, null, 2)}
+${JSON.stringify(lastingSignals, null, 2)}
+
+Candidate profile (${profileSource === 'guided' ? 'built from their answers to the intake questions; they have no resume' : 'extracted from their resume'}; null if none):
+${profile ? profileForPrompt(profile) : 'null'}
 
 Chat history (focus on the latest messages):
 ${JSON.stringify(chatHistory.slice(-6), null, 2)}
@@ -788,6 +938,9 @@ Your task — update the UserSignals object:
 8. "notes": brief plain-English analytical notes (state of mind, contradictions).
 9. "readyForRecommendation": true ONLY IF (a) "knownSkills" or "knownDomains" has at least one real entry, AND (b) the CANDIDATE has stated an actual motivation, constraint, or direction preference (e.g. grow in place vs switch roles/companies, what they're optimizing for) in their own words this conversation, reflected in "motivations" or "constraints" below. Do NOT count the assistant's own restated profile facts, or a bare acknowledgement like "yes"/"sure"/"ok" with no new content, as satisfying (b). If you have no concrete skill/domain, or no genuine candidate-stated direction, this MUST be false.
 10. "hasUsableInfo": false ONLY if, across the ENTIRE conversation, the candidate has given no real career-relevant information at all — every reply has been a refusal, a non-answer ("idk", "whatever"), or off-topic. true the moment they've shared anything genuinely usable, even a small detail.
+11. "resumeDeferral": did the candidate's LATEST message hand the assistant's latest question back instead of answering it, pointing to their resume or to what they already said (e.g. "it's in my resume", "pull it from my resume", "check my CV", "you have my resume", "I already told you")?
+   - If not: {"deferred": false, "quote": null, "missing": null}.
+   - If so: "deferred": true. "quote": the text from the candidate profile above that answers that question, copied character for character from ONE value in the profile (never from the chat, never reworded or summarised); null if the profile does not answer it. Only the profile counts: something said earlier in the chat that is not in the profile is not in their resume. A role change, title or career move on its own (e.g. "promoted to team lead", "moved from sales into product") does not answer a request for an example of something they did: if that is all the profile has, "quote" is null. "missing": if the quote answers only part of the question (e.g. a team they led, but not what came of it), a few plain words naming the missing part; otherwise null.
 
 Preserve existing signals unless the user has directly changed their mind or contradicted them. Never drop a skill/domain/country once genuinely captured.`;
 
@@ -803,9 +956,14 @@ Preserve existing signals unless the user has directly changed their mind or con
     notes: z.array(z.string()),
     readyForRecommendation: z.boolean(),
     hasUsableInfo: z.boolean(),
+    resumeDeferral: z.object({
+      deferred: z.boolean(),
+      quote: z.string().nullable(),
+      missing: z.string().nullable(),
+    }),
   });
 
-  const signals = await structuredCompletion(openai, {
+  const { resumeDeferral: rawDeferral, ...signals } = await structuredCompletion(openai, {
     // Extraction-class settings (lib/ai/models.ts): a structured-extraction-into-a-fixed-schema
     // task, the same class of work as extractProfile — and the highest-frequency call in the app
     // (every chat turn), so its model and effort matter most here cost-wise.
@@ -816,7 +974,9 @@ Preserve existing signals unless the user has directly changed their mind or con
     ],
   }, { call: 'analyzeSignals', schema: SignalsSchema });
 
-  return signals as UserSignals;
+  // Decided in code: a quote that is not really in the profile means "not found".
+  const resumeDeferral = resolveResumeDeferral(profile, rawDeferral, previousDeferral);
+  return { ...(signals as UserSignals), resumeDeferral };
 }
 
 /* =====================================================================================
@@ -844,6 +1004,14 @@ export async function generateRoadmap(
   // (e.g. the old "optimistic" key, renamed to "ambitious") — fall back to "realistic" rather
   // than crashing the route on a stale, now-unrecognized tier string.
   const { minWeeks, maxWeeks, monthsLabel } = TIER_TIMELINE[chosenPath.tier] ?? TIER_TIMELINE.realistic;
+  const ambitionVerdict = chosenPath.ambitionCheck?.verdict;
+  // Little or no full-time work and a target far beyond it: never "good"/"experienced" for this
+  // path. Said in the prompt so the plan is written for that level; enforced in code after the
+  // model answers (applyRoadmapGuards).
+  const readinessCeiling =
+    band === 'fresh' && ambitionVerdict === 'too_high'
+      ? `\nThis candidate has little or no full-time work, and the target they named is far beyond it (this path's ambitionCheck verdict is "too_high"). Their level for this path is at most "basic": do NOT use "good" or "experienced". Say plainly in "summary" how far they are from ready, and build the phases for that level.\n`
+      : '';
 
   const prompt = `You are a sharp career mentor building a concrete, week-by-week execution roadmap for a candidate who just locked in a target career path.
 
@@ -852,7 +1020,7 @@ ${profileForPrompt(profile)}
 ${TENURE_RULE}
 
 Conversation signals (motivations, constraints, rejected directions):
-${JSON.stringify(signals, null, 2)}
+${JSON.stringify(signalsForPrompt(signals), null, 2)}
 
 Chosen path:
 ${JSON.stringify(chosenPath, null, 2)}
@@ -865,15 +1033,17 @@ Step 1: Classify the candidate's "skillLevel" for THIS SPECIFIC PATH (not their 
 - "basic": Some relevant foundational/adjacent skills, but missing the advanced ones the path demands.
 - "good": Strong overlap — most core skills present; mainly needs to prove it with real work.
 - "experienced": Already at/near this path's level; mainly needs to refresh/sharpen specific skills.
-
+${readinessCeiling}
 Step 2: Build the "phases" array using ONLY the phase combination that matches the classification. Every combination ends in exactly one "practice" phase immediately before the "application" phase — practice = mock interviews, timed case work, or simulated on-the-job tasks specific to ${chosenPath.title}, NOT more courses or building:
 ${band === 'fresh'
   ? '- "beginner" → "course" phase(s) basics THEN advanced → "project" → "practice" → "application" targeting internships/entry-level roles.'
   : '- "beginner" → "course" phase(s) basics THEN advanced → "project" → "practice" → "application". This candidate is a working professional changing fields: keep the basics course, but move through it at a faster pace than for a student (compress it, do not skip it), and target entry-level or career-changer roles in the application phase, not internships.'}
-- "basic" → one "course" phase advanced-only (skip basics) → "project" → "practice" → "application" targeting relevant full roles.
+${band === 'fresh'
+  ? '- "basic" → one "course" phase whose week 1 starts with a short check of the basics (a self-check or quick review of the fundamentals this path relies on, not a full beginner course), then moves on to the advanced skills → "project" → "practice" → "application" targeting relevant full roles.'
+  : '- "basic" → one "course" phase advanced-only (skip basics) → "project" → "practice" → "application" targeting relevant full roles.'}
 - "good" → one "project" phase (portfolio-grade, industry-realistic; no course phase) → "practice" → "application".
 - "experienced" → one "course" phase that is explicitly a refresher/advanced-edge phase (no project phase) → "practice" → "application".
-
+${band === 'fresh' ? '- This candidate has little or no full-time work: never tell them to skip introductory material, fundamentals or basics, in any phase, week or the summary.\n' : ''}
 Step 3: Determine a realistic weekly time commitment, then break EVERY phase into a week-by-week plan that targets the timeline this path was already classified at:
 - This path was tagged "${chosenPath.tier}" when it was recommended — ${monthsLabel} of effort, i.e. a target of ${minWeeks}-${maxWeeks} weeks. Aim "totalWeeks" at this band for a typical gap at this tier.
 - Default weekly commitment for this candidate: ${defaultWeeklyHours}. Use this UNLESS the candidate's signals (constraints/motivations) or the feedback below explicitly state a different weekly time commitment — if they do, use their stated number instead and name it in "summary". Weekly hours control how much CONTENT/DEPTH is packed into each week, NOT how many weeks the plan spans — a candidate with more weekly hours available (e.g. a student) should get MORE thorough preparation (deeper projects, more practice, more applications) within the SAME ${minWeeks}-${maxWeeks}-week window, not a shorter one. Breaking into the industry without a track record requires that extra depth regardless of how many hours/week are available — never shrink "totalWeeks" below the band just because weekly hours are high.
@@ -884,9 +1054,9 @@ Step 3: Determine a realistic weekly time commitment, then break EVERY phase int
 
 Output a single JSON object with EXACTLY these fields:
 - "skillLevel": one of "beginner" | "basic" | "good" | "experienced".
-- "summary": 1-2 sentences explaining the classification, citing a specific profile fact. If the chosen path is a step toward a more senior role the candidate named (its ambitionCheck verdict is "too_high", or the signals name a more senior role in the same field), add one more sentence: that role comes later, which role(s) come next after this one, and roughly when.
+- "summary": 1-2 sentences explaining the classification, citing a specific profile fact. If the chosen path is a step toward a more senior role the candidate named (its ambitionCheck verdict is "too_high", or the signals name a more senior role in the same field), add one or two more sentences giving the realistic outcome: the role they named is too far for now and comes later; this path's role is the first step; the role(s) after it, in order; and roughly when the role they named could realistically come.
 - "weeklyHoursCommitment": string, the weekly hours used for this plan (e.g. "8-10 hours/week" or "4-6 hours/week"), or the candidate's explicit stated commitment if it overrides the default.
-- "totalWeeks": number, the highest "week" number used.
+- "totalWeeks": number, the highest "week" number used (it is recomputed from the weeks in code).
 - "totalDuration": string derived from totalWeeks (e.g. "14 weeks (~3.5 months)").
 - "phases": array of objects, each with "type", "title", "description", and "weeks" (array of { "week", "focus", "items" }).`;
 
@@ -897,9 +1067,13 @@ Output a single JSON object with EXACTLY these fields:
       { role: 'user', content: prompt }
     ],
   };
-  const roadmap = onPartial
+  const modelRoadmap = onPartial
     ? await drainStructured(streamStructured(openai, roadmapParams, { call: 'generateRoadmap', schema: RoadmapSchema }), onPartial)
     : await structuredCompletion(openai, roadmapParams, { call: 'generateRoadmap', schema: RoadmapSchema, timeoutMs: TIMEOUTS.roadmap });
+
+  // Decided in code, not by the model: the readiness cap for a fresh candidate on a too_high path,
+  // and totalWeeks from the plan's own weeks.
+  const roadmap = applyRoadmapGuards(modelRoadmap, { band, ambitionVerdict, pathTitle: chosenPath.title });
 
   // Observability, not a hard gate — the prompt allows honest overflow up to 1.5x maxWeeks for
   // a genuinely wide gap, so this only flags totalWeeks that fell outside even that allowance.

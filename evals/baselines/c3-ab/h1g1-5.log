@@ -1,0 +1,42 @@
+npm notice run hachi@0.1.0 npx
+npm notice run 'vitest' run --config evals/vitest.config.ts evals/suites/c3-path-traceability.eval.ts
+
+ RUN  v4.1.9 /Users/harshdeepsingh/Documents/dev-works/ai-career-coach
+
+stdout | evals/suites/c3-path-traceability.eval.ts > C3 — path traceability > every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills
+{"event":"llm_call","timestamp":"2026-12-06T10:28:18.079Z","sessionId":"unattributed","route":"unknown","call":"extractProfile","model":"gpt-6-luna","promptTokens":1370,"completionTokens":355,"cachedTokens":1367,"reasoningTokens":0,"outputTokens":355,"estimatedCostUsd":0.00019147,"pricingKnown":true,"durationMs":2664,"reasoningEffort":"none","maxOutputTokens":2048,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/c3-path-traceability.eval.ts > C3 — path traceability > every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills
+{"event":"llm_call","timestamp":"2026-12-06T10:28:28.497Z","sessionId":"unattributed","route":"unknown","call":"generatePaths","model":"gpt-6-luna","promptTokens":2325,"completionTokens":1412,"cachedTokens":0,"reasoningTokens":632,"outputTokens":780,"estimatedCostUsd":0.0009385,"pricingKnown":true,"durationMs":10078,"reasoningEffort":"medium","maxOutputTokens":5248,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+ ❯ evals/suites/c3-path-traceability.eval.ts (2 tests | 1 failed | 1 skipped) 17192ms
+     × every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills 17191ms
+     ↓ programmatic pre-check only (shape of a frozen snapshot deck)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  evals/suites/c3-path-traceability.eval.ts > C3 — path traceability > every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills
+AssertionError: Judged: The director path includes the vague upskill “Gain sustained experience managing and developing a team.”: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ evals/suites/c3-path-traceability.eval.ts:93:28
+     91|       });
+     92|
+     93|       expect(pass, reason).toBe(true);
+       |                            ^
+     94|     },
+     95|     240_000
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  15:58:14
+   Duration  17.44s (transform 119ms, setup 0ms, import 80ms, tests 17.19s, environment 0ms)
+

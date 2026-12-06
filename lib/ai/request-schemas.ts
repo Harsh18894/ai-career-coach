@@ -60,14 +60,26 @@ export const UserSignalsRequestSchema = z.object({
   notes: boundedStringArray,
   readyForRecommendation: z.boolean(),
   hasUsableInfo: z.boolean(),
+  // Round-trips from analyzeSignals to the next understanding turn. Its quote is checked against
+  // the profile again on the server before it reaches a prompt (trustedDeferral).
+  resumeDeferral: z
+    .object({
+      status: z.enum(['none', 'found', 'partial', 'not_found', 'not_found_again']),
+      quote: boundedString.nullable(),
+      missing: boundedString.nullable(),
+    })
+    .nullish(),
 });
+
+/** Mirrors ProfileSource in lib/state/conversation.ts. */
+const ProfileSourceSchema = z.enum(['resume', 'guided']);
 
 /** Mirrors CoachTurn in lib/ai/coach.ts. A discriminated union rather than a loose object
  * because `chosenPath.title` is interpolated raw into the system message on the path_locked
  * branch — that field has to be something the model produced and the schema recognises, not
  * an arbitrary string a caller chose. */
 export const CoachTurnRequestSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('understanding') }),
+  z.object({ kind: z.literal('understanding'), profileSource: z.enum(['resume', 'guided']).optional() }),
   z.object({ kind: z.literal('ask_country'), detectedCountries: boundedStringArray }),
   z.object({ kind: z.literal('ask_preferences') }),
   z.object({ kind: z.literal('insufficient_info') }),
@@ -97,6 +109,9 @@ export const CoachAnalyzeBodySchema = z.object({
   action: z.literal('analyze'),
   messages: ChatHistorySchema,
   signals: UserSignalsRequestSchema,
+  // Optional: lets analyzeSignals look up an answer the candidate says is in their resume.
+  profile: ProfileSchema.nullish(),
+  profileSource: ProfileSourceSchema.nullish(),
 });
 
 export const CoachRecommendBodySchema = z.object({
@@ -135,6 +150,8 @@ export const CoachUnderstandingTurnBodySchema = z.object({
   messages: ChatHistorySchema,
   signals: UserSignalsRequestSchema,
   profile: ProfileSchema.nullish(),
+  /** 'guided' = the profile came from the no-resume questions: the coach never mentions a resume. */
+  profileSource: ProfileSourceSchema.nullish(),
 });
 
 /** Every action the route serves. `chat` is last because it is also the default when no action

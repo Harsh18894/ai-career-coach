@@ -1,0 +1,19 @@
+npm notice run hachi@0.1.0 npx
+npm notice run 'vitest' run --config evals/vitest.config.ts evals/suites/c3-path-traceability.eval.ts
+
+ RUN  v4.1.9 /private/tmp/claude-501/s/708157040606/scratchpad/c3-h1only
+
+stdout | evals/suites/c3-path-traceability.eval.ts > C3 — path traceability > every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills
+{"event":"llm_call","timestamp":"2026-12-06T10:25:18.183Z","sessionId":"unattributed","route":"unknown","call":"extractProfile","model":"gpt-6-luna","promptTokens":1370,"completionTokens":394,"cachedTokens":1367,"reasoningTokens":0,"outputTokens":394,"estimatedCostUsd":0.00021097,"pricingKnown":true,"durationMs":3296,"reasoningEffort":"none","maxOutputTokens":2048,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+stdout | evals/suites/c3-path-traceability.eval.ts > C3 — path traceability > every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills
+{"event":"llm_call","timestamp":"2026-12-06T10:25:30.579Z","sessionId":"unattributed","route":"unknown","call":"generatePaths","model":"gpt-6-luna","promptTokens":2266,"completionTokens":1631,"cachedTokens":0,"reasoningTokens":944,"outputTokens":687,"estimatedCostUsd":0.0010421,"pricingKnown":true,"durationMs":11878,"reasoningEffort":"medium","maxOutputTokens":5248,"finishReason":"stop","streamed":false,"ok":true,"isSample":false}
+
+ ✓ evals/suites/c3-path-traceability.eval.ts (2 tests | 1 skipped) 20013ms
+     ✓ every recommended path is traceable to a profile fact/signal, constraint-safe, and has concrete upskills  20012ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  15:55:14
+   Duration  20.27s (transform 175ms, setup 0ms, import 94ms, tests 20.01s, environment 0ms)
+

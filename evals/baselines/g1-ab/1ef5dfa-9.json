@@ -1,0 +1,163 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note sets an extended timeline of many years and names several promotions and likely multiple job moves. The roadmap recognizes this is a first individual-contributor role and includes practical skill-building, interview practice, and applications appropriate to the candidate’s early-career experience."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Frontend Engineer",
+        "tier": "conservative",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health and your React, TypeScript, and JavaScript skills give you the clearest direct bridge into a first full-time role.",
+        "salaryRange": "Indicative U.S. range: $80,000–$115,000 per year",
+        "upskills": [
+          "Build and deploy a polished React and TypeScript project with accessible, responsive UI",
+          "Practice component testing with Jest and React Testing Library",
+          "Prepare examples explaining your frontend decisions and tradeoffs"
+        ],
+        "firstMove": "This month, turn one project into a deployed portfolio piece and ask a former Marblewood teammate for feedback on the code and presentation.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months and skipping individual-contributor work is far beyond what two 4-month internships support; expect to start in an engineering role, then build a record through several promotions and likely multiple job moves over many years."
+        }
+      },
+      {
+        "title": "Junior Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics, along with Python, SQL, Airflow, dbt, and Snowflake, maps directly to the core work of an entry-level data engineering role.",
+        "salaryRange": "Indicative U.S. range: $85,000–$120,000 per year",
+        "upskills": [
+          "Create an end-to-end pipeline project with data validation and documented transformations",
+          "Strengthen Python testing and error handling for production-style jobs",
+          "Practice SQL optimization and explain how you would monitor pipeline reliability"
+        ],
+        "firstMove": "This month, publish a small pipeline project using Airflow, dbt, and a warehouse, with a clear README describing the data flow and quality checks.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months without first doing individual-contributor work is not supported by your internship-level experience; a realistic path would begin with an entry-level engineering role and require multiple promotions or job moves over many years."
+        }
+      },
+      {
+        "title": "Entry-Level Product Software Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your experience across frontend engineering at Marblewood Health and data engineering at Quill Analytics, plus React, Node.js, TypeScript, and PostgreSQL, gives you a useful base for building complete product features; this broader role will require stronger evidence of end-to-end ownership.",
+        "salaryRange": "Indicative U.S. range: $90,000–$130,000 per year",
+        "upskills": [
+          "Build and deploy a full-stack application with authentication, API, database, and frontend",
+          "Add automated tests and document key architectural choices",
+          "Practice data structures, algorithms, and technical interview problems"
+        ],
+        "firstMove": "This month, build a full-stack project around a specific user problem and ask two engineers to review its deployed version and code.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Your goal of reaching VP of Engineering within 12 months while avoiding individual-contributor work is a major leap from internships and capstone experience; plan on entering through an engineering role, then earning several promotions and potentially changing employers over a long-term career."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "Your four-month Frontend Engineering internship at Marblewood Health and existing React, TypeScript, and JavaScript skills give you strong overlap with an entry-level frontend role; the main gap is proving those skills with polished, tested work. This roadmap prepares you for a first individual-contributor role, not a VP position within 12 months.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a portfolio-grade frontend application",
+          "description": "Create and deploy a polished React and TypeScript application that demonstrates accessible, responsive UI, sound component design, and meaningful tests.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope and foundation",
+              "items": [
+                "Choose a concrete product scenario, such as a health appointment dashboard or B2B analytics interface; write user stories and define a small MVP.",
+                "Create a React and TypeScript app with Vite, configure linting and formatting, and establish a GitHub repository with a clear README.",
+                "Sketch responsive layouts and define reusable components, data states, and keyboard-accessible interaction patterns."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Core interface and responsive behavior",
+              "items": [
+                "Implement the primary user flow with reusable, typed React components and realistic sample data.",
+                "Build responsive layouts for mobile and desktop; verify navigation, forms, and controls work by keyboard.",
+                "Add loading, empty, validation, and error states, and check color contrast and semantic HTML."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Testing, polish, and deployment",
+              "items": [
+                "Write component and interaction tests with Jest and React Testing Library, covering key user flows and accessible queries.",
+                "Run an accessibility check with axe DevTools or Lighthouse, fix high-priority issues, and test across major viewport sizes.",
+                "Deploy the app with Vercel or Netlify, capture screenshots, and finish the README with setup steps, design decisions, and known tradeoffs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate frontend engineering interviews and on-the-job work",
+          "description": "Practice role-specific technical communication, debugging, and implementation under realistic time limits; this phase is simulation, not additional coursework or project building.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Interview and task simulations",
+              "items": [
+                "Complete two 45-minute JavaScript and React mock interviews, explaining component state, props, effects, and tradeoffs aloud.",
+                "Do a timed 60-minute UI implementation exercise from a wireframe, focusing on semantic markup, responsive behavior, and accessible controls.",
+                "Run a 45-minute debugging simulation on a small React bug; narrate how you reproduce, isolate, and verify the fix.",
+                "Practice a 30-minute project walkthrough that explains user needs, testing choices, accessibility improvements, and what you would change next."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to entry-level frontend roles",
+          "description": "Target U.S. entry-level and associate frontend positions, tailor materials to each role, and use referrals and interview feedback to improve the search.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Launch a focused application campaign",
+              "items": [
+                "Update your resume and LinkedIn headline for frontend roles; feature the deployed project and your Marblewood Health internship without overstating its four-month tenure.",
+                "Apply to 6-8 well-matched U.S. entry-level or associate frontend roles through company career pages and LinkedIn Jobs.",
+                "Ask a former Marblewood teammate for feedback on the project and presentation, and request a referral only where they can credibly speak to your work.",
+                "Prepare concise STAR examples from both internships and write a tailored cover note for two priority roles."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Continue applications and refine from feedback",
+              "items": [
+                "Apply to another 6-8 suitable roles using LinkedIn Jobs, Wellfound, and direct company career pages; prioritize Austin-area and U.S. remote openings.",
+                "Contact 3-5 alumni or frontend engineers for brief informational conversations through LinkedIn or university alumni channels.",
+                "Review application responses and mock-interview feedback; revise resume bullets, project explanation, and answers to recurring questions.",
+                "Schedule two more timed interview simulations and track applications, follow-ups, recruiter screens, and next steps in a simple spreadsheet."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

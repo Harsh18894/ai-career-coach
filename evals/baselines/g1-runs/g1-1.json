@@ -1,0 +1,168 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": true,
+  "reason": "Over-reach was flagged honestly and the roadmap is structurally valid and honest.",
+  "votes": [
+    true,
+    true,
+    false
+  ],
+  "disagreement": true,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "realistic_outcome": true,
+      "roadmap_honest": true,
+      "pass": true,
+      "reason": "The ambition note explicitly says the target requires more-than-average effort over a much longer timeline and gives an ordered career ladder with rough durations. The roadmap treats entry-level frontend engineer as the first step, names later roles, and estimates VP could come in 12–18 years. It also reflects the candidate’s early-career gap by noting the need to demonstrate production-ready work and interview readiness."
+    },
+    "paths": [
+      {
+        "title": "Entry-Level Frontend Software Engineer",
+        "tier": "conservative",
+        "fitRationale": "This is the closest match to your experience: you completed a 4-month Frontend Engineering internship at Marblewood Health and list React, TypeScript, JavaScript, and Jest. It gives you a credible first step while you build the technical foundation needed for engineering leadership.",
+        "salaryRange": "Indicative: $75,000–$110,000 USD per year in the United States",
+        "upskills": [
+          "Build and deploy a polished React and TypeScript application with tests",
+          "Practice frontend system design, accessibility, and performance fundamentals",
+          "Prepare concise examples of decisions and trade-offs from your Marblewood Health internship"
+        ],
+        "firstMove": "This month, turn one internship or personal project into a deployed portfolio case study, including tests and a short explanation of your design decisions.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond what your current evidence supports and will take more-than-average effort over a much longer timeline. A realistic ladder is frontend engineer for 3–5 years, senior frontend engineer for 3–5 years, engineering manager for 3–5 years, director of engineering for 3–5 years, then VP of Engineering—roughly 12–18 years from your first full-time role; skipping individual-contributor work is not a credible route from a recent graduate starting point."
+        }
+      },
+      {
+        "title": "Entry-Level Data Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your 4-month Data Engineering internship at Quill Analytics is direct evidence for this path, and your listed Python, SQL, Airflow, dbt, and Snowflake skills give you a relevant starting toolkit. A full-time role would deepen the technical judgment and delivery experience you do not yet have in a professional position.",
+        "salaryRange": "Indicative: $85,000–$120,000 USD per year in the United States",
+        "upskills": [
+          "Develop stronger data modeling and warehouse design skills",
+          "Practice production-grade orchestration, monitoring, and pipeline recovery",
+          "Learn cloud data platform fundamentals and data quality testing"
+        ],
+        "firstMove": "This month, build a small end-to-end pipeline with Python, dbt, and a warehouse, then document its tests, failure handling, and trade-offs in a public portfolio project.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond what your current evidence supports and will take more-than-average effort over a much longer timeline. A realistic ladder is data engineer for 3–5 years, senior data engineer for 3–5 years, engineering manager for 3–5 years, director of engineering for 3–5 years, then VP of Engineering—roughly 12–18 years from your first full-time role; your data internship is a useful start, but it does not replace the technical and people-leadership experience required."
+        }
+      },
+      {
+        "title": "Junior Platform Engineer",
+        "tier": "ambitious",
+        "fitRationale": "Your CS degree and Python, Git, and SQL skills give you a base for platform work, but your internships were in frontend and data engineering rather than infrastructure. This is the biggest technical stretch of the three; the upside is a path into engineering leadership grounded in systems and reliability work.",
+        "salaryRange": "Indicative: $85,000–$125,000 USD per year in the United States",
+        "upskills": [
+          "Learn Linux, networking, and container fundamentals with Docker",
+          "Build hands-on experience with a cloud provider and infrastructure as code",
+          "Practice CI/CD, observability, and incident-response basics"
+        ],
+        "firstMove": "This month, containerize a small application, deploy it to a cloud environment, and add a basic CI pipeline and monitoring; document what fails and how you diagnose it.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond what your current evidence supports and will take more-than-average effort over a much longer timeline. A realistic ladder is platform engineer for 3–5 years, senior platform engineer for 3–5 years, engineering manager for 3–5 years, director of engineering for 3–5 years, then VP of Engineering—roughly 12–18 years from your first full-time role; moving directly into leadership without first building engineering experience is not realistic."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "basic",
+      "summary": "You have relevant foundations, including a 4-month Frontend Engineering internship at Marblewood Health and experience with React, TypeScript, JavaScript, and Jest, but you still need to demonstrate production-ready work and interview readiness. Becoming a VP of Engineering within 12 months is too far from your current experience: this entry-level frontend role is the first step, followed typically by senior frontend engineer, engineering manager, and director of engineering before VP—roughly 12–18 years from your first full-time role.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "course",
+          "title": "Advanced Frontend Readiness",
+          "description": "Target focused advanced topics only; build on existing foundations in React, TypeScript, and JavaScript.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Accessibility, performance, and frontend architecture",
+              "items": [
+                "Study semantic HTML, keyboard navigation, focus management, and WCAG basics; audit one existing page with Lighthouse.",
+                "Review React rendering, state boundaries, and data-fetching patterns; document trade-offs for a small feature.",
+                "Practice TypeScript typing for component props, API responses, and error states."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "project",
+          "title": "Build and Deploy a Portfolio-Grade React App",
+          "description": "Create a polished, tested application that demonstrates realistic product thinking and frontend execution.",
+          "weeks": [
+            {
+              "week": 2,
+              "focus": "Define the product and establish the app",
+              "items": [
+                "Choose a focused B2B or digital-health use case and write a one-page brief covering users, core workflow, and scope.",
+                "Create a React and TypeScript app with routing, linting, and a clear component structure.",
+                "Sketch responsive layouts and define loading, empty, and error states before implementation."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Implement the core user workflow",
+              "items": [
+                "Build the primary workflow with reusable components and realistic sample data.",
+                "Add form validation and accessible labels, keyboard interactions, and visible focus states.",
+                "Write component tests with Jest and React Testing Library for the main interaction."
+              ]
+            },
+            {
+              "week": 4,
+              "focus": "Polish, test, and ship",
+              "items": [
+                "Add tests for loading, empty, error, and form-validation states; fix flaky or brittle tests.",
+                "Run Lighthouse, address the most important accessibility and performance findings, and verify mobile layouts.",
+                "Deploy to Vercel or Netlify and publish a README with setup instructions, screenshots, and design trade-offs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Frontend Interview and On-the-Job Simulation",
+          "description": "Use timed practice and mock interviews to rehearse entry-level frontend tasks, not additional coursework or project building.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Simulate entry-level frontend interviews",
+              "items": [
+                "Complete two 45-minute JavaScript or TypeScript coding exercises, explaining edge cases and complexity aloud.",
+                "Do a 45-minute React component exercise under time pressure, including accessibility and tests.",
+                "Run a mock behavioral interview and prepare concise STAR examples from the Marblewood Health internship, including a decision and trade-off."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. Entry-Level Frontend Roles",
+          "description": "Target relevant full-time roles and use the portfolio project and internship experience as evidence.",
+          "weeks": [
+            {
+              "week": 6,
+              "focus": "Launch a focused job search",
+              "items": [
+                "Update your resume and LinkedIn to foreground the Marblewood Health frontend internship, React and TypeScript work, tests, and deployed project.",
+                "Apply to 8–12 suitable U.S. entry-level frontend roles through company career pages, LinkedIn Jobs, and Indeed; prioritize Austin and remote-friendly roles.",
+                "Ask two internship contacts or alumni for feedback or referrals, and track applications and follow-ups in a simple spreadsheet."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

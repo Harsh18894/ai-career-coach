@@ -1,0 +1,95 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “board-facing dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “leading a three-person workstream and mentoring junior analysts without formal people-management authority”; Signal: “manage people.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “workstream leadership rather than formal people management” and “board-facing dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite specific profile facts or signals, stay at Ledgerly as required, and list concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Lead Revenue Operations Analyst at Ledgerly",
+        "tier": "conservative",
+        "fitRationale": "You’ve spent 5 years as Senior Analyst, Revenue Operations at Ledgerly and now own a board-facing dashboard. A formal lead-level IC role would recognize that broader ownership without requiring an immediate move into people management.",
+        "salaryRange": "Indicative: CAD $100,000–$130,000 per year",
+        "upskills": [
+          "Build a written case for lead-level scope using measurable outcomes from forecasting and executive reporting",
+          "Document standards for dashboard ownership, data quality, and revenue reporting",
+          "Develop a delegation plan for the three-person workstream you lead"
+        ],
+        "firstMove": "This month, draft a one-page proposal for a Lead Analyst role that spells out your expanded scope, business impact, and the decisions you should own.",
+        "ambitionCheck": {
+          "verdict": "too_low",
+          "note": "A lead IC role would recognize your board-facing dashboard and workstream leadership, but stopping there undersells your stated interest in managing people; make the formal manager conversation part of your plan."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager at Ledgerly",
+        "tier": "realistic",
+        "fitRationale": "This is the clearest step toward your stated goal of managing people: you already lead a three-person workstream and mentor junior analysts, while your forecasting and executive reporting responsibilities give you a base for broader team ownership.",
+        "salaryRange": "Indicative: CAD $120,000–$160,000 per year",
+        "upskills": [
+          "Create a people-management plan covering coaching, performance feedback, and workload allocation",
+          "Strengthen revenue planning and scenario analysis for leadership decisions",
+          "Define team metrics that connect forecast accuracy, data quality, and commercial outcomes",
+          "Prepare a staffing and operating plan for a formal RevOps team"
+        ],
+        "firstMove": "This month, ask your manager to define the specific outcomes and people-management responsibilities Ledgerly would require for a Revenue Operations Manager promotion.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A manager role matches your goal and is supported by your three-person workstream leadership, mentoring, and expanded forecasting ownership."
+        }
+      },
+      {
+        "title": "Senior Manager, Revenue Operations at Ledgerly",
+        "tier": "ambitious",
+        "fitRationale": "You have substantial ownership in revenue operations at Ledgerly, including executive reporting and a board-facing dashboard, but your current profile shows workstream leadership rather than formal people management. This is a credible longer-term in-company target, not the next immediate step.",
+        "salaryRange": "Indicative: CAD $150,000–$195,000 per year",
+        "upskills": [
+          "Build a track record managing and developing direct reports",
+          "Own cross-functional planning across Sales, Finance, and executive leadership",
+          "Develop capacity planning and operating rhythms for a larger RevOps team",
+          "Show measurable impact on forecast accuracy, revenue processes, and team performance"
+        ],
+        "firstMove": "This month, ask your manager what business results and team scope would justify a future Senior Manager role, then map those expectations to the next promotion step.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a reach from leading a workstream without formal direct reports and will take more-than-average effort—plan roughly 3–5 years, first moving into Revenue Operations Manager for about 1–2 years, then building broader team and cross-functional ownership as a Senior Manager candidate for another 2–3 years."
+        }
+      }
+    ]
+  }
+}

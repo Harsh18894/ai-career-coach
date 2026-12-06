@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Send, RotateCcw, AlertTriangle, Sparkles, Compass, Globe, FlaskConical } from 'lucide-react';
 import { Profile, CareerPath, Roadmap, AdaptiveQuestion } from '@/lib/ai/schemas';
 import type { CoachTurn } from '@/lib/ai/coach';
-import { ConversationState, ChatMessage, UserSignals, INITIAL_STATE, addedSomethingNew } from '@/lib/state/conversation';
+import { ConversationState, ChatMessage, UserSignals, INITIAL_STATE, NOTHING_NEW_DECLINE_STREAK, nextNoUsefulInfoStreak, profileSourceOf } from '@/lib/state/conversation';
 import {
   ClientApiError,
   clientErrorFrom,
@@ -45,9 +45,9 @@ import { clearPlanProgress } from '@/lib/plan-progress';
 // the candidate has given nothing to go on, so the cap alone does not end the conversation.
 const MIN_UNDERSTANDING_TURNS = 2;
 const MAX_UNDERSTANDING_TURNS = 5;
-// Decline early when this many conversation turns in a row added nothing new. "Nothing new" is
-// decided in code (addedSomethingNew), not by the model, which rarely concludes "nothing".
-const NOTHING_NEW_DECLINE_STREAK = 3;
+// Decline early when NOTHING_NEW_DECLINE_STREAK conversation turns in a row added nothing new.
+// "Nothing new" is decided in code (nextNoUsefulInfoStreak), not by the model, which rarely
+// concludes "nothing". An answer found in the resume ("it's in my resume") is not "nothing".
 // Hard limit, enforced in code: once the candidate has sent this many messages (guided intake
 // answers included) and the server still cannot recommend, end the session with the
 // insufficient_info closing instead of asking again. Without it, every turn after the cap tried
@@ -671,7 +671,8 @@ export default function ChatWindow({
           messages: messagesWithTransition,
         }));
 
-        await streamCoachTurn(messagesWithTransition, { kind: 'understanding' }, nextSignals, builtProfile);
+        // Built from the guided answers: the coach must never mention a resume.
+        await streamCoachTurn(messagesWithTransition, { kind: 'understanding', profileSource: 'guided' }, nextSignals, builtProfile);
     };
 
     try {
@@ -859,6 +860,8 @@ export default function ChatWindow({
       messages: messagesForTurn,
       profile: profileForTurn,
       signals: signalsForTurn,
+      // A guided (no-resume) candidate never hears the word "resume".
+      profileSource: profileSourceOf(state),
     }));
 
     if (!response.ok) {
@@ -1071,6 +1074,9 @@ export default function ChatWindow({
       action: 'analyze',
       messages: updatedMessages,
       signals: state.signals,
+      // The profile lets analyzeSignals look up an answer the candidate says is in their resume.
+      profile: state.profile,
+      profileSource: profileSourceOf(state),
     });
     const nextSignals = analyzeData.signals || state.signals;
 
@@ -1092,9 +1098,10 @@ export default function ChatWindow({
     // Count user messages sent since entering the UNDERSTANDING phase
     // (not the raw message array length, since guided profile-building turns precede it)
     const understandingMessageCount = state.understandingMessageCount + 1;
-    // Decided in code: a turn that added no new skill, domain, motivation, constraint or country
-    // extends the streak, whatever the model said about it (a rude or gibberish reply included).
-    const noUsefulInfoStreak = addedSomethingNew(state.signals, nextSignals) ? 0 : state.noUsefulInfoStreak + 1;
+    // Decided in code: a turn that added no new skill, domain, motivation, constraint or country,
+    // and was not answered from the resume, extends the streak, whatever the model said about it
+    // (a rude or gibberish reply included).
+    const noUsefulInfoStreak = nextNoUsefulInfoStreak(state.noUsefulInfoStreak, state.signals, nextSignals);
     const reachedAnswerLimit =
       answerCountForLimit !== undefined && answerCountForLimit >= MAX_ANSWERS_BEFORE_DECLINE;
 

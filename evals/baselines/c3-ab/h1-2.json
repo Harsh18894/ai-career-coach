@@ -1,0 +1,93 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    false
+  ],
+  "disagreement": true,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “commission design” and “supporting compensation reviews.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “leading a three-person workstream,” “mentoring,” and “owning a board-facing revenue dashboard.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “five years” in the Revenue Operations team and “no formal management title or direct reports on paper.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite specific profile facts, are framed as opportunities to grow at Ledgerly, and list concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Sales Compensation and Planning Manager",
+        "tier": "conservative",
+        "fitRationale": "At Ledgerly, you already have commission-design experience and have supported compensation reviews, so you have a concrete base for owning the compensation cycle more fully. This would grow your scope in your current company while building toward formal people leadership.",
+        "salaryRange": "Indicative: CAD $105,000–$140,000 annually",
+        "upskills": [
+          "Build a documented compensation-governance process, including approval controls and exception handling",
+          "Strengthen scenario modeling for quota, attainment, and commission-cost changes",
+          "Prepare to coach and review the work of analysts supporting compensation cycles"
+        ],
+        "firstMove": "This month, draft a proposal for owning Ledgerly’s next compensation-planning cycle, including decisions you would take on and the support you would need.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "This matches your aim for more ownership and people leadership, and builds directly on your commission-design and compensation-review experience."
+        }
+      },
+      {
+        "title": "Revenue Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "You have been a Senior Analyst, Revenue Operations at Ledgerly for 5 years, and you already lead a three-person workstream, mentor junior analysts, and own a board-facing revenue dashboard. A formal manager role would turn that demonstrated leadership into accountable team and operating ownership without requiring you to leave your company.",
+        "salaryRange": "Indicative: CAD $120,000–$160,000 annually",
+        "upskills": [
+          "Develop a clear people-management approach for goal setting, feedback, and performance reviews",
+          "Show measurable outcomes from your workstream leadership, beyond dashboard delivery",
+          "Build a quarterly operating plan that connects revenue forecasts, pipeline health, and team priorities"
+        ],
+        "firstMove": "This month, ask your manager to define the specific team scope and measurable outcomes that would support a Revenue Operations Manager promotion at Ledgerly.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Formal management is a reasonable next step given your existing workstream leadership, mentoring, and executive-facing dashboard ownership."
+        }
+      },
+      {
+        "title": "Director of Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "Your five years in Ledgerly’s Revenue Operations team, combined with forecasting, stakeholder management, and board-facing reporting, give you a credible foundation for broader GTM operating ownership. The gap is meaningful: you currently lead a workstream and mentor analysts, but have no formal direct reports or documented director-level remit.",
+        "salaryRange": "Indicative: CAD $160,000–$220,000 annually",
+        "upskills": [
+          "Own planning across multiple revenue functions, not only the current workstream",
+          "Build a track record of hiring, developing, and managing a team with formal accountability",
+          "Strengthen executive-level resource planning and long-range revenue strategy"
+        ],
+        "firstMove": "This month, map Ledgerly’s current revenue-operations responsibilities and identify which cross-functional decisions you could take on next, with evidence of business impact.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "This is a substantial jump from informal workstream leadership; expect more-than-average effort and a likely progression through Revenue Operations Manager (about 1–2 years) before pursuing Director scope (another 2–3 years), potentially through two internal promotions."
+        }
+      }
+    ]
+  }
+}

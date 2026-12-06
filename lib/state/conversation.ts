@@ -29,6 +29,34 @@ export type UserSignals = {
   // No longer used to decide when to stop asking (see addedSomethingNew). Still produced by
   // analyzeSignals; follow-up: remove it from the schema and prompt.
   hasUsableInfo: boolean;
+  // Whether the latest answer handed the question back to the resume ("it's in my resume"), and
+  // what the profile holds for it. Set per turn by analyzeSignals, verified in code against the
+  // profile (lib/ai/resume-lookup.ts). Absent on signals saved before this existed.
+  resumeDeferral?: ResumeDeferral | null;
+};
+
+/** Where the profile came from: extracted from a resume, or built from the guided no-resume
+ * questions. A guided candidate has no resume, so the coach must never mention one. */
+export type ProfileSource = 'resume' | 'guided';
+
+/** Decided from saved state, so it survives a restored session: only the guided intake records
+ * answers in `profileBuildAnswers`. */
+export function profileSourceOf(state: Pick<ConversationState, 'profileBuildAnswers'>): ProfileSource {
+  return state.profileBuildAnswers.length > 0 ? 'guided' : 'resume';
+}
+
+/**
+ * How the coach answers "it's in my resume":
+ * - none: the latest answer was not a dodge.
+ * - found: the profile answers the question. `quote` is the profile text, checked in code.
+ * - partial: the profile answers part of it. `missing` names what is still needed.
+ * - not_found: the profile does not answer it. The coach says so and asks once more, simpler.
+ * - not_found_again: a second dodge of that same question. The coach moves on.
+ */
+export type ResumeDeferral = {
+  status: 'none' | 'found' | 'partial' | 'not_found' | 'not_found_again';
+  quote: string | null;
+  missing: string | null;
 };
 
 export type ConversationState = {
@@ -116,4 +144,22 @@ export function addedSomethingNew(before: UserSignals, after: UserSignals): bool
     if ((after[key] ?? []).some((entry) => normalise(entry) !== '' && !seen.has(normalise(entry)))) return true;
   }
   return !before.country?.trim() && Boolean(after.country?.trim());
+}
+
+/** Three conversation answers in a row that add nothing new close the session (before the first deck). */
+export const NOTHING_NEW_DECLINE_STREAK = 3;
+
+/** An answer the coach found in the resume (in full or in part) is a real answer, not an empty one. */
+export function answeredFromResume(signals: UserSignals): boolean {
+  const status = signals.resumeDeferral?.status;
+  return status === 'found' || status === 'partial';
+}
+
+/**
+ * The "nothing new" streak after a turn. A turn that added a skill, domain, motivation,
+ * constraint or country restarts it, and so does an answer found in the resume: "it's in my
+ * resume" when it really is there never counts toward closing the session.
+ */
+export function nextNoUsefulInfoStreak(streak: number, before: UserSignals, after: UserSignals): number {
+  return addedSomethingNew(before, after) || answeredFromResume(after) ? 0 : streak + 1;
 }

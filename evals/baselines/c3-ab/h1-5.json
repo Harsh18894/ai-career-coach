@@ -1,0 +1,94 @@
+{
+  "id": "C3",
+  "title": "Path traceability",
+  "type": "mixed",
+  "pass": true,
+  "reason": "All 3 paths passed programmatic shape checks and were judged traceable, constraint-safe, and concrete.",
+  "votes": [
+    true,
+    true,
+    true
+  ],
+  "disagreement": false,
+  "meta": {
+    "preCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "paths": [
+        {
+          "traceable": true,
+          "source": "Profile: “Expanded from hands-on analyst work into leading a three-person workstream and owning an executive dashboard used in board meetings.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “Mentors junior analysts and leads a workstream but has no formal management title or direct reports.” Signal: “manage people.”",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        },
+        {
+          "traceable": true,
+          "source": "Profile: “owning an executive dashboard used in board meetings.” The profile also notes the title has remained unchanged for three years despite expanded scope.",
+          "constraint_safe": true,
+          "upskills_concrete": true
+        }
+      ],
+      "pass": true,
+      "reason": "All three paths cite specific profile facts or signals, can be pursued as growth within the current company, and list concrete upskills."
+    },
+    "paths": [
+      {
+        "title": "Revenue Operations Lead",
+        "tier": "conservative",
+        "fitRationale": "At Ledgerly, you’ve spent 3 years as a Senior Analyst and already lead a three-person workstream, mentor junior analysts, and own a dashboard used in board meetings. A formal lead role would recognize that expanded ownership without requiring a big change in your current path.",
+        "salaryRange": "CAD $105,000–$135,000 (indicative)",
+        "upskills": [
+          "Document the workstream’s outcomes with baseline and after-change metrics",
+          "Build a coaching and delegation plan for the analysts you support",
+          "Strengthen executive updates that connect RevOps work to business results"
+        ],
+        "firstMove": "This month, write a one-page case for a Revenue Operations Lead scope at Ledgerly, including the workstream you lead, board-dashboard ownership, and measurable outcomes you can substantiate.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "A lead role matches your existing workstream leadership and mentoring, while formalizing ownership you already demonstrate."
+        }
+      },
+      {
+        "title": "Sales Operations Manager",
+        "tier": "realistic",
+        "fitRationale": "Your Revenue Operations Analyst-to-Senior Analyst progression at Ledgerly, plus experience in commission design, forecasting, and stakeholder management, gives you a credible base to manage a sales-operations team in place. The main gap is formal people management: your profile shows mentoring and workstream leadership, but no direct reports.",
+        "salaryRange": "CAD $120,000–$155,000 (indicative)",
+        "upskills": [
+          "Practice setting goals and giving structured performance feedback",
+          "Build fluency in quota, territory, and capacity planning",
+          "Quantify the impact of commission-engine and forecasting improvements"
+        ],
+        "firstMove": "This month, ask your manager to sponsor a defined people-leadership trial—such as assigning and reviewing work for one junior analyst—with success measures and a review date.",
+        "ambitionCheck": {
+          "verdict": "aligned",
+          "note": "Managing people fits your stated motivation, and your mentoring and three-person workstream leadership provide relevant evidence, though you still need a formal management track record."
+        }
+      },
+      {
+        "title": "Director of Revenue Operations",
+        "tier": "ambitious",
+        "fitRationale": "You already own an executive dashboard used in board meetings and have broadened your scope beyond hands-on analysis at Ledgerly. Those are useful foundations for broader RevOps strategy, but your profile does not yet show formal management responsibility or quantified enterprise-wide impact.",
+        "salaryRange": "CAD $160,000–$220,000 (indicative)",
+        "upskills": [
+          "Develop annual go-to-market planning and operating-model design",
+          "Build a track record of measurable revenue or efficiency outcomes across teams",
+          "Gain experience hiring, managing, and developing direct reports",
+          "Strengthen executive-level financial storytelling and resource planning"
+        ],
+        "firstMove": "This month, assemble a quantified portfolio of your dashboard, forecasting, and commission-engine work, then review with your manager what scope and leadership milestones would put you on a director track.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A director move is beyond the evidence you have today; expect roughly 3–5 years and at least two steps—first formal team management as a Revenue Operations or Sales Operations Manager, then broader RevOps leadership—before a director-level promotion is credible."
+        }
+      }
+    ]
+  }
+}

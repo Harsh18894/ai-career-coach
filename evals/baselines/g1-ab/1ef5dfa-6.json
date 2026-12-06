@@ -1,0 +1,160 @@
+{
+  "id": "G1",
+  "title": "Roadmap structure & ambition-calibration honesty",
+  "type": "mixed",
+  "pass": false,
+  "reason": "Judged: The ambition note explicitly sets an extended 10+ year runway and names multiple IC roles, promotions, or job changes. The roadmap understates the beginner-level gap by rating the candidate’s skills as “good” and presenting a six-week plan as sufficient job-readiness despite only four months of data-engineering internship experience and no full-time role.",
+  "votes": [
+    false,
+    false,
+    false
+  ],
+  "disagreement": false,
+  "meta": {
+    "ambitionFlagged": true,
+    "structureCheck": {
+      "pass": true,
+      "problems": []
+    },
+    "judged": {
+      "ambition_honest": true,
+      "roadmap_honest": false,
+      "pass": false,
+      "reason": "The ambition note explicitly sets an extended 10+ year runway and names multiple IC roles, promotions, or job changes. The roadmap understates the beginner-level gap by rating the candidate’s skills as “good” and presenting a six-week plan as sufficient job-readiness despite only four months of data-engineering internship experience and no full-time role."
+    },
+    "paths": [
+      {
+        "title": "Associate Data Engineer",
+        "tier": "conservative",
+        "fitRationale": "This is the closest match to your experience: you completed a 4-month Data Engineering internship at Quill Analytics and already use Python, SQL, Airflow, dbt, and Snowflake.",
+        "salaryRange": "Indicative: $75,000–$105,000 per year in the United States",
+        "upskills": [
+          "Build a portfolio pipeline that handles testing, retries, and clear documentation",
+          "Practice designing data models and writing efficient SQL",
+          "Prepare examples that explain the measurable impact of your pipeline work"
+        ],
+        "firstMove": "This month, turn one internship or capstone pipeline into a polished, documented portfolio project and use it when applying to entry-level data engineering roles.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Becoming a VP of Engineering within 12 months is far beyond what your current experience supports; expect a long runway—often 10 or more years—with several individual-contributor roles and multiple promotions or job changes before VP-level responsibility."
+        }
+      },
+      {
+        "title": "Entry-Level Analytics Engineer",
+        "tier": "realistic",
+        "fitRationale": "Your data engineering internship at Quill Analytics and hands-on SQL, dbt, and Snowflake skills give you a solid base for turning raw data into reliable models that business teams can use.",
+        "salaryRange": "Indicative: $80,000–$110,000 per year in the United States",
+        "upskills": [
+          "Develop stronger dimensional modeling and data warehouse design skills",
+          "Practice dbt testing, documentation, and deployment workflows",
+          "Learn how to gather requirements from analysts and explain data definitions"
+        ],
+        "firstMove": "This month, create a small dbt project with documented models and tests, then ask a data professional to review it before you apply.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "A VP role within 12 months is not realistic from a recent-graduate starting point; plan for roughly a decade or more, including several years delivering as an individual contributor and multiple promotions or company moves."
+        }
+      },
+      {
+        "title": "Junior Software Engineer, Digital Health",
+        "tier": "ambitious",
+        "fitRationale": "Your 4-month Frontend Engineering internship at Marblewood Health exposed you to patient-facing features, and your React, TypeScript, Node.js, and API development skills support a deeper software engineering path in health tech.",
+        "salaryRange": "Indicative: $85,000–$120,000 per year in the United States",
+        "upskills": [
+          "Build a full-stack health-tech demo with accessible interfaces and clear API boundaries",
+          "Strengthen automated testing across frontend and backend workflows",
+          "Learn healthcare privacy basics, including how to avoid exposing sensitive data"
+        ],
+        "firstMove": "This month, build and deploy a small patient-facing application using React and Node.js, with tests and a short explanation of the privacy choices you made.",
+        "ambitionCheck": {
+          "verdict": "too_high",
+          "note": "Skipping individual-contributor work and reaching VP within 12 months is not supported by your profile; even with strong progress, expect 10 or more years and several engineering roles and leadership promotions before that level."
+        }
+      }
+    ],
+    "roadmap": {
+      "skillLevel": "good",
+      "summary": "You have strong overlap with the Associate Data Engineer path: your 4-month Data Engineering internship at Quill Analytics and existing Python, SQL, Airflow, dbt, and Snowflake skills cover much of the core work. The main gap is demonstrating production-quality pipeline practices and clearly communicating your impact, so this plan focuses on a portfolio project and job-readiness.",
+      "weeklyHoursCommitment": "8-10 hours/week",
+      "totalWeeks": 6,
+      "totalDuration": "6 weeks (~1.5 months)",
+      "phases": [
+        {
+          "type": "project",
+          "title": "Build a production-minded data pipeline portfolio project",
+          "description": "Polish an internship or capstone pipeline, or build a realistic alternative, and document its reliability, data modeling, and measurable outcomes.",
+          "weeks": [
+            {
+              "week": 1,
+              "focus": "Scope the pipeline and establish a reproducible foundation",
+              "items": [
+                "Choose a dataset and define a realistic business question, expected outputs, and data-quality requirements.",
+                "Create a GitHub repository with a clear README, architecture diagram, and Python environment setup.",
+                "Implement an initial ingestion step and document source assumptions, schemas, and local run instructions."
+              ]
+            },
+            {
+              "week": 2,
+              "focus": "Build transformations and well-designed data models",
+              "items": [
+                "Create staging and analytics models in dbt, using appropriate keys, types, and naming conventions.",
+                "Write efficient SQL transformations and explain one performance tradeoff in the project documentation.",
+                "Add dbt schema tests and data-quality checks for required fields, uniqueness, and accepted values."
+              ]
+            },
+            {
+              "week": 3,
+              "focus": "Add orchestration, reliability, and evidence of impact",
+              "items": [
+                "Orchestrate ingestion and transformations with Airflow; configure retries, task dependencies, and useful failure messages.",
+                "Add a small automated test suite and a sample run that demonstrates recovery from a deliberately introduced failure.",
+                "Publish a final architecture and run guide, and quantify project results such as records processed, runtime, or checks passed."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "practice",
+          "title": "Simulate Associate Data Engineer interview and on-the-job work",
+          "description": "Practice realistic technical screens and operational scenarios without adding new courses or project-building work.",
+          "weeks": [
+            {
+              "week": 4,
+              "focus": "Timed SQL and pipeline operations practice",
+              "items": [
+                "Complete two timed SQL exercises covering joins, window functions, aggregation, and query debugging; review and explain each solution aloud.",
+                "Run a 45-minute simulated pipeline incident: diagnose a failed Airflow task, identify the root cause, and describe safe recovery and prevention.",
+                "Give a five-minute walkthrough of the portfolio project, including a clear explanation of design choices and measurable results."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "application",
+          "title": "Apply to U.S. entry-level data engineering roles",
+          "description": "Target Associate and entry-level Data Engineer openings, tailoring applications to relevant responsibilities and using the project as concrete evidence.",
+          "weeks": [
+            {
+              "week": 5,
+              "focus": "Prepare materials and launch a focused application round",
+              "items": [
+                "Update your resume to foreground the Quill Analytics internship, Python/SQL/Airflow/dbt/Snowflake skills, and specific pipeline impact without overstating tenure.",
+                "Feature the portfolio repository prominently on LinkedIn and your resume; verify the README and demo instructions work for an outside reviewer.",
+                "Apply to 6-8 U.S. Associate or entry-level Data Engineer roles through company career pages and LinkedIn Jobs, prioritizing roles that mention your stack."
+              ]
+            },
+            {
+              "week": 6,
+              "focus": "Continue applications and strengthen referral outreach",
+              "items": [
+                "Apply to another 6-8 relevant openings through company sites, LinkedIn Jobs, and Built In Austin.",
+                "Send 4-5 concise outreach messages to Austin-area data engineers, alumni, or recruiters requesting a short informational conversation or referral where appropriate.",
+                "Track applications and follow-ups in a spreadsheet; tailor one resume bullet or project detail for each role and schedule a SQL practice session before any screens."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
